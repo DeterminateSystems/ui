@@ -14,6 +14,8 @@ export {
 } from "./ColorProvider";
 
 // Components
+export { type CodeInlineProps, default as CodeInline } from "./CodeInline";
+
 export {
   type TabsLinkProps,
   type TabsListProps,

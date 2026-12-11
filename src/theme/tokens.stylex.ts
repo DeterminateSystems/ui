@@ -100,6 +100,8 @@ export const fontSizes = stylex.defineVars({
   base: "1rem",
   lg: "1.125rem",
   xl: "1.25rem",
+  /** Code in running text: relative, so it follows the text around it. */
+  inlineCode: "0.875em",
 });
 
 export const fontWeights = stylex.defineVars({
