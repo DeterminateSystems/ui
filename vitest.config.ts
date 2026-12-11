@@ -1,6 +1,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vitest/config";
 
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
@@ -26,7 +27,11 @@ export default defineConfig({
           browser: {
             enabled: true,
             headless: true,
-            provider: "playwright",
+            // CI installs Playwright's Chromium. Locally, set
+            // PLAYWRIGHT_CHANNEL=chrome to use an installed Chrome instead.
+            provider: playwright({
+              launchOptions: { channel: process.env.PLAYWRIGHT_CHANNEL },
+            }),
             instances: [{ browser: "chromium" }],
           },
           setupFiles: [".storybook/vitest.setup.ts"],

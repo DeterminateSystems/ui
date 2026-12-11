@@ -64,10 +64,9 @@ const preview: Preview = {
     },
 
     a11y: {
-      // 'todo' - show a11y violations in the test UI only
-      // 'error' - fail CI on a11y violations
-      // 'off' - skip a11y checks entirely
-      test: "todo",
+      // Every story is checked with axe in `npm test`, and a violation fails
+      // it (and CI). A story can opt out with `a11y: { test: "todo" }`.
+      test: "error",
     },
   },
 

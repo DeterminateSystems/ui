@@ -26,6 +26,8 @@ Components are styled with [StyleX](https://stylexjs.com), compiled at build tim
 
 Run `npm run storybook` to start Storybook on port 6006 (`npm run storybook -- -p 6007` if that port is taken). It compiles StyleX itself, so it doesn't need a build of `lib/`. `process-compose` runs Storybook alongside `npm run watch`, which rebuilds `lib/` as you edit.
 
+`npm test` runs every story in a headless browser: its play function, then an axe accessibility check that fails the story on any violation. CI runs it on every pull request. It uses Playwright's Chromium (`npx playwright install chromium`); to use an installed Chrome instead, run `PLAYWRIGHT_CHANNEL=chrome npm test`.
+
 Remember to use `npm run format:fix` to match Prettier's expected formatting style.
 
 ## Notes

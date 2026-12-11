@@ -24,6 +24,12 @@ const config: StorybookConfig = {
       // build does for the package, so Storybook needs no build of `lib/`.
       plugins: [stylex.vite()],
       server: {
+        // StyleX's dev stylesheet is built from the files compiled so far.
+        // Compile the tokens first, or a component's `media.sm` can be
+        // asked for before its constant is known, and the whole sheet fails.
+        warmup: {
+          clientFiles: ["./src/theme/*.stylex.ts"],
+        },
         watch: {
           ignored: ["**/.direnv/**/*", "**/.jj/**/*", "**/node_modules/**/*"],
         },

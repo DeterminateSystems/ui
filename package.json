@@ -23,7 +23,8 @@
     "prepack": "npm run build",
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
-    "chromatic": "chromatic --exit-zero-on-changes"
+    "chromatic": "chromatic --exit-zero-on-changes",
+    "test": "vitest run --project=storybook"
   },
   "devDependencies": {
     "@rollup/plugin-commonjs": "^28.0.3",
@@ -39,6 +40,7 @@
     "@stylexjs/unplugin": "^0.19.2",
     "@types/react": "^19.1.4",
     "@vitest/browser": "^5.0.5",
+    "@vitest/browser-playwright": "5.0.5",
     "@vitest/coverage-v8": "^5.0.5",
     "browserslist": "^4.29.6",
     "chromatic": "^18.13.1",

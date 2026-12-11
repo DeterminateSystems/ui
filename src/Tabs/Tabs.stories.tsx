@@ -92,9 +92,11 @@ export const KeyboardNavigation: Story = {
     const install = canvas.getByRole("tab", { name: "Install" });
     await expect(install).toHaveAttribute("aria-selected", "true");
     await expect(install).toHaveFocus();
-    await expect(canvas.getByRole("tabpanel")).toHaveTextContent(
-      "Install it with the installer.",
-    );
+    // The panel the open tab names: Base UI can keep the last one mounted
+    // for a moment as it switches.
+    await expect(
+      canvas.getByRole("tabpanel", { name: "Install" }),
+    ).toHaveTextContent("Install it with the installer.");
 
     await userEvent.keyboard("{End}");
     await expect(canvas.getByRole("tab", { name: "Usage" })).toHaveAttribute(
