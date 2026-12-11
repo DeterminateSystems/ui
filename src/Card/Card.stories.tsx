@@ -70,3 +70,21 @@ export const DividedFooter: Story = {
     </Card>
   ),
 };
+
+/**
+ * With `href`, the card is a link. Its title is the link, stretched over the
+ * whole card: all of it is clickable, and a screen reader names the link by
+ * the title alone. The border firms up and the fill steps down on hover.
+ */
+export const Link: Story = {
+  render: () => (
+    <Card href="#">
+      <Card.Header>
+        <Card.Title>Determinate Nix</Card.Title>
+        <Card.Description>
+          Nix, with flakes, lazy trees and parallel evaluation.
+        </Card.Description>
+      </Card.Header>
+    </Card>
+  ),
+};

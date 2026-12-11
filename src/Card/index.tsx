@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
-import type { FC, HTMLAttributes } from "react";
+import { createContext, useContext, type FC, type HTMLAttributes } from "react";
 
-import { surface } from "../theme/styles";
+import { surface, transition } from "../theme/styles";
 import {
   colors,
   fontSizes,
@@ -32,6 +32,38 @@ const styles = stylex.create({
   card: {
     display: "flex",
     flexDirection: "column",
+  },
+  // A linked card: the title's link is stretched over it (see
+  // `titleLink`), and the card answers its hover and focus. Its border
+  // firms up and its fill steps down, as a nav item's does.
+  linked: {
+    position: "relative",
+    borderColor: {
+      default: colors.border,
+      ":has([data-card-link]:hover)": colors.borderHover,
+    },
+    backgroundColor: {
+      default: colors.card,
+      ":has([data-card-link]:hover)": colors.muted,
+    },
+    outlineStyle: {
+      default: "none",
+      ":has([data-card-link]:focus-visible)": "solid",
+    },
+    outlineWidth: 2,
+    outlineOffset: 2,
+    outlineColor: colors.ring,
+  },
+  titleLink: {
+    color: "inherit",
+    textDecoration: "none",
+    outlineStyle: "none",
+    // The whole card's area: the card is its containing block.
+    "::after": {
+      content: '""',
+      position: "absolute",
+      inset: 0,
+    },
   },
   padded: {
     gap: space.lg,
@@ -94,6 +126,9 @@ type PartProps<E extends HTMLElement = HTMLDivElement> = Omit<
   "className" | "style"
 >;
 
+/** The card's `href`, for its title to carry. */
+const CardLinkContext = createContext<string | undefined>(undefined);
+
 export interface CardProps extends PartProps {
   /**
    * `none` drops the card's padding and the space between its parts, for
@@ -102,18 +137,30 @@ export interface CardProps extends PartProps {
    * image can sit edge to edge above a `Card.Header`.
    */
   padding?: "default" | "none";
+
+  /**
+   * Makes the card a link to here. The `Card.Title` is the link, so a
+   * screen reader names it by the title alone, and it's stretched over the
+   * whole card, so all of it is clickable. Give the card a title, and
+   * nothing else clickable: it would sit under the stretched link.
+   */
+  href?: string;
 }
 
 /** A bordered surface that groups related content. */
-const Card = ({ padding = "default", ...rest }: CardProps) => (
-  <div
-    {...rest}
-    {...stylex.props(
-      surface.card,
-      styles.card,
-      padding === "default" && styles.padded,
-    )}
-  />
+const Card = ({ padding = "default", href, ...rest }: CardProps) => (
+  <CardLinkContext.Provider value={href}>
+    <div
+      {...rest}
+      {...stylex.props(
+        surface.card,
+        transition.colors,
+        styles.card,
+        padding === "default" && styles.padded,
+        href !== undefined && styles.linked,
+      )}
+    />
+  </CardLinkContext.Provider>
 );
 
 /** The title and description, at the top. */
@@ -129,9 +176,25 @@ export interface CardTitleProps extends PartProps<HTMLHeadingElement> {
   as?: "h2" | "h3" | "h4" | "p";
 }
 
-const Title: FC<CardTitleProps> = ({ as: Element = "h3", ...rest }) => (
-  <Element {...rest} {...stylex.props(styles.title)} />
-);
+const Title: FC<CardTitleProps> = ({
+  as: Element = "h3",
+  children,
+  ...rest
+}) => {
+  const href = useContext(CardLinkContext);
+
+  return (
+    <Element {...rest} {...stylex.props(styles.title)}>
+      {href === undefined ? (
+        children
+      ) : (
+        <a href={href} data-card-link="" {...stylex.props(styles.titleLink)}>
+          {children}
+        </a>
+      )}
+    </Element>
+  );
+};
 
 /** A line under the title, in a quieter colour. */
 const Description: FC<PartProps<HTMLParagraphElement>> = (props) => (

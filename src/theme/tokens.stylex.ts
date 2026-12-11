@@ -28,6 +28,7 @@ const palette = {
   gray50: "#f9fafb",
   gray100: "#f3f4f6",
   gray200: "#e5e7eb",
+  gray300: "#d1d5db",
   gray600: "#4b5563",
   gray900: "#111827",
   // The Determinate dark surfaces, each a step up from the page.
@@ -36,6 +37,7 @@ const palette = {
   darkSurface2: "#1c1c27",
   darkSurface3: "#252532",
   darkBorder: "#2c2c3e",
+  darkBorderStrong: "#41415a",
   grayLight: "#b3b3b3",
 } as const;
 
@@ -85,6 +87,8 @@ export const colors = stylex.defineVars({
   accent: `light-dark(${palette.gray100}, ${palette.darkSurface3})`,
 
   border: `light-dark(${palette.gray200}, ${palette.darkBorder})`,
+  /** A border under the pointer, on something you can click: a link card. */
+  borderHover: `light-dark(${palette.gray300}, ${palette.darkBorderStrong})`,
 
   /** The one loud control on a page: a filled button. */
   primary: brand.richBlue,
