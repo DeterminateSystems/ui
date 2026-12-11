@@ -2,17 +2,15 @@ import * as stylex from "@stylexjs/stylex";
 import type { FC, ReactNode } from "react";
 import type { IconType } from "react-icons";
 import { FaApple, FaLinux, FaWindows } from "react-icons/fa6";
-import { HiArrowUpRight } from "react-icons/hi2";
 import { SiNixos } from "react-icons/si";
 
-import useTabs from "../hooks/useTabs";
+import Tabs from "../Tabs";
 import { focusRing, transition } from "../theme/styles";
 import {
   colors,
   fontSizes,
   fontWeights,
   lineHeights,
-  media,
   radii,
   sizes,
   space,
@@ -24,6 +22,7 @@ import {
   InstallTarget,
   MACOS_PACKAGE_URL,
   NIXOS_GUIDE_URL,
+  parseInstallTarget,
 } from "./types";
 import useInstallTarget from "./useInstallTarget";
 
@@ -59,97 +58,24 @@ type PanelTarget = keyof typeof panels;
 
 const targets = Object.keys(panels) as PanelTarget[];
 
+function isPanelTarget(value: InstallTarget | undefined): value is PanelTarget {
+  return targets.some((target) => target === value);
+}
+
 /*
-  Built from security.determinate.systems' parts: its card (a large radius,
-  a border, no shadow), its navbar's items for the tabs (quiet text, a pale
-  fill under the current one), and its one filled, rounded button for the
-  download. The tabs sit in a footer under the panel, as on the docs site.
+  The card, the tabs, and the rule between them are `Tabs`'. What's left is
+  each panel's contents: a title and lead, then the macOS download (the
+  security site's one filled, rounded button) or the installer command.
 */
 const styles = stylex.create({
-  card: {
+  root: {
     maxWidth: sizes.cardMax,
-    borderWidth: 1,
-    borderStyle: "solid",
-    borderColor: colors.border,
-    borderRadius: radii.lg,
-    backgroundColor: colors.card,
-    color: colors.foreground,
   },
-
-  // Below the panel, across the card's full width, set off by a rule.
-  footer: {
-    paddingBlock: space.sm,
-    paddingInline: {
-      default: space.md,
-      [media.sm]: space.lg,
-    },
-    borderTopWidth: 1,
-    borderTopStyle: "solid",
-    borderTopColor: colors.border,
-  },
-
-  // Wraps on a phone rather than scrolling: the labels are short.
-  row: {
-    display: "flex",
-    flexWrap: "wrap",
-    gap: space.xxs,
-  },
-  tab: {
-    display: "inline-flex",
-    alignItems: "center",
-    gap: space.xs,
-    height: sizes.control,
-    paddingInline: {
-      default: space.xs,
-      [media.sm]: space.sm,
-    },
-    borderRadius: radii.sm,
-    backgroundColor: {
-      default: "transparent",
-      ":hover": colors.accent,
-    },
-    color: {
-      default: colors.mutedForeground,
-      ":hover": colors.foreground,
-    },
-    fontSize: fontSizes.sm,
-    fontWeight: fontWeights.medium,
-    whiteSpace: "nowrap",
-    textDecoration: "none",
-    cursor: "pointer",
-  },
-  tabSelected: {
-    backgroundColor: colors.accent,
-    color: colors.foreground,
-    cursor: "default",
-  },
-  // Only from `sm` up: on a phone the four labels fit one row without them.
-  tabIcon: {
-    display: {
-      default: "none",
-      [media.sm]: "block",
-    },
-    flexShrink: 0,
-    width: sizes.iconSm,
-    height: sizes.iconSm,
-  },
-  // The NixOS tab's arrow: it leaves the card.
-  tabArrow: {
-    flexShrink: 0,
-    width: sizes.iconXs,
-    height: sizes.iconXs,
-  },
-
-  // The panel itself carries no `display`, which would override `hidden`.
   body: {
     display: "flex",
     flexDirection: "column",
     alignItems: "flex-start",
     gap: space.lg,
-    padding: {
-      default: space.lg,
-      [media.sm]: space.xl,
-    },
   },
   header: {
     display: "flex",
@@ -173,7 +99,6 @@ const styles = stylex.create({
   command: {
     alignSelf: "stretch",
   },
-
   download: {
     display: "inline-flex",
     alignItems: "center",
@@ -224,9 +149,10 @@ export interface InstallCTAProps {
 }
 
 /**
- * A call to action for installing Determinate Nix: a card with a tab for
- * each system along its foot. macOS gets the package download; WSL and Linux get the
- * installer command; NixOS leads to its own guide.
+ * A call to action for installing Determinate Nix: a `Tabs` card with a
+ * panel for each system and the tabs along its foot. macOS gets the package
+ * download; WSL and Linux get the installer command; NixOS leads to its own
+ * guide.
  *
  * The first render is macOS, so the server and client agree; the guess from
  * the user agent follows once it's mounted.
@@ -241,91 +167,69 @@ const InstallCTA: FC<InstallCTAProps> = ({
     initial: initialTarget,
     storageKey,
   });
-  const { tabListProps, tabProps, panelProps } = useTabs(
-    targets,
-    active,
-    choose,
-  );
-
-  const tabStyles = (selected = false) =>
-    stylex.props(
-      transition.colors,
-      focusRing.offset,
-      styles.tab,
-      selected && styles.tabSelected,
-    );
 
   return (
-    <div {...stylex.props(styles.card)}>
-      {targets.map((target) => (
-        <div key={target} {...panelProps(target)}>
-          <div {...stylex.props(styles.body)}>
-            <div {...stylex.props(styles.header)}>
-              <p {...stylex.props(styles.title)}>
-                Get Determinate for {target}
-              </p>
-              <p {...stylex.props(styles.lead)}>{panels[target].lead}</p>
-            </div>
-
-            {target === InstallTarget.MacOS ? (
-              <a
-                href={MACOS_PACKAGE_URL}
-                download
-                {...stylex.props(
-                  transition.colors,
-                  focusRing.offset,
-                  focusRing.wide,
-                  styles.download,
-                )}
-              >
-                <img
-                  src={pkgIcon}
-                  alt=""
-                  {...stylex.props(styles.downloadIcon)}
-                />
-                Download Determinate Nix
-              </a>
-            ) : (
-              <div {...stylex.props(styles.command)}>
-                {command ?? <InstallCommand command={INSTALL_COMMAND} />}
+    <div {...stylex.props(styles.root)}>
+      <Tabs
+        value={active}
+        onValueChange={(value) => {
+          const target = parseInstallTarget(value);
+          if (isPanelTarget(target)) choose(target);
+        }}
+      >
+        {targets.map((target) => (
+          <Tabs.Panel key={target} value={target}>
+            <div {...stylex.props(styles.body)}>
+              <div {...stylex.props(styles.header)}>
+                <p {...stylex.props(styles.title)}>
+                  Get Determinate for {target}
+                </p>
+                <p {...stylex.props(styles.lead)}>{panels[target].lead}</p>
               </div>
-            )}
-          </div>
-        </div>
-      ))}
 
-      <div {...stylex.props(styles.footer, styles.row)}>
-        {/*
-          A tab that switches the panel is a button in the tablist; NixOS,
-          which leads to its own guide, is a link, so it sits outside it.
-        */}
-        <div
-          {...tabListProps("Operating system")}
-          {...stylex.props(styles.row)}
+              {target === InstallTarget.MacOS ? (
+                <a
+                  href={MACOS_PACKAGE_URL}
+                  download
+                  {...stylex.props(
+                    transition.colors,
+                    focusRing.offset,
+                    focusRing.wide,
+                    styles.download,
+                  )}
+                >
+                  <img
+                    src={pkgIcon}
+                    alt=""
+                    {...stylex.props(styles.downloadIcon)}
+                  />
+                  Download Determinate Nix
+                </a>
+              ) : (
+                <div {...stylex.props(styles.command)}>
+                  {command ?? <InstallCommand command={INSTALL_COMMAND} />}
+                </div>
+              )}
+            </div>
+          </Tabs.Panel>
+        ))}
+
+        <Tabs.List
+          label="Operating system"
+          placement="bottom"
+          trailing={
+            <Tabs.Link href={nixosHref} icon={SiNixos}>
+              NixOS
+            </Tabs.Link>
+          }
         >
-          {targets.map((target) => {
-            const { label, icon: Icon } = panels[target];
-            return (
-              <button
-                key={target}
-                {...tabProps(target)}
-                {...tabStyles(target === active)}
-              >
-                <Icon aria-hidden="true" {...stylex.props(styles.tabIcon)} />
-                {label}
-              </button>
-            );
-          })}
-        </div>
-        <a href={nixosHref} {...tabStyles()}>
-          <SiNixos aria-hidden="true" {...stylex.props(styles.tabIcon)} />
-          NixOS
-          <HiArrowUpRight
-            aria-hidden="true"
-            {...stylex.props(styles.tabArrow)}
-          />
-        </a>
-      </div>
+          {targets.map((target) => (
+            <Tabs.Tab key={target} value={target} icon={panels[target].icon}>
+              {panels[target].label}
+            </Tabs.Tab>
+          ))}
+        </Tabs.List>
+      </Tabs>
     </div>
   );
 };
