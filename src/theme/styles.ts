@@ -1,12 +1,29 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { colors, motion } from "./tokens.stylex";
+import { colors, motion, radii } from "./tokens.stylex";
 
 /*
   Styles every component shares, so a behaviour is written once: compose
   them with a component's own in `stylex.props(...)`. Later styles win, so
   put these first.
 */
+
+/**
+ * A card's look, security.determinate.systems': a large radius, a border,
+ * no shadow. Its contents are clipped to the corners. `Card` is this with
+ * padding; `Tabs` is this with its own.
+ */
+export const surface = stylex.create({
+  card: {
+    overflow: "hidden",
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: colors.border,
+    borderRadius: radii.lg,
+    backgroundColor: colors.card,
+    color: colors.foreground,
+  },
+});
 
 /**
  * Colour changes ease in and out, at the theme's pace. Not the outline's:

@@ -15,6 +15,12 @@ export {
 
 // Components
 export { type ButtonProps, default as Button } from "./Button";
+export {
+  type CardFooterProps,
+  type CardProps,
+  type CardTitleProps,
+  default as Card,
+} from "./Card";
 export { type CodeInlineProps, default as CodeInline } from "./CodeInline";
 
 export {

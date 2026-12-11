@@ -5,15 +5,9 @@ import { FaApple, FaLinux, FaWindows } from "react-icons/fa6";
 import { SiNixos } from "react-icons/si";
 
 import Button from "../Button";
+import Card from "../Card";
 import Tabs from "../Tabs";
-import {
-  colors,
-  fontSizes,
-  fontWeights,
-  lineHeights,
-  sizes,
-  space,
-} from "../theme/tokens.stylex";
+import { sizes, space } from "../theme/tokens.stylex";
 import InstallCommand from "./InstallCommand";
 import pkgIcon from "./pkgIcon";
 import {
@@ -80,20 +74,6 @@ const styles = stylex.create({
     display: "flex",
     flexDirection: "column",
     gap: space.xs,
-  },
-  title: {
-    margin: 0,
-    fontSize: fontSizes.xl,
-    fontWeight: fontWeights.semibold,
-    letterSpacing: "-0.01em",
-    lineHeight: lineHeights.tight,
-    color: colors.foreground,
-  },
-  lead: {
-    margin: 0,
-    fontSize: fontSizes.base,
-    lineHeight: lineHeights.normal,
-    color: colors.mutedForeground,
   },
   command: {
     alignSelf: "stretch",
@@ -164,10 +144,8 @@ const InstallCTA: FC<InstallCTAProps> = ({
           <Tabs.Panel key={target} value={target}>
             <div {...stylex.props(styles.body)}>
               <div {...stylex.props(styles.header)}>
-                <p {...stylex.props(styles.title)}>
-                  Get Determinate for {target}
-                </p>
-                <p {...stylex.props(styles.lead)}>{panels[target].lead}</p>
+                <Card.Title as="p">Get Determinate for {target}</Card.Title>
+                <Card.Description>{panels[target].lead}</Card.Description>
               </div>
 
               {target === InstallTarget.MacOS ? (

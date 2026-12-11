@@ -10,7 +10,7 @@ import {
 import type { IconType } from "react-icons";
 import { HiArrowUpRight } from "react-icons/hi2";
 
-import { control, focusRing, transition } from "../theme/styles";
+import { control, focusRing, surface, transition } from "../theme/styles";
 import {
   colors,
   fontSizes,
@@ -57,15 +57,6 @@ function useTabsContext(part: string): TabsContextValue {
 }
 
 const styles = stylex.create({
-  card: {
-    overflow: "hidden",
-    borderWidth: 1,
-    borderStyle: "solid",
-    borderColor: colors.border,
-    borderRadius: radii.lg,
-    backgroundColor: colors.card,
-    color: colors.foreground,
-  },
   plain: {
     display: "flex",
     flexDirection: "column",
@@ -201,7 +192,7 @@ const Tabs = ({
       value={value}
       defaultValue={defaultValue}
       onValueChange={(next: string) => onValueChange?.(next)}
-      {...stylex.props(styles[variant])}
+      {...stylex.props(variant === "card" ? surface.card : styles.plain)}
     >
       {children}
     </BaseTabs.Root>
