@@ -4,14 +4,13 @@ import type { IconType } from "react-icons";
 import { FaApple, FaLinux, FaWindows } from "react-icons/fa6";
 import { SiNixos } from "react-icons/si";
 
+import Button from "../Button";
 import Tabs from "../Tabs";
-import { focusRing, transition } from "../theme/styles";
 import {
   colors,
   fontSizes,
   fontWeights,
   lineHeights,
-  radii,
   sizes,
   space,
 } from "../theme/tokens.stylex";
@@ -64,8 +63,8 @@ function isPanelTarget(value: InstallTarget | undefined): value is PanelTarget {
 
 /*
   The card, the tabs, and the rule between them are `Tabs`'. What's left is
-  each panel's contents: a title and lead, then the macOS download (an
-  outline pill) or the installer command.
+  each panel's contents: a title and lead, then the macOS download (a large
+  outline `Button`) or the installer command.
 */
 const styles = stylex.create({
   root: {
@@ -98,28 +97,6 @@ const styles = stylex.create({
   },
   command: {
     alignSelf: "stretch",
-  },
-  // An outline button: clearly the thing to press, in the card's own
-  // colours rather than a block of brand blue.
-  download: {
-    display: "inline-flex",
-    alignItems: "center",
-    gap: space.xs,
-    paddingBlock: space.sm,
-    paddingInlineStart: space.md,
-    paddingInlineEnd: space.lg,
-    borderWidth: 1,
-    borderStyle: "solid",
-    borderColor: colors.border,
-    borderRadius: radii.full,
-    backgroundColor: {
-      default: colors.card,
-      ":hover": colors.accent,
-    },
-    color: colors.foreground,
-    fontSize: fontSizes.base,
-    fontWeight: fontWeights.semibold,
-    textDecoration: "none",
   },
   // The package itself, before the label: what the reader is about to get.
   downloadIcon: {
@@ -194,23 +171,20 @@ const InstallCTA: FC<InstallCTAProps> = ({
               </div>
 
               {target === InstallTarget.MacOS ? (
-                <a
+                <Button
                   href={MACOS_PACKAGE_URL}
                   download
-                  {...stylex.props(
-                    transition.colors,
-                    focusRing.offset,
-                    focusRing.wide,
-                    styles.download,
-                  )}
+                  size="lg"
+                  icon={
+                    <img
+                      src={pkgIcon}
+                      alt=""
+                      {...stylex.props(styles.downloadIcon)}
+                    />
+                  }
                 >
-                  <img
-                    src={pkgIcon}
-                    alt=""
-                    {...stylex.props(styles.downloadIcon)}
-                  />
                   Download Determinate Nix
-                </a>
+                </Button>
               ) : (
                 <div {...stylex.props(styles.command)}>
                   {command ?? <InstallCommand command={INSTALL_COMMAND} />}

@@ -14,6 +14,7 @@ export {
 } from "./ColorProvider";
 
 // Components
+export { type ButtonProps, default as Button } from "./Button";
 export { type CodeInlineProps, default as CodeInline } from "./CodeInline";
 
 export {
