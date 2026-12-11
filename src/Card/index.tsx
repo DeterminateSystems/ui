@@ -24,12 +24,16 @@ import {
       <Card.Footer divided>…</Card.Footer>
     </Card>
 
-  The card spaces its parts; each part pads its own sides.
+  The card spaces its parts; each part pads its own sides. With
+  `padding="none"` the card doesn't, and what isn't a part runs to its
+  edges.
 */
 const styles = stylex.create({
   card: {
     display: "flex",
     flexDirection: "column",
+  },
+  padded: {
     gap: space.lg,
     paddingBlock: {
       default: space.lg,
@@ -90,11 +94,26 @@ type PartProps<E extends HTMLElement = HTMLDivElement> = Omit<
   "className" | "style"
 >;
 
-export type CardProps = PartProps;
+export interface CardProps extends PartProps {
+  /**
+   * `none` drops the card's padding and the space between its parts, for
+   * contents that run to its edges: an image, a table, a list with rules.
+   * The corners still clip them. The parts keep their side padding, so an
+   * image can sit edge to edge above a `Card.Header`.
+   */
+  padding?: "default" | "none";
+}
 
 /** A bordered surface that groups related content. */
-const Card = (props: CardProps) => (
-  <div {...props} {...stylex.props(surface.card, styles.card)} />
+const Card = ({ padding = "default", ...rest }: CardProps) => (
+  <div
+    {...rest}
+    {...stylex.props(
+      surface.card,
+      styles.card,
+      padding === "default" && styles.padded,
+    )}
+  />
 );
 
 /** The title and description, at the top. */
