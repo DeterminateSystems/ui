@@ -1,36 +1,100 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Decorator, Meta, StoryObj } from "@storybook/react-vite";
+import { expect, userEvent, within } from "storybook/test";
 
 import InstallCTA from "./";
 import { InstallTarget } from "./types";
 
+/**
+ * NixOS is a link off to the docs site, which would only pull the preview off
+ * the story. The component keeps its real behaviour; the click is swallowed
+ * on the way up.
+ */
+const withInertLinks: Decorator = (Story) => (
+  <div
+    style={{ width: "100%", maxWidth: "48rem" }}
+    onClickCapture={(event) => {
+      if (
+        event.target instanceof Element &&
+        event.target.closest("a[href^='http']:not([download])")
+      ) {
+        event.preventDefault();
+      }
+    }}
+  >
+    <Story />
+  </div>
+);
+
 const meta = {
   title: "Composite/InstallCTA",
   component: InstallCTA,
-  argTypes: {},
+  decorators: [withInertLinks],
+  argTypes: {
+    initialTarget: {
+      control: "select",
+      options: [InstallTarget.MacOS, InstallTarget.WSL, InstallTarget.Linux],
+    },
+    command: { control: false },
+  },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          "Every story but **Detected** pins its tab with `initialTarget`, so " +
+          "Chromatic's snapshots don't depend on the browser it runs.",
+      },
+    },
+  },
 } satisfies Meta<typeof InstallCTA>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  args: {},
-};
-
+/** The `.pkg` download, which only macOS gets. */
 export const MacOS: Story = {
   name: "macOS",
-  args: {
-    initialTab: InstallTarget.MacOS,
-  },
+  args: { initialTarget: InstallTarget.MacOS },
 };
 
-export const WSL: Story = {
-  args: {
-    initialTab: InstallTarget.WSL,
-  },
-};
-
+/** Everything but macOS gets the installer command, with a copy button. */
 export const Linux: Story = {
-  args: {
-    initialTab: InstallTarget.Linux,
+  args: { initialTarget: InstallTarget.Linux },
+};
+
+/** The longest tab label and heading. */
+export const WSL: Story = {
+  args: { initialTarget: InstallTarget.WSL },
+};
+
+/** No `initialTarget`: the tab is guessed from this browser's user agent. */
+export const Detected: Story = {
+  parameters: { chromatic: { disableSnapshot: true } },
+};
+
+/** On a phone the tabs wrap, and the command scrolls rather than wraps. */
+export const Narrow: Story = {
+  args: { initialTarget: InstallTarget.Linux },
+  globals: { viewport: { value: "mobile1" } },
+};
+
+/** The arrow keys move between the tabs, and open the one they land on. */
+export const KeyboardNavigation: Story = {
+  args: { initialTarget: InstallTarget.MacOS },
+  parameters: { chromatic: { disableSnapshot: true } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    await userEvent.click(canvas.getByRole("tab", { name: "macOS" }));
+    await userEvent.keyboard("{ArrowRight}");
+
+    const wsl = canvas.getByRole("tab", { name: "WSL" });
+    await expect(wsl).toHaveAttribute("aria-selected", "true");
+    await expect(wsl).toHaveFocus();
+
+    await userEvent.keyboard("{End}");
+    await expect(canvas.getByRole("tab", { name: "Linux" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
   },
 };
