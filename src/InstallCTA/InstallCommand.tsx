@@ -3,12 +3,11 @@ import type { FC } from "react";
 import { HiCheck, HiOutlineSquare2Stack } from "react-icons/hi2";
 
 import useCopy from "../hooks/useCopy";
-import { a11y, focusRing, transition } from "../theme/styles";
+import { a11y, control, focusRing, transition } from "../theme/styles";
 import {
   colors,
   fontSizes,
   fontWeights,
-  fonts,
   lineHeights,
   radii,
   sizes,
@@ -91,7 +90,6 @@ const styles = stylex.create({
     overflowX: "auto",
     paddingBlock: space.sm,
     paddingInline: space.md,
-    fontFamily: fonts.mono,
     fontSize: fontSizes.sm,
     lineHeight: lineHeights.relaxed,
     color: colors.foreground,
@@ -127,6 +125,7 @@ const InstallCommand: FC<InstallCommandProps> = ({ command }) => {
           type="button"
           onClick={handleCopy}
           {...stylex.props(
+            control.reset,
             transition.colors,
             focusRing.offset,
             focusRing.inset,

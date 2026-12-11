@@ -44,6 +44,28 @@ export const focusRing = stylex.create({
   },
 });
 
+/**
+ * A `<button>` as plain as a `<span>`: the browser's own font, border,
+ * fill and spacing gone, so it takes its type from the text around it like
+ * anything else, with or without the reset. Put it first; the component's
+ * own styles add back what it wants.
+ */
+export const control = stylex.create({
+  reset: {
+    appearance: "none",
+    margin: 0,
+    padding: 0,
+    borderWidth: 0,
+    backgroundColor: "transparent",
+    color: "inherit",
+    fontFamily: "inherit",
+    fontSize: "inherit",
+    fontWeight: "inherit",
+    lineHeight: "inherit",
+    letterSpacing: "inherit",
+  },
+});
+
 /** Read by a screen reader, not shown. */
 export const a11y = stylex.create({
   visuallyHidden: {

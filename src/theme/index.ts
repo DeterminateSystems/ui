@@ -1,19 +1,20 @@
 import * as stylex from "@stylexjs/stylex";
 
 import type { ColorScheme } from "../ColorContext";
-import { colors, fonts } from "./tokens.stylex";
+import { colors } from "./tokens.stylex";
 
 /*
-  What `ColorProvider` puts on its root element: the page's colours, the body
-  font, and the `color-scheme` that decides which half of every
+  What `ColorProvider` puts on its root element: the page's colours and the
+  `color-scheme` that decides which half of every
   `light-dark()` token applies to everything inside.
 */
 const styles = stylex.create({
   root: {
     backgroundColor: colors.background,
     color: colors.foreground,
-    fontFamily: fonts.sans,
   },
+  // No font: the site's own reaches everything inside, as it does the
+  // components.
   light: {
     colorScheme: "light",
   },
