@@ -1,3 +1,14 @@
+<script>
+  // Before anything renders, so a reload in dark mode doesn't flash white:
+  // the toolbar's scheme from the URL, else the browser's own.
+  (function () {
+    var match = /simulatedSystemColorScheme:(light|dark)/.exec(location.search);
+    var dark = match
+      ? match[1] === "dark"
+      : matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.style.colorScheme = dark ? "dark" : "light";
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link

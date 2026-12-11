@@ -5,6 +5,7 @@ import type { Preview, StoryContext } from "@storybook/react-vite";
 
 import "../src/styles/reset.css";
 import ColorProvider from "../src/ColorProvider";
+import { applyTheme } from "../src/theme";
 import type { ColorScheme } from "../src/ColorContext";
 import { MINIMAL_VIEWPORTS } from "storybook/viewport";
 import { COLOR_SCHEME_GLOBAL, systemColorScheme } from "./colorScheme";
@@ -110,6 +111,13 @@ function withColorScheme(Story: React.FC, context: StoryContext) {
 
   const scheme: ColorScheme =
     context.globals[COLOR_SCHEME_GLOBAL] === "dark" ? "dark" : "light";
+
+  // The page behind the story, too: between stories Storybook unmounts the
+  // old one and shows the bare page for a moment, which would otherwise be
+  // the browser's own (white, in a light system) under a dark story.
+  applyTheme(document.documentElement, scheme);
+  // preview-head.html's first guess, which would outrank the class.
+  document.documentElement.style.removeProperty("color-scheme");
 
   return (
     <Wrapper scheme={scheme} fill={context.viewMode === "story"}>
