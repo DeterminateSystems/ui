@@ -1,0 +1,58 @@
+import * as stylex from "@stylexjs/stylex";
+
+import { colors, motion } from "./tokens.stylex";
+
+/*
+  Styles every component shares, so a behaviour is written once: compose
+  them with a component's own in `stylex.props(...)`. Later styles win, so
+  put these first.
+*/
+
+/**
+ * Colour changes ease in and out, at the theme's pace. Not the outline's:
+ * a focus ring should be there the moment focus is.
+ */
+export const transition = stylex.create({
+  colors: {
+    transitionProperty:
+      "color, background-color, border-color, opacity, fill, stroke",
+    transitionTimingFunction: motion.easing,
+    transitionDuration: motion.duration,
+  },
+});
+
+/**
+ * The keyboard focus outline, in the theme's ring colour. `offset` stands
+ * clear of a control on the page; `inset` draws inside one that sits flush
+ * against an edge.
+ */
+export const focusRing = stylex.create({
+  offset: {
+    outlineStyle: {
+      default: "none",
+      ":focus-visible": "solid",
+    },
+    outlineWidth: 2,
+    outlineOffset: 2,
+    outlineColor: colors.ring,
+  },
+  wide: {
+    outlineOffset: 4,
+  },
+  inset: {
+    outlineOffset: -2,
+  },
+});
+
+/** Read by a screen reader, not shown. */
+export const a11y = stylex.create({
+  visuallyHidden: {
+    position: "absolute",
+    width: 1,
+    height: 1,
+    margin: -1,
+    overflow: "hidden",
+    clipPath: "inset(50%)",
+    whiteSpace: "nowrap",
+  },
+});

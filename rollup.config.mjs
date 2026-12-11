@@ -1,11 +1,42 @@
 // @ts-check
 
+import fs from "node:fs";
+
 import cjs from "@rollup/plugin-commonjs";
 import resolve from "@rollup/plugin-node-resolve";
-import sass from "rollup-plugin-sass";
-import svg from "rollup-plugin-svg-import";
 import ts from "@rollup/plugin-typescript";
+import stylex from "@stylexjs/rollup-plugin";
+import { transform } from "lightningcss";
 import { defineConfig } from "rollup";
+
+/**
+ * Emits the plain-CSS reset next to StyleX's stylesheet, minified. It's the
+ * one stylesheet that isn't a component's: consumers import it once.
+ *
+ * @returns {import("rollup").Plugin}
+ */
+function reset() {
+  const source = "src/styles/reset.css";
+
+  return {
+    name: "reset",
+    buildStart() {
+      this.addWatchFile(source);
+    },
+    generateBundle() {
+      const { code } = transform({
+        filename: source,
+        code: fs.readFileSync(source),
+        minify: true,
+      });
+      this.emitFile({
+        type: "asset",
+        fileName: "reset.min.css",
+        source: code,
+      });
+    },
+  };
+}
 
 export default defineConfig({
   input: "src/index.ts",
@@ -17,34 +48,27 @@ export default defineConfig({
   jsx: {
     mode: "automatic",
   },
-  external: [/node_modules\/react\//],
+  // Dependencies stay imports, for the consumer's bundler to resolve once.
+  external: (id) =>
+    ["react", "react-dom", "react-icons", "@stylexjs/stylex"].some(
+      (dep) => id === dep || id.startsWith(`${dep}/`),
+    ),
   plugins: [
-    svg({
-      stringify: true,
-    }),
     resolve(),
     ts({
       declaration: true,
       declarationDir: "lib",
-      exclude: ["lib/**/*", "**/*.stories.ts", "**/*.stories.d.ts"],
+      exclude: ["lib/**/*", "**/*.stories.ts", "**/*.stories.tsx"],
       noEmitOnError: true,
     }),
-    sass({
-      api: "modern",
-      options: {
-        style: "compressed",
-      },
-      exclude: ["./src/sass/preflight.scss"],
-      output: "lib/index.min.css",
+    // Compiles every `stylex.create` to class names, and collects their CSS
+    // into one stylesheet for consumers to import.
+    stylex({
+      fileName: "index.min.css",
+      unstable_moduleResolution: { type: "commonJS" },
+      lightningcssOptions: { minify: true },
     }),
-    sass({
-      api: "modern",
-      options: {
-        style: "compressed",
-      },
-      include: ["./src/sass/preflight.scss"],
-      output: "lib/reset.min.css",
-    }),
+    reset(),
     cjs(),
   ],
 });

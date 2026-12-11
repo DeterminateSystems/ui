@@ -17,8 +17,12 @@ const config: StorybookConfig = {
   },
   viteFinal: async (config) => {
     const { mergeConfig } = await import("vite");
+    const { default: stylex } = await import("@stylexjs/unplugin");
 
     return mergeConfig<InlineConfig, InlineConfig>(config, {
+      // Compiles StyleX in the stories and the components, as the Rollup
+      // build does for the package, so Storybook needs no build of `lib/`.
+      plugins: [stylex.vite()],
       server: {
         watch: {
           ignored: ["**/.direnv/**/*", "**/.jj/**/*", "**/node_modules/**/*"],
