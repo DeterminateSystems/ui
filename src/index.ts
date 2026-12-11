@@ -15,6 +15,15 @@ export {
 
 // Components
 export {
+  type TabsLinkProps,
+  type TabsListProps,
+  type TabsPanelProps,
+  type TabsProps,
+  type TabsTabProps,
+  default as Tabs,
+} from "./Tabs";
+
+export {
   type InstallCTAProps,
   INSTALL_COMMAND,
   InstallTarget,
