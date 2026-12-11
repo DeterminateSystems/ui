@@ -94,11 +94,6 @@ const styles = stylex.create({
     lineHeight: lineHeights.relaxed,
     color: colors.foreground,
   },
-  // Shown, not copied: the button copies the command alone.
-  prompt: {
-    color: colors.mutedForeground,
-    userSelect: "none",
-  },
 });
 
 export interface InstallCommandProps {
@@ -154,12 +149,7 @@ const InstallCommand: FC<InstallCommandProps> = ({ command }) => {
         aria-label="Install command"
         {...stylex.props(focusRing.offset, focusRing.inset, styles.pre)}
       >
-        <code>
-          <span aria-hidden="true" {...stylex.props(styles.prompt)}>
-            ${" "}
-          </span>
-          {command}
-        </code>
+        <code>{command}</code>
       </pre>
       {/* A screen reader hears the outcome without the button moving focus. */}
       <span role="status" {...stylex.props(a11y.visuallyHidden)}>
