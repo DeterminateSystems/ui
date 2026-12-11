@@ -16,6 +16,11 @@ export {
 // Components
 export { type ButtonProps, default as Button } from "./Button";
 export {
+  type HighlightLanguage,
+  type HighlightProps,
+  default as Highlight,
+} from "./Highlight";
+export {
   type CardFooterProps,
   type CardProps,
   type CardTitleProps,

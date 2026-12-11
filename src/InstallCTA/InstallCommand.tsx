@@ -2,6 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 import type { FC } from "react";
 import { HiCheck, HiOutlineSquare2Stack } from "react-icons/hi2";
 
+import Highlight from "../Highlight";
 import useCopy from "../hooks/useCopy";
 import { a11y, control, focusRing, transition } from "../theme/styles";
 import {
@@ -149,7 +150,9 @@ const InstallCommand: FC<InstallCommandProps> = ({ command }) => {
         aria-label="Install command"
         {...stylex.props(focusRing.offset, focusRing.inset, styles.pre)}
       >
-        <code>{command}</code>
+        <code>
+          <Highlight code={command} lang="shellscript" />
+        </code>
       </pre>
       {/* A screen reader hears the outcome without the button moving focus. */}
       <span role="status" {...stylex.props(a11y.visuallyHidden)}>

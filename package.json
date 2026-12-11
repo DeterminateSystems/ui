@@ -58,6 +58,9 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
+    "@shikijs/core": "^4.6.1",
+    "@shikijs/engine-javascript": "^4.6.1",
+    "@shikijs/langs": "^4.6.1",
     "@stylexjs/stylex": "^0.19.2",
     "react-icons": "^5.5.0"
   },

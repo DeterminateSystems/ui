@@ -56,6 +56,9 @@ export default defineConfig({
       "react-icons",
       "@stylexjs/stylex",
       "@base-ui/react",
+      "@shikijs/core",
+      "@shikijs/engine-javascript",
+      "@shikijs/langs",
     ].some((dep) => id === dep || id.startsWith(`${dep}/`)),
   plugins: [
     resolve(),

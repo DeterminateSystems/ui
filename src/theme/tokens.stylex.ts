@@ -39,6 +39,13 @@ const palette = {
   darkBorder: "#2c2c3e",
   darkBorderStrong: "#41415a",
   grayLight: "#b3b3b3",
+  // Brand hues moved for code: each stays 4.5:1 or better against the
+  // code well (`colors.muted`) in its scheme.
+  orangeDark: "#b4530f",
+  orangeLight: "#f39a4d",
+  magentaLight: "#f06bb8",
+  violetLight: "#b57ae0",
+  richBlueLight: "#6fa8ee",
 } as const;
 
 /**
@@ -105,6 +112,26 @@ export const colors = stylex.defineVars({
   windowClose: "#ff5f57",
   windowMinimize: "#febc2e",
   windowZoom: "#28c840",
+});
+
+/**
+ * Code's colours, from the brand palette. `Highlight`'s Shiki theme maps
+ * TextMate scopes to these, so code follows the color scheme like
+ * everything else.
+ */
+export const syntax = stylex.defineVars({
+  /** Anything without a rule of its own. */
+  plain: `light-dark(${palette.gray900}, ${palette.white})`,
+  comment: `light-dark(${palette.gray600}, ${palette.grayLight})`,
+  /** Keywords, and operators like `|`. */
+  keyword: `light-dark(${brand.magenta}, ${palette.magentaLight})`,
+  /** Commands, functions, and what's called. */
+  function: `light-dark(${brand.oceanBlue}, ${brand.skyBlue})`,
+  string: `light-dark(${palette.orangeDark}, ${palette.orangeLight})`,
+  /** Numbers, constants, and a command's flags. */
+  constant: `light-dark(${brand.violet}, ${palette.violetLight})`,
+  /** Variables, attributes and keys. */
+  variable: `light-dark(${brand.richBlue}, ${palette.richBlueLight})`,
 });
 
 /*
