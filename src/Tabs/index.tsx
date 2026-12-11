@@ -1,18 +1,16 @@
+import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import * as stylex from "@stylexjs/stylex";
 import {
   createContext,
   useContext,
-  useId,
-  useState,
   type FC,
-  type KeyboardEvent,
   type PropsWithChildren,
   type ReactNode,
 } from "react";
 import type { IconType } from "react-icons";
 import { HiArrowUpRight } from "react-icons/hi2";
 
-import { focusRing, transition } from "../theme/styles";
+import { control, focusRing, transition } from "../theme/styles";
 import {
   colors,
   fontSizes,
@@ -35,18 +33,16 @@ import {
       <Tabs.Panel value="two">…</Tabs.Panel>
     </Tabs>
 
-  The parts render in the order they're written, so the list can go above
-  the panels or below them. The look is security.determinate.systems' navbar
+  Base UI's tabs underneath do the behaviour: the ARIA roles and ids, the
+  roving focus, arrow keys, Home and End, and hiding the closed panels. These
+  parts add the look, and render in the order they're written, so the list
+  can go above the panels or below them. The look is security.determinate.systems' navbar
   items: quiet text, a pale fill under the open tab.
 */
 
 type Variant = "card" | "plain";
 
 interface TabsContextValue {
-  value: string | undefined;
-  select: (value: string) => void;
-  tabId: (value: string) => string;
-  panelId: (value: string) => string;
   variant: Variant;
 }
 
@@ -58,10 +54,6 @@ function useTabsContext(part: string): TabsContextValue {
     throw new Error(`<Tabs.${part}> must be inside <Tabs>`);
   }
   return context;
-}
-
-function slug(value: string): string {
-  return value.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 }
 
 const styles = stylex.create({
@@ -167,6 +159,7 @@ const styles = stylex.create({
 
 function tabStyles(selected = false) {
   return stylex.props(
+    control.reset,
     transition.colors,
     focusRing.offset,
     styles.tab,
@@ -197,33 +190,23 @@ export interface TabsProps {
  * one they land on, per the ARIA tabs pattern.
  */
 const Tabs = ({
-  value: controlled,
+  value,
   defaultValue,
   onValueChange,
   variant = "card",
   children,
-}: PropsWithChildren<TabsProps>) => {
-  const [uncontrolled, setUncontrolled] = useState(defaultValue);
-  const value = controlled ?? uncontrolled;
-  const id = useId();
-
-  const context: TabsContextValue = {
-    value,
-    select: (next) => {
-      setUncontrolled(next);
-      onValueChange?.(next);
-    },
-    tabId: (tab) => `${id}-tab-${slug(tab)}`,
-    panelId: (tab) => `${id}-panel-${slug(tab)}`,
-    variant,
-  };
-
-  return (
-    <TabsContext.Provider value={context}>
-      <div {...stylex.props(styles[variant])}>{children}</div>
-    </TabsContext.Provider>
-  );
-};
+}: PropsWithChildren<TabsProps>) => (
+  <TabsContext.Provider value={{ variant }}>
+    <BaseTabs.Root
+      value={value}
+      defaultValue={defaultValue}
+      onValueChange={(next: string) => onValueChange?.(next)}
+      {...stylex.props(styles[variant])}
+    >
+      {children}
+    </BaseTabs.Root>
+  </TabsContext.Provider>
+);
 
 export interface TabsListProps {
   /** What the tabs choose between, for a screen reader: "Operating system". */
@@ -240,36 +223,6 @@ export interface TabsListProps {
    * `<Tabs.Link>`, say, which goes somewhere rather than opening a panel.
    */
   trailing?: ReactNode;
-}
-
-function onListKeyDown(event: KeyboardEvent<HTMLElement>) {
-  const tabs = Array.from(
-    event.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]'),
-  );
-  const index = tabs.indexOf(event.target as HTMLElement);
-  if (index === -1) return;
-
-  const last = tabs.length - 1;
-  let next: number;
-  switch (event.key) {
-    case "ArrowRight":
-      next = index === last ? 0 : index + 1;
-      break;
-    case "ArrowLeft":
-      next = index === 0 ? last : index - 1;
-      break;
-    case "Home":
-      next = 0;
-      break;
-    case "End":
-      next = last;
-      break;
-    default:
-      return;
-  }
-  event.preventDefault();
-  // Focusing opens it: the tab's own focus handler selects it.
-  tabs[next]?.focus();
 }
 
 const List: FC<PropsWithChildren<TabsListProps>> = ({
@@ -289,14 +242,15 @@ const List: FC<PropsWithChildren<TabsListProps>> = ({
         card && (placement === "top" ? styles.listTop : styles.listBottom),
       )}
     >
-      <div
-        role="tablist"
+      <BaseTabs.List
         aria-label={label}
-        onKeyDown={onListKeyDown}
+        // Arrowing onto a tab opens it: the panels are already there, so
+        // there's nothing to wait for (the ARIA pattern's automatic mode).
+        activateOnFocus
         {...stylex.props(styles.tablist)}
       >
         {children}
-      </div>
+      </BaseTabs.List>
       {trailing}
     </div>
   );
@@ -313,31 +267,16 @@ const Tab: FC<PropsWithChildren<TabsTabProps>> = ({
   value,
   icon: Icon,
   children,
-}) => {
-  const context = useTabsContext("Tab");
-  const selected = context.value === value;
-
-  return (
-    <button
-      type="button"
-      role="tab"
-      id={context.tabId(value)}
-      aria-selected={selected}
-      aria-controls={context.panelId(value)}
-      // Only the open tab is in the tab order; the arrow keys reach the rest.
-      // With none open yet, every tab is, so the row can still be reached.
-      tabIndex={selected || context.value === undefined ? 0 : -1}
-      onClick={() => context.select(value)}
-      onFocus={() => {
-        if (!selected) context.select(value);
-      }}
-      {...tabStyles(selected)}
-    >
-      {Icon && <Icon aria-hidden="true" {...stylex.props(styles.icon)} />}
-      {children}
-    </button>
-  );
-};
+}) => (
+  <BaseTabs.Tab
+    value={value}
+    // Base UI gives the open state as the tab renders.
+    className={(state) => tabStyles(state.active).className ?? ""}
+  >
+    {Icon && <Icon aria-hidden="true" {...stylex.props(styles.icon)} />}
+    {children}
+  </BaseTabs.Tab>
+);
 
 export interface TabsLinkProps {
   href: string;
@@ -367,19 +306,16 @@ export interface TabsPanelProps {
 }
 
 const Panel: FC<PropsWithChildren<TabsPanelProps>> = ({ value, children }) => {
-  const context = useTabsContext("Panel");
+  const { variant } = useTabsContext("Panel");
 
   return (
-    <div
-      role="tabpanel"
-      id={context.panelId(value)}
-      aria-labelledby={context.tabId(value)}
-      hidden={context.value !== value}
+    <BaseTabs.Panel
+      value={value}
       // Padding only: a `display` here would override `hidden`.
-      {...stylex.props(context.variant === "card" && styles.panelCard)}
+      {...stylex.props(variant === "card" && styles.panelCard)}
     >
       {children}
-    </div>
+    </BaseTabs.Panel>
   );
 };
 

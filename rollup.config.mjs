@@ -50,9 +50,13 @@ export default defineConfig({
   },
   // Dependencies stay imports, for the consumer's bundler to resolve once.
   external: (id) =>
-    ["react", "react-dom", "react-icons", "@stylexjs/stylex"].some(
-      (dep) => id === dep || id.startsWith(`${dep}/`),
-    ),
+    [
+      "react",
+      "react-dom",
+      "react-icons",
+      "@stylexjs/stylex",
+      "@base-ui/react",
+    ].some((dep) => id === dep || id.startsWith(`${dep}/`)),
   plugins: [
     resolve(),
     ts({
