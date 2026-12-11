@@ -37,11 +37,29 @@ const palette = {
   darkSurface3: "#252532",
   darkBorder: "#2c2c3e",
   grayLight: "#b3b3b3",
-  // Brand blues.
-  richBlue: "#0d4d9c",
-  oceanBlue: "#086bb5",
-  skyBlue: "#1e9fd9",
 } as const;
+
+/**
+ * The Determinate brand palette, whole: fixed values, the same in either
+ * scheme. Components reach for `colors`' roles first; these are for what
+ * the roles don't cover, like an illustration or a status.
+ */
+export const brand = stylex.defineConsts({
+  red: "#ec2c5b",
+  yellow: "#faa61a",
+  orange: "#ea741f",
+  magenta: "#cd1e88",
+  violet: "#8b2cbf",
+  skyBlue: "#1e9fd9",
+  oceanBlue: "#086bb5",
+  richBlue: "#0d4d9c",
+  darkBlue: "#1f1953",
+  light: "#ededef",
+  gray: "#545454",
+  black: "#231f20",
+  veryBlack: "oklch(0.13 0.028 261.692)",
+  white: "#ffffff",
+});
 
 /** Media queries, as keys for a property's conditions. */
 export const media = stylex.defineConsts({
@@ -69,15 +87,15 @@ export const colors = stylex.defineVars({
   border: `light-dark(${palette.gray200}, ${palette.darkBorder})`,
 
   /** The one loud control on a page: a filled button. */
-  primary: palette.richBlue,
-  primaryHover: palette.oceanBlue,
+  primary: brand.richBlue,
+  primaryHover: brand.oceanBlue,
   primaryForeground: palette.white,
 
   /** Links in running text. */
-  link: `light-dark(${palette.richBlue}, ${palette.skyBlue})`,
+  link: `light-dark(${brand.richBlue}, ${brand.skyBlue})`,
 
   /** The focus outline. */
-  ring: palette.oceanBlue,
+  ring: brand.oceanBlue,
 
   /** A terminal window's three controls, as macOS draws them. */
   windowClose: "#ff5f57",
