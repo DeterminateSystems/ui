@@ -64,8 +64,8 @@ function isPanelTarget(value: InstallTarget | undefined): value is PanelTarget {
 
 /*
   The card, the tabs, and the rule between them are `Tabs`'. What's left is
-  each panel's contents: a title and lead, then the macOS download (the
-  security site's one filled, rounded button) or the installer command.
+  each panel's contents: a title and lead, then the macOS download (an
+  outline pill) or the installer command.
 */
 const styles = stylex.create({
   root: {
@@ -99,18 +99,24 @@ const styles = stylex.create({
   command: {
     alignSelf: "stretch",
   },
+  // An outline button: clearly the thing to press, in the card's own
+  // colours rather than a block of brand blue.
   download: {
     display: "inline-flex",
     alignItems: "center",
     gap: space.xs,
     paddingBlock: space.sm,
-    paddingInline: space.lg,
+    paddingInlineStart: space.md,
+    paddingInlineEnd: space.lg,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: colors.border,
     borderRadius: radii.full,
     backgroundColor: {
-      default: colors.primary,
-      ":hover": colors.primaryHover,
+      default: colors.card,
+      ":hover": colors.accent,
     },
-    color: colors.primaryForeground,
+    color: colors.foreground,
     fontSize: fontSizes.base,
     fontWeight: fontWeights.semibold,
     textDecoration: "none",
