@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 import type { FC, ReactNode } from "react";
 import type { IconType } from "react-icons";
 import { FaApple, FaLinux, FaWindows } from "react-icons/fa6";
-import { HiArrowDownTray, HiArrowUpRight } from "react-icons/hi2";
+import { HiArrowUpRight } from "react-icons/hi2";
 import { SiNixos } from "react-icons/si";
 
 import useTabs from "../hooks/useTabs";
@@ -18,6 +18,7 @@ import {
   space,
 } from "../theme/tokens.stylex";
 import InstallCommand from "./InstallCommand";
+import pkgIcon from "./pkgIcon";
 import {
   INSTALL_COMMAND,
   InstallTarget,
@@ -62,24 +63,29 @@ const targets = Object.keys(panels) as PanelTarget[];
   Built from security.determinate.systems' parts: its card (a large radius,
   a border, no shadow), its navbar's items for the tabs (quiet text, a pale
   fill under the current one), and its one filled, rounded button for the
-  download.
+  download. The tabs sit in a footer under the panel, as on the docs site.
 */
 const styles = stylex.create({
   card: {
-    display: "flex",
-    flexDirection: "column",
-    gap: space.lg,
     maxWidth: sizes.cardMax,
-    padding: {
-      default: space.lg,
-      [media.sm]: space.xl,
-    },
     borderWidth: 1,
     borderStyle: "solid",
     borderColor: colors.border,
     borderRadius: radii.lg,
     backgroundColor: colors.card,
     color: colors.foreground,
+  },
+
+  // Below the panel, across the card's full width, set off by a rule.
+  footer: {
+    paddingBlock: space.sm,
+    paddingInline: {
+      default: space.md,
+      [media.sm]: space.lg,
+    },
+    borderTopWidth: 1,
+    borderTopStyle: "solid",
+    borderTopColor: colors.border,
   },
 
   // Wraps on a phone rather than scrolling: the labels are short.
@@ -140,6 +146,10 @@ const styles = stylex.create({
     flexDirection: "column",
     alignItems: "flex-start",
     gap: space.lg,
+    padding: {
+      default: space.lg,
+      [media.sm]: space.xl,
+    },
   },
   header: {
     display: "flex",
@@ -180,10 +190,11 @@ const styles = stylex.create({
     fontWeight: fontWeights.semibold,
     textDecoration: "none",
   },
+  // The package itself, before the label: what the reader is about to get.
   downloadIcon: {
     flexShrink: 0,
-    width: sizes.iconMd,
-    height: sizes.iconMd,
+    width: sizes.iconLg,
+    height: "auto",
   },
 });
 
@@ -214,7 +225,7 @@ export interface InstallCTAProps {
 
 /**
  * A call to action for installing Determinate Nix: a card with a tab for
- * each system. macOS gets the package download; WSL and Linux get the
+ * each system along its foot. macOS gets the package download; WSL and Linux get the
  * installer command; NixOS leads to its own guide.
  *
  * The first render is macOS, so the server and client agree; the guess from
@@ -246,7 +257,44 @@ const InstallCTA: FC<InstallCTAProps> = ({
 
   return (
     <div {...stylex.props(styles.card)}>
-      <div {...stylex.props(styles.row)}>
+      {targets.map((target) => (
+        <div key={target} {...panelProps(target)}>
+          <div {...stylex.props(styles.body)}>
+            <div {...stylex.props(styles.header)}>
+              <p {...stylex.props(styles.title)}>
+                Get Determinate for {target}
+              </p>
+              <p {...stylex.props(styles.lead)}>{panels[target].lead}</p>
+            </div>
+
+            {target === InstallTarget.MacOS ? (
+              <a
+                href={MACOS_PACKAGE_URL}
+                download
+                {...stylex.props(
+                  transition.colors,
+                  focusRing.offset,
+                  focusRing.wide,
+                  styles.download,
+                )}
+              >
+                <img
+                  src={pkgIcon}
+                  alt=""
+                  {...stylex.props(styles.downloadIcon)}
+                />
+                Download Determinate Nix
+              </a>
+            ) : (
+              <div {...stylex.props(styles.command)}>
+                {command ?? <InstallCommand command={INSTALL_COMMAND} />}
+              </div>
+            )}
+          </div>
+        </div>
+      ))}
+
+      <div {...stylex.props(styles.footer, styles.row)}>
         {/*
           A tab that switches the panel is a button in the tablist; NixOS,
           which leads to its own guide, is a link, so it sits outside it.
@@ -278,42 +326,6 @@ const InstallCTA: FC<InstallCTAProps> = ({
           />
         </a>
       </div>
-
-      {targets.map((target) => (
-        <div key={target} {...panelProps(target)}>
-          <div {...stylex.props(styles.body)}>
-            <div {...stylex.props(styles.header)}>
-              <p {...stylex.props(styles.title)}>
-                Get Determinate for {target}
-              </p>
-              <p {...stylex.props(styles.lead)}>{panels[target].lead}</p>
-            </div>
-
-            {target === InstallTarget.MacOS ? (
-              <a
-                href={MACOS_PACKAGE_URL}
-                download
-                {...stylex.props(
-                  transition.colors,
-                  focusRing.offset,
-                  focusRing.wide,
-                  styles.download,
-                )}
-              >
-                Download Determinate Nix
-                <HiArrowDownTray
-                  aria-hidden="true"
-                  {...stylex.props(styles.downloadIcon)}
-                />
-              </a>
-            ) : (
-              <div {...stylex.props(styles.command)}>
-                {command ?? <InstallCommand command={INSTALL_COMMAND} />}
-              </div>
-            )}
-          </div>
-        </div>
-      ))}
     </div>
   );
 };
