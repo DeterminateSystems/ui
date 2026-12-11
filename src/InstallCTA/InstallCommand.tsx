@@ -17,7 +17,8 @@ import {
 
 /*
   Laid out like security.determinate.systems' code block (`NixInput` there):
-  a bordered well with a header strip that names it, over the line itself.
+  a bordered well with a header strip over the line itself. The strip wears
+  a terminal window's three dots, so it reads as one at a glance.
   The copy button sits in the strip, always visible, rather than appearing
   on hover: here it's the point of the block.
 */
@@ -42,13 +43,18 @@ const styles = stylex.create({
     borderBottomStyle: "solid",
     borderBottomColor: colors.border,
   },
-  label: {
-    fontSize: fontSizes.xs,
-    fontWeight: fontWeights.semibold,
-    letterSpacing: "0.025em",
-    textTransform: "uppercase",
-    color: colors.mutedForeground,
+  dots: {
+    display: "flex",
+    gap: space.xs,
   },
+  dot: {
+    width: sizes.dot,
+    height: sizes.dot,
+    borderRadius: radii.full,
+  },
+  close: { backgroundColor: colors.windowClose },
+  minimize: { backgroundColor: colors.windowMinimize },
+  zoom: { backgroundColor: colors.windowZoom },
   copy: {
     display: "inline-flex",
     alignItems: "center",
@@ -112,7 +118,11 @@ const InstallCommand: FC<InstallCommandProps> = ({ command }) => {
   return (
     <div {...stylex.props(styles.well)}>
       <div {...stylex.props(styles.header)}>
-        <span {...stylex.props(styles.label)}>Terminal</span>
+        <span aria-hidden="true" {...stylex.props(styles.dots)}>
+          <span {...stylex.props(styles.dot, styles.close)} />
+          <span {...stylex.props(styles.dot, styles.minimize)} />
+          <span {...stylex.props(styles.dot, styles.zoom)} />
+        </span>
         <button
           type="button"
           onClick={handleCopy}

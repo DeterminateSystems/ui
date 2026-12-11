@@ -78,6 +78,11 @@ export const colors = stylex.defineVars({
 
   /** The focus outline. */
   ring: palette.oceanBlue,
+
+  /** A terminal window's three controls, as macOS draws them. */
+  windowClose: "#ff5f57",
+  windowMinimize: "#febc2e",
+  windowZoom: "#28c840",
 });
 
 /*
@@ -124,9 +129,13 @@ export const sizes = stylex.defineVars({
   control: "2.25rem",
   /** A small control inside something else, like a copy button. */
   controlSm: "2rem",
+  /** A terminal window's control dots. */
+  dot: "0.625rem",
   iconXs: "0.875rem",
   iconSm: "1rem",
   iconMd: "1.125rem",
+  /** An image that stands in for an icon, like the macOS package. */
+  iconLg: "1.5rem",
   /**
    * How wide a card grows before it stops: room for the install command on
    * one line, in the mono font at the small size.
