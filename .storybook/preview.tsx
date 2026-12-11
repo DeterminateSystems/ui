@@ -1,14 +1,32 @@
+import * as stylex from "@stylexjs/stylex";
 import React, { useState } from "react";
 
 import type { Preview, StoryContext } from "@storybook/react-vite";
 
-import "../lib/reset.min.css";
-import "../lib/index.min.css";
-import "./preview.scss";
+import "../src/styles/reset.css";
 import ColorProvider from "../src/ColorProvider";
 import type { ColorScheme } from "../src/ColorContext";
 import { MINIMAL_VIEWPORTS } from "storybook/viewport";
+import { COLOR_SCHEME_GLOBAL, systemColorScheme } from "./colorScheme";
 import { allModes } from "./modes";
+
+const styles = stylex.create({
+  // The `ColorProvider` root, so it takes the scheme's page colours.
+  wrapper: {
+    display: "flex",
+    flexWrap: "wrap",
+    justifyContent: "center",
+    alignItems: "flex-start",
+    alignContent: "flex-start",
+    padding: {
+      default: "1rem",
+      "@media (min-width: 48rem)": "2rem",
+    },
+  },
+  fill: {
+    minHeight: "100vh",
+  },
+});
 
 const viewports = structuredClone(MINIMAL_VIEWPORTS);
 // The original mobile1 width is 320px.
@@ -17,9 +35,18 @@ const viewports = structuredClone(MINIMAL_VIEWPORTS);
 viewports.mobile1.styles.width = "360px";
 
 const preview: Preview = {
-  decorators: [withSimulatedColorSchemes],
+  decorators: [withColorScheme],
+
+  // The toolbar's sun and moon (manager.tsx) flip this; it opens on the
+  // browser's own setting. Chromatic's modes set it per snapshot.
+  initialGlobals: {
+    [COLOR_SCHEME_GLOBAL]: systemColorScheme(),
+  },
 
   parameters: {
+    // The wrapper pads the story itself, and fills the canvas behind it.
+    layout: "fullscreen",
+
     chromatic: {
       modes: allModes,
     },
@@ -46,21 +73,23 @@ const preview: Preview = {
   tags: ["autodocs"],
 };
 
-// Helper to force a story's color scheme context
+/**
+ * Renders the story inside a `ColorProvider` for the toolbar's scheme, rooted
+ * on a wrapper so the scheme stays the story's own. In the story view the
+ * wrapper fills the canvas, so dark mode reaches its edges; on a Docs page
+ * it's only as tall as the story.
+ */
 const Wrapper: React.FC<
-  React.PropsWithChildren<{
-    simulatedSystemColorScheme: ColorScheme;
-  }>
-> = ({ children, simulatedSystemColorScheme }) => {
-  // Stash the <div> element as a ref. Using state forces a re-render when the
-  // element changes, so it's a better choice than createRef would be.
+  React.PropsWithChildren<{ scheme: ColorScheme; fill: boolean }>
+> = ({ children, scheme, fill }) => {
+  // State rather than a ref, so the provider renders once the element exists.
   const [root, setRoot] = useState<HTMLElement | null>(null);
 
   return (
-    <div ref={setRoot} className="preview-wrapper">
+    <div ref={setRoot} {...stylex.props(styles.wrapper, fill && styles.fill)}>
       {root !== null && (
         <ColorProvider
-          simulatedSystemColorScheme={simulatedSystemColorScheme}
+          simulatedSystemColorScheme={scheme}
           preferredColorScheme="auto"
           useLocalStorage={false}
           root={root}
@@ -72,41 +101,21 @@ const Wrapper: React.FC<
   );
 };
 
-function withSimulatedColorSchemes(Story: React.FC, context: StoryContext) {
-  const { simulatedSystemColorScheme } = context.globals;
+function withColorScheme(Story: React.FC, context: StoryContext) {
   const { manageColorProvider = true } = context.parameters;
 
   if (!manageColorProvider) {
     return <Story />;
   }
 
+  const scheme: ColorScheme =
+    context.globals[COLOR_SCHEME_GLOBAL] === "dark" ? "dark" : "light";
+
   return (
-    <>
-      {simulatedSystemColorScheme !== "dark" && (
-        <Wrapper simulatedSystemColorScheme="light">
-          <Story />
-        </Wrapper>
-      )}
-      {simulatedSystemColorScheme !== "light" && (
-        <Wrapper simulatedSystemColorScheme="dark">
-          <Story />
-        </Wrapper>
-      )}
-    </>
+    <Wrapper scheme={scheme} fill={context.viewMode === "story"}>
+      <Story />
+    </Wrapper>
   );
 }
-
-export const globalTypes = {
-  simulatedSystemColorScheme: {
-    name: "Color scheme",
-    description: "Select the light or dark theme",
-    defaultValue: "light",
-    toolbar: {
-      icon: "contrast",
-      items: ["light", "dark", "light & dark"],
-      dynamicTitle: true,
-    },
-  },
-};
 
 export default preview;
