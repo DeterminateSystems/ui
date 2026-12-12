@@ -74,6 +74,33 @@ export const Selected: Story = {
   args: { selected: "Personal" },
 };
 
+/** Set by the form, as `value={watch("orgType")}` does. */
+export const Controlled: Story = {
+  args: { value: "Business" },
+  play: async ({ args, canvas, userEvent }) => {
+    const business = canvas.getByRole("radio", {
+      name: /A business or institution/,
+    });
+    await expect(business).toBeChecked();
+
+    // Leaving without a choice reports the form's value, not an empty one.
+    await userEvent.tab();
+    await userEvent.tab();
+    await expect(args.onBlur).toHaveBeenLastCalledWith({
+      target: { name: "orgType", value: "Business" },
+      type: "blur",
+    });
+
+    // A choice goes to `onChange`; the form decides what shows.
+    await userEvent.click(canvas.getByText("My personal account."));
+    await expect(args.onChange).toHaveBeenLastCalledWith({
+      target: { name: "orgType", value: "Personal" },
+      type: "change",
+    });
+    await expect(business).toBeChecked();
+  },
+};
+
 export const WithError: Story = {
   args: {
     required: true,

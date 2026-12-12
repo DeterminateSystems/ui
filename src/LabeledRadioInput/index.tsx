@@ -91,7 +91,10 @@ export interface LabeledRadioInputProps {
   name: string;
   label: ReactNode;
   options: RadioOptionProps[];
+  /** The starting choice, uncontrolled. */
   selected?: string;
+  /** Controls the choice. With React Hook Form, pass `watch(name)`. */
+  value?: string;
   /** Shown, and marks the group invalid. */
   error?: ReactNode;
   help?: ReactNode;
@@ -110,6 +113,7 @@ const LabeledRadioInput: FC<LabeledRadioInputProps> = ({
   label,
   options,
   selected,
+  value: controlled,
   error,
   help,
   required,
@@ -119,8 +123,9 @@ const LabeledRadioInput: FC<LabeledRadioInputProps> = ({
   ref,
 }) => {
   const invalid = hasError(error);
-  // For `onBlur`; the group itself is uncontrolled.
-  const [value, setValue] = useState(selected ?? "");
+  const [chosen, setChosen] = useState(selected ?? "");
+  // Always controlled, so a value the form sets shows, and a blur reports it.
+  const value = controlled ?? chosen;
 
   return (
     <Field.Root
@@ -133,11 +138,11 @@ const LabeledRadioInput: FC<LabeledRadioInputProps> = ({
         render={
           <RadioGroup
             name={name}
-            defaultValue={selected}
+            value={value || null}
             required={required}
             inputRef={ref}
             onValueChange={(next) => {
-              setValue(String(next));
+              setChosen(String(next));
               onChange?.({
                 target: { name, value: String(next) },
                 type: "change",
