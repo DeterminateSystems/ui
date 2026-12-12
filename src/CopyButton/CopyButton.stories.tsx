@@ -44,6 +44,10 @@ export const Copied: Story = {
         "Copied to the clipboard.",
       ),
     );
+    // Copied, it keeps its name, so each button on a page keeps its own.
+    await expect(
+      canvas.getByRole("button", { name: "Copy the FlakeHub resource name" }),
+    ).toBeVisible();
   },
 };
 

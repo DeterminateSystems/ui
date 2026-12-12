@@ -105,18 +105,13 @@ const CopyButton: FC<CopyButtonProps> = ({
           aria-hidden="true"
           {...stylex.props(styles.icon, copied && styles.check)}
         />
-        {showText && copied ? (
-          "Copied"
-        ) : (
-          // The name stays "Copy …" while it says "Copied": the status
-          // below tells a screen reader that.
-          <>
-            {showText && "Copy"}
-            <span {...stylex.props(a11y.visuallyHidden)}>
-              {showText ? ` ${what}` : `Copy ${what}`}
-            </span>
-          </>
+        {/* It says "Copied" once it has, but its name stays "Copy …", so
+            each button on a page keeps its own: the status below tells a
+            screen reader it copied. */}
+        {showText && (
+          <span aria-hidden="true">{copied ? "Copied" : "Copy"}</span>
         )}
+        <span {...stylex.props(a11y.visuallyHidden)}>Copy {what}</span>
       </BaseButton>
       <span role="status" {...stylex.props(a11y.visuallyHidden)}>
         {copied ? "Copied to the clipboard." : ""}
