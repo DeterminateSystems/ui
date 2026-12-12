@@ -8,7 +8,14 @@ import ColorProvider from "../src/ColorProvider";
 import { applyTheme } from "../src/theme";
 import type { ColorScheme } from "../src/ColorContext";
 import { MINIMAL_VIEWPORTS } from "storybook/viewport";
-import { COLOR_SCHEME_GLOBAL, systemColorScheme } from "./colorScheme";
+import {
+  DocsContainer,
+  type DocsContainerProps,
+} from "@storybook/addon-docs/blocks";
+
+import { COLOR_SCHEME_GLOBAL, startingColorScheme } from "./colorScheme";
+import { themes } from "./themes";
+import { useToolbarScheme } from "./useToolbarScheme";
 import { allModes } from "./modes";
 
 const styles = stylex.create({
@@ -40,13 +47,19 @@ const viewports = structuredClone(MINIMAL_VIEWPORTS);
 // Measured of the 180 days prior to 2025-08-14.
 viewports.mobile1.styles.width = "360px";
 
+/** A Docs page in Storybook's theme for the toolbar's scheme. */
+function ThemedDocs(props: React.PropsWithChildren<DocsContainerProps>) {
+  const scheme = useToolbarScheme();
+  return <DocsContainer {...props} theme={themes[scheme]} />;
+}
+
 const preview: Preview = {
   decorators: [withColorScheme],
 
   // The toolbar's sun and moon (manager.tsx) flip this; it opens on the
   // browser's own setting. Chromatic's modes set it per snapshot.
   initialGlobals: {
-    [COLOR_SCHEME_GLOBAL]: systemColorScheme(),
+    [COLOR_SCHEME_GLOBAL]: startingColorScheme(),
   },
 
   parameters: {
@@ -67,6 +80,11 @@ const preview: Preview = {
         color: /(background|color)$/i,
         date: /Date$/i,
       },
+    },
+
+    // Docs pages in the toolbar's scheme, as Storybook's own look is.
+    docs: {
+      container: ThemedDocs,
     },
 
     a11y: {
@@ -138,16 +156,17 @@ function withColorScheme(Story: React.FC, context: StoryContext) {
   // The page behind the story, too, in the story view: between stories
   // Storybook unmounts the old one and shows the bare page for a moment,
   // which would otherwise be the browser's own (white, in a light system)
-  // under a dark story. A Docs page stays light, as it's Storybook's own: a
-  // dark scheme there turns its native controls (the args table's radios
-  // and checkboxes) dark on white. Its stories carry the scheme on their
-  // own wrappers.
-  applyTheme(
-    document.documentElement,
-    context.viewMode === "story" ? scheme : "light",
-  );
-  // preview-head.html's first guess, which would outrank the class.
+  // under a dark story. A Docs page follows too, as its own look does
+  // (`ThemedDocs`), so its native controls are dark on dark.
+  applyTheme(document.documentElement, scheme);
+  // preview-head.html's first guess, which would outrank the class; and
+  // the page's background, kept in step with it, so between stories (when
+  // Storybook shows the bare page) there's no flash of the other scheme.
   document.documentElement.style.removeProperty("color-scheme");
+  document.documentElement.style.setProperty(
+    "--sb-page",
+    themes[scheme].appContentBg,
+  );
 
   return (
     <Wrapper

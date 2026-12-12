@@ -1,14 +1,48 @@
 <script>
-  // Before anything renders, so a reload in dark mode doesn't flash white:
-  // the toolbar's scheme from the URL, else the browser's own.
+  // Before anything renders, so a reload or a new story doesn't flash the
+  // other scheme: the URL's, else the toolbar's last choice
+  // (colorScheme.ts), else the browser's. The colours are the theme's
+  // background, as --sb-page, which Storybook's loaders take too (below);
+  // the decorator keeps it in step from here.
   (function () {
+    var scheme;
     var match = /simulatedSystemColorScheme:(light|dark)/.exec(location.search);
-    var dark = match
-      ? match[1] === "dark"
-      : matchMedia("(prefers-color-scheme: dark)").matches;
-    document.documentElement.style.colorScheme = dark ? "dark" : "light";
+    if (match) scheme = match[1];
+    if (!scheme) {
+      try {
+        var stored = localStorage.getItem("determinate-ui:color-scheme");
+        if (stored === "light" || stored === "dark") scheme = stored;
+      } catch (e) {}
+    }
+    if (!scheme) {
+      scheme = matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+    }
+    var root = document.documentElement;
+    root.style.colorScheme = scheme;
+    root.style.setProperty(
+      "--sb-page",
+      scheme === "dark" ? "#0b0b10" : "#ffffff",
+    );
   })();
 </script>
+<style>
+  /*
+    The page, and Storybook's own loaders over it, in the scheme's
+    background. The loaders are white otherwise, in either scheme: a white
+    flash before each story in dark.
+  */
+  html {
+    background-color: var(--sb-page);
+  }
+  .sb-preparing-story,
+  .sb-preparing-docs,
+  .sb-previewBlock,
+  .sb-argstableBlock-body td {
+    background-color: var(--sb-page) !important;
+  }
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { GLOBALS_UPDATED, SET_GLOBALS } from "storybook/internal/core-events";
 import { addons } from "storybook/preview-api";
 
-import { COLOR_SCHEME_GLOBAL, systemColorScheme } from "./colorScheme";
+import { COLOR_SCHEME_GLOBAL, startingColorScheme } from "./colorScheme";
 
 type Scheme = "light" | "dark";
 type GlobalsEvent = { globals?: Record<string, unknown> } | undefined;
@@ -24,7 +24,7 @@ export function useToolbarScheme(): Scheme {
     () =>
       schemeOf(channel.last(GLOBALS_UPDATED)?.[0]) ??
       schemeOf(channel.last(SET_GLOBALS)?.[0]) ??
-      systemColorScheme(),
+      startingColorScheme(),
   );
 
   useEffect(() => {

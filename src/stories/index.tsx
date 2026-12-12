@@ -5,7 +5,7 @@ import { HiCheck } from "react-icons/hi2";
 
 import Container from "../Container";
 import Group from "../Group";
-import brandmark from "./detsys-brandmark.svg";
+import brandmark from "../../.storybook/public/detsys-brandmark.svg";
 import Stack from "../Stack";
 import {
   colors,

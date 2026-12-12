@@ -11,9 +11,14 @@ const config: StorybookConfig = {
     "../src/**/*.mdx",
     "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
   ],
+  features: {
+    // Storybook's own "Get started" checklist, atop the sidebar.
+    sidebarOnboardingChecklist: false,
+  },
+  // Files served as they are: the logo, for the sidebar's brand.
+  staticDirs: ["./public"],
   addons: [
     "@storybook/addon-a11y",
-    // "@whitespace/storybook-addon-html", // 7.0.0 (current as of 2025-08-06) is incompatible with storyboox 9.x
     "@storybook/addon-docs",
     "@storybook/addon-vitest",
   ],
@@ -55,6 +60,8 @@ const config: StorybookConfig = {
   },
   core: {
     builder: "@storybook/builder-vite",
+    // No "what's new" pop-up after each Storybook release.
+    disableWhatsNewNotifications: true,
   },
 };
 

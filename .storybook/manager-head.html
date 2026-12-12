@@ -1,0 +1,97 @@
+<script>
+  // Before Storybook's own frame renders, so a reload doesn't flash the
+  // other scheme: the URL's, else the toolbar's last choice
+  // (colorScheme.ts), else the browser's. The colours are themes.ts's appBg.
+  (function () {
+    var scheme;
+    var match = /simulatedSystemColorScheme:(light|dark)/.exec(location.search);
+    if (match) scheme = match[1];
+    if (!scheme) {
+      try {
+        var stored = localStorage.getItem("determinate-ui:color-scheme");
+        if (stored === "light" || stored === "dark") scheme = stored;
+      } catch (e) {}
+    }
+    if (!scheme) {
+      scheme = matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+    }
+    var root = document.documentElement;
+    root.dataset.scheme = scheme;
+    root.style.colorScheme = scheme;
+    root.style.backgroundColor = scheme === "dark" ? "#13131a" : "#ffffff";
+  })();
+</script>
+<style>
+  /*
+    The sidebar's icons in the row's own colour, quieter, rather than
+    Storybook's blue, teal and orange: colour is for what's selected.
+  */
+  [data-nodetype] svg[type] {
+    color: inherit !important;
+    opacity: 0.6;
+  }
+
+  /*
+    A row under the pointer or the keyboard: a grey tint (the theme's
+    accent, a step darker than the page), the text its own colour.
+    Storybook's is a blue tint and blue text, set outside the theme. The
+    selected row keeps its fill.
+  */
+  .sidebar-item:not([data-selected="true"]):is(:hover, [data-focus-visible]) {
+    color: inherit !important;
+  }
+  .sidebar-item:not([data-selected="true"]):is(
+      :hover,
+      [data-focus-visible]
+    )::before {
+    background-color: light-dark(#f1f1f4, #252532) !important;
+  }
+
+  /*
+    The selected row, in light: a grey a step darker than the hover's, the
+    text dark and bold, as Vercel's and Linear's sidebars are. A solid fill
+    in the foreground (the theme's colorSecondary, which Storybook gives it)
+    is the loudest thing on a light page. Dark keeps the theme's blue, which
+    reads as quiet there. Its text is white, set outside the theme.
+  */
+  html[data-scheme="light"] .sidebar-item[data-selected="true"] {
+    color: #13131a !important;
+  }
+  html[data-scheme="light"] .sidebar-item[data-selected="true"]::before {
+    background-color: #e4e4ea !important;
+  }
+
+  /*
+    The selected row's "…" menu: Storybook fills it, and a 5px shadow that
+    fades it into the row, in the selection's colour from the theme, so it
+    has to follow the grey too.
+  */
+  html[data-scheme="light"]
+    .sidebar-item[data-selected="true"]
+    [data-testid="context-menu"] {
+    background-color: #e4e4ea !important;
+    box-shadow: #e4e4ea 0 0 5px 5px !important;
+    color: #13131a !important;
+  }
+
+  /*
+    The "…" menu's dots, on a row under the pointer or the selected one: the
+    foreground, black in light. Storybook's are grey, and white on the
+    selected row, which is lost on its light grey.
+  */
+  .sidebar-item:is(:hover, [data-focus-visible], [data-selected="true"])
+    [data-testid="context-menu"],
+  .sidebar-item:is(:hover, [data-focus-visible], [data-selected="true"])
+    [data-testid="context-menu"]
+    svg {
+    color: light-dark(#13131a, #ffffff) !important;
+  }
+
+  /* The tree's guide lines stop at a filled row, rather than cut across. */
+  .sidebar-item:is([data-selected="true"], :hover, [data-focus-visible])
+    [data-indent-line] {
+    visibility: hidden;
+  }
+</style>
