@@ -1,16 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import {
   HiArrowRightOnRectangle,
-  HiArrowUpTray,
   HiCog6Tooth,
-  HiEnvelope,
-  HiRocketLaunch,
   HiSquares2X2,
 } from "react-icons/hi2";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import Avatar from "../Avatar";
-import Badge from "../Badge";
 import Button from "../Button";
 import ColorSchemeToggle from "../ColorSchemeToggle";
 import Menu from "../Menu";
@@ -33,10 +29,10 @@ type Story = StoryObj<typeof meta>;
 /** A page under the bar, to scroll beneath it. */
 const Page = () => (
   <PageBody>
-    <Heading size="lg">Flakes</Heading>
+    <Heading size="lg">Documentation</Heading>
     <Text>
-      Discover flakes from the Nix community, publish your own, and share
-      private flakes across your organization.
+      Guides and reference for installing Determinate Nix, building with flakes,
+      and running Nix across your organization.
     </Text>
   </PageBody>
 );
@@ -50,14 +46,7 @@ const AccountMenu = () => (
       <Menu.LinkItem href="/dashboard" icon={<HiSquares2X2 />}>
         Dashboard
       </Menu.LinkItem>
-      <Menu.LinkItem
-        href="/user/settings?editview=organizations"
-        icon={<HiEnvelope />}
-        trailing={<Badge tone="highlight">1 new</Badge>}
-      >
-        Invitations
-      </Menu.LinkItem>
-      <Menu.LinkItem href="/user/settings" icon={<HiCog6Tooth />}>
+      <Menu.LinkItem href="/settings" icon={<HiCog6Tooth />}>
         Settings
       </Menu.LinkItem>
       <Menu.Separator />
@@ -68,37 +57,28 @@ const AccountMenu = () => (
   </Menu>
 );
 
-const FlakeHub = ({ signedIn }: { signedIn: boolean }) => (
+/**
+ * A site's bar: the brand, the links, a call to action (which moves into
+ * the menu on a phone), then the color scheme and the account.
+ */
+const Bar = ({ signedIn }: { signedIn: boolean }) => (
   <>
-    <Navbar label="FlakeHub">
+    <Navbar>
       <Navbar.Brand href="/">
         <Brandmark />
-        FlakeHub
+        Determinate
       </Navbar.Brand>
       <Navbar.Links>
-        <Navbar.Link href="https://docs.determinate.systems/flakehub">
+        <Navbar.Link href="/docs" active>
           Docs
         </Navbar.Link>
-        <Navbar.Link href="/cache">Cache</Navbar.Link>
-        <Navbar.Link href="/flakes" active>
-          Flakes
-        </Navbar.Link>
-        <Navbar.Link href="/orgs">Orgs</Navbar.Link>
+        <Navbar.Link href="/blog">Blog</Navbar.Link>
         <Navbar.Link href="/pricing">Pricing</Navbar.Link>
-        <Navbar.Link href="/fedramp">FedRAMP</Navbar.Link>
+        <Navbar.Link href="/changelog">Changelog</Navbar.Link>
       </Navbar.Links>
       <Navbar.Actions collapse>
-        <Button
-          href="/signup"
-          size="sm"
-          shape="rounded"
-          variant="primary"
-          icon={<HiRocketLaunch />}
-        >
-          Sign up
-        </Button>
-        <Button href="/new" size="sm" shape="rounded" icon={<HiArrowUpTray />}>
-          Publish
+        <Button href="/get-started" size="sm" variant="primary">
+          Get started
         </Button>
       </Navbar.Actions>
       <Navbar.Actions>
@@ -106,7 +86,7 @@ const FlakeHub = ({ signedIn }: { signedIn: boolean }) => (
         {signedIn ? (
           <AccountMenu />
         ) : (
-          <Button href="/login" size="sm" shape="rounded">
+          <Button href="/login" size="sm">
             Log in
           </Button>
         )}
@@ -116,17 +96,14 @@ const FlakeHub = ({ signedIn }: { signedIn: boolean }) => (
   </>
 );
 
-/**
- * FlakeHub's bar: its links, then a call to action and Publish (which move
- * into the menu on a phone), then the color scheme and the account menu.
- */
-export const FlakeHubSignedIn: Story = {
-  render: () => <FlakeHub signedIn />,
+/** The brand, links, a call to action, and Log in. */
+export const Default: Story = {
+  render: () => <Bar signedIn={false} />,
 };
 
-/** Signed out: Log in, where the account menu was. */
-export const FlakeHubSignedOut: Story = {
-  render: () => <FlakeHub signedIn={false} />,
+/** Signed in: the account menu, where Log in was. */
+export const SignedIn: Story = {
+  render: () => <Bar signedIn />,
 };
 
 /**
@@ -199,19 +176,19 @@ export const WithMenu: Story = {
 
 /**
  * On a phone: the brand, the color scheme and the account stay; the menu
- * button opens the links and the buttons beneath the bar.
+ * button opens the links and the call to action over the page.
  */
 export const Phone: Story = {
   globals: { viewport: { value: "mobile1" } },
-  render: () => <FlakeHub signedIn />,
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-
-    await expect(canvas.queryByRole("link", { name: "Orgs" })).toBeNull();
+  render: () => <Bar signedIn />,
+  play: async ({ canvas, userEvent }) => {
+    await expect(canvas.queryByRole("link", { name: "Pricing" })).toBeNull();
     await userEvent.click(canvas.getByRole("button", { name: "Menu" }));
     await waitFor(() =>
-      expect(canvas.getByRole("link", { name: "Orgs" })).toBeVisible(),
+      expect(canvas.getByRole("link", { name: "Pricing" })).toBeVisible(),
     );
-    await expect(canvas.getByRole("link", { name: "Publish" })).toBeVisible();
+    await expect(
+      canvas.getByRole("link", { name: "Get started" }),
+    ).toBeVisible();
   },
 };
