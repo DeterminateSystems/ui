@@ -100,12 +100,81 @@ const styles = stylex.create({
   },
 });
 
+/*
+  A tone recolours a button to say what it does: a delete in `danger`, say.
+  On `outline` and `ghost` it sets the text colour, and the border and the
+  hover fill are tints of it (`currentColor`); on `primary` it's the fill,
+  under white text.
+*/
+const HOVER = ":hover:not(:disabled, [data-disabled])";
+
+const tinted = stylex.create({
+  outline: {
+    borderColor: "color-mix(in srgb, currentColor 35%, transparent)",
+    backgroundColor: {
+      default: colors.card,
+      [HOVER]: `color-mix(in srgb, currentColor 10%, ${colors.card})`,
+    },
+  },
+  ghost: {
+    backgroundColor: {
+      default: "transparent",
+      [HOVER]: "color-mix(in srgb, currentColor 10%, transparent)",
+    },
+  },
+  info: { color: colors.info },
+  success: { color: colors.success },
+  highlight: { color: colors.highlight },
+  warning: { color: colors.warning },
+  danger: { color: colors.danger },
+});
+
+// Darker under the pointer, as `primary` is.
+const solid = stylex.create({
+  info: {
+    backgroundColor: {
+      default: colors.infoSolid,
+      [HOVER]: `color-mix(in srgb, ${colors.infoSolid} 85%, black)`,
+    },
+  },
+  success: {
+    backgroundColor: {
+      default: colors.successSolid,
+      [HOVER]: `color-mix(in srgb, ${colors.successSolid} 85%, black)`,
+    },
+  },
+  highlight: {
+    backgroundColor: {
+      default: colors.highlightSolid,
+      [HOVER]: `color-mix(in srgb, ${colors.highlightSolid} 85%, black)`,
+    },
+  },
+  warning: {
+    backgroundColor: {
+      default: colors.warningSolid,
+      [HOVER]: `color-mix(in srgb, ${colors.warningSolid} 85%, black)`,
+    },
+  },
+  danger: {
+    backgroundColor: {
+      default: colors.dangerSolid,
+      [HOVER]: `color-mix(in srgb, ${colors.dangerSolid} 85%, black)`,
+    },
+  },
+});
+
 type Variant = "outline" | "primary" | "ghost";
 type Size = "sm" | "md" | "lg";
+type Tone = "neutral" | "info" | "success" | "highlight" | "warning" | "danger";
 
 interface CommonProps {
   /** `outline` (the default), `primary` or `ghost`. */
   variant?: Variant;
+  /**
+   * `neutral` (the default), or a status colour that says what the button
+   * does: `info`, `success`, `highlight`, `warning` or `danger`.
+   */
+  tone?: Tone;
   /** `sm`, `md` (the default) or `lg`. */
   size?: Size;
   /**
@@ -134,6 +203,7 @@ export type ButtonProps = CommonProps &
  */
 const Button: FC<ButtonProps> = ({
   variant = "outline",
+  tone = "neutral",
   size = "md",
   icon,
   children,
@@ -145,6 +215,13 @@ const Button: FC<ButtonProps> = ({
     focusRing.offset,
     styles.base,
     styles[variant],
+    tone !== "neutral" &&
+      (variant === "primary"
+        ? solid[tone]
+        : [
+            variant === "outline" ? tinted.outline : tinted.ghost,
+            tinted[tone],
+          ]),
     styles[size],
     icon !== undefined && styles[`${size}Icon`],
   );

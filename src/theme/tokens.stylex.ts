@@ -42,6 +42,15 @@ const palette = {
   grayLight: "#b5b5c4",
 } as const;
 
+/** The status colours' deep shades: text in the light scheme, fills in both. */
+const status = {
+  info: "#0a5cad",
+  success: "#11663f",
+  highlight: "#5b45ab",
+  warning: "#834d00",
+  danger: "#b0242a",
+} as const;
+
 /**
  * The Determinate brand palette, whole: fixed values, the same in either
  * scheme. Components reach for `colors`' roles first; these are for what
@@ -100,18 +109,33 @@ export const colors = stylex.defineVars({
   link: `light-dark(${brand.richBlue}, ${brand.skyBlue})`,
 
   /*
-    Status colours, for text and for what's tinted from it, like a badge's
-    fill. Each stays 4.5:1 or better on a 12% tint of itself over any
-    surface in its scheme.
+    Status colours, for admonitions, badges and buttons that say something
+    about what they're on. Not the brand's hues, on purpose: a warning
+    shouldn't look like a logo. Each is a deep shade for the light scheme
+    and a pale one for the dark, after Radix's text steps, and stays 4.5:1
+    or better on a 12% tint of itself over any surface in its scheme. Tints
+    of them (a badge's fill, a callout's) are mixed in place.
   */
-  /** Something to know: a note, a version. */
-  info: `light-dark(${brand.richBlue}, #6fa8ee)`,
-  /** Something new or notable: "New", "Beta". */
-  highlight: `light-dark(#7a1fae, #c08ae6)`,
+  /** Something to know: a note. */
+  info: `light-dark(${status.info}, #70b8ff)`,
+  /** Something that worked, or a tip: "Stable", "Passed". */
+  success: `light-dark(${status.success}, #3dd68c)`,
+  /** Something new or important: "New", "Beta". */
+  highlight: `light-dark(${status.highlight}, #baa7ff)`,
   /** Something to be careful of: "Deprecated". */
-  warning: `light-dark(#8a4b00, #fbbf4d)`,
+  warning: `light-dark(${status.warning}, #ffca16)`,
   /** Something wrong or destructive: "Removed", "Failed". */
-  danger: `light-dark(#b8123d, #ff7b9a)`,
+  danger: `light-dark(${status.danger}, #ff9592)`,
+
+  /*
+    The same, solid, for a filled control with white text on it: the deep
+    shades, in both schemes, each 6.5:1 or better against white.
+  */
+  infoSolid: status.info,
+  successSolid: status.success,
+  highlightSolid: status.highlight,
+  warningSolid: status.warning,
+  dangerSolid: status.danger,
 
   /** The focus outline. */
   ring: brand.oceanBlue,

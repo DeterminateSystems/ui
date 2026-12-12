@@ -4,10 +4,18 @@ import { HiExclamationTriangle, HiSparkles } from "react-icons/hi2";
 import Card from "../Card";
 import Badge from "./";
 
-const tones = ["neutral", "info", "highlight", "warning", "danger"] as const;
+const tones = [
+  "neutral",
+  "info",
+  "success",
+  "highlight",
+  "warning",
+  "danger",
+] as const;
 const labels = {
   neutral: "v3.8.2",
   info: "Linux only",
+  success: "Stable",
   highlight: "New",
   warning: "Deprecated",
   danger: "Removed",

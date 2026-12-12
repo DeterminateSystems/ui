@@ -3,6 +3,23 @@ import { HiArrowDownTray } from "react-icons/hi2";
 
 import Button from "./";
 
+const tones = [
+  "neutral",
+  "info",
+  "success",
+  "highlight",
+  "warning",
+  "danger",
+] as const;
+const labels = {
+  neutral: "Cancel",
+  info: "Learn more",
+  success: "Approve",
+  highlight: "Try it",
+  warning: "Revoke token",
+  danger: "Delete cache",
+} as const;
+
 const meta = {
   title: "Components/Button",
   component: Button,
@@ -12,6 +29,7 @@ const meta = {
       control: "inline-radio",
       options: ["outline", "primary", "ghost"],
     },
+    tone: { control: "inline-radio", options: tones },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
   },
 } satisfies Meta<typeof Button>;
@@ -50,6 +68,27 @@ export const Gallery: Story = {
           <Button size={size} icon={<HiArrowDownTray />}>
             Download
           </Button>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+/** Every tone, in every variant: a button that says what it does. */
+export const Tones: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div style={{ display: "grid", gap: "1rem" }}>
+      {(["outline", "primary", "ghost"] as const).map((variant) => (
+        <div
+          key={variant}
+          style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}
+        >
+          {tones.map((tone) => (
+            <Button key={tone} variant={variant} tone={tone} size="sm">
+              {labels[tone]}
+            </Button>
+          ))}
         </div>
       ))}
     </div>

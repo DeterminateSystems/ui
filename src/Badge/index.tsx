@@ -41,6 +41,7 @@ const styles = stylex.create({
 
   neutral: { color: colors.mutedForeground },
   info: { color: colors.info },
+  success: { color: colors.success },
   highlight: { color: colors.highlight },
   warning: { color: colors.warning },
   danger: { color: colors.danger },
@@ -65,7 +66,7 @@ const styles = stylex.create({
   },
 });
 
-type Tone = "neutral" | "info" | "highlight" | "warning" | "danger";
+type Tone = "neutral" | "info" | "success" | "highlight" | "warning" | "danger";
 type Variant = "subtle" | "outline";
 type Size = "sm" | "md";
 
@@ -75,7 +76,7 @@ export interface BadgeProps extends Omit<
 > {
   /**
    * What it says about its subject: `neutral` (the default), `info`,
-   * `highlight` for something new, `warning` or `danger`.
+   * `success`, `highlight` for something new, `warning` or `danger`.
    */
   tone?: Tone;
   /** `subtle` (the default), a tinted fill, or `outline`, a tinted border. */
