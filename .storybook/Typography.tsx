@@ -14,6 +14,7 @@ import {
   radii,
   space,
 } from "../src/theme/tokens.stylex";
+import { useToolbarScheme } from "./useToolbarScheme";
 
 /*
   The theme's type, for the Fonts page (Fonts.mdx): the two families, then
@@ -158,27 +159,32 @@ const LineHeights = () => (
 
 /**
  * Every type token: families, sizes, weights and line heights. On the
- * theme's own page colours, as the Colors page's panels are, so muted text
- * is muted against what it's meant to be on, in either scheme.
+ * theme's own page colours, in the toolbar's scheme, so muted text is muted
+ * against what it's meant to be on.
  */
-const Typography = () => (
-  <div
-    style={{
-      backgroundColor: colors.background,
-      color: colors.foreground,
-      fontFamily: fonts.sans,
-      padding: space.lg,
-      borderRadius: radii.xl,
-      border: `1px solid ${colors.border}`,
-    }}
-  >
-    <Stack gap="xl">
-      <Families />
-      <Sizes />
-      <Weights />
-      <LineHeights />
-    </Stack>
-  </div>
-);
+const Typography = () => {
+  const scheme = useToolbarScheme();
+
+  return (
+    <div
+      style={{
+        colorScheme: scheme,
+        backgroundColor: colors.background,
+        color: colors.foreground,
+        fontFamily: fonts.sans,
+        padding: space.lg,
+        borderRadius: radii.xl,
+        border: `1px solid ${colors.border}`,
+      }}
+    >
+      <Stack gap="xl">
+        <Families />
+        <Sizes />
+        <Weights />
+        <LineHeights />
+      </Stack>
+    </div>
+  );
+};
 
 export default Typography;
