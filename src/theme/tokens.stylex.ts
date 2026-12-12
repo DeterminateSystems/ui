@@ -375,7 +375,7 @@ export const motion = stylex.defineVars({
    * asked for less motion, so it stands still.
    */
   loop: {
-    default: "0.8s",
+    default: "0.5s",
     "@media (prefers-reduced-motion: reduce)": "0s",
   },
 });
