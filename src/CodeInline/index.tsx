@@ -46,8 +46,9 @@ const styles = stylex.create({
     height: "1em",
     color: colors.mutedForeground,
   },
+  // The check, once it's copied: green, for done.
   copied: {
-    color: colors.foreground,
+    color: colors.success,
   },
   // Keeps the chip clear of the words either side of it.
   wrapper: {

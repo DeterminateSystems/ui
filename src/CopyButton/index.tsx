@@ -45,6 +45,8 @@ const styles = stylex.create({
       ":hover": colors.foreground,
     },
   },
+  // The check, once it's copied: green, for done.
+  check: { color: colors.success },
   icon: {
     flexShrink: 0,
     width: sizes.iconXs,
@@ -99,7 +101,10 @@ const CopyButton: FC<CopyButtonProps> = ({
           xstyle,
         )}
       >
-        <Icon aria-hidden="true" {...stylex.props(styles.icon)} />
+        <Icon
+          aria-hidden="true"
+          {...stylex.props(styles.icon, copied && styles.check)}
+        />
         {showText && copied ? (
           "Copied"
         ) : (
