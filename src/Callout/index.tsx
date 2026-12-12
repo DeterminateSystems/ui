@@ -35,9 +35,9 @@ import {
       <p>Uninstalling removes everything under /nix.</p>
     </Callout>
 
-  The tone sets the colour, as a Badge's does: the icon takes it, and the
+  The tone sets the color, as a Badge's does: the icon takes it, and the
   fill and border are tints of it (`currentColor`), so the surface beneath
-  shows through. The words stay the page's colour and size, so a callout
+  shows through. The words stay the page's color and size, so a callout
   reads as part of the page.
 */
 const styles = stylex.create({
@@ -69,7 +69,7 @@ const styles = stylex.create({
     height: sizes.iconMd,
   },
 
-  // The page's colour for the words; the tone only frames them.
+  // The page's color for the words; the tone only frames them.
   content: {
     flexGrow: 1,
     minWidth: 0,

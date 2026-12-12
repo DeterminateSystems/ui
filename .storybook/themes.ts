@@ -3,7 +3,7 @@ import { create } from "storybook/theming";
 /*
   Storybook's own look, in each scheme: its sidebar, toolbar and panels,
   and the Docs pages. From the theme's palette (src/theme/tokens.stylex.ts),
-  as fixed values: Storybook's theme takes colours, not CSS variables.
+  as fixed values: Storybook's theme takes colors, not CSS variables.
 */
 
 const shared = {
@@ -32,7 +32,7 @@ export const themes = {
     // as Vercel's and Linear's sidebars are, not brand blue, which made the
     // sidebar the loudest thing on the page.
     colorSecondary: "#13131a",
-    appBg: "#ffffff", // background: the sidebar white, its hover and selection grey
+    appBg: "#ffffff", // background: the sidebar white, its hover and selection gray
     appContentBg: "#ffffff", // background
     appPreviewBg: "#ffffff",
     appBorderColor: "#e4e4ea", // border

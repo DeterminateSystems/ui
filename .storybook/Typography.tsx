@@ -159,7 +159,7 @@ const LineHeights = () => (
 
 /**
  * Every type token: families, sizes, weights and line heights. On the
- * theme's own page colours, in the toolbar's scheme, so muted text is muted
+ * theme's own page colors, in the toolbar's scheme, so muted text is muted
  * against what it's meant to be on.
  */
 const Typography = () => {

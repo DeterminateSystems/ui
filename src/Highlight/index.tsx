@@ -33,7 +33,7 @@ function tokenStyle(color: string | undefined, fontStyle = 0): CSSProperties {
 }
 
 /**
- * Code coloured in the brand's syntax colours, which follow the color
+ * Code colored in the brand's syntax colors, which follow the color
  * scheme. It renders the tokens alone, as spans: put it in your own `<code>`
  * (and `<pre>`, for a block), which set the font and the frame.
  */

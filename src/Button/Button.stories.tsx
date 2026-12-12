@@ -94,7 +94,7 @@ export const Tones: Story = {
 };
 
 /**
- * The brand's colours, for a call to action on brand rather than a status:
+ * The brand's colors, for a call to action on brand rather than a status:
  * FlakeHub's orange Sign up, say. Filled, yellow, orange and sky blue take
  * dark text, as white on them is hard to read.
  */

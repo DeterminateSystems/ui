@@ -5,7 +5,7 @@ import type { InlineConfig } from "vite";
 
 const config: StorybookConfig = {
   stories: [
-    // The accessory pages, like the colour palette: Docs pages, not stories,
+    // The accessory pages, like the color palette: Docs pages, not stories,
     // so Chromatic doesn't snapshot them.
     "./*.mdx",
     "../src/**/*.mdx",

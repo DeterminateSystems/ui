@@ -1,7 +1,7 @@
 /**
- * The brand's colours, as a control's or a badge's tone: on brand, rather
+ * The brand's colors, as a control's or a badge's tone: on brand, rather
  * than a status. Rich blue isn't one, as it's `primary`'s own; nor is dark
- * blue, all but black on the dark page. Their colours are in the tokens,
+ * blue, all but black on the dark page. Their colors are in the tokens,
  * one for text (`colors.orange`) and one solid (`colors.orangeSolid`).
  */
 export const BRAND_TONES = [

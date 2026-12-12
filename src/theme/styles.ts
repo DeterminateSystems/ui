@@ -3,7 +3,7 @@ import * as stylex from "@stylexjs/stylex";
 import { colors, motion, radii } from "./tokens.stylex";
 
 /*
-  Styles every component shares, so a behaviour is written once: compose
+  Styles every component shares, so a behavior is written once: compose
   them with a component's own in `stylex.props(...)`. Later styles win, so
   put these first.
 */
@@ -26,7 +26,7 @@ export const surface = stylex.create({
 });
 
 /**
- * Colour changes ease in and out, at the theme's pace. Not the outline's:
+ * Color changes ease in and out, at the theme's pace. Not the outline's:
  * a focus ring should be there the moment focus is.
  */
 export const transition = stylex.create({
@@ -39,7 +39,7 @@ export const transition = stylex.create({
 });
 
 /**
- * The keyboard focus outline, in the theme's ring colour. `offset` stands
+ * The keyboard focus outline, in the theme's ring color. `offset` stands
  * clear of a control on the page; `inset` draws inside one that sits flush
  * against an edge.
  */

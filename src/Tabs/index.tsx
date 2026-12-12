@@ -36,7 +36,7 @@ import {
       <Tabs.Panel value="two">…</Tabs.Panel>
     </Tabs>
 
-  Base UI's tabs underneath do the behaviour: the ARIA roles and ids, the
+  Base UI's tabs underneath do the behavior: the ARIA roles and ids, the
   roving focus, arrow keys, Home and End, and hiding the closed panels. These
   parts add the look, and render in the order they're written, so the list
   can go above the panels or below them. The look is security.determinate.systems' navbar

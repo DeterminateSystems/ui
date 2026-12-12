@@ -183,7 +183,7 @@ export const Brandmark: FC = () => (
   <img src={brandmark} alt="" {...stylex.props(styles.brandmark)} />
 );
 
-/** A page's content, under a navbar: centred, and spaced from it. */
+/** A page's content, under a navbar: centered, and spaced from it. */
 export const PageBody: FC<{ children: ReactNode }> = ({ children }) => (
   <Container as="main" xstyle={styles.page}>
     <Stack gap="lg">{children}</Stack>

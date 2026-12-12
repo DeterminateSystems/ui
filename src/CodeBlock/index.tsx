@@ -112,7 +112,7 @@ export interface CodeBlockProps {
   /** The code, as it should be copied. */
   code: string;
 
-  /** Its language, for the colours. Without one, it's plain text. */
+  /** Its language, for the colors. Without one, it's plain text. */
   lang?: HighlightLanguage;
 
   /**

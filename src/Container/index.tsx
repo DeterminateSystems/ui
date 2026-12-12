@@ -33,7 +33,7 @@ export interface ContainerProps extends LayoutProps {
   flush?: boolean;
 }
 
-/** Content centred at a readable width, padded from the screen's edges. */
+/** Content centered at a readable width, padded from the screen's edges. */
 const Container: FC<ContainerProps> = ({
   as: Element = "div",
   xstyle,

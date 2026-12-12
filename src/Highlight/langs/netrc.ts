@@ -4,7 +4,7 @@ import type { LanguageRegistration } from "@shikijs/core";
   netrc, the credentials file Nix reads for a binary cache: our own grammar,
   as no editor ships one. A file is a run of keyword-value pairs, in any
   layout (`machine cache.example.com login nix password secret`): the
-  keywords are coloured as keywords, the host as a name, and what's
+  keywords are colored as keywords, the host as a name, and what's
   sign-in as strings. `macdef` (an FTP macro) is marked, not parsed.
 */
 const netrc = {

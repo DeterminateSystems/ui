@@ -62,7 +62,7 @@ export interface AvatarProps {
    * What a screen reader hears, as an `<img>`'s `alt` is: `name` by
    * default. Pass `""` when the avatar is decoration, because the name is
    * beside it, or because it's inside a control that names itself, like a
-   * menu button labelled "Account".
+   * menu button labeled "Account".
    */
   alt?: string;
   /** `sm` or `md` (the default), a control's height, to sit in a bar. */

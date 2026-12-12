@@ -2,7 +2,7 @@ import type { ThemeRegistration } from "@shikijs/core";
 
 import { syntax } from "../theme/tokens.stylex";
 
-/** A colour for each kind of token the theme tells apart. */
+/** A color for each kind of token the theme tells apart. */
 export type CodeColors = Record<
   | "plain"
   | "comment"
@@ -18,7 +18,7 @@ export type CodeColors = Record<
 >;
 
 /**
- * A Shiki (and VS Code) theme that maps TextMate scopes to `code`'s colours,
+ * A Shiki (and VS Code) theme that maps TextMate scopes to `code`'s colors,
  * most general scope first; Shiki lets a more specific scope win. `colors`
  * are the editor's own, like its background.
  */
@@ -102,7 +102,7 @@ function tokenColors(syntax: CodeColors): ThemeRegistration["tokenColors"] {
       scope: ["punctuation", "meta.brace"],
       settings: { foreground: syntax.plain },
     },
-    // A diff's lines, after punctuation, so the + and - take the colour.
+    // A diff's lines, after punctuation, so the + and - take the color.
     {
       scope: ["markup.inserted", "punctuation.definition.inserted"],
       settings: { foreground: syntax.inserted },
@@ -123,7 +123,7 @@ function tokenColors(syntax: CodeColors): ThemeRegistration["tokenColors"] {
 }
 
 /**
- * `Highlight`'s theme. Its colours are the `syntax` variables, not hex
+ * `Highlight`'s theme. Its colors are the `syntax` variables, not hex
  * values: each is a `var(...)` that resolves per color scheme, so one theme
  * serves light and dark. The block around the code sets the background.
  */

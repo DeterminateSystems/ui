@@ -19,7 +19,7 @@ import { useToolbarScheme } from "./useToolbarScheme";
 import { allModes } from "./modes";
 
 const styles = stylex.create({
-  // The `ColorProvider` root, so it takes the scheme's page colours.
+  // The `ColorProvider` root, so it takes the scheme's page colors.
   wrapper: {
     display: "flex",
     flexWrap: "wrap",

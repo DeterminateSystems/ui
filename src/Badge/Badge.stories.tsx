@@ -63,7 +63,7 @@ export const Gallery: Story = {
 };
 
 /**
- * The brand's colours, to be on brand rather than say a status: a product's
+ * The brand's colors, to be on brand rather than say a status: a product's
  * name, say, or a "Pro" plan.
  */
 export const BrandColors: Story = {

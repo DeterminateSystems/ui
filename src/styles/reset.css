@@ -4,7 +4,7 @@
   https://github.com/tailwindlabs/tailwindcss/blob/7779d3d080cae568c097e87b50e4a730f4f9592b/packages/tailwindcss/preflight.css
 
   Everything else the package styles is a StyleX component; this file is only
-  the reset, plus the colour-scheme default at the bottom.
+  the reset, plus the color-scheme default at the bottom.
 */
 
 /*
@@ -388,7 +388,7 @@ input:where([type="button"], [type="reset"], [type="submit"]),
 
 /*
   Follow the operating system's light or dark setting until something says
-  otherwise. Every colour token is a `light-dark()` pair, so this one property
+  otherwise. Every color token is a `light-dark()` pair, so this one property
   is what switches them; `ColorProvider` overrides it on its root element when
   the reader picks a scheme.
 */

@@ -14,17 +14,17 @@ import {
 } from "../src/theme/tokens.stylex";
 
 /*
-  Every colour in the theme, for the Colors page (Colors.mdx), the way
-  Tailwind's colour page lays out its palette: a row per family, a swatch
-  per colour, and under each its name and the value it resolves to. Once
+  Every color in the theme, for the Colors page (Colors.mdx), the way
+  Tailwind's color page lays out its palette: a row per family, a swatch
+  per color, and under each its name and the value it resolves to. Once
   per scheme, each panel setting its own `color-scheme`, so the page needs
-  no toolbar. A colour added to `colors` and not to a row below still
+  no toolbar. A color added to `colors` and not to a row below still
   shows, under "Other".
 */
 
 type Tokens = Record<string, string>;
 
-/** A defineVars or defineConsts object's colours, without StyleX's own keys. */
+/** A defineVars or defineConsts object's colors, without StyleX's own keys. */
 function entries(tokens: object): [string, string][] {
   return Object.entries(tokens as Tokens).filter(
     ([name, value]) => !name.startsWith("__") && typeof value === "string",
@@ -65,7 +65,7 @@ const rows: [string, [string, string][]][] = [
   ["Brand", entries(brand)],
 ];
 
-/** `rgb(…)`, as the browser resolves a colour, as `#rrggbb`. */
+/** `rgb(…)`, as the browser resolves a color, as `#rrggbb`. */
 function toHex(rgb: string): string {
   const parts = rgb.match(/[\d.]+/g)?.map(Number);
   if (!rgb.startsWith("rgb") || !parts || parts.length < 3) return rgb;
@@ -80,7 +80,7 @@ const Swatch = ({ name, value }: { name: string; value: string }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [resolved, setResolved] = useState("");
 
-  // What the colour comes to here, in this scheme. Every render, as a
+  // What the color comes to here, in this scheme. Every render, as a
   // scheme change re-renders the story without changing the props.
   useLayoutEffect(() => {
     if (ref.current) {
@@ -117,7 +117,7 @@ const Swatch = ({ name, value }: { name: string; value: string }) => {
   );
 };
 
-// The panel's own colours and spacing, over the Docs page's heading styles.
+// The panel's own colors and spacing, over the Docs page's heading styles.
 const heading = {
   margin: 0,
   padding: 0,
@@ -160,7 +160,7 @@ const Rows = () => (
   </Stack>
 );
 
-/** The palette in one scheme, on that scheme's page colours. */
+/** The palette in one scheme, on that scheme's page colors. */
 const Panel = ({ scheme }: { scheme: "light" | "dark" }) => (
   <section
     aria-label={`${scheme} scheme`}
@@ -189,7 +189,7 @@ const Panel = ({ scheme }: { scheme: "light" | "dark" }) => (
   </section>
 );
 
-/** Every colour, in the light scheme and then the dark. */
+/** Every color, in the light scheme and then the dark. */
 const ColorPalette = () => (
   <Stack gap="xl">
     <Panel scheme="light" />

@@ -6,7 +6,7 @@ import * as stylex from "@stylexjs/stylex";
   `stylex.createTheme`; only media queries, which can't be variables, are
   constants.
 
-  Colours that differ between schemes are `light-dark()` pairs. Which half
+  Colors that differ between schemes are `light-dark()` pairs. Which half
   applies follows the `color-scheme` of the element it's used on, inherited
   from the nearest ancestor that sets one: the reset sets `light dark` on
   `:root`, so the OS decides, and `ColorProvider` sets `light` or `dark` on
@@ -42,7 +42,7 @@ const palette = {
   grayLight: "#b5b5c4",
 } as const;
 
-/** The status colours' deep shades: text in the light scheme, fills in both. */
+/** The status colors' deep shades: text in the light scheme, fills in both. */
 const status = {
   info: "#0a5cad",
   success: "#11663f",
@@ -110,7 +110,7 @@ export const colors = stylex.defineVars({
   link: `light-dark(${brand.richBlue}, ${brand.skyBlue})`,
 
   /*
-    Status colours, for admonitions, badges and buttons that say something
+    Status colors, for admonitions, badges and buttons that say something
     about what they're on. Not the brand's hues, on purpose: a warning
     shouldn't look like a logo. Each is a deep shade for the light scheme
     and a pale one for the dark, after Radix's text steps, and stays 4.5:1
@@ -139,10 +139,10 @@ export const colors = stylex.defineVars({
   dangerSolid: status.danger,
 
   /*
-    The brand's own colours, for a control that's on brand rather than
+    The brand's own colors, for a control that's on brand rather than
     saying a status: FlakeHub's orange Sign up, say. As text, each is the
-    brand colour darkened (light) or lightened (dark) just enough for 4.5:1
-    on the surface and on a 12% tint of itself, as the status colours are;
+    brand color darkened (light) or lightened (dark) just enough for 4.5:1
+    on the surface and on a 12% tint of itself, as the status colors are;
     the mix is noted. Rich blue is `primary`; dark blue is left out, as
     it's all but black on the dark page.
   */
@@ -155,7 +155,7 @@ export const colors = stylex.defineVars({
   oceanBlue: `light-dark(${brand.oceanBlue}, #438fc7)`, // 24% white
 
   /*
-    The same, solid: the brand colour itself, in both schemes. Red is 6%
+    The same, solid: the brand color itself, in both schemes. Red is 6%
     darker, for white text at 4.5:1. Yellow, orange and sky blue are too
     light for white text (2 to 3:1), so they take `onBright`.
   */
@@ -179,7 +179,7 @@ export const colors = stylex.defineVars({
 });
 
 /*
-  Code's colours, one set per scheme, from the brand palette. Each stays
+  Code's colors, one set per scheme, from the brand palette. Each stays
   4.5:1 or better against the code well (`colors.muted`) in its scheme.
   Constants, so they're plain hex values at runtime too: the Expressive
   Code themes (`src/expressive-code.ts`) are built from them.
@@ -215,7 +215,7 @@ export const codeDark = stylex.defineConsts({
 });
 
 /**
- * Code's colours as variables that follow the color scheme. `Highlight`'s
+ * Code's colors as variables that follow the color scheme. `Highlight`'s
  * Shiki theme maps TextMate scopes to these.
  */
 export const syntax = stylex.defineVars({
@@ -233,9 +233,9 @@ export const syntax = stylex.defineVars({
   constant: `light-dark(${codeLight.constant}, ${codeDark.constant})`,
   /** Variables, attributes and keys. */
   variable: `light-dark(${codeLight.variable}, ${codeDark.variable})`,
-  /** A diff's added lines: the success colour. */
+  /** A diff's added lines: the success color. */
   inserted: `light-dark(${codeLight.inserted}, ${codeDark.inserted})`,
-  /** A diff's removed lines: the danger colour. */
+  /** A diff's removed lines: the danger color. */
   deleted: `light-dark(${codeLight.deleted}, ${codeDark.deleted})`,
 });
 

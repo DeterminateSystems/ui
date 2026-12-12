@@ -95,7 +95,7 @@ const styles = stylex.create({
   lgRounded: { borderRadius: radii.md },
 
   // With an icon, the leading padding narrows by half a step (2px), so the
-  // pair looks centred: an icon's glyph has a pixel or so of space of its
+  // pair looks centered: an icon's glyph has a pixel or so of space of its
   // own, which a label's edge doesn't. A whole step put it against the edge.
   smIcon: { paddingInlineStart: `calc(${space.sm} - ${scale.unit} / 2)` },
   mdIcon: { paddingInlineStart: `calc(${space.md} - ${scale.unit} / 2)` },
@@ -108,10 +108,10 @@ const styles = stylex.create({
 });
 
 /*
-  A tone recolours a button to say what it does: a delete in `danger`, say.
-  On `outline` and `ghost` it sets the text colour, and the border and the
+  A tone recolors a button to say what it does: a delete in `danger`, say.
+  On `outline` and `ghost` it sets the text color, and the border and the
   hover fill are tints of it (`currentColor`); on `primary` it's the fill,
-  under white text, or dark text on the bright brand colours.
+  under white text, or dark text on the bright brand colors.
 */
 const HOVER = ":hover:not(:disabled, [data-disabled])";
 
@@ -175,7 +175,7 @@ const solid = stylex.create({
       [HOVER]: `color-mix(in srgb, ${colors.dangerSolid} 85%, black)`,
     },
   },
-  // The brand's colours. Yellow, orange and sky blue are bright, so their
+  // The brand's colors. Yellow, orange and sky blue are bright, so their
   // label is dark.
   red: {
     backgroundColor: {
@@ -234,9 +234,9 @@ interface CommonProps {
   /** `outline` (the default), `primary` or `ghost`. */
   variant?: Variant;
   /**
-   * `neutral` (the default); a status colour that says what the button
+   * `neutral` (the default); a status color that says what the button
    * does: `info`, `success`, `highlight`, `warning` or `danger`; or a brand
-   * colour, for a call to action on brand: `red`, `yellow`, `orange`,
+   * color, for a call to action on brand: `red`, `yellow`, `orange`,
    * `magenta`, `violet`, `skyBlue` or `oceanBlue`. (Rich blue is
    * `primary`'s own.)
    */

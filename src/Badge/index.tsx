@@ -15,8 +15,8 @@ import type { BrandTone } from "../theme/tones";
 
 /*
   A small label: "New", "Beta", a version. Pills, like the buttons. A tone
-  sets the text colour, and the fill and border are tints of it
-  (`currentColor`), so one colour per tone covers both variants and both
+  sets the text color, and the fill and border are tints of it
+  (`currentColor`), so one color per tone covers both variants and both
   schemes. The fill is translucent, so the surface beneath shows through.
 */
 const styles = stylex.create({
@@ -46,7 +46,7 @@ const styles = stylex.create({
   highlight: { color: colors.highlight },
   warning: { color: colors.warning },
   danger: { color: colors.danger },
-  // The brand's colours, each shaded for 4.5:1 on its own tint.
+  // The brand's colors, each shaded for 4.5:1 on its own tint.
   red: { color: colors.red },
   yellow: { color: colors.yellow },
   orange: { color: colors.orange },
@@ -65,7 +65,7 @@ const styles = stylex.create({
     paddingInline: space.sm,
     fontSize: fontSizes.sm,
   },
-  // With an icon, the leading padding narrows, so the pair looks centred.
+  // With an icon, the leading padding narrows, so the pair looks centered.
   smIcon: { paddingInlineStart: space.xxs },
   mdIcon: { paddingInlineStart: space.xs },
 
@@ -93,7 +93,7 @@ export interface BadgeProps extends Omit<
   /**
    * What it says about its subject: `neutral` (the default), `info`,
    * `success`, `highlight` for something new, `warning` or `danger`. Or a
-   * brand colour, to be on brand rather than say a status: `red`,
+   * brand color, to be on brand rather than say a status: `red`,
    * `yellow`, `orange`, `magenta`, `violet`, `skyBlue` or `oceanBlue`.
    */
   tone?: Tone;

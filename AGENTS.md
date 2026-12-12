@@ -13,7 +13,7 @@ The look is simple and clean but technical. It should never look generic or mach
   - [Prisma](https://prisma.io)
   - [Linear](https://linear.app)
   - [Railway](https://railway.com)
-- **Brand:** our own site, [security.determinate.systems](https://security.determinate.systems), is the reference for the brand. That means thin borders, large radii, no shadows, and colour used sparingly.
+- **Brand:** our own site, [security.determinate.systems](https://security.determinate.systems), is the reference for the brand. That means thin borders, large radii, no shadows, and color used sparingly.
 - **Starting a new component:** first look at how established libraries build it, then make it ours. Look at what parts they split it into, what props and variants they offer, and how they name things. Start with these:
   - [shadcn/ui](https://ui.shadcn.com) and [Mantine](https://mantine.dev), the main baselines.
   - [Radix Themes](https://www.radix-ui.com/themes)
@@ -21,27 +21,27 @@ The look is simple and clean but technical. It should never look generic or mach
   - [Park UI](https://park-ui.com)
   - [Chakra UI](https://chakra-ui.com)
 
-## Behaviour and accessibility
+## Behavior and accessibility
 
-[Base UI](https://base-ui.com) (`@base-ui/react`) provides all interactivity and accessibility behaviour. This covers anything a user can click, type into, focus, open or close: buttons, tabs, menus, dialogs, tooltips and the like. Don't hand-roll keyboard handling, focus management or ARIA state that Base UI already provides.
+[Base UI](https://base-ui.com) (`@base-ui/react`) provides all interactivity and accessibility behavior. This covers anything a user can click, type into, focus, open or close: buttons, tabs, menus, dialogs, tooltips and the like. Don't hand-roll keyboard handling, focus management or ARIA state that Base UI already provides.
 
 Links are the exception. A link stays a real `<a>`. Base UI has no link primitive, and an `<a>` is the right element for one.
 
 ## Styles
 
-- **Write every style in [StyleX](https://stylexjs.com).** No CSS files, no SCSS, no inline `style` props. The one exception is a value that only exists at runtime, such as a Shiki token's colour.
+- **Write every style in [StyleX](https://stylexjs.com).** No CSS files, no SCSS, no inline `style` props. The one exception is a value that only exists at runtime, such as a Shiki token's color.
 - **Take values from the theme. Don't hard-code them.**
   - `src/theme/tokens.stylex.ts` holds the tokens: `colors`, `space`, `radii`, `fontSizes` and the like, plus the `brand` palette.
   - Spacing, sizes and radii are steps of one unit, `scale.unit` (0.25rem), as Tailwind's are. A new one is a token, added in that file with `step(n)`, not a length. Type sizes and content widths are their own.
-  - A colour prop is a `tone`: a status (`info`, `success`, `highlight`, `warning`, `danger`) or a brand colour from `BRAND_TONES` in `src/theme/tones.ts`. Each tone has a text colour (`colors.orange`) and a solid one (`colors.orangeSolid`), both shaded for 4.5:1.
+  - A color prop is a `tone`: a status (`info`, `success`, `highlight`, `warning`, `danger`) or a brand color from `BRAND_TONES` in `src/theme/tones.ts`. Each tone has a text color (`colors.orange`) and a solid one (`colors.orangeSolid`), both shaded for 4.5:1.
   - `src/theme/styles.ts` holds the shared styles: `surface`, `transition`, `focusRing`, `control` and `a11y`. Compose these first in `stylex.props(...)`, then add the component's own styles.
-- **Lay out with the layout components.** Space children with `Stack` (a column), `Group` (a row) and `Grid` (columns), and centre a page with `Container`. Don't write `display: flex` and a `gap` by hand.
+- **Lay out with the layout components.** Space children with `Stack` (a column), `Group` (a row) and `Grid` (columns), and center a page with `Container`. Don't write `display: flex` and a `gap` by hand.
   - A part adds its own padding or border through the layout's `xstyle` prop: `<Stack gap="xs" xstyle={styles.header}>`.
   - Where a layout can't be the element, such as Base UI's own, compose `gaps` from `src/theme/layout.ts`, so the gap still comes from the scale.
   - A list laid out as one is `as="ul"`. The layout keeps it a list to screen readers.
-- **Dark mode comes from the tokens.** Colours are `light-dark()` values, so components don't need their own dark-mode styles.
+- **Dark mode comes from the tokens.** Colors are `light-dark()` values, so components don't need their own dark-mode styles.
 - **Inherit fonts.** Components don't set `font-family`, except `fonts.mono` for code and code-like text, such as a file name. A button resets with `control.reset`, which inherits the page's font.
-- **Inherit the background** when it would just be the page's black or white. Set a background only when it's a different colour, such as a card in dark mode, a code well or a filled button.
+- **Inherit the background** when it would just be the page's black or white. Set a background only when it's a different color, such as a card in dark mode, a code well or a filled button.
 
 ## Components
 
@@ -54,7 +54,7 @@ Links are the exception. A link stays a real `<a>`. Base UI has no link primitiv
 
 ## Stories and checks
 
-- **Give every component stories.** The story tests run every story with [axe](https://github.com/dequelabs/axe-core), and an accessibility violation fails the build. A story with `play` tests the behaviour.
+- **Give every component stories.** The story tests run every story with [axe](https://github.com/dequelabs/axe-core), and an accessibility violation fails the build. A story with `play` tests the behavior.
 - **Build stories from the story helpers,** in `src/stories/`: `withWidth`, `Text`, `Heading`, `Checklist`, `Placeholder` and the like, with the layout components. Don't write markup and inline styles in a story. The helpers aren't part of the library and have no stories of their own.
 - **Don't duplicate stories.** Don't leave an autodocs Docs page next to a story that already shows the same thing. Gallery-only story files get `tags: ["!autodocs"]`.
 - **Run all of these before committing:**

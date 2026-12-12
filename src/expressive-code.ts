@@ -3,7 +3,7 @@ import { brand, codeDark, codeLight } from "./theme/tokens.stylex";
 
 /*
   The brand's code themes for Expressive Code, for sites that highlight
-  with it rather than with `Highlight`. The token colours are `Highlight`'s,
+  with it rather than with `Highlight`. The token colors are `Highlight`'s,
   so code looks the same wherever it is; the frame (an editor's tab bar, a
   terminal's title bar) takes the code well's background and border.
 

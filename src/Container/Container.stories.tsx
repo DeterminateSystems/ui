@@ -13,7 +13,7 @@ const meta = {
   },
   args: {
     children: (
-      <Placeholder>Content, centred at the container's width</Placeholder>
+      <Placeholder>Content, centered at the container's width</Placeholder>
     ),
   },
 } satisfies Meta<typeof Container>;

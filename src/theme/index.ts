@@ -4,7 +4,7 @@ import type { ColorScheme } from "../ColorContext";
 import { colors } from "./tokens.stylex";
 
 /*
-  What `ColorProvider` puts on its root element: the page's colours and the
+  What `ColorProvider` puts on its root element: the page's colors and the
   `color-scheme` that decides which half of every
   `light-dark()` token applies to everything inside.
 */

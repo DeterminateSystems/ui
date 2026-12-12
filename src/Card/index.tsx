@@ -142,7 +142,7 @@ const styles = stylex.create({
     color: colors.mutedForeground,
   },
 
-  // A tile for an icon: a tint of the link colour, the icon in it.
+  // A tile for an icon: a tint of the link color, the icon in it.
   icon: {
     display: "flex",
     alignItems: "center",
@@ -357,7 +357,7 @@ const Title: FC<CardTitleProps> = ({
   );
 };
 
-/** A line under the title, in a quieter colour. */
+/** A line under the title, in a quieter color. */
 const Description: FC<PartProps<HTMLParagraphElement>> = (props) => (
   <p {...props} {...stylex.props(styles.description)} />
 );
