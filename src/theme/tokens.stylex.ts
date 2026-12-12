@@ -99,6 +99,20 @@ export const colors = stylex.defineVars({
   /** Links in running text. */
   link: `light-dark(${brand.richBlue}, ${brand.skyBlue})`,
 
+  /*
+    Status colours, for text and for what's tinted from it, like a badge's
+    fill. Each stays 4.5:1 or better on a 12% tint of itself over any
+    surface in its scheme.
+  */
+  /** Something to know: a note, a version. */
+  info: `light-dark(${brand.richBlue}, #6fa8ee)`,
+  /** Something new or notable: "New", "Beta". */
+  highlight: `light-dark(#7a1fae, #c08ae6)`,
+  /** Something to be careful of: "Deprecated". */
+  warning: `light-dark(#8a4b00, #fbbf4d)`,
+  /** Something wrong or destructive: "Removed", "Failed". */
+  danger: `light-dark(#b8123d, #ff7b9a)`,
+
   /** The focus outline. */
   ring: brand.oceanBlue,
 
@@ -207,6 +221,9 @@ export const sizes = stylex.defineVars({
   control: "2.25rem",
   /** A small control inside something else, like a copy button. */
   controlSm: "2rem",
+  /** A badge's height, beside text, and beside a heading. */
+  badgeSm: "1.25rem",
+  badge: "1.5rem",
   /** A terminal window's control dots. */
   dot: "0.625rem",
   iconXs: "0.875rem",

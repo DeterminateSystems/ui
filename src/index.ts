@@ -14,6 +14,7 @@ export {
 } from "./ColorProvider";
 
 // Components
+export { type BadgeProps, default as Badge } from "./Badge";
 export { type ButtonProps, default as Button } from "./Button";
 export {
   type HighlightLanguage,

@@ -1,0 +1,118 @@
+import * as stylex from "@stylexjs/stylex";
+import type { FC, HTMLAttributes, ReactNode } from "react";
+
+import {
+  colors,
+  fontSizes,
+  fontWeights,
+  lineHeights,
+  radii,
+  sizes,
+  space,
+} from "../theme/tokens.stylex";
+
+/*
+  A small label: "New", "Beta", a version. Pills, like the buttons. A tone
+  sets the text colour, and the fill and border are tints of it
+  (`currentColor`), so one colour per tone covers both variants and both
+  schemes. The fill is translucent, so the surface beneath shows through.
+*/
+const styles = stylex.create({
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: space.xxs,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderRadius: radii.full,
+    fontWeight: fontWeights.medium,
+    lineHeight: lineHeights.tight,
+    whiteSpace: "nowrap",
+    verticalAlign: "middle",
+  },
+
+  subtle: {
+    borderColor: "transparent",
+    backgroundColor: "color-mix(in srgb, currentColor 12%, transparent)",
+  },
+  outline: {
+    borderColor: "color-mix(in srgb, currentColor 35%, transparent)",
+  },
+
+  neutral: { color: colors.mutedForeground },
+  info: { color: colors.info },
+  highlight: { color: colors.highlight },
+  warning: { color: colors.warning },
+  danger: { color: colors.danger },
+
+  sm: {
+    minHeight: sizes.badgeSm,
+    paddingInline: space.xs,
+    fontSize: fontSizes.xs,
+  },
+  md: {
+    minHeight: sizes.badge,
+    paddingInline: space.sm,
+    fontSize: fontSizes.sm,
+  },
+  // With an icon, the leading padding narrows, so the pair looks centred.
+  smIcon: { paddingInlineStart: space.xxs },
+  mdIcon: { paddingInlineStart: space.xs },
+
+  icon: {
+    display: "inline-flex",
+    flexShrink: 0,
+  },
+});
+
+type Tone = "neutral" | "info" | "highlight" | "warning" | "danger";
+type Variant = "subtle" | "outline";
+type Size = "sm" | "md";
+
+export interface BadgeProps extends Omit<
+  HTMLAttributes<HTMLSpanElement>,
+  "className" | "style"
+> {
+  /**
+   * What it says about its subject: `neutral` (the default), `info`,
+   * `highlight` for something new, `warning` or `danger`.
+   */
+  tone?: Tone;
+  /** `subtle` (the default), a tinted fill, or `outline`, a tinted border. */
+  variant?: Variant;
+  /** `sm` (the default), for beside text, or `md`, beside a heading. */
+  size?: Size;
+  /** Before the label: an icon, as decoration. */
+  icon?: ReactNode;
+  children: ReactNode;
+}
+
+/** A short label on something: its status, its version, that it's new. */
+const Badge: FC<BadgeProps> = ({
+  tone = "neutral",
+  variant = "subtle",
+  size = "sm",
+  icon,
+  children,
+  ...rest
+}) => (
+  <span
+    {...rest}
+    {...stylex.props(
+      styles.base,
+      styles[variant],
+      styles[tone],
+      styles[size],
+      icon != null && (size === "sm" ? styles.smIcon : styles.mdIcon),
+    )}
+  >
+    {icon != null && (
+      <span aria-hidden="true" {...stylex.props(styles.icon)}>
+        {icon}
+      </span>
+    )}
+    {children}
+  </span>
+);
+
+export default Badge;
