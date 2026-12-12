@@ -119,6 +119,7 @@ export const codeLight = stylex.defineConsts({
   border: palette.gray200,
   plain: palette.gray900,
   comment: palette.gray600,
+  argument: "#3d3d50",
   keyword: "#cd1e88", // brand magenta
   function: "#086bb5", // brand ocean blue
   string: "#b4530f", // brand orange, darkened
@@ -131,6 +132,7 @@ export const codeDark = stylex.defineConsts({
   border: palette.darkBorder,
   plain: palette.white,
   comment: palette.grayLight,
+  argument: "#d4d4de",
   keyword: "#f06bb8", // brand magenta, lightened
   function: "#1e9fd9", // brand sky blue
   string: "#f39a4d", // brand orange, lightened
@@ -146,6 +148,8 @@ export const syntax = stylex.defineVars({
   /** Anything without a rule of its own. */
   plain: `light-dark(${codeLight.plain}, ${codeDark.plain})`,
   comment: `light-dark(${codeLight.comment}, ${codeDark.comment})`,
+  /** A shell command's bare arguments: a step past comments, toward plain. */
+  argument: `light-dark(${codeLight.argument}, ${codeDark.argument})`,
   /** Keywords, and operators like `|`. */
   keyword: `light-dark(${codeLight.keyword}, ${codeDark.keyword})`,
   /** Commands, functions, and what's called. */

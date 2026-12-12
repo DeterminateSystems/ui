@@ -6,6 +6,7 @@ import { syntax } from "../theme/tokens.stylex";
 export type CodeColors = Record<
   | "plain"
   | "comment"
+  | "argument"
   | "keyword"
   | "function"
   | "string"
@@ -58,10 +59,10 @@ function tokenColors(syntax: CodeColors): ThemeRegistration["tokenColors"] {
       settings: { foreground: syntax.string },
     },
     {
-      // A shell command's bare arguments (a URL, a subcommand): the muted
-      // comment colour, upright, so the commands, flags and pipes stand out.
+      // A shell command's bare arguments (a URL, a subcommand): muted, a step
+      // past comments, so the commands, flags and pipes stand out.
       scope: ["string.unquoted.argument"],
-      settings: { foreground: syntax.comment },
+      settings: { foreground: syntax.argument },
     },
     {
       scope: [
