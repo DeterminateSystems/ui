@@ -9,7 +9,7 @@ They're simple, technical, and on brand in light and dark mode.
 ## What's in it
 
 - **Layout:** `Stack` (a column), `Group` (a row), `Grid`, and `Container`, spaced on one scale.
-- **Components:** `Avatar`, `Badge`, `Brandmark`, `Button`, `Callout`, `Card`, `CodeBlock`, `CodeInline`, `ColorSchemeToggle`, `CopyButton`, `DropdownMenu`, `Highlight`, `InstallCTA`, `LabeledTextInput`, `Navbar`, and `Tabs`.
+- **Components:** `Avatar`, `Badge`, `Brandmark`, `Button`, `Callout`, `Card`, `CodeBlock`, `CodeInline`, `ColorSchemeToggle`, `CopyButton`, `DropdownMenu`, `Highlight`, `InstallCTA`, `LabeledRadioInput`, `LabeledTextInput`, `Navbar`, and `Tabs`.
 - **Theming:** `ColorProvider`, which picks light or dark mode and remembers the reader's choice.
 
 Storybook has every component with its options and examples.
