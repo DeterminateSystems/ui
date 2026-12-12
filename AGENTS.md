@@ -32,7 +32,8 @@ Links are the exception. A link stays a real `<a>`. Base UI has no link primitiv
 - **Write every style in [StyleX](https://stylexjs.com).** No CSS files, no SCSS, no inline `style` props. The one exception is a value that only exists at runtime, such as a Shiki token's colour.
 - **Take values from the theme. Don't hard-code them.**
   - `src/theme/tokens.stylex.ts` holds the tokens: `colors`, `space`, `radii`, `fontSizes` and the like, plus the `brand` palette.
-  - Spacing, sizes and radii are steps of one unit, `scale.unit` (0.25rem), as Tailwind's are. Add one with `step(n)`, not a length. Type sizes and content widths are their own.
+  - Spacing, sizes and radii are steps of one unit, `scale.unit` (0.25rem), as Tailwind's are. A new one is a token, added in that file with `step(n)`, not a length. Type sizes and content widths are their own.
+  - A colour prop is a `tone`: a status (`info`, `success`, `highlight`, `warning`, `danger`) or a brand colour from `BRAND_TONES` in `src/theme/tones.ts`. Each tone has a text colour (`colors.orange`) and a solid one (`colors.orangeSolid`), both shaded for 4.5:1.
   - `src/theme/styles.ts` holds the shared styles: `surface`, `transition`, `focusRing`, `control` and `a11y`. Compose these first in `stylex.props(...)`, then add the component's own styles.
 - **Lay out with the layout components.** Space children with `Stack` (a column), `Group` (a row) and `Grid` (columns), and centre a page with `Container`. Don't write `display: flex` and a `gap` by hand.
   - A part adds its own padding or border through the layout's `xstyle` prop: `<Stack gap="xs" xstyle={styles.header}>`.

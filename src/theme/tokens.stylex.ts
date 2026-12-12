@@ -78,7 +78,6 @@ export const media = stylex.defineConsts({
   sm: "@media (min-width: 40rem)",
   md: "@media (min-width: 48rem)",
   lg: "@media (min-width: 64rem)",
-  reducedMotion: "@media (prefers-reduced-motion: reduce)",
 });
 
 export const colors = stylex.defineVars({

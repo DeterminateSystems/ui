@@ -111,7 +111,7 @@ const styles = stylex.create({
   A tone recolours a button to say what it does: a delete in `danger`, say.
   On `outline` and `ghost` it sets the text colour, and the border and the
   hover fill are tints of it (`currentColor`); on `primary` it's the fill,
-  under white text.
+  under white text, or dark text on the bright brand colours.
 */
 const HOVER = ":hover:not(:disabled, [data-disabled])";
 

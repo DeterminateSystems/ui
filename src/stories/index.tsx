@@ -120,7 +120,7 @@ export const withHeight =
     </div>
   );
 
-export interface TextProps {
+interface TextProps {
   /** `base` (the default), `sm`, `lg`, or `display` for a page's pitch. */
   size?: "sm" | "base" | "lg" | "display";
   muted?: boolean;
@@ -134,7 +134,7 @@ export const Text: FC<TextProps> = ({ size = "base", muted, children }) => (
   </p>
 );
 
-export interface HeadingProps {
+interface HeadingProps {
   /** The heading's level, from the page's outline: `h2` by default. */
   as?: "h2" | "h3" | "h4";
   /** `sm` labels a sample; `lg` heads a page. `md` sits between. */

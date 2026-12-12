@@ -7,7 +7,7 @@ export const COLOR_SCHEME_GLOBAL = "simulatedSystemColorScheme";
  * each starts in it before they've heard from each other. The scripts in
  * manager-head.html and preview-head.html read it too, by this name.
  */
-export const COLOR_SCHEME_STORAGE_KEY = "determinate-ui:color-scheme";
+const COLOR_SCHEME_STORAGE_KEY = "determinate-ui:color-scheme";
 
 type Scheme = "light" | "dark";
 

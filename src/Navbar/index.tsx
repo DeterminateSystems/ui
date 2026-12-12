@@ -23,6 +23,7 @@ import {
   fontWeights,
   layers,
   media,
+  motion,
   radii,
   sizes,
   space,
@@ -122,8 +123,10 @@ const styles = stylex.create({
     display: "inline-flex",
     width: sizes.iconXs,
     height: sizes.iconXs,
+    // The theme's timing, which stops for reduced motion.
     transitionProperty: "rotate",
-    transitionDuration: "150ms",
+    transitionTimingFunction: motion.easing,
+    transitionDuration: motion.duration,
     rotate: {
       default: "0deg",
       ":is([data-popup-open])": "180deg",
