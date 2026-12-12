@@ -34,6 +34,8 @@ export function useToolbarScheme(): Scheme {
     };
     channel.on(SET_GLOBALS, update);
     channel.on(GLOBALS_UPDATED, update);
+    // A change between the first render and now went to no listener.
+    update(channel.last(GLOBALS_UPDATED)?.[0]);
     return () => {
       channel.off(SET_GLOBALS, update);
       channel.off(GLOBALS_UPDATED, update);
