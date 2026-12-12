@@ -4,7 +4,7 @@ import {
   HiCog6Tooth,
   HiSquares2X2,
 } from "react-icons/hi2";
-import { expect, userEvent, waitFor, within } from "storybook/test";
+import { expect, waitFor, within } from "storybook/test";
 
 import Avatar from "../Avatar";
 import Button from "../Button";
@@ -152,9 +152,27 @@ export const WithMenu: Story = {
       <Page />
     </>
   ),
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+  // Wide enough for the bar's links, rather than the phone's menu.
+  globals: { viewport: { value: "desktop" } },
+  play: async ({ canvasElement, canvas, userEvent }) => {
     const body = within(canvasElement.ownerDocument.body);
+
+    // In a frame too narrow for the bar, as in a review page's, the links
+    // are in the phone's menu: open it, and check them there.
+    // (A hidden button isn't found: on a wide screen, there's none.)
+    const menuButton = canvas.queryByRole("button", { name: "Menu" });
+    if (menuButton) {
+      await userEvent.click(menuButton);
+      await waitFor(() =>
+        expect(
+          canvas.getByRole("link", { name: /secure-packages-26\.05/ }),
+        ).toBeVisible(),
+      );
+      await expect(
+        canvas.getByRole("link", { name: "Dashboard" }),
+      ).toHaveAttribute("aria-current", "page");
+      return;
+    }
 
     // The current page is marked, for a screen reader too.
     await expect(
