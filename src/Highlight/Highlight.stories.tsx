@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as stylex from "@stylexjs/stylex";
 import type { ReactNode } from "react";
+import { expect } from "storybook/test";
 
 import {
   colors,
@@ -243,7 +244,10 @@ type Story = StoryObj<typeof meta>;
 /** One sample, to try any code and language from the controls. */
 export const Default: Story = {};
 
-/** A sample in every language it knows, in the brand's syntax colours. */
+/**
+ * A sample in each language: the built-in ones, then those Storybook's
+ * config (`.storybook/determinate-ui.config.ts`) lists, as a site's would.
+ */
 export const Samples: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
@@ -260,4 +264,17 @@ export const Samples: Story = {
       ))}
     </Stack>
   ),
+};
+
+/** A language the config doesn't list: plain text, rather than an error. */
+export const Unregistered: Story = {
+  args: {
+    lang: "elixir",
+    code: `defmodule Hello do
+  def world, do: IO.puts("Hello, world")
+end`,
+  },
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.textContent).toContain("defmodule Hello do");
+  },
 };

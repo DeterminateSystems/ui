@@ -1,4 +1,6 @@
 import type { StorybookConfig } from "@storybook/react-vite";
+import { fileURLToPath } from "node:url";
+
 import type { InlineConfig } from "vite";
 
 const config: StorybookConfig = {
@@ -24,11 +26,20 @@ const config: StorybookConfig = {
   viteFinal: async (config) => {
     const { mergeConfig } = await import("vite");
     const { default: stylex } = await import("@stylexjs/unplugin");
+    const { default: determinateUI } = await import("../src/vite");
 
     return mergeConfig<InlineConfig, InlineConfig>(config, {
       // Compiles StyleX in the stories and the components, as the Rollup
       // build does for the package, so Storybook needs no build of `lib/`.
-      plugins: [stylex.vite()],
+      plugins: [
+        stylex.vite(),
+        // The library's config, as a site's: the languages the samples use.
+        determinateUI({
+          configFile: fileURLToPath(
+            new URL("./determinate-ui.config.ts", import.meta.url),
+          ),
+        }),
+      ],
       server: {
         // StyleX's dev stylesheet is built from the files compiled so far.
         // Compile the tokens first, or a component's `media.sm` can be

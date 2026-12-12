@@ -1,100 +1,54 @@
 import { createHighlighterCoreSync, type HighlighterCore } from "@shikijs/core";
 import { createJavaScriptRegexEngine } from "@shikijs/engine-javascript";
-import c from "@shikijs/langs/c";
-import css from "@shikijs/langs/css";
 import diff from "@shikijs/langs/diff";
-import docker from "@shikijs/langs/docker";
-import hcl from "@shikijs/langs/hcl";
-import html from "@shikijs/langs/html";
-import ini from "@shikijs/langs/ini";
-import javascript from "@shikijs/langs/javascript";
 import json from "@shikijs/langs/json";
 import jsonc from "@shikijs/langs/jsonc";
-import log from "@shikijs/langs/log";
-import make from "@shikijs/langs/make";
-import markdown from "@shikijs/langs/markdown";
 import nix from "@shikijs/langs/nix";
-import nushell from "@shikijs/langs/nushell";
-import powershell from "@shikijs/langs/powershell";
-import python from "@shikijs/langs/python";
-import rust from "@shikijs/langs/rust";
 import shellscript from "@shikijs/langs/shellscript";
 import shellsession from "@shikijs/langs/shellsession";
-import sql from "@shikijs/langs/sql";
-import terraform from "@shikijs/langs/terraform";
 import toml from "@shikijs/langs/toml";
-import typescript from "@shikijs/langs/typescript";
-import xml from "@shikijs/langs/xml";
 import yaml from "@shikijs/langs/yaml";
+import config from "virtual:determinate-ui/config";
 
-import netrc from "./langs/netrc";
-import rego from "./langs/rego";
 import theme from "./theme";
 
 /*
-  Shiki's grammars, and two of our own (in ./langs): Rego, from OPA, and
-  netrc, which no editor ships.
-
-  The languages our sites use (determinate.systems, its docs and
-  security.determinate.systems), and a few that might turn up. Each is an import here, and its
-  weight in every bundle that highlights, so a heavy grammar stands in for
-  its neighbours: TSX and JSX use TypeScript's and JavaScript's, C++ uses
-  C's (C++'s own is half a megabyte).
+  What every site needs, and so what every bundle that highlights carries:
+  shell, Nix and configuration. A site lists the rest in its config,
+  `determinate-ui.config.ts`, and pays only for what it lists.
 */
-const langs = [
-  // Shell and Nix: most of every page.
+const defaults = [
   shellscript,
   shellsession,
   nix,
-  // Configuration.
   json,
   jsonc,
   yaml,
   toml,
-  ini,
-  hcl,
-  terraform,
-  docker,
-  make,
-  netrc,
-  // Policy, as the docs' FlakeHub examples write it.
-  rego,
-  // Output.
   diff,
-  log,
-  // Programming languages.
-  rust,
-  python,
-  c,
-  javascript,
-  typescript,
-  sql,
-  nushell,
-  powershell,
-  // The web, and prose.
-  html,
-  css,
-  xml,
-  markdown,
 ];
 
-/** Names that borrow another language's grammar. */
+/**
+ * Names that borrow another language's grammar, once a site lists it:
+ * TSX and JSX are TypeScript's and JavaScript's, C++ is C's (C++'s own is
+ * half a megabyte). `output` is plain text.
+ */
 const langAlias = {
   tsx: "typescript",
   jsx: "javascript",
   cpp: "c",
   "c++": "c",
-  // Text, highlighted as nothing.
   output: "text",
 };
 
 /**
- * The languages `Highlight` knows, by name or by an alias, like a code
- * fence's: `shell`, `sh` and `bash` are all `shellscript`. `text` is
- * plain, for output and anything without a grammar here.
+ * A language for `Highlight`, by name or a code fence's alias. These are
+ * built in: `shell` (and `sh`, `bash`, `zsh`), `console` for a session with
+ * prompts and output, `nix`, `json`, `jsonc`, `yaml`, `toml`, `diff`, and
+ * `text` for plain. Any other is one the site's config lists; one it
+ * doesn't shows as plain text.
  */
 export type HighlightLanguage =
-  // Shell, and a session with its prompts and output.
   | "shellscript"
   | "shell"
   | "bash"
@@ -108,46 +62,14 @@ export type HighlightLanguage =
   | "yaml"
   | "yml"
   | "toml"
-  | "ini"
-  | "hcl"
-  | "terraform"
-  | "tf"
-  | "netrc"
-  | "rego"
-  | "docker"
-  | "dockerfile"
-  | "make"
-  | "makefile"
   | "diff"
-  | "log"
-  | "rust"
-  | "rs"
-  | "python"
-  | "py"
-  | "c"
-  | "cpp"
-  | "c++"
-  | "javascript"
-  | "js"
-  | "jsx"
-  | "typescript"
-  | "ts"
-  | "tsx"
-  | "sql"
-  | "nushell"
-  | "nu"
-  | "powershell"
-  | "ps1"
-  | "pwsh"
-  | "html"
-  | "css"
-  | "xml"
-  | "markdown"
-  | "md"
   | "text"
   | "plaintext"
   | "txt"
-  | "output";
+  | "output"
+  // A language from the site's config, by any name; keeps the names above
+  // suggested.
+  | (string & {});
 
 let highlighter: HighlighterCore | undefined;
 
@@ -161,11 +83,22 @@ let highlighter: HighlighterCore | undefined;
 export function getHighlighter(): HighlighterCore {
   highlighter ??= createHighlighterCoreSync({
     themes: [theme],
-    langs,
+    langs: [...defaults, ...(config.languages ?? []).flat()],
     langAlias,
     // Forgiving: a grammar pattern the engine can't take is skipped rather
     // than failing the language.
     engine: createJavaScriptRegexEngine({ forgiving: true }),
   });
   return highlighter;
+}
+
+/**
+ * The language to highlight `lang` as: itself, if it's known, and plain
+ * text if not, so a block in a language the site's config doesn't list
+ * still shows.
+ */
+export function resolveLanguage(shiki: HighlighterCore, lang: string): string {
+  if (["text", "plaintext", "txt", "plain"].includes(lang)) return lang;
+  const name = shiki.resolveLangAlias(lang);
+  return shiki.getLoadedLanguages().includes(name) ? lang : "text";
 }

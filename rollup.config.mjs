@@ -46,6 +46,12 @@ export default defineConfig({
     index: "src/index.ts",
     "expressive-code": "src/expressive-code.ts",
     "install-target": "src/install-target.ts",
+    // A site's config: its helper, our own grammars for it, and the Vite
+    // plugin and Astro integration that read it.
+    config: "src/config.ts",
+    langs: "src/langs.ts",
+    vite: "src/vite.ts",
+    astro: "src/astro.ts",
   },
   output: {
     dir: "lib",
@@ -56,8 +62,13 @@ export default defineConfig({
     mode: "automatic",
   },
   // Dependencies stay imports, for the consumer's bundler to resolve once.
+  // The site's config module, which the Vite plugin serves, and Node's
+  // built-ins, which the plugin uses.
   external: (id) =>
+    id === "virtual:determinate-ui/config" ||
+    id.startsWith("node:") ||
     [
+      "vite",
       "react",
       "react-dom",
       "react-icons",

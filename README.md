@@ -22,6 +22,40 @@ And, add this to your `<head>` so fonts work:
 
 Components are styled with [StyleX](https://stylexjs.com), compiled at build time into `index.min.css`, so consuming projects don't need StyleX tooling of their own. Dark mode follows the `color-scheme` of the element a component sits in: by default the operating system's setting, or whatever `ColorProvider` picks.
 
+### Code languages
+
+`Highlight` and `CodeBlock` know shell (with `console` sessions), Nix, JSON, YAML, TOML and diff. A site lists any others in one config file at its root, as Expressive Code's are in `ec.config.mjs`:
+
+```typescript
+// determinate-ui.config.ts
+import { defineConfig } from "@determinate-systems/ui/config";
+import { netrc, rego } from "@determinate-systems/ui/langs";
+import rust from "@shikijs/langs/rust";
+import terraform from "@shikijs/langs/terraform";
+
+export default defineConfig({
+  languages: [rust, terraform, netrc, rego],
+});
+```
+
+The library reads it at build time, through its Vite plugin or its Astro integration:
+
+```typescript
+// vite.config.ts
+import determinateUI from "@determinate-systems/ui/vite";
+
+export default defineConfig({ plugins: [determinateUI()] });
+```
+
+```javascript
+// astro.config.mjs
+import determinateUI from "@determinate-systems/ui/astro";
+
+export default defineConfig({ integrations: [determinateUI()] });
+```
+
+The plugin is required, even with no config file. The grammars are [Shiki's](https://shiki.style/languages), from `@shikijs/langs`, and a site's bundles carry only the ones it lists. `@determinate-systems/ui/langs` has two that Shiki lacks: Rego and netrc. A block in a language that isn't listed shows as plain text.
+
 ### Expressive Code
 
 Sites that highlight code with [Expressive Code](https://expressive-code.com) can use the same colours as the `Highlight` component. The two themes are in their own entry point, which has no React and no CSS, so a config file can import it:
