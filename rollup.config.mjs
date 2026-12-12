@@ -59,21 +59,11 @@ function reset() {
 }
 
 export default defineConfig({
-  // The library, and on their own, so a site can import them without React
-  // or CSS: the code themes for Expressive Code, and the head scripts for
-  // the install target and the color scheme.
+  // The library, and on its own, so a site's <head> can import it without
+  // React or CSS: the color scheme's script.
   input: {
     index: "src/index.ts",
-    "expressive-code": "src/expressive-code.ts",
-    "install-target": "src/install-target.ts",
     "color-scheme": "src/color-scheme.ts",
-    // A site's config: its helper, our own grammars for it, and the Vite
-    // plugin and Next.js wrapper that read it.
-    config: "src/config.ts",
-    langs: "src/langs.ts",
-    vite: "src/vite.ts",
-    next: "src/next.ts",
-    "empty-config": "src/empty-config.ts",
   },
   output: {
     dir: "lib",
@@ -84,24 +74,13 @@ export default defineConfig({
     mode: "automatic",
   },
   // Dependencies stay imports, for the consumer's bundler to resolve once.
-  // The site's config module, which the Vite plugin serves, and Node's
-  // built-ins, which the plugin uses.
   external: (id) =>
-    id === "virtual:determinate-ui/config" ||
-    id.startsWith("node:") ||
     [
-      "vite",
       "react",
       "react-dom",
       "react-icons",
       "@stylexjs/stylex",
       "@base-ui/react",
-      "@shikijs/core",
-      "@shikijs/engine-javascript",
-      "@shikijs/langs",
-      "expressive-code",
-      "@expressive-code/plugin-collapsible-sections",
-      "@expressive-code/plugin-line-numbers",
     ].some((dep) => id === dep || id.startsWith(`${dep}/`)),
   plugins: [
     clean("lib"),

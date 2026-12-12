@@ -8,8 +8,8 @@ They're simple, technical, and on brand in light and dark mode.
 
 ## What's in it
 
-- **Layout:** `Stack` (a column), `Group` (a row), `Grid`, and `Container`, spaced on one scale.
-- **Components:** `Avatar`, `Badge`, `Brandmark`, `BusyIcon`, `Button`, `Callout`, `Card`, `CodeBlock`, `CodeInline`, `ColorSchemeToggle`, `CopyButton`, `DropdownMenu`, `Highlight`, `InstallCTA`, `LabeledRadioInput`, `LabeledTextInput`, `Navbar`, `PageLayout`, and `Tabs`.
+- **Layout:** `Stack` (a column), `Group` (a row), `Grid`, and `Container`, spaced on one scale, and `PageLayout`, a page's header, content, side panes, and footer.
+- **Components:** `BusyIcon`, `CodeInline`, `ColorSchemeToggle`, `CopyButton`, `LabeledRadioInput`, and `LabeledTextInput`.
 - **Theming:** `ColorProvider`, which picks light or dark mode and remembers the reader's choice.
 
 Storybook has every component with its options and examples.
@@ -46,7 +46,7 @@ The components use Work Sans and Fira Code but don't ship them, so add them to y
 
 Components follow the `color-scheme` of the element they sit in.
 By default, that's your operating system's setting.
-To let readers choose, wrap your app in `ColorProvider` and put a `ColorSchemeToggle` inside it, in a `Navbar`, for example:
+To let readers choose, wrap your app in `ColorProvider` and put a `ColorSchemeToggle` inside it, in your site's header, for example:
 
 ```tsx
 import { ColorProvider, ColorSchemeToggle } from "@determinate-systems/ui";
@@ -70,89 +70,6 @@ Its entry point has no React and no CSS, so a server-rendered layout can import 
 import { colorSchemeScript } from "@determinate-systems/ui/color-scheme";
 
 <script dangerouslySetInnerHTML={{ __html: colorSchemeScript }} />;
-```
-
-### Code languages
-
-`Highlight` and `CodeBlock` know shell (including `console` sessions), Nix, JSON, YAML, TOML, and diff out of the box.
-You add others in one config file at your site's root, the way Expressive Code uses `ec.config.mjs`:
-
-```typescript
-// determinate-ui.config.ts
-import { defineConfig } from "@determinate-systems/ui/config";
-import { netrc, rego } from "@determinate-systems/ui/langs";
-import rust from "@shikijs/langs/rust";
-import terraform from "@shikijs/langs/terraform";
-
-export default defineConfig({
-  languages: [rust, terraform, netrc, rego],
-});
-```
-
-The grammars are [Shiki's](https://shiki.style/languages), from `@shikijs/langs`.
-`@determinate-systems/ui/langs` adds two that Shiki lacks: Rego and netrc.
-Your bundles carry only the languages you list, and a block in any other language shows as plain text.
-
-The library reads the file at build time, so your build needs our Vite plugin or Next.js wrapper.
-You need one of them even if you have no config file.
-
-```typescript
-// vite.config.ts
-import determinateUI from "@determinate-systems/ui/vite";
-
-export default defineConfig({ plugins: [determinateUI()] });
-```
-
-```typescript
-// next.config.ts
-import { withDeterminateUI } from "@determinate-systems/ui/next";
-
-export default withDeterminateUI({
-  // your Next.js config
-});
-```
-
-The Next.js wrapper works with both Turbopack and webpack.
-
-### Expressive Code
-
-If your site renders code at build time with [Expressive Code](https://expressive-code.com), `expressiveCode()` gives you our setup in one call.
-It returns Expressive Code's options with our themes, the same colors as `Highlight`, and the code well's look.
-It switches themes with the `data-theme` attribute that `ColorProvider` and the head script set, and falls back to the operating system's setting without one.
-You pass it the languages Shiki doesn't ship, the same way as in `determinate-ui.config.ts`:
-
-```javascript
-// ec.config.mjs, with Astro
-import { defineEcConfig } from "astro-expressive-code";
-import { expressiveCode } from "@determinate-systems/ui/expressive-code";
-import { rego } from "@determinate-systems/ui/langs";
-
-export default defineEcConfig(expressiveCode({ languages: [rego] }));
-```
-
-Elsewhere, pass the result to `rehype-expressive-code` or to `new ExpressiveCode()`.
-Every directive Expressive Code ships works in a code fence's meta:
-
-- `title="flake.nix"` and `frame="terminal"` for frames
-- `{2, 4-6}`, `ins={3}`, `del={4}`, `"text"`, and `/regex/` for markers
-- `showLineNumbers` and `startLineNumber=42` for line numbers
-- `collapse={10-20}` for collapsible sections
-- `wrap` for long lines
-
-To add directives of your own, pass more plugins in `plugins`.
-Any other Expressive Code option you pass wins over ours.
-If you only want the colors, the `determinateLight` and `determinateDark` themes are exported too.
-
-### Install target
-
-`InstallCTA` shows the install steps for the reader's system.
-To pick that system before React loads, so the card doesn't jump, put the script from `installTargetScript` in your `<head>`.
-Its entry point has no React and no CSS, so a server-rendered layout can import it:
-
-```tsx
-import { installTargetScript } from "@determinate-systems/ui/install-target";
-
-<script dangerouslySetInnerHTML={{ __html: installTargetScript() }} />;
 ```
 
 ## Development

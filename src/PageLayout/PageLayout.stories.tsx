@@ -1,13 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import Brandmark from "../Brandmark";
-import Card from "../Card";
-import CodeBlock from "../CodeBlock";
-import ColorSchemeToggle from "../ColorSchemeToggle";
 import Container from "../Container";
-import Navbar from "../Navbar";
-import { Heading, Text, withInertLinks } from "../stories";
+import { Heading, Placeholder, Text, withInertLinks } from "../stories";
 import PageLayout from "./";
 
 const meta = {
@@ -27,21 +22,9 @@ export const Default: Story = {
   render: () => (
     <PageLayout
       header={
-        <Navbar>
-          <Navbar.Brand href="/">
-            <Brandmark hover />
-            FlakeHub
-          </Navbar.Brand>
-          <Navbar.Links>
-            <Navbar.Link href="/flakes" active>
-              Flakes
-            </Navbar.Link>
-            <Navbar.Link href="/orgs">Orgs</Navbar.Link>
-          </Navbar.Links>
-          <Navbar.Actions>
-            <ColorSchemeToggle />
-          </Navbar.Actions>
-        </Navbar>
+        <Container as="header" size="xl">
+          <Placeholder>Navbar</Placeholder>
+        </Container>
       }
       content={
         <>
@@ -68,8 +51,8 @@ export const Default: Story = {
 };
 
 /**
- * A narrow width: the content narrower than the navbar over it, as on FlakeHub, so
- * the two make a T on a wide screen.
+ * A narrow width: the content narrower than the navbar over it, as on
+ * FlakeHub, so the two make a T on a wide screen.
  */
 export const Narrow: Story = {
   globals: { viewport: { value: "desktop" } },
@@ -77,35 +60,18 @@ export const Narrow: Story = {
     <PageLayout
       width="narrow"
       header={
-        <Navbar>
-          <Navbar.Brand href="/">
-            <Brandmark hover />
-            FlakeHub
-          </Navbar.Brand>
-          <Navbar.Links>
-            <Navbar.Link href="/flakes" active>
-              Flakes
-            </Navbar.Link>
-            <Navbar.Link href="/orgs">Orgs</Navbar.Link>
-          </Navbar.Links>
-          <Navbar.Actions>
-            <ColorSchemeToggle />
-          </Navbar.Actions>
-        </Navbar>
+        <Container as="header" size="xl">
+          <Placeholder>Navbar</Placeholder>
+        </Container>
       }
       content={
-        <Card>
-          <Card.Header>
-            <Card.Title>Register an organization</Card.Title>
-            <Card.Description>
-              Organizations publish flakes, share private ones, and manage who
-              can see them.
-            </Card.Description>
-          </Card.Header>
-          <Card.Body>
-            You can register one for yourself, or for a business or institution.
-          </Card.Body>
-        </Card>
+        <>
+          <Heading size="lg">Register an organization</Heading>
+          <Text>
+            Organizations publish flakes, share private ones, and manage who can
+            see them.
+          </Text>
+        </>
       }
       footer={
         <Container size="xl">
@@ -119,7 +85,7 @@ export const Narrow: Story = {
 };
 
 /**
- * A pane beside the page, as a flake's page has its versions: it wraps
+ * Panes beside the page, as a flake's page has its versions: they wrap
  * under the content on a narrow screen.
  */
 export const WithPanes: Story = {
@@ -127,21 +93,9 @@ export const WithPanes: Story = {
   render: () => (
     <PageLayout
       header={
-        <Navbar>
-          <Navbar.Brand href="/">
-            <Brandmark hover />
-            FlakeHub
-          </Navbar.Brand>
-          <Navbar.Links>
-            <Navbar.Link href="/flakes" active>
-              Flakes
-            </Navbar.Link>
-            <Navbar.Link href="/orgs">Orgs</Navbar.Link>
-          </Navbar.Links>
-          <Navbar.Actions>
-            <ColorSchemeToggle />
-          </Navbar.Actions>
-        </Navbar>
+        <Container as="header" size="xl">
+          <Placeholder>Navbar</Placeholder>
+        </Container>
       }
       content={
         <>
@@ -150,28 +104,11 @@ export const WithPanes: Story = {
             Install Nix and flakes with the Determinate Nix Installer, on macOS,
             Linux, and Windows Subsystem for Linux.
           </Text>
-          <CodeBlock
-            lang="shellscript"
-            code="curl -fsSL https://install.determinate.systems/nix | sh -s -- install"
-          />
         </>
       }
       panes={[
-        <Card key="version">
-          <Card.Header>
-            <Card.Title>Latest version</Card.Title>
-            <Card.Description>0.1.42, published today</Card.Description>
-          </Card.Header>
-          <Card.Body>
-            Every version is immutable, and pinned by its semantic version.
-          </Card.Body>
-        </Card>,
-        <Card key="owner">
-          <Card.Header>
-            <Card.Title>Owner</Card.Title>
-            <Card.Description>DeterminateSystems</Card.Description>
-          </Card.Header>
-        </Card>,
+        <Placeholder key="version">Latest version</Placeholder>,
+        <Placeholder key="owner">Owner</Placeholder>,
       ]}
       footer={
         <Container size="xl">

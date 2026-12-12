@@ -47,7 +47,7 @@ Links are the exception. A link stays a real `<a>`. Base UI has no link primitiv
 
 - **Break every component into reusable subcomponents,** so the same thing always looks and behaves the same way.
   - Build compound components like `Card.Header` / `Card.Title` / `Card.Body` and `Tabs.List` / `Tabs.Tab` / `Tabs.Panel`, rather than one component with many props.
-  - Build specific components from general ones. For example, `InstallCTA` is a `Tabs` with `Card` parts and a `Button`. It isn't a one-off.
+  - Build specific components from general ones. For example, `PageLayout` is a `Stack`, a `Container`, and a `Group`. It isn't a one-off.
   - Before writing new markup or styles, check whether an existing component or shared style already does the job.
 - Each component lives in `src/<Name>/index.tsx`, with its stories in `src/<Name>/<Name>.stories.tsx`. Export it, and its prop types, from `src/index.ts`.
 - New runtime dependencies go in `rollup.config.mjs`'s externals.

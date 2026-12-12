@@ -181,17 +181,3 @@ export const PageBody: FC<{ children: ReactNode }> = ({ children }) => (
     <Stack gap="lg">{children}</Stack>
   </Container>
 );
-
-/**
- * HTML another tool rendered, with its stylesheet: Expressive Code's
- * blocks, say. Shown as it is, so the story shows what a site would.
- */
-export const RenderedHTML: FC<{ html: string; css: string }> = ({
-  html,
-  css,
-}) => (
-  <>
-    <style>{css}</style>
-    <div dangerouslySetInnerHTML={{ __html: html }} />
-  </>
-);

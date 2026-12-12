@@ -4,22 +4,10 @@ import { fileURLToPath } from "node:url";
 
 import type { InlineConfig } from "vite";
 
-const siteConfig = fileURLToPath(
-  new URL("./determinate-ui.config.ts", import.meta.url),
-);
-
-// The Shiki grammars the config imports. Vite only meets them once a story
-// loads, then bundles them and reloads the page, which fails any test file
-// loading at that moment. Bundled up front, they're there from the start.
-const shikiLangs = [
-  ...readFileSync(siteConfig, "utf8").matchAll(
-    /from "(@shikijs\/langs\/[\w-]+)"/g,
-  ),
-].map((match) => match[1]);
-
-// So too Base UI's parts: the components import each on its own entry
-// (`@base-ui/react/field`), and a part only one story uses is otherwise met
-// late, with the same reload, and two copies of React after it.
+// Base UI's parts, bundled up front. The components import each on its own
+// entry (`@base-ui/react/field`), and Vite otherwise only meets a part once
+// a story loads, then bundles it and reloads the page: that fails any test
+// file loading at that moment, and leaves two copies of React after it.
 const src = fileURLToPath(new URL("../src", import.meta.url));
 const baseUIParts = [
   ...new Set(
@@ -62,25 +50,12 @@ const config: StorybookConfig = {
   viteFinal: async (config) => {
     const { mergeConfig } = await import("vite");
     const { default: stylex } = await import("@stylexjs/unplugin");
-    const { default: determinateUI } = await import("../src/vite");
 
     return mergeConfig<InlineConfig, InlineConfig>(config, {
       // Compiles StyleX in the stories and the components, as the Rollup
       // build does for the package, so Storybook needs no build of `lib/`.
-      plugins: [
-        stylex.vite(),
-        // The library's config, as a site's: the languages the samples use.
-        determinateUI({ configFile: siteConfig }),
-      ],
-      optimizeDeps: {
-        // And Expressive Code, which only its stories import.
-        include: [
-          ...shikiLangs,
-          ...baseUIParts,
-          "expressive-code",
-          "hast-util-to-html",
-        ],
-      },
+      plugins: [stylex.vite()],
+      optimizeDeps: { include: baseUIParts },
       server: {
         // StyleX's dev stylesheet is built from the files compiled so far.
         // Compile the tokens first, or a component's `media.sm` can be

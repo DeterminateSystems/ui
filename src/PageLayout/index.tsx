@@ -35,7 +35,7 @@ const styles = stylex.create({
 });
 
 export interface PageLayoutProps {
-  /** Over the page, edge to edge: a `Navbar`, and a banner over it, say. */
+  /** Over the page, edge to edge: a navbar, and a banner over it, say. */
   header?: ReactNode;
 
   /** The page itself. */

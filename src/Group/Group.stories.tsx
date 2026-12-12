@@ -1,7 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import Badge from "../Badge";
-import Button from "../Button";
 import { Placeholder, withWidth } from "../stories";
 import Group from "./";
 
@@ -38,13 +36,8 @@ export const Between: Story = {
   args: {
     justify: "between",
     children: [
-      <Group key="title" gap="xs">
-        <strong>FlakeHub Cache</strong>
-        <Badge>Beta</Badge>
-      </Group>,
-      <Button key="action" size="sm" variant="outline">
-        Settings
-      </Button>,
+      <Placeholder key="title">Title</Placeholder>,
+      <Placeholder key="actions">Actions</Placeholder>,
     ],
   },
 };
