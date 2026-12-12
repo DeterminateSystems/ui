@@ -20,7 +20,11 @@ export const gaps = stylex.create({
   xl: { gap: space.xl },
 });
 
-export type Gap = keyof typeof gaps;
+/** A gap's name: a step of the space scale, or `none`. */
+export type Gap = "none" | "xxs" | "xs" | "sm" | "md" | "lg" | "xl";
+
+// The type and the styles name the same steps.
+gaps satisfies Record<Gap, unknown>;
 
 /**
  * A list's own margin, padding and bullets go: the layout spaces it.

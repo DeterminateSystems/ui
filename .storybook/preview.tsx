@@ -111,10 +111,17 @@ function withColorScheme(Story: React.FC, context: StoryContext) {
   const scheme: ColorScheme =
     context.globals[COLOR_SCHEME_GLOBAL] === "dark" ? "dark" : "light";
 
-  // The page behind the story, too: between stories Storybook unmounts the
-  // old one and shows the bare page for a moment, which would otherwise be
-  // the browser's own (white, in a light system) under a dark story.
-  applyTheme(document.documentElement, scheme);
+  // The page behind the story, too, in the story view: between stories
+  // Storybook unmounts the old one and shows the bare page for a moment,
+  // which would otherwise be the browser's own (white, in a light system)
+  // under a dark story. A Docs page stays light, as it's Storybook's own: a
+  // dark scheme there turns its native controls (the args table's radios
+  // and checkboxes) dark on white. Its stories carry the scheme on their
+  // own wrappers.
+  applyTheme(
+    document.documentElement,
+    context.viewMode === "story" ? scheme : "light",
+  );
   // preview-head.html's first guess, which would outrank the class.
   document.documentElement.style.removeProperty("color-scheme");
 
