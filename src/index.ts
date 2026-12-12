@@ -22,6 +22,8 @@ export {
   default as Highlight,
 } from "./Highlight";
 export {
+  type CardColumnProps,
+  type CardColumnsProps,
   type CardCornersProps,
   type CardFooterProps,
   type CardIconProps,

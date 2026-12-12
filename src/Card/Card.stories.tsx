@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-
-import { HiCommandLine, HiCube, HiShieldCheck } from "react-icons/hi2";
+import { FaGithub, FaMicrosoft } from "react-icons/fa6";
+import { HiCheck, HiCommandLine, HiCube, HiShieldCheck } from "react-icons/hi2";
+import { SiOkta } from "react-icons/si";
 
 import Badge from "../Badge";
 import Button from "../Button";
@@ -194,4 +195,116 @@ export const Grid: Story = {
       </Card>
     </div>
   ),
+};
+
+/** Two columns, side by side with a rule between. */
+export const Columns: Story = {
+  parameters: { maxWidth: "52rem" },
+  render: (args) => (
+    <Card {...args}>
+      <Card.Columns>
+        <Card.Column>
+          <Card.Header>
+            <Card.Title>Determinate Nix</Card.Title>
+            <Card.Description>
+              Nix, with flakes, lazy trees and parallel evaluation.
+            </Card.Description>
+          </Card.Header>
+        </Card.Column>
+        <Card.Column>
+          <Card.Header>
+            <Card.Title>FlakeHub</Card.Title>
+            <Card.Description>
+              Publish, discover and cache flakes for your team.
+            </Card.Description>
+          </Card.Header>
+        </Card.Column>
+      </Card.Columns>
+    </Card>
+  ),
+};
+
+const providers = [
+  { icon: <FaGithub />, name: "GitHub" },
+  { icon: <FaMicrosoft />, name: "Microsoft Entra" },
+  { icon: <SiOkta />, name: "Okta" },
+];
+
+/**
+ * FlakeHub's sign-in: its pitch in a narrow column, the form in a wide
+ * one. On a phone the pitch goes, and the form has the card to itself.
+ */
+export const SignIn: Story = {
+  parameters: { maxWidth: "64rem", controls: { disable: true } },
+  render: () => (
+    <Card>
+      <Card.Columns widths="narrow-start">
+        <Card.Column hideWhenStacked>
+          <p
+            style={{
+              margin: 0,
+              fontSize: "2rem",
+              fontWeight: 300,
+              lineHeight: 1.25,
+            }}
+          >
+            Privately share and cache flakes across your team
+          </p>
+          <ul
+            style={{
+              display: "grid",
+              gap: "0.75rem",
+              margin: 0,
+              padding: 0,
+              listStyle: "none",
+            }}
+          >
+            {[
+              "Private flakes for your organization",
+              "A secure binary cache for your builds",
+              "Semantic versioning for every flake",
+            ].map((point) => (
+              <li
+                key={point}
+                style={{ display: "flex", gap: "0.75rem", alignItems: "start" }}
+              >
+                <HiCheck
+                  aria-hidden="true"
+                  style={{ flexShrink: 0, marginTop: "0.25rem" }}
+                />
+                {point}
+              </li>
+            ))}
+          </ul>
+        </Card.Column>
+        <Card.Column>
+          <Card.Header>
+            <Card.Title as="h2">Welcome to FlakeHub</Card.Title>
+            <Card.Description>
+              New user? Register by choosing how you sign in.
+            </Card.Description>
+          </Card.Header>
+          <div style={{ display: "grid", gap: "0.75rem" }}>
+            {providers.map(({ icon, name }) => (
+              <Button key={name} size="lg" shape="rounded" icon={icon}>
+                {name}
+              </Button>
+            ))}
+          </div>
+        </Card.Column>
+      </Card.Columns>
+    </Card>
+  ),
+};
+
+/** On a phone, the columns stack, and the sign-in's pitch goes. */
+export const SignInStacked: Story = {
+  ...SignIn,
+  globals: { viewport: { value: "mobile1" } },
+};
+
+/** Stacked, the columns keep a rule between them. */
+export const ColumnsStacked: Story = {
+  ...Columns,
+  globals: { viewport: { value: "mobile1" } },
 };

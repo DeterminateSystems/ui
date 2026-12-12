@@ -76,6 +76,7 @@ export const brand = stylex.defineConsts({
 /** Media queries, as keys for a property's conditions. */
 export const media = stylex.defineConsts({
   sm: "@media (min-width: 40rem)",
+  md: "@media (min-width: 48rem)",
   reducedMotion: "@media (prefers-reduced-motion: reduce)",
 });
 

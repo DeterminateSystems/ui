@@ -1,6 +1,8 @@
 import * as stylex from "@stylexjs/stylex";
 import {
+  Children,
   createContext,
+  isValidElement,
   useContext,
   type FC,
   type HTMLAttributes,
@@ -35,6 +37,16 @@ import {
       <Card.Body>…</Card.Body>
       <Card.Footer divided>…</Card.Footer>
       <Card.Meta>determinate.systems</Card.Meta>
+    </Card>
+
+  Or in columns, side by side with a rule between, each spacing and
+  padding its own parts:
+
+    <Card>
+      <Card.Columns widths="narrow-start">
+        <Card.Column hideWhenStacked>…</Card.Column>
+        <Card.Column>…</Card.Column>
+      </Card.Columns>
     </Card>
 
   The card spaces its parts; each part pads its own sides. With
@@ -84,6 +96,10 @@ const styles = stylex.create({
       default: space.lg,
       [media.sm]: space.xl,
     },
+  },
+  // Columns run to the card's edges, and pad themselves.
+  hasColumns: {
+    paddingBlock: 0,
   },
 
   // Every part: the card's side padding.
@@ -163,6 +179,67 @@ const styles = stylex.create({
     height: sizes.iconMd,
   },
 
+  // Stacked, a rule between; from `md`, side by side, a rule down between.
+  columns: {
+    display: "grid",
+    gridTemplateColumns: "minmax(0, 1fr)",
+    flexGrow: 1,
+  },
+  equal: {
+    gridTemplateColumns: {
+      default: "minmax(0, 1fr)",
+      [media.md]: "repeat(2, minmax(0, 1fr))",
+    },
+  },
+  narrowStart: {
+    gridTemplateColumns: {
+      default: "minmax(0, 1fr)",
+      [media.md]: "minmax(0, 2fr) minmax(0, 3fr)",
+    },
+  },
+  narrowEnd: {
+    gridTemplateColumns: {
+      default: "minmax(0, 1fr)",
+      [media.md]: "minmax(0, 3fr) minmax(0, 2fr)",
+    },
+  },
+  column: {
+    display: "flex",
+    flexDirection: "column",
+    gap: space.lg,
+    padding: {
+      default: space.lg,
+      [media.sm]: space.xl,
+    },
+    // The rule after every column but the last: along its foot while they
+    // stack, down its side once they don't. After, not before, so a first
+    // column hidden while stacked takes its rule with it.
+    borderColor: colors.border,
+    borderStyle: "solid",
+    borderWidth: 0,
+    borderBottomWidth: {
+      default: 0,
+      ":not(:last-child)": {
+        default: 1,
+        [media.md]: 0,
+      },
+    },
+    borderInlineEndWidth: {
+      default: 0,
+      ":not(:last-child)": {
+        default: 0,
+        [media.md]: 1,
+      },
+    },
+  },
+  // Gone while stacked, as FlakeHub's sign-in drops its pitch on a phone.
+  hiddenStacked: {
+    display: {
+      default: "none",
+      [media.md]: "flex",
+    },
+  },
+
   meta: {
     margin: 0,
     fontFamily: fonts.mono,
@@ -237,20 +314,28 @@ const Card = ({
   href,
   external = false,
   ...rest
-}: CardProps) => (
-  <CardContext.Provider value={{ inCard: true, href, external }}>
-    <div
-      {...rest}
-      {...stylex.props(
-        surface.card,
-        transition.colors,
-        styles.card,
-        padding === "default" && styles.padded,
-        href !== undefined && styles.linked,
-      )}
-    />
-  </CardContext.Provider>
-);
+}: CardProps) => {
+  // Columns pad themselves, out to the card's edges.
+  const columns = Children.toArray(rest.children).some(
+    (child) => isValidElement(child) && child.type === Columns,
+  );
+
+  return (
+    <CardContext.Provider value={{ inCard: true, href, external }}>
+      <div
+        {...rest}
+        {...stylex.props(
+          surface.card,
+          transition.colors,
+          styles.card,
+          padding === "default" && styles.padded,
+          columns && styles.hasColumns,
+          href !== undefined && styles.linked,
+        )}
+      />
+    </CardContext.Provider>
+  );
+};
 
 /** The title and description, at the top. */
 const Header: FC<PartProps> = (props) => (
@@ -368,6 +453,59 @@ const Meta: FC<PartProps<HTMLParagraphElement>> = (props) => (
   <p {...props} {...stylex.props(usePart(), styles.meta)} />
 );
 
+export interface CardColumnsProps extends PartProps {
+  /**
+   * How the width splits: `equal` (the default); `narrow-start`, two parts
+   * to three, as FlakeHub's sign-in sets its pitch beside the form; or
+   * `narrow-end`, the other way round.
+   */
+  widths?: "equal" | "narrow-start" | "narrow-end";
+}
+
+const widthStyles = {
+  equal: styles.equal,
+  "narrow-start": styles.narrowStart,
+  "narrow-end": styles.narrowEnd,
+} as const;
+
+/**
+ * `Card.Column`s side by side, a rule down between them, out to the card's
+ * edges. Narrower than `md`, they stack, a rule across between them.
+ */
+const Columns: FC<CardColumnsProps> = ({ widths = "equal", ...rest }) => (
+  <div {...rest} {...stylex.props(styles.columns, widthStyles[widths])} />
+);
+
+export interface CardColumnProps extends PartProps {
+  /**
+   * Hide it while the columns stack: for something to the side of the
+   * point, like a sign-in's pitch, that a phone can do without.
+   */
+  hideWhenStacked?: boolean;
+}
+
+/**
+ * One of `Card.Columns`: padded, and spacing its parts as a card does. The
+ * parts inside it leave the padding to it.
+ */
+const Column: FC<CardColumnProps> = ({ hideWhenStacked = false, ...rest }) => {
+  const card = useContext(CardContext);
+
+  return (
+    <CardContext.Provider value={{ ...card, inCard: false }}>
+      <div
+        {...rest}
+        {...stylex.props(
+          styles.column,
+          hideWhenStacked && styles.hiddenStacked,
+        )}
+      />
+    </CardContext.Provider>
+  );
+};
+
+Card.Columns = Columns;
+Card.Column = Column;
 Card.Corners = Corners;
 Card.Icon = Icon;
 Card.Header = Header;
