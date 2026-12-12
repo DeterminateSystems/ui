@@ -3,6 +3,7 @@ import { FaGithub, FaMicrosoft } from "react-icons/fa6";
 import { HiCommandLine, HiCube, HiShieldCheck } from "react-icons/hi2";
 import { SiOkta } from "react-icons/si";
 
+import { phoneModes } from "../../.storybook/modes";
 import Badge from "../Badge";
 import Button from "../Button";
 import LayoutGrid from "../Grid";
@@ -272,10 +273,12 @@ export const SignIn: Story = {
 export const SignInStacked: Story = {
   ...SignIn,
   globals: { viewport: { value: "mobile1" } },
+  parameters: { chromatic: { modes: phoneModes } },
 };
 
 /** Stacked, the columns keep a rule between them. */
 export const ColumnsStacked: Story = {
   ...Columns,
   globals: { viewport: { value: "mobile1" } },
+  parameters: { chromatic: { modes: phoneModes } },
 };

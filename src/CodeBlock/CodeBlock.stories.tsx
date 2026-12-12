@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { phoneModes } from "../../.storybook/modes";
 import { withWidth } from "../stories";
 import CodeBlock from "./";
 
@@ -65,4 +66,5 @@ export const PlainText: Story = {
 /** On a phone, a long line scrolls rather than wraps. */
 export const Narrow: Story = {
   globals: { viewport: { value: "mobile1" } },
+  parameters: { chromatic: { modes: phoneModes } },
 };

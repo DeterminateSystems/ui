@@ -14,6 +14,7 @@ import Badge from "../Badge";
 import Button from "../Button";
 import ColorSchemeToggle from "../ColorSchemeToggle";
 import Menu from "../Menu";
+import { phoneModes } from "../../.storybook/modes";
 import Navbar from "../Navbar";
 import { Brandmark, Heading, PageBody, Text, withInertLinks } from "../stories";
 
@@ -138,6 +139,7 @@ export const SignedOut: Story = {
 /** On a phone: the menu button opens the links, Sign up and Publish. */
 export const Phone: Story = {
   globals: { viewport: { value: "mobile1" } },
+  parameters: { chromatic: { modes: phoneModes } },
   render: () => <FlakeHub signedIn />,
   play: async ({ canvas, userEvent }) => {
     await expect(canvas.queryByRole("link", { name: "Orgs" })).toBeNull();

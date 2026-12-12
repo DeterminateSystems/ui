@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
+import { phoneModes } from "../../.storybook/modes";
 import { withInertLinks, withWidth } from "../stories";
 import InstallCTA from "./";
 import { InstallTarget } from "./types";
@@ -56,6 +57,7 @@ export const Detected: Story = {
 export const Narrow: Story = {
   args: { initialTarget: InstallTarget.Linux },
   globals: { viewport: { value: "mobile1" } },
+  parameters: { chromatic: { modes: phoneModes } },
 };
 
 /** The arrow keys move between the tabs, and open the one they land on. */

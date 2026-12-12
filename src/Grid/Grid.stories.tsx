@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { phoneModes } from "../../.storybook/modes";
 import { Placeholder, withWidth } from "../stories";
 import Grid from "./";
 
@@ -33,4 +34,5 @@ export const Columns: Story = { args: { columns: 3 } };
 /** On a phone: one column. */
 export const Narrow: Story = {
   globals: { viewport: { value: "mobile1" } },
+  parameters: { chromatic: { modes: phoneModes } },
 };

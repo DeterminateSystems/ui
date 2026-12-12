@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 
+import { phoneModes } from "../../.storybook/modes";
 import { Text, Width } from "../stories";
 import CodeInline from "./";
 
@@ -29,6 +30,7 @@ export const Default: Story = {};
 export const LongValue: Story = {
   args: { code: "https://api.flakehub.com/login/okta/callback" },
   globals: { viewport: { value: "mobile1" } },
+  parameters: { chromatic: { modes: phoneModes } },
 };
 
 /** A screen reader hears the value, then what the button does. */

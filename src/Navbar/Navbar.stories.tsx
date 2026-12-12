@@ -11,6 +11,7 @@ import Button from "../Button";
 import ColorSchemeToggle from "../ColorSchemeToggle";
 import Menu from "../Menu";
 import { Brandmark, Heading, PageBody, Text, withInertLinks } from "../stories";
+import { phoneModes } from "../../.storybook/modes";
 import Navbar from "./";
 
 const meta = {
@@ -198,6 +199,7 @@ export const WithMenu: Story = {
  */
 export const Phone: Story = {
   globals: { viewport: { value: "mobile1" } },
+  parameters: { chromatic: { modes: phoneModes } },
   render: () => <Bar signedIn />,
   play: async ({ canvas, userEvent }) => {
     await expect(canvas.queryByRole("link", { name: "Pricing" })).toBeNull();
