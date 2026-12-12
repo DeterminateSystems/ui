@@ -2,7 +2,13 @@ import type { StorybookConfig } from "@storybook/react-vite";
 import type { InlineConfig } from "vite";
 
 const config: StorybookConfig = {
-  stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
+  stories: [
+    // The accessory pages, like the colour palette: Docs pages, not stories,
+    // so Chromatic doesn't snapshot them.
+    "./*.mdx",
+    "../src/**/*.mdx",
+    "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
+  ],
   addons: [
     "@storybook/addon-a11y",
     // "@whitespace/storybook-addon-html", // 7.0.0 (current as of 2025-08-06) is incompatible with storyboox 9.x
