@@ -395,3 +395,16 @@ input:where([type="button"], [type="reset"], [type="submit"]),
 :root {
   color-scheme: light dark;
 }
+
+/*
+  The reader's choice, on `<html>` as `data-theme`: set before the page
+  paints by the head script (`@determinate-systems/ui/color-scheme`), and
+  kept up by `ColorProvider` and `ColorSchemeToggle` after that.
+*/
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

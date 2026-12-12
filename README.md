@@ -57,8 +57,20 @@ import { ColorProvider, ColorSchemeToggle } from "@determinate-systems/ui";
 </ColorProvider>;
 ```
 
-The toggle cycles through light, dark, and the system's setting, and `ColorProvider` keeps the choice in local storage.
+The toggle cycles through light, dark, and the system's setting.
+`ColorProvider` puts the scheme on `<html>` as a `data-theme` attribute, `light` or `dark`, so your own CSS can use it too.
+It keeps the reader's choice in local storage under `theme`, and removes it when the reader goes back to the system's setting.
 Outside a `ColorProvider`, the toggle renders nothing.
+
+To keep the first paint from flashing the wrong scheme, put the script from `colorSchemeScript` in your `<head>`.
+It reads the stored choice, or else the system's setting, and sets `data-theme` before anything renders.
+Its entry point has no React and no CSS, so a server-rendered layout can import it:
+
+```tsx
+import { colorSchemeScript } from "@determinate-systems/ui/color-scheme";
+
+<script dangerouslySetInnerHTML={{ __html: colorSchemeScript }} />;
+```
 
 ### Code languages
 

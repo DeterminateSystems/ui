@@ -11,6 +11,10 @@ import ColorContext, {
   type ColorSchemePreference,
 } from "../ColorContext";
 
+import {
+  COLOR_SCHEME_ATTRIBUTE,
+  COLOR_SCHEME_STORAGE_KEY,
+} from "../color-scheme";
 import useSystemColorScheme from "../hooks/useSystemColorScheme";
 import { applyTheme } from "../theme";
 
@@ -62,15 +66,12 @@ function readSchemeFromLocalStorage(): ColorSchemePreference | undefined {
   let pref;
 
   try {
-    pref = localStorage.getItem(
-      "@determinate-systems/ui/ColorProvider/scheme-preference",
-    );
+    pref = localStorage.getItem(COLOR_SCHEME_STORAGE_KEY);
   } catch {
     return undefined;
   }
 
   switch (pref) {
-    case "auto":
     case "light":
     case "dark":
       return pref;
@@ -79,12 +80,14 @@ function readSchemeFromLocalStorage(): ColorSchemePreference | undefined {
   }
 }
 
+/** The system's scheme is no entry at all, as the head script reads it. */
 function writeSchemeToLocalStorage(preference: ColorSchemePreference) {
   try {
-    localStorage.setItem(
-      "@determinate-systems/ui/ColorProvider/scheme-preference",
-      preference,
-    );
+    if (preference === "auto") {
+      localStorage.removeItem(COLOR_SCHEME_STORAGE_KEY);
+    } else {
+      localStorage.setItem(COLOR_SCHEME_STORAGE_KEY, preference);
+    }
   } catch {
     // Ignore errors
   }
@@ -111,6 +114,7 @@ const ColorProvider: React.FC<PropsWithChildren<ColorProviderProps>> = ({
 
   // Apply the theme super early so we don't get a FOUC
   applyTheme(root, scheme);
+  markPage(scheme);
 
   // Since we're pretty high up in the component tree, we want to be extremely
   // careful about re-rendering. Memoization ensures that the object only
@@ -122,19 +126,29 @@ const ColorProvider: React.FC<PropsWithChildren<ColorProviderProps>> = ({
 
   // Switch body classes depending on the chosen scheme
   useEffect(() => {
-    writeSchemeToLocalStorage(preference);
+    if (useLocalStorage) writeSchemeToLocalStorage(preference);
     setScheme(resolveColorScheme(preference, systemColorScheme));
-  }, [preference, systemColorScheme, setScheme]);
+  }, [preference, systemColorScheme, setScheme, useLocalStorage]);
 
   // Switch body classes depending on the chosen scheme
   useEffect(() => {
     applyTheme(root, scheme);
+    markPage(scheme);
   }, [scheme]);
 
   return (
     <ColorContext.Provider value={value}>{children}</ColorContext.Provider>
   );
 };
+
+/**
+ * The scheme, on `<html>` as `data-theme`, where the head script puts it
+ * before the page paints: for the page's own CSS, and Expressive Code's.
+ */
+function markPage(scheme: ColorScheme) {
+  if (typeof document === "undefined") return;
+  document.documentElement.setAttribute(COLOR_SCHEME_ATTRIBUTE, scheme);
+}
 
 function resolveColorScheme(
   preferredScheme: ColorSchemePreference,

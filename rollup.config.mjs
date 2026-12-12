@@ -60,12 +60,13 @@ function reset() {
 
 export default defineConfig({
   // The library, and on their own, so a site can import them without React
-  // or CSS: the code themes for Expressive Code, and the install target's
-  // head script.
+  // or CSS: the code themes for Expressive Code, and the head scripts for
+  // the install target and the color scheme.
   input: {
     index: "src/index.ts",
     "expressive-code": "src/expressive-code.ts",
     "install-target": "src/install-target.ts",
+    "color-scheme": "src/color-scheme.ts",
     // A site's config: its helper, our own grammars for it, and the Vite
     // plugin and Next.js wrapper that read it.
     config: "src/config.ts",
