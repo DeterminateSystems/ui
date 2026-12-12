@@ -201,14 +201,23 @@ const styles = stylex.create({
     height: sizes.iconLg,
   },
 
+  // Over the page, below the bar, rather than in its flow: opening it
+  // doesn't push the page down. As tall as the screen allows, then it
+  // scrolls. Solid, so the page doesn't show through its links.
   panel: {
     display: {
       default: "block",
       [media.lg]: "none",
     },
-    borderTopWidth: 1,
-    borderTopStyle: "solid",
-    borderTopColor: colors.border,
+    position: "absolute",
+    top: "100%",
+    insetInline: 0,
+    maxHeight: `calc(100dvh - ${sizes.navbar})`,
+    overflowY: "auto",
+    borderBlockWidth: 1,
+    borderBlockStyle: "solid",
+    borderBlockColor: colors.border,
+    backgroundColor: colors.background,
   },
   panelBody: {
     paddingBlock: space.md,
