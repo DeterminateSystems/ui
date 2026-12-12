@@ -139,6 +139,37 @@ export const colors = stylex.defineVars({
   warningSolid: status.warning,
   dangerSolid: status.danger,
 
+  /*
+    The brand's own colours, for a control that's on brand rather than
+    saying a status: FlakeHub's orange Sign up, say. As text, each is the
+    brand colour darkened (light) or lightened (dark) just enough for 4.5:1
+    on the surface and on a 12% tint of itself, as the status colours are;
+    the mix is noted. Rich blue is `primary`; dark blue is left out, as
+    it's all but black on the dark page.
+  */
+  red: "light-dark(#c9254d, #ee4770)", // 15% black, 13% white
+  yellow: `light-dark(#91600f, ${brand.yellow})`, // 42% black
+  orange: `light-dark(#a85416, ${brand.orange})`, // 28% black
+  magenta: "light-dark(#c31c81, #da56a6)", // 5% black, 25% white
+  violet: `light-dark(${brand.violet}, #af6dd3)`, // 31% white
+  skyBlue: `light-dark(#16729c, ${brand.skyBlue})`, // 28% black
+  oceanBlue: `light-dark(${brand.oceanBlue}, #438fc7)`, // 24% white
+
+  /*
+    The same, solid: the brand colour itself, in both schemes. Red is 6%
+    darker, for white text at 4.5:1. Yellow, orange and sky blue are too
+    light for white text (2 to 3:1), so they take `onBright`.
+  */
+  redSolid: "#de2956",
+  yellowSolid: brand.yellow,
+  orangeSolid: brand.orange,
+  magentaSolid: brand.magenta,
+  violetSolid: brand.violet,
+  skyBlueSolid: brand.skyBlue,
+  oceanBlueSolid: brand.oceanBlue,
+  /** Text on a bright fill, dark in either scheme: 6:1 or better on yellow, orange and sky blue. */
+  onBright: palette.gray900,
+
   /** The focus outline. */
   ring: brand.oceanBlue,
 

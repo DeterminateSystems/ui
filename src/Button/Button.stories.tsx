@@ -3,6 +3,7 @@ import { HiArrowDownTray } from "react-icons/hi2";
 
 import Group from "../Group";
 import Stack from "../Stack";
+import { BRAND_TONES } from "../theme/tones";
 import Button from "./";
 
 const tones = [
@@ -84,6 +85,28 @@ export const Tones: Story = {
           {tones.map((tone) => (
             <Button key={tone} variant={variant} tone={tone} size="sm">
               {labels[tone]}
+            </Button>
+          ))}
+        </Group>
+      ))}
+    </Stack>
+  ),
+};
+
+/**
+ * The brand's colours, for a call to action on brand rather than a status:
+ * FlakeHub's orange Sign up, say. Filled, yellow, orange and sky blue take
+ * dark text, as white on them is hard to read.
+ */
+export const BrandColors: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <Stack>
+      {(["outline", "primary", "ghost"] as const).map((variant) => (
+        <Group key={variant} gap="sm">
+          {BRAND_TONES.map((tone) => (
+            <Button key={tone} variant={variant} tone={tone} size="sm">
+              {tone}
             </Button>
           ))}
         </Group>

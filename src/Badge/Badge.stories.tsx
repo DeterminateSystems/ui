@@ -5,6 +5,7 @@ import { Heading, Text } from "../stories";
 import Card from "../Card";
 import Group from "../Group";
 import Stack from "../Stack";
+import { BRAND_TONES } from "../theme/tones";
 import Badge from "./";
 
 const tones = [
@@ -57,6 +58,27 @@ export const Gallery: Story = {
           </Group>
         )),
       )}
+    </Stack>
+  ),
+};
+
+/**
+ * The brand's colours, to be on brand rather than say a status: a product's
+ * name, say, or a "Pro" plan.
+ */
+export const BrandColors: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <Stack>
+      {(["subtle", "outline"] as const).map((variant) => (
+        <Group key={variant} gap="xs">
+          {BRAND_TONES.map((tone) => (
+            <Badge key={tone} tone={tone} variant={variant}>
+              {tone}
+            </Badge>
+          ))}
+        </Group>
+      ))}
     </Stack>
   ),
 };

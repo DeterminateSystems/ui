@@ -11,6 +11,7 @@ import {
   space,
 } from "../theme/tokens.stylex";
 import { gaps } from "../theme/layout";
+import type { BrandTone } from "../theme/tones";
 
 /*
   A small label: "New", "Beta", a version. Pills, like the buttons. A tone
@@ -45,6 +46,14 @@ const styles = stylex.create({
   highlight: { color: colors.highlight },
   warning: { color: colors.warning },
   danger: { color: colors.danger },
+  // The brand's colours, each shaded for 4.5:1 on its own tint.
+  red: { color: colors.red },
+  yellow: { color: colors.yellow },
+  orange: { color: colors.orange },
+  magenta: { color: colors.magenta },
+  violet: { color: colors.violet },
+  skyBlue: { color: colors.skyBlue },
+  oceanBlue: { color: colors.oceanBlue },
 
   sm: {
     minHeight: sizes.badgeSm,
@@ -66,7 +75,14 @@ const styles = stylex.create({
   },
 });
 
-type Tone = "neutral" | "info" | "success" | "highlight" | "warning" | "danger";
+type Tone =
+  | "neutral"
+  | "info"
+  | "success"
+  | "highlight"
+  | "warning"
+  | "danger"
+  | BrandTone;
 type Variant = "subtle" | "outline";
 type Size = "sm" | "md";
 
@@ -76,7 +92,9 @@ export interface BadgeProps extends Omit<
 > {
   /**
    * What it says about its subject: `neutral` (the default), `info`,
-   * `success`, `highlight` for something new, `warning` or `danger`.
+   * `success`, `highlight` for something new, `warning` or `danger`. Or a
+   * brand colour, to be on brand rather than say a status: `red`,
+   * `yellow`, `orange`, `magenta`, `violet`, `skyBlue` or `oceanBlue`.
    */
   tone?: Tone;
   /** `subtle` (the default), a tinted fill, or `outline`, a tinted border. */

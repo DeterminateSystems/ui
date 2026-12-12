@@ -13,10 +13,12 @@ import {
   fontSizes,
   fontWeights,
   radii,
+  scale,
   sizes,
   space,
 } from "../theme/tokens.stylex";
 import { gaps } from "../theme/layout";
+import type { BrandTone } from "../theme/tones";
 
 /*
   security.determinate.systems' buttons: pills, the type the page's own.
@@ -92,10 +94,12 @@ const styles = stylex.create({
   mdRounded: { borderRadius: radii.sm },
   lgRounded: { borderRadius: radii.md },
 
-  // With an icon, the leading padding narrows, so the pair looks centred.
-  smIcon: { paddingInlineStart: space.xs },
-  mdIcon: { paddingInlineStart: space.sm },
-  lgIcon: { paddingInlineStart: space.lg },
+  // With an icon, the leading padding narrows by half a step (2px), so the
+  // pair looks centred: an icon's glyph has a pixel or so of space of its
+  // own, which a label's edge doesn't. A whole step put it against the edge.
+  smIcon: { paddingInlineStart: `calc(${space.sm} - ${scale.unit} / 2)` },
+  mdIcon: { paddingInlineStart: `calc(${space.md} - ${scale.unit} / 2)` },
+  lgIcon: { paddingInlineStart: `calc(${space.xl} - ${scale.unit} / 2)` },
 
   icon: {
     display: "inline-flex",
@@ -130,6 +134,13 @@ const tinted = stylex.create({
   highlight: { color: colors.highlight },
   warning: { color: colors.warning },
   danger: { color: colors.danger },
+  red: { color: colors.red },
+  yellow: { color: colors.yellow },
+  orange: { color: colors.orange },
+  magenta: { color: colors.magenta },
+  violet: { color: colors.violet },
+  skyBlue: { color: colors.skyBlue },
+  oceanBlue: { color: colors.oceanBlue },
 });
 
 // Darker under the pointer, as `primary` is.
@@ -164,19 +175,70 @@ const solid = stylex.create({
       [HOVER]: `color-mix(in srgb, ${colors.dangerSolid} 85%, black)`,
     },
   },
+  // The brand's colours. Yellow, orange and sky blue are bright, so their
+  // label is dark.
+  red: {
+    backgroundColor: {
+      default: colors.redSolid,
+      [HOVER]: `color-mix(in srgb, ${colors.redSolid} 85%, black)`,
+    },
+  },
+  yellow: {
+    backgroundColor: {
+      default: colors.yellowSolid,
+      [HOVER]: `color-mix(in srgb, ${colors.yellowSolid} 85%, black)`,
+    },
+    color: colors.onBright,
+  },
+  orange: {
+    backgroundColor: {
+      default: colors.orangeSolid,
+      [HOVER]: `color-mix(in srgb, ${colors.orangeSolid} 85%, black)`,
+    },
+    color: colors.onBright,
+  },
+  magenta: {
+    backgroundColor: {
+      default: colors.magentaSolid,
+      [HOVER]: `color-mix(in srgb, ${colors.magentaSolid} 85%, black)`,
+    },
+  },
+  violet: {
+    backgroundColor: {
+      default: colors.violetSolid,
+      [HOVER]: `color-mix(in srgb, ${colors.violetSolid} 85%, black)`,
+    },
+  },
+  skyBlue: {
+    backgroundColor: {
+      default: colors.skyBlueSolid,
+      [HOVER]: `color-mix(in srgb, ${colors.skyBlueSolid} 85%, black)`,
+    },
+    color: colors.onBright,
+  },
+  oceanBlue: {
+    backgroundColor: {
+      default: colors.oceanBlueSolid,
+      [HOVER]: `color-mix(in srgb, ${colors.oceanBlueSolid} 85%, black)`,
+    },
+  },
 });
 
 type Variant = "outline" | "primary" | "ghost";
 type Size = "sm" | "md" | "lg";
 type Shape = "pill" | "rounded";
-type Tone = "neutral" | "info" | "success" | "highlight" | "warning" | "danger";
+type StatusTone = "info" | "success" | "highlight" | "warning" | "danger";
+type Tone = "neutral" | StatusTone | BrandTone;
 
 interface CommonProps {
   /** `outline` (the default), `primary` or `ghost`. */
   variant?: Variant;
   /**
-   * `neutral` (the default), or a status colour that says what the button
-   * does: `info`, `success`, `highlight`, `warning` or `danger`.
+   * `neutral` (the default); a status colour that says what the button
+   * does: `info`, `success`, `highlight`, `warning` or `danger`; or a brand
+   * colour, for a call to action on brand: `red`, `yellow`, `orange`,
+   * `magenta`, `violet`, `skyBlue` or `oceanBlue`. (Rich blue is
+   * `primary`'s own.)
    */
   tone?: Tone;
   /** `sm`, `md` (the default) or `lg`. */
