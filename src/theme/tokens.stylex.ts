@@ -312,6 +312,8 @@ export const sizes = stylex.defineVars({
   iconMd: step(4.5),
   /** An image that stands in for an icon, like the macOS package. */
   iconLg: step(6),
+  /** A text input's height: a control's, with room for the text. */
+  input: step(10),
   /** The navbar's height, as security.determinate.systems' is. */
   navbar: step(18),
   /** How narrow a menu may get: wide enough for "Settings", and a badge. */

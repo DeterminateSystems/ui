@@ -63,6 +63,10 @@ export {
   default as DropdownMenu,
 } from "./DropdownMenu";
 export {
+  type LabeledTextInputProps,
+  default as LabeledTextInput,
+} from "./LabeledTextInput";
+export {
   type NavbarActionsProps,
   type NavbarBrandProps,
   type NavbarLinkProps,
