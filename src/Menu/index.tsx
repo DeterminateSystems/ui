@@ -2,6 +2,7 @@ import { Menu as BaseMenu } from "@base-ui/react/menu";
 import * as stylex from "@stylexjs/stylex";
 import type { FC, ReactElement, ReactNode } from "react";
 
+import usePortalContainer from "../hooks/usePortalContainer";
 import { gaps } from "../theme/layout";
 import { control, focusRing, transition } from "../theme/styles";
 import {
@@ -175,21 +176,25 @@ export interface MenuContentProps {
 }
 
 /** The menu itself, below its trigger. */
-const Content: FC<MenuContentProps> = ({ align = "end", children }) => (
-  <BaseMenu.Portal>
-    <BaseMenu.Positioner
-      side="bottom"
-      align={align}
-      sideOffset={6}
-      collisionPadding={8}
-      {...stylex.props(styles.positioner)}
-    >
-      <BaseMenu.Popup {...stylex.props(styles.popup)}>
-        {children}
-      </BaseMenu.Popup>
-    </BaseMenu.Positioner>
-  </BaseMenu.Portal>
-);
+const Content: FC<MenuContentProps> = ({ align = "end", children }) => {
+  const container = usePortalContainer();
+
+  return (
+    <BaseMenu.Portal container={container}>
+      <BaseMenu.Positioner
+        side="bottom"
+        align={align}
+        sideOffset={6}
+        collisionPadding={8}
+        {...stylex.props(styles.positioner)}
+      >
+        <BaseMenu.Popup {...stylex.props(styles.popup)}>
+          {children}
+        </BaseMenu.Popup>
+      </BaseMenu.Positioner>
+    </BaseMenu.Portal>
+  );
+};
 
 interface ItemContentProps {
   /** Before the label: decoration, so hidden from a screen reader. */

@@ -116,8 +116,8 @@ const ColorProvider: React.FC<PropsWithChildren<ColorProviderProps>> = ({
   // careful about re-rendering. Memoization ensures that the object only
   // changes when the scheme or preference does.
   const value = useMemo<ColorContextValue>(
-    () => ({ scheme, setScheme, preference, setPreference }),
-    [scheme, preference],
+    () => ({ scheme, setScheme, preference, setPreference, root }),
+    [scheme, preference, root],
   );
 
   // Switch body classes depending on the chosen scheme

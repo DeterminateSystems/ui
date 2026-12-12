@@ -13,6 +13,7 @@ import {
 import { HiBars3, HiChevronDown, HiXMark } from "react-icons/hi2";
 
 import Container from "../Container";
+import usePortalContainer from "../hooks/usePortalContainer";
 import Group from "../Group";
 import Stack from "../Stack";
 import { gaps } from "../theme/layout";
@@ -366,6 +367,7 @@ export interface NavbarLinksProps {
 /** The site's places to go: links, and menus of more. */
 const Links: FC<NavbarLinksProps> = ({ children }) => {
   const { place, label } = useContext(NavbarContext);
+  const portalContainer = usePortalContainer();
 
   if (place === "panel") {
     return (
@@ -391,7 +393,7 @@ const Links: FC<NavbarLinksProps> = ({ children }) => {
       <NavigationMenu.List {...stylex.props(styles.list, gaps.xxs)}>
         {children}
       </NavigationMenu.List>
-      <NavigationMenu.Portal>
+      <NavigationMenu.Portal container={portalContainer}>
         <NavigationMenu.Positioner
           side="bottom"
           align="end"
