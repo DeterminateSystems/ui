@@ -27,84 +27,104 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** A page under the bar, to scroll beneath it. */
-const Page = () => (
-  <PageBody>
-    <Heading size="lg">Documentation</Heading>
-    <Text>
-      Guides and reference for installing Determinate Nix, building with flakes,
-      and running Nix across your organization.
-    </Text>
-  </PageBody>
-);
-
-const AccountMenu = () => (
-  <DropdownMenu>
-    <DropdownMenu.Trigger label="Account">
-      <Avatar name="Ada Lovelace" alt="" />
-    </DropdownMenu.Trigger>
-    <DropdownMenu.Content>
-      <DropdownMenu.LinkItem href="/dashboard" icon={<HiSquares2X2 />}>
-        Dashboard
-      </DropdownMenu.LinkItem>
-      <DropdownMenu.LinkItem href="/settings" icon={<HiCog6Tooth />}>
-        Settings
-      </DropdownMenu.LinkItem>
-      <DropdownMenu.Separator />
-      <DropdownMenu.LinkItem href="/logout" icon={<HiArrowRightOnRectangle />}>
-        Log out
-      </DropdownMenu.LinkItem>
-    </DropdownMenu.Content>
-  </DropdownMenu>
-);
-
 /**
  * A site's bar: the brand, the links, a call to action (which moves into
- * the menu on a phone), then the color scheme and the account.
+ * the menu on a phone), then the color scheme and Log in.
  */
-const Bar = ({ signedIn }: { signedIn: boolean }) => (
-  <>
-    <Navbar>
-      <Navbar.Brand href="/">
-        <Brandmark />
-        Determinate
-      </Navbar.Brand>
-      <Navbar.Links>
-        <Navbar.Link href="/docs" active>
-          Docs
-        </Navbar.Link>
-        <Navbar.Link href="/blog">Blog</Navbar.Link>
-        <Navbar.Link href="/pricing">Pricing</Navbar.Link>
-        <Navbar.Link href="/changelog">Changelog</Navbar.Link>
-      </Navbar.Links>
-      <Navbar.Actions collapse>
-        <Button href="/get-started" size="sm" variant="primary">
-          Get started
-        </Button>
-      </Navbar.Actions>
-      <Navbar.Actions>
-        <ColorSchemeToggle />
-        {signedIn ? (
-          <AccountMenu />
-        ) : (
+export const Default: Story = {
+  render: () => (
+    <>
+      <Navbar>
+        <Navbar.Brand href="/">
+          <Brandmark />
+          Determinate
+        </Navbar.Brand>
+        <Navbar.Links>
+          <Navbar.Link href="/docs" active>
+            Docs
+          </Navbar.Link>
+          <Navbar.Link href="/blog">Blog</Navbar.Link>
+          <Navbar.Link href="/pricing">Pricing</Navbar.Link>
+          <Navbar.Link href="/changelog">Changelog</Navbar.Link>
+        </Navbar.Links>
+        <Navbar.Actions collapse>
+          <Button href="/get-started" size="sm" variant="primary">
+            Get started
+          </Button>
+        </Navbar.Actions>
+        <Navbar.Actions>
+          <ColorSchemeToggle />
           <Button href="/login" size="sm">
             Log in
           </Button>
-        )}
-      </Navbar.Actions>
-    </Navbar>
-    <Page />
-  </>
-);
-
-/** The brand, links, a call to action, and Log in. */
-export const Default: Story = {
-  render: () => <Bar signedIn={false} />,
+        </Navbar.Actions>
+      </Navbar>
+      <PageBody>
+        <Heading size="lg">Documentation</Heading>
+        <Text>
+          Guides and reference for installing Determinate Nix, building with
+          flakes, and running Nix across your organization.
+        </Text>
+      </PageBody>
+    </>
+  ),
 };
 
 /** Signed in: the account menu, where Log in was. */
 export const SignedIn: Story = {
-  render: () => <Bar signedIn />,
+  render: () => (
+    <>
+      <Navbar>
+        <Navbar.Brand href="/">
+          <Brandmark />
+          Determinate
+        </Navbar.Brand>
+        <Navbar.Links>
+          <Navbar.Link href="/docs" active>
+            Docs
+          </Navbar.Link>
+          <Navbar.Link href="/blog">Blog</Navbar.Link>
+          <Navbar.Link href="/pricing">Pricing</Navbar.Link>
+          <Navbar.Link href="/changelog">Changelog</Navbar.Link>
+        </Navbar.Links>
+        <Navbar.Actions collapse>
+          <Button href="/get-started" size="sm" variant="primary">
+            Get started
+          </Button>
+        </Navbar.Actions>
+        <Navbar.Actions>
+          <ColorSchemeToggle />
+          <DropdownMenu>
+            <DropdownMenu.Trigger label="Account">
+              <Avatar name="Ada Lovelace" alt="" />
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Content>
+              <DropdownMenu.LinkItem href="/dashboard" icon={<HiSquares2X2 />}>
+                Dashboard
+              </DropdownMenu.LinkItem>
+              <DropdownMenu.LinkItem href="/settings" icon={<HiCog6Tooth />}>
+                Settings
+              </DropdownMenu.LinkItem>
+              <DropdownMenu.Separator />
+              <DropdownMenu.LinkItem
+                href="/logout"
+                icon={<HiArrowRightOnRectangle />}
+              >
+                Log out
+              </DropdownMenu.LinkItem>
+            </DropdownMenu.Content>
+          </DropdownMenu>
+        </Navbar.Actions>
+      </Navbar>
+      <PageBody>
+        <Heading size="lg">Documentation</Heading>
+        <Text>
+          Guides and reference for installing Determinate Nix, building with
+          flakes, and running Nix across your organization.
+        </Text>
+      </PageBody>
+    </>
+  ),
 };
 
 /**
@@ -150,7 +170,13 @@ export const WithMenu: Story = {
           <ColorSchemeToggle />
         </Navbar.Actions>
       </Navbar>
-      <Page />
+      <PageBody>
+        <Heading size="lg">Documentation</Heading>
+        <Text>
+          Guides and reference for installing Determinate Nix, building with
+          flakes, and running Nix across your organization.
+        </Text>
+      </PageBody>
     </>
   ),
   // Wide enough for the bar's links, rather than the phone's menu.
@@ -200,7 +226,59 @@ export const WithMenu: Story = {
 export const Phone: Story = {
   globals: { viewport: { value: "mobile1" } },
   parameters: { chromatic: { modes: phoneModes } },
-  render: () => <Bar signedIn />,
+  render: () => (
+    <>
+      <Navbar>
+        <Navbar.Brand href="/">
+          <Brandmark />
+          Determinate
+        </Navbar.Brand>
+        <Navbar.Links>
+          <Navbar.Link href="/docs" active>
+            Docs
+          </Navbar.Link>
+          <Navbar.Link href="/blog">Blog</Navbar.Link>
+          <Navbar.Link href="/pricing">Pricing</Navbar.Link>
+          <Navbar.Link href="/changelog">Changelog</Navbar.Link>
+        </Navbar.Links>
+        <Navbar.Actions collapse>
+          <Button href="/get-started" size="sm" variant="primary">
+            Get started
+          </Button>
+        </Navbar.Actions>
+        <Navbar.Actions>
+          <ColorSchemeToggle />
+          <DropdownMenu>
+            <DropdownMenu.Trigger label="Account">
+              <Avatar name="Ada Lovelace" alt="" />
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Content>
+              <DropdownMenu.LinkItem href="/dashboard" icon={<HiSquares2X2 />}>
+                Dashboard
+              </DropdownMenu.LinkItem>
+              <DropdownMenu.LinkItem href="/settings" icon={<HiCog6Tooth />}>
+                Settings
+              </DropdownMenu.LinkItem>
+              <DropdownMenu.Separator />
+              <DropdownMenu.LinkItem
+                href="/logout"
+                icon={<HiArrowRightOnRectangle />}
+              >
+                Log out
+              </DropdownMenu.LinkItem>
+            </DropdownMenu.Content>
+          </DropdownMenu>
+        </Navbar.Actions>
+      </Navbar>
+      <PageBody>
+        <Heading size="lg">Documentation</Heading>
+        <Text>
+          Guides and reference for installing Determinate Nix, building with
+          flakes, and running Nix across your organization.
+        </Text>
+      </PageBody>
+    </>
+  ),
   play: async ({ canvas, userEvent }) => {
     await expect(canvas.queryByRole("link", { name: "Pricing" })).toBeNull();
     await userEvent.click(canvas.getByRole("button", { name: "Menu" }));
