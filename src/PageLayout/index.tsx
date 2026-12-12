@@ -90,7 +90,7 @@ const PageLayout: FC<PageLayoutProps> = ({
         )}
       </Group>
     </Container>
-    {footer !== undefined && (
+    {footer != null && typeof footer !== "boolean" && (
       <footer {...stylex.props(styles.footer)}>{footer}</footer>
     )}
   </Stack>
