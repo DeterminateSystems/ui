@@ -12,10 +12,10 @@ import * as stylex from "@stylexjs/stylex";
   `:root`, so the OS decides, and `ColorProvider` sets `light` or `dark` on
   its root once the reader picks. No component needs a dark-mode rule.
 
-  The values are security.determinate.systems' (`src/styles.css` there), the
-  house look we're building toward: shadcn-style semantic roles, Tailwind's
-  grays on the light side, the Determinate surface scale on the dark side,
-  and brand blue for the one loud control.
+  The values start from security.determinate.systems' (`src/styles.css`
+  there), the house look we're building toward: shadcn-style semantic
+  roles, the Determinate surface scale on the dark side, grays tinted to
+  match it on the light side, and brand blue for the one loud control.
 */
 
 /*
@@ -24,13 +24,14 @@ import * as stylex from "@stylexjs/stylex";
 */
 const palette = {
   white: "#ffffff",
-  // Tailwind's grays, for the light scheme.
-  gray50: "#f9fafb",
-  gray100: "#f3f4f6",
-  gray200: "#e5e7eb",
-  gray300: "#d1d5db",
-  gray600: "#4b5563",
-  gray900: "#111827",
+  // The light scheme's grays, tinted with the same blue-violet as the dark
+  // surfaces below, so the two schemes are one family.
+  gray50: "#f8f8fa",
+  gray100: "#f1f1f4",
+  gray200: "#e4e4ea",
+  gray300: "#d0d0da",
+  gray600: "#55556a",
+  gray900: "#13131a",
   // The Determinate dark surfaces, each a step up from the page.
   darkPage: "#0b0b10",
   darkSurface1: "#13131a",
@@ -38,7 +39,7 @@ const palette = {
   darkSurface3: "#252532",
   darkBorder: "#2c2c3e",
   darkBorderStrong: "#41415a",
-  grayLight: "#b3b3b3",
+  grayLight: "#b5b5c4",
 } as const;
 
 /**
