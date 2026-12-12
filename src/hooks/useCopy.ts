@@ -45,6 +45,15 @@ function useCopy(
     [data],
   );
 
+  // A new value hasn't been copied: don't confirm the old one as it.
+  useEffect(() => {
+    setCopied(false);
+    if (timeoutId.current !== null) {
+      clearTimeout(timeoutId.current);
+      timeoutId.current = null;
+    }
+  }, [data]);
+
   useEffect(() => {
     return () => {
       const id = timeoutId.current;
