@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import Group from "../Group";
+import { Text } from "../stories";
 import Avatar from "./";
 
 const meta = {
@@ -24,6 +25,20 @@ export const Sizes: Story = {
       <Avatar name="Ada Lovelace" size="sm" />
       <Avatar name="Ada Lovelace" />
       <Avatar name="Grace Hopper" src="/does-not-exist.png" />
+    </Group>
+  ),
+};
+
+/**
+ * Decoration, with `alt=""`: beside the name, or inside a control that
+ * names itself, like the account menu's button. A screen reader skips it.
+ */
+export const Decorative: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <Group gap="sm">
+      <Avatar name="Ada Lovelace" alt="" />
+      <Text>Ada Lovelace</Text>
     </Group>
   ),
 };

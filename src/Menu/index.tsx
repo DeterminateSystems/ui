@@ -138,7 +138,8 @@ const Menu = ({ defaultOpen, open, onOpenChange, children }: MenuProps) => (
 export interface MenuTriggerProps {
   /**
    * What the menu is, for a screen reader, when the trigger shows only a
-   * picture: "Account", say, for an avatar.
+   * picture: "Account", say, for an avatar. Make the picture decoration
+   * then (`<Avatar alt="" />`), so the label is the button's whole name.
    */
   label?: string;
   /**

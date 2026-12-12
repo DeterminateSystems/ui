@@ -30,7 +30,7 @@ export const Account: Story = {
   render: () => (
     <Menu>
       <Menu.Trigger label="Account">
-        <Avatar name="Ada Lovelace" />
+        <Avatar name="Ada Lovelace" alt="" />
       </Menu.Trigger>
       <Menu.Content>
         <Menu.LinkItem href="#dashboard" icon={<HiSquares2X2 />}>
