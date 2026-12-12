@@ -7,8 +7,14 @@ import Stack from "../Stack";
 import { colors, sizes, space } from "../theme/tokens.stylex";
 
 const styles = stylex.create({
-  // At least a screen tall, so the footer sits at the bottom of a short page.
-  page: { minHeight: "100dvh" },
+  // At least a screen tall, so the footer sits at the bottom of a short
+  // page. The page's own colors are here, not on any component: they
+  // inherit them from it.
+  page: {
+    minHeight: "100dvh",
+    backgroundColor: colors.background,
+    color: colors.foreground,
+  },
   // Room over and under the page, whether or not a header is above it.
   main: { flexGrow: 1, paddingBlock: space.xl },
   // Set off from the page by a rule, as the navbar is above it.
@@ -66,7 +72,10 @@ const containerSizes = {
   narrow: "lg",
 } as const satisfies Record<PageLayoutWidth, ContainerProps["size"]>;
 
-/** A site's page: a header, the content (and side panes), and a footer. */
+/**
+ * A site's page: a header, the content (and side panes), and a footer, on
+ * the page's background, white or near-black as the scheme has it.
+ */
 const PageLayout: FC<PageLayoutProps> = ({
   header,
   content,

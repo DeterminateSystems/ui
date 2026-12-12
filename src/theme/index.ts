@@ -1,20 +1,14 @@
 import * as stylex from "@stylexjs/stylex";
 
 import type { ColorScheme } from "../ColorContext";
-import { colors } from "./tokens.stylex";
 
 /*
-  What `ColorProvider` puts on its root element: the page's colors and the
-  `color-scheme` that decides which half of every
-  `light-dark()` token applies to everything inside.
+  What `ColorProvider` puts on its root element: only the `color-scheme`
+  that decides which half of every `light-dark()` token applies to
+  everything inside. The page's colors are `PageLayout`'s, and its font is
+  the site's own.
 */
 const styles = stylex.create({
-  root: {
-    backgroundColor: colors.background,
-    color: colors.foreground,
-  },
-  // No font: the site's own reaches everything inside, as it does the
-  // components.
   light: {
     colorScheme: "light",
   },
@@ -24,7 +18,7 @@ const styles = stylex.create({
 });
 
 function classesFor(scheme: ColorScheme): string[] {
-  const { className = "" } = stylex.props(styles.root, styles[scheme]);
+  const { className = "" } = stylex.props(styles[scheme]);
   return className.split(" ").filter(Boolean);
 }
 
