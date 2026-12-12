@@ -9,7 +9,7 @@ import { expect, waitFor, within } from "storybook/test";
 import Avatar from "../Avatar";
 import Button from "../Button";
 import ColorSchemeToggle from "../ColorSchemeToggle";
-import Menu from "../Menu";
+import DropdownMenu from "../DropdownMenu";
 import { Brandmark, Heading, PageBody, Text, withInertLinks } from "../stories";
 import { phoneModes } from "../../.storybook/modes";
 import Navbar from "./";
@@ -39,23 +39,23 @@ const Page = () => (
 );
 
 const AccountMenu = () => (
-  <Menu>
-    <Menu.Trigger label="Account">
+  <DropdownMenu>
+    <DropdownMenu.Trigger label="Account">
       <Avatar name="Ada Lovelace" alt="" />
-    </Menu.Trigger>
-    <Menu.Content>
-      <Menu.LinkItem href="/dashboard" icon={<HiSquares2X2 />}>
+    </DropdownMenu.Trigger>
+    <DropdownMenu.Content>
+      <DropdownMenu.LinkItem href="/dashboard" icon={<HiSquares2X2 />}>
         Dashboard
-      </Menu.LinkItem>
-      <Menu.LinkItem href="/settings" icon={<HiCog6Tooth />}>
+      </DropdownMenu.LinkItem>
+      <DropdownMenu.LinkItem href="/settings" icon={<HiCog6Tooth />}>
         Settings
-      </Menu.LinkItem>
-      <Menu.Separator />
-      <Menu.LinkItem href="/logout" icon={<HiArrowRightOnRectangle />}>
+      </DropdownMenu.LinkItem>
+      <DropdownMenu.Separator />
+      <DropdownMenu.LinkItem href="/logout" icon={<HiArrowRightOnRectangle />}>
         Log out
-      </Menu.LinkItem>
-    </Menu.Content>
-  </Menu>
+      </DropdownMenu.LinkItem>
+    </DropdownMenu.Content>
+  </DropdownMenu>
 );
 
 /**

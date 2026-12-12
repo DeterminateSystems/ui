@@ -11,16 +11,16 @@ import Avatar from "../Avatar";
 import Badge from "../Badge";
 import Button from "../Button";
 import { withHeight } from "../stories";
-import Menu from "./";
+import DropdownMenu from "./";
 
 const meta = {
-  title: "Components/Menu",
-  component: Menu,
+  title: "Components/DropdownMenu",
+  component: DropdownMenu,
   // The menu opens below its trigger, on the right: room for it.
   decorators: [withHeight("16rem")],
   args: { children: null },
   parameters: { controls: { disable: true } },
-} satisfies Meta<typeof Menu>;
+} satisfies Meta<typeof DropdownMenu>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -28,30 +28,33 @@ type Story = StoryObj<typeof meta>;
 /** An account menu, from an avatar, as FlakeHub's. */
 export const Account: Story = {
   render: () => (
-    <Menu>
-      <Menu.Trigger label="Account">
+    <DropdownMenu>
+      <DropdownMenu.Trigger label="Account">
         <Avatar name="Ada Lovelace" alt="" />
-      </Menu.Trigger>
-      <Menu.Content>
-        <Menu.LinkItem href="#dashboard" icon={<HiSquares2X2 />}>
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Content>
+        <DropdownMenu.LinkItem href="#dashboard" icon={<HiSquares2X2 />}>
           Dashboard
-        </Menu.LinkItem>
-        <Menu.LinkItem
+        </DropdownMenu.LinkItem>
+        <DropdownMenu.LinkItem
           href="#invitations"
           icon={<HiEnvelope />}
           trailing={<Badge tone="highlight">2 new</Badge>}
         >
           Invitations
-        </Menu.LinkItem>
-        <Menu.LinkItem href="#settings" icon={<HiCog6Tooth />}>
+        </DropdownMenu.LinkItem>
+        <DropdownMenu.LinkItem href="#settings" icon={<HiCog6Tooth />}>
           Settings
-        </Menu.LinkItem>
-        <Menu.Separator />
-        <Menu.LinkItem href="#logout" icon={<HiArrowRightOnRectangle />}>
+        </DropdownMenu.LinkItem>
+        <DropdownMenu.Separator />
+        <DropdownMenu.LinkItem
+          href="#logout"
+          icon={<HiArrowRightOnRectangle />}
+        >
           Log out
-        </Menu.LinkItem>
-      </Menu.Content>
-    </Menu>
+        </DropdownMenu.LinkItem>
+      </DropdownMenu.Content>
+    </DropdownMenu>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -76,16 +79,16 @@ export const Account: Story = {
 /** From a button, with actions and a group. */
 export const Actions: Story = {
   render: () => (
-    <Menu>
-      <Menu.Trigger render={<Button size="sm">Release</Button>} />
-      <Menu.Content align="start">
-        <Menu.Group label="Release 0.1.42">
-          <Menu.Item>Copy flake reference</Menu.Item>
-          <Menu.Item>Copy store path</Menu.Item>
-        </Menu.Group>
-        <Menu.Separator />
-        <Menu.Item disabled>Yank release</Menu.Item>
-      </Menu.Content>
-    </Menu>
+    <DropdownMenu>
+      <DropdownMenu.Trigger render={<Button size="sm">Release</Button>} />
+      <DropdownMenu.Content align="start">
+        <DropdownMenu.Group label="Release 0.1.42">
+          <DropdownMenu.Item>Copy flake reference</DropdownMenu.Item>
+          <DropdownMenu.Item>Copy store path</DropdownMenu.Item>
+        </DropdownMenu.Group>
+        <DropdownMenu.Separator />
+        <DropdownMenu.Item disabled>Yank release</DropdownMenu.Item>
+      </DropdownMenu.Content>
+    </DropdownMenu>
   ),
 };

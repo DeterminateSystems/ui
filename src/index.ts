@@ -48,14 +48,14 @@ export { type CodeBlockProps, default as CodeBlock } from "./CodeBlock";
 export { type CodeInlineProps, default as CodeInline } from "./CodeInline";
 export { default as ColorSchemeToggle } from "./ColorSchemeToggle";
 export {
-  type MenuContentProps,
-  type MenuGroupProps,
-  type MenuItemProps,
-  type MenuLinkItemProps,
-  type MenuProps,
-  type MenuTriggerProps,
-  default as Menu,
-} from "./Menu";
+  type DropdownMenuContentProps,
+  type DropdownMenuGroupProps,
+  type DropdownMenuItemProps,
+  type DropdownMenuLinkItemProps,
+  type DropdownMenuProps,
+  type DropdownMenuTriggerProps,
+  default as DropdownMenu,
+} from "./DropdownMenu";
 export {
   type NavbarActionsProps,
   type NavbarBrandProps,

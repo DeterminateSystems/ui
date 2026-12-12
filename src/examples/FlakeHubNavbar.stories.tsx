@@ -13,7 +13,7 @@ import Avatar from "../Avatar";
 import Badge from "../Badge";
 import Button from "../Button";
 import ColorSchemeToggle from "../ColorSchemeToggle";
-import Menu from "../Menu";
+import DropdownMenu from "../DropdownMenu";
 import { phoneModes } from "../../.storybook/modes";
 import Navbar from "../Navbar";
 import { Brandmark, Heading, PageBody, Text, withInertLinks } from "../stories";
@@ -48,30 +48,30 @@ const Page = () => (
 );
 
 const AccountMenu = () => (
-  <Menu>
-    <Menu.Trigger label="Account">
+  <DropdownMenu>
+    <DropdownMenu.Trigger label="Account">
       <Avatar name="Ada Lovelace" alt="" />
-    </Menu.Trigger>
-    <Menu.Content>
-      <Menu.LinkItem href="/dashboard" icon={<HiSquares2X2 />}>
+    </DropdownMenu.Trigger>
+    <DropdownMenu.Content>
+      <DropdownMenu.LinkItem href="/dashboard" icon={<HiSquares2X2 />}>
         Dashboard
-      </Menu.LinkItem>
-      <Menu.LinkItem
+      </DropdownMenu.LinkItem>
+      <DropdownMenu.LinkItem
         href="/user/settings?editview=organizations"
         icon={<HiEnvelope />}
         trailing={<Badge tone="highlight">1 new</Badge>}
       >
         Invitations
-      </Menu.LinkItem>
-      <Menu.LinkItem href="/user/settings" icon={<HiCog6Tooth />}>
+      </DropdownMenu.LinkItem>
+      <DropdownMenu.LinkItem href="/user/settings" icon={<HiCog6Tooth />}>
         Settings
-      </Menu.LinkItem>
-      <Menu.Separator />
-      <Menu.LinkItem href="/logout" icon={<HiArrowRightOnRectangle />}>
+      </DropdownMenu.LinkItem>
+      <DropdownMenu.Separator />
+      <DropdownMenu.LinkItem href="/logout" icon={<HiArrowRightOnRectangle />}>
         Log out
-      </Menu.LinkItem>
-    </Menu.Content>
-  </Menu>
+      </DropdownMenu.LinkItem>
+    </DropdownMenu.Content>
+  </DropdownMenu>
 );
 
 /**

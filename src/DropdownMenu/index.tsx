@@ -113,18 +113,23 @@ const styles = stylex.create({
   },
 });
 
-export interface MenuProps {
+export interface DropdownMenuProps {
   /** Open on first render, without a click. */
   defaultOpen?: boolean;
   /** Controlled: whether it's open, with `onOpenChange`. */
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
-  /** `Menu.Trigger`, then `Menu.Content`. */
+  /** `DropdownMenu.Trigger`, then `DropdownMenu.Content`. */
   children: ReactNode;
 }
 
 /** A dropdown of actions and links, opened from a trigger. */
-const Menu = ({ defaultOpen, open, onOpenChange, children }: MenuProps) => (
+const DropdownMenu = ({
+  defaultOpen,
+  open,
+  onOpenChange,
+  children,
+}: DropdownMenuProps) => (
   <BaseMenu.Root
     defaultOpen={defaultOpen}
     open={open}
@@ -136,7 +141,7 @@ const Menu = ({ defaultOpen, open, onOpenChange, children }: MenuProps) => (
   </BaseMenu.Root>
 );
 
-export interface MenuTriggerProps {
+export interface DropdownMenuTriggerProps {
   /**
    * What the menu is, for a screen reader, when the trigger shows only a
    * picture: "Account", say, for an avatar. Make the picture decoration
@@ -152,7 +157,7 @@ export interface MenuTriggerProps {
 }
 
 /** What opens the menu: plain, around an avatar, say, or a `render`ed button. */
-const Trigger: FC<MenuTriggerProps> = ({ label, render, children }) => (
+const Trigger: FC<DropdownMenuTriggerProps> = ({ label, render, children }) => (
   <BaseMenu.Trigger
     aria-label={label}
     render={render}
@@ -168,15 +173,15 @@ const Trigger: FC<MenuTriggerProps> = ({ label, render, children }) => (
   </BaseMenu.Trigger>
 );
 
-export interface MenuContentProps {
+export interface DropdownMenuContentProps {
   /** Which edge of the trigger it lines up with: `end` (the default), `start` or `center`. */
   align?: "start" | "center" | "end";
-  /** `Menu.Item`, `Menu.LinkItem`, `Menu.Separator` and `Menu.Group`. */
+  /** `DropdownMenu.Item`, `DropdownMenu.LinkItem`, `DropdownMenu.Separator` and `DropdownMenu.Group`. */
   children: ReactNode;
 }
 
 /** The menu itself, below its trigger. */
-const Content: FC<MenuContentProps> = ({ align = "end", children }) => {
+const Content: FC<DropdownMenuContentProps> = ({ align = "end", children }) => {
   const container = usePortalContainer();
 
   return (
@@ -230,20 +235,20 @@ const itemStyles = () =>
     styles.disabled,
   );
 
-export interface MenuItemProps extends ItemContentProps {
+export interface DropdownMenuItemProps extends ItemContentProps {
   /** What it does. The menu closes after. */
   onClick?: () => void;
   disabled?: boolean;
 }
 
 /** An action: a button in the menu. */
-const Item: FC<MenuItemProps> = ({ onClick, disabled, ...content }) => (
+const Item: FC<DropdownMenuItemProps> = ({ onClick, disabled, ...content }) => (
   <BaseMenu.Item onClick={onClick} disabled={disabled} {...itemStyles()}>
     <ItemContent {...content} />
   </BaseMenu.Item>
 );
 
-export interface MenuLinkItemProps extends ItemContentProps {
+export interface DropdownMenuLinkItemProps extends ItemContentProps {
   href: string;
   /**
    * The router's own link, for an app that routes in the browser:
@@ -254,7 +259,11 @@ export interface MenuLinkItemProps extends ItemContentProps {
 }
 
 /** A link: an `<a>` in the menu, as a link should be. */
-const LinkItem: FC<MenuLinkItemProps> = ({ href, render, ...content }) => (
+const LinkItem: FC<DropdownMenuLinkItemProps> = ({
+  href,
+  render,
+  ...content
+}) => (
   <BaseMenu.LinkItem href={href} render={render} closeOnClick {...itemStyles()}>
     <ItemContent {...content} />
   </BaseMenu.LinkItem>
@@ -265,14 +274,14 @@ const Separator: FC = () => (
   <BaseMenu.Separator {...stylex.props(styles.separator)} />
 );
 
-export interface MenuGroupProps {
+export interface DropdownMenuGroupProps {
   /** Its heading, as a screen reader hears it too. */
   label?: string;
   children: ReactNode;
 }
 
 /** Items that belong together, under a heading. */
-const Group: FC<MenuGroupProps> = ({ label, children }) => (
+const Group: FC<DropdownMenuGroupProps> = ({ label, children }) => (
   <BaseMenu.Group>
     {label !== undefined && (
       <BaseMenu.GroupLabel {...stylex.props(styles.groupLabel)}>
@@ -283,11 +292,11 @@ const Group: FC<MenuGroupProps> = ({ label, children }) => (
   </BaseMenu.Group>
 );
 
-Menu.Trigger = Trigger;
-Menu.Content = Content;
-Menu.Item = Item;
-Menu.LinkItem = LinkItem;
-Menu.Separator = Separator;
-Menu.Group = Group;
+DropdownMenu.Trigger = Trigger;
+DropdownMenu.Content = Content;
+DropdownMenu.Item = Item;
+DropdownMenu.LinkItem = LinkItem;
+DropdownMenu.Separator = Separator;
+DropdownMenu.Group = Group;
 
-export default Menu;
+export default DropdownMenu;
