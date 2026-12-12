@@ -1,12 +1,12 @@
 import * as stylex from "@stylexjs/stylex";
 
-import type { ColorScheme } from "../ColorContext";
+import type { ColorScheme } from "../color-scheme";
 
 /*
-  What `ColorProvider` puts on its root element: only the `color-scheme`
-  that decides which half of every `light-dark()` token applies to
-  everything inside. The page's colors are `PageLayout`'s, and its font is
-  the site's own.
+  A scheme for one element and everything inside it: the `color-scheme`
+  that decides which half of every `light-dark()` token applies. A page's
+  scheme is on `<html>` (`../color-scheme`); this is for less than a page,
+  as Storybook shows a story in the toolbar's scheme.
 */
 const styles = stylex.create({
   light: {
@@ -23,8 +23,8 @@ function classesFor(scheme: ColorScheme): string[] {
 }
 
 /**
- * The class names to put on a root element for a color scheme, for server
- * rendering where `ColorProvider` hasn't run yet: `<body class={...}>`.
+ * The class names to put on an element for a color scheme, as
+ * `class={...}` where it's rendered.
  */
 export function themeForScheme(scheme: ColorScheme): string {
   return classesFor(scheme).join(" ");

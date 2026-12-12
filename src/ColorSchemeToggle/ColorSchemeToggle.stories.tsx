@@ -11,24 +11,59 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Each press, the next: light, dark, then the system's. */
+/**
+ * Each press, the next: light, dark, then the system's. It sets `data-theme`
+ * on `<html>` and saves the choice under `theme`, where the head script
+ * reads it on the next page.
+ */
 export const Default: Story = {
+  // Start with no saved choice, and leave the page as it found it.
+  beforeEach: () => {
+    const root = document.documentElement;
+    const stored = localStorage.getItem("theme");
+    const attribute = root.getAttribute("data-theme");
+    const inline = root.style.colorScheme;
+    localStorage.removeItem("theme");
+    return () => {
+      if (stored === null) localStorage.removeItem("theme");
+      else localStorage.setItem("theme", stored);
+      if (attribute === null) root.removeAttribute("data-theme");
+      else root.setAttribute("data-theme", attribute);
+      root.style.colorScheme = inline;
+    };
+  },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
+    const root = document.documentElement;
     const toggle = () => canvas.getByRole("button", { name: /^Color scheme/ });
+    const system = matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
 
-    // The story opens on the system's scheme.
     await expect(toggle()).toHaveAccessibleName(
       "Color scheme: system. Switch to light.",
     );
+
     await userEvent.click(toggle());
     await expect(toggle()).toHaveAccessibleName(
       "Color scheme: light. Switch to dark.",
     );
+    await expect(root).toHaveAttribute("data-theme", "light");
+    await expect(localStorage.getItem("theme")).toBe("light");
+
     await userEvent.click(toggle());
     await expect(toggle()).toHaveAccessibleName(
       "Color scheme: dark. Switch to system.",
     );
+    await expect(root).toHaveAttribute("data-theme", "dark");
+    await expect(localStorage.getItem("theme")).toBe("dark");
+
+    // The system's: no saved choice, and the page in the system's scheme.
     await userEvent.click(toggle());
+    await expect(toggle()).toHaveAccessibleName(
+      "Color scheme: system. Switch to light.",
+    );
+    await expect(root).toHaveAttribute("data-theme", system);
+    await expect(localStorage.getItem("theme")).toBeNull();
   },
 };

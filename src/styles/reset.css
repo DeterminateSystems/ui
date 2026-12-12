@@ -389,8 +389,8 @@ input:where([type="button"], [type="reset"], [type="submit"]),
 /*
   Follow the operating system's light or dark setting until something says
   otherwise. Every color token is a `light-dark()` pair, so this one property
-  is what switches them; `ColorProvider` overrides it on its root element when
-  the reader picks a scheme.
+  is what switches them; the head script and `ColorSchemeToggle` set it on
+  `<html>` once they know the scheme.
 */
 :root {
   color-scheme: light dark;
@@ -399,7 +399,7 @@ input:where([type="button"], [type="reset"], [type="submit"]),
 /*
   The reader's choice, on `<html>` as `data-theme`: set before the page
   paints by the head script (`@determinate-systems/ui/color-scheme`), and
-  kept up by `ColorProvider` and `ColorSchemeToggle` after that.
+  kept up by `ColorSchemeToggle` after that.
 */
 :root[data-theme="light"] {
   color-scheme: light;

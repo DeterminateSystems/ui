@@ -9,7 +9,7 @@
 
 - **Layout:** `Stack` (a column), `Group` (a row), `Grid`, and `Container`, spaced on one scale, and `PageLayout`, a page's header, content, side panes, and footer, on the page's background.
 - **Components:** `BusyIcon`, `CodeInline`, `ColorSchemeToggle`, `CopyButton`, `LabeledRadioInput`, and `LabeledTextInput`.
-- **Theming:** `ColorProvider`, which picks light or dark mode and remembers the reader's choice.
+- **Dark mode:** `ColorSchemeToggle`, and a `<head>` script, `colorSchemeScript`, that sets the reader's choice before the page paints.
 
 Storybook has every component with its options and examples, and pages for the theme's colors and fonts.
 See [Development](#development) to run it.
@@ -45,24 +45,23 @@ The components use Work Sans and Fira Code but don't ship them, so add them to y
 
 Components follow the `color-scheme` of the element they sit in.
 By default, that's your operating system's setting.
-To let readers choose, wrap your app in `ColorProvider` and put a `ColorSchemeToggle` inside it, in your site's header, for example:
+To let readers choose, put a `ColorSchemeToggle` anywhere, in your site's header, for example.
+It needs no provider around your app:
 
 ```tsx
-import { ColorProvider, ColorSchemeToggle } from "@determinate-systems/ui";
+import { ColorSchemeToggle } from "@determinate-systems/ui";
 
-<ColorProvider>
-  <ColorSchemeToggle />
-  {/* the rest of your app */}
-</ColorProvider>;
+<ColorSchemeToggle />;
 ```
 
 The toggle cycles through light, dark, and the system's setting.
-`ColorProvider` puts the scheme on `<html>` as a `data-theme` attribute, `light` or `dark`, so your own CSS can use it too.
 It keeps the reader's choice in local storage under `theme`, and removes it when the reader goes back to the system's setting.
-Outside a `ColorProvider`, the toggle renders nothing.
+It puts the scheme on `<html>` as a `data-theme` attribute, `light` or `dark`, so your own CSS can use it too.
+Every toggle on the page stays in step, and so do other tabs.
 
-To keep the first paint from flashing the wrong scheme, put the script from `colorSchemeScript` in your `<head>`.
-It reads the stored choice, or else the system's setting, and sets `data-theme` before anything renders.
+Put the script from `colorSchemeScript` in your `<head>` too.
+It reads the stored choice, or else the system's setting, and sets `data-theme` before anything renders, so the first paint is in the right scheme.
+While there's no stored choice, it follows the system's setting as it changes.
 Its entry point has no React and no CSS, so a server-rendered layout can import it:
 
 ```tsx

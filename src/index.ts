@@ -1,17 +1,6 @@
-// Theming
-export { applyTheme, themeForScheme } from "./theme";
-
-export {
-  type ColorContextValue,
-  type ColorScheme,
-  type ColorSchemePreference,
-  default as ColorContext,
-} from "./ColorContext";
-
-export {
-  type ColorProviderProps,
-  default as ColorProvider,
-} from "./ColorProvider";
+// Color scheme: its types. Its functions and head script are on their own
+// entry, `@determinate-systems/ui/color-scheme`, for a page's <head>.
+export type { ColorScheme, ColorSchemePreference } from "./color-scheme";
 
 // Layout
 export { type ContainerProps, default as Container } from "./Container";

@@ -9,8 +9,8 @@ import * as stylex from "@stylexjs/stylex";
   Colors that differ between schemes are `light-dark()` pairs. Which half
   applies follows the `color-scheme` of the element it's used on, inherited
   from the nearest ancestor that sets one: the reset sets `light dark` on
-  `:root`, so the OS decides, and `ColorProvider` sets `light` or `dark` on
-  its root once the reader picks. No component needs a dark-mode rule.
+  `:root`, so the OS decides, and the head script and `ColorSchemeToggle`
+  set `light` or `dark` on `<html>` (`src/color-scheme.ts`). No component needs a dark-mode rule.
 
   The values start from security.determinate.systems' (`src/styles.css`
   there), the house look we're building toward: shadcn-style semantic

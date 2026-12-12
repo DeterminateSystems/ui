@@ -1,12 +1,11 @@
 import * as stylex from "@stylexjs/stylex";
-import React, { useState } from "react";
+import type React from "react";
 
 import type { Preview, StoryContext } from "@storybook/react-vite";
 
 import "../src/styles/reset.css";
-import ColorProvider from "../src/ColorProvider";
-import { applyTheme } from "../src/theme";
-import type { ColorScheme } from "../src/ColorContext";
+import { applyTheme, themeForScheme } from "../src/theme";
+import type { ColorScheme } from "../src/color-scheme";
 import { MINIMAL_VIEWPORTS } from "storybook/viewport";
 import {
   DocsContainer,
@@ -19,7 +18,7 @@ import { useToolbarScheme } from "./useToolbarScheme";
 import { allModes } from "./modes";
 
 const styles = stylex.create({
-  // The `ColorProvider` root, so it takes the scheme's page colors.
+  // Around the story, in the toolbar's scheme.
   wrapper: {
     display: "flex",
     flexWrap: "wrap",
@@ -105,10 +104,10 @@ const preview: Preview = {
 };
 
 /**
- * Renders the story inside a `ColorProvider` for the toolbar's scheme, rooted
- * on a wrapper so the scheme stays the story's own. In the story view the
- * wrapper fills the canvas, so dark mode reaches its edges; on a Docs page
- * it's only as tall as the story.
+ * Renders the story in the toolbar's scheme, on a wrapper of its own, so the
+ * scheme stays the story's. In the story view the wrapper fills the canvas,
+ * so dark mode reaches its edges; on a Docs page it's only as tall as the
+ * story.
  */
 const Wrapper: React.FC<
   React.PropsWithChildren<{
@@ -117,36 +116,22 @@ const Wrapper: React.FC<
     bleed: boolean;
   }>
 > = ({ children, scheme, fill, bleed }) => {
-  // State rather than a ref, so the provider renders once the element exists.
-  const [root, setRoot] = useState<HTMLElement | null>(null);
-
+  const { className = "", ...props } = stylex.props(
+    styles.wrapper,
+    fill && styles.fill,
+    bleed && styles.bleed,
+  );
   return (
-    <div
-      ref={setRoot}
-      {...stylex.props(
-        styles.wrapper,
-        fill && styles.fill,
-        bleed && styles.bleed,
-      )}
-    >
-      {root !== null && (
-        <ColorProvider
-          simulatedSystemColorScheme={scheme}
-          preferredColorScheme="auto"
-          useLocalStorage={false}
-          root={root}
-        >
-          {children}
-        </ColorProvider>
-      )}
+    <div {...props} className={`${className} ${themeForScheme(scheme)}`}>
+      {children}
     </div>
   );
 };
 
 function withColorScheme(Story: React.FC, context: StoryContext) {
-  const { manageColorProvider = true } = context.parameters;
+  const { manageColorScheme = true } = context.parameters;
 
-  if (!manageColorProvider) {
+  if (!manageColorScheme) {
     return <Story />;
   }
 
