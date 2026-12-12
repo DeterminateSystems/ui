@@ -148,7 +148,7 @@ The sun and moon button in its toolbar switches everything, Storybook included, 
 `process-compose up` runs Storybook alongside `npm run watch`, which rebuilds `lib/` as you edit.
 
 `npm test` runs every story in a headless browser: first its `play` function, if it has one, then an [axe](https://github.com/dequelabs/axe-core) accessibility check that fails the story on any violation.
-It uses Playwright's Chromium (`npx playwright install chromium`).
+It uses the Chromium that the Nix dev shell (`nix develop`) provides, built for the Playwright version that `package.json` pins.
 To use your installed Chrome instead, run `PLAYWRIGHT_CHANNEL=chrome npm test`.
 
 CI runs these checks on every pull request, so run them before you push:

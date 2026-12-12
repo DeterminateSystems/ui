@@ -47,7 +47,7 @@
     "@vitest/browser-playwright": "^5.1.2",
     "chromatic": "^18.19.1",
     "lightningcss": "^1.33.0",
-    "playwright": "^1.66.0",
+    "playwright": "1.64.1",
     "prettier": "^3.10.2",
     "rollup": "^4.70.2",
     "storybook": "^11.0.5",

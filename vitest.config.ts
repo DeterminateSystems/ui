@@ -27,7 +27,7 @@ export default defineConfig({
           browser: {
             enabled: true,
             headless: true,
-            // CI installs Playwright's Chromium. Locally, set
+            // The Nix dev shell supplies Playwright's Chromium. Set
             // PLAYWRIGHT_CHANNEL=chrome to use an installed Chrome instead.
             provider: playwright({
               launchOptions: { channel: process.env.PLAYWRIGHT_CHANNEL },

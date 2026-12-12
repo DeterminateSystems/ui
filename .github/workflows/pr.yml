@@ -24,8 +24,7 @@ jobs:
       - run: nix develop -c npm run build
         if: success() || failure()
       # Every story, in a real browser: its play function, then axe, which
-      # fails the run on any accessibility violation.
-      - run: nix develop -c npx playwright install --with-deps chromium
-        if: success() || failure()
+      # fails the run on any accessibility violation. The dev shell supplies
+      # Playwright's Chromium.
       - run: nix develop -c npm test
         if: success() || failure()

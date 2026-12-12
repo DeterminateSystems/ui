@@ -1,7 +1,21 @@
 import type { StorybookConfig } from "@storybook/react-vite";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 import type { InlineConfig } from "vite";
+
+const siteConfig = fileURLToPath(
+  new URL("./determinate-ui.config.ts", import.meta.url),
+);
+
+// The Shiki grammars the config imports. Vite only meets them once a story
+// loads, then bundles them and reloads the page, which fails any test file
+// loading at that moment. Bundled up front, they're there from the start.
+const shikiLangs = [
+  ...readFileSync(siteConfig, "utf8").matchAll(
+    /from "(@shikijs\/langs\/[\w-]+)"/g,
+  ),
+].map((match) => match[1]);
 
 const config: StorybookConfig = {
   stories: [
@@ -39,12 +53,11 @@ const config: StorybookConfig = {
       plugins: [
         stylex.vite(),
         // The library's config, as a site's: the languages the samples use.
-        determinateUI({
-          configFile: fileURLToPath(
-            new URL("./determinate-ui.config.ts", import.meta.url),
-          ),
-        }),
+        determinateUI({ configFile: siteConfig }),
       ],
+      optimizeDeps: {
+        include: shikiLangs,
+      },
       server: {
         // StyleX's dev stylesheet is built from the files compiled so far.
         // Compile the tokens first, or a component's `media.sm` can be

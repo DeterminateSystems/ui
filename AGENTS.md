@@ -62,7 +62,7 @@ Links are the exception. A link stays a real `<a>`. Base UI has no link primitiv
   ```sh
   npm run format          # Prettier
   npm run build           # library build and types
-  npm test                # story tests, with axe; locally, set PLAYWRIGHT_CHANNEL=chrome
+  npm test                # story tests, with axe, in the dev shell's Chromium
   nix develop -c codespell src
   ```
 
