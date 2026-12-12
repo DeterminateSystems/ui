@@ -54,7 +54,7 @@ import { ColorSchemeToggle } from "@determinate-systems/ui";
 <ColorSchemeToggle />;
 ```
 
-The toggle cycles through light, dark, and the system's setting.
+The toggle cycles through the system's setting, dark, and light.
 It keeps the reader's choice in local storage under `theme`, and removes it when the reader goes back to the system's setting.
 It puts the scheme on `<html>` as a `data-theme` attribute, `light` or `dark`, so your own CSS can use it too.
 Every toggle on the page stays in step, and so do other tabs.

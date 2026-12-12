@@ -12,7 +12,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * Each press, the next: light, dark, then the system's. It sets `data-theme`
+ * Each press, the next: the system's, then dark, then light. It sets `data-theme`
  * on `<html>` and saves the choice under `theme`, where the head script
  * reads it on the next page.
  */
@@ -41,27 +41,27 @@ export const Default: Story = {
       : "light";
 
     await expect(toggle()).toHaveAccessibleName(
-      "Color scheme: system. Switch to light.",
+      "Color scheme: system. Switch to dark.",
     );
 
     await userEvent.click(toggle());
     await expect(toggle()).toHaveAccessibleName(
-      "Color scheme: light. Switch to dark.",
-    );
-    await expect(root).toHaveAttribute("data-theme", "light");
-    await expect(localStorage.getItem("theme")).toBe("light");
-
-    await userEvent.click(toggle());
-    await expect(toggle()).toHaveAccessibleName(
-      "Color scheme: dark. Switch to system.",
+      "Color scheme: dark. Switch to light.",
     );
     await expect(root).toHaveAttribute("data-theme", "dark");
     await expect(localStorage.getItem("theme")).toBe("dark");
 
+    await userEvent.click(toggle());
+    await expect(toggle()).toHaveAccessibleName(
+      "Color scheme: light. Switch to system.",
+    );
+    await expect(root).toHaveAttribute("data-theme", "light");
+    await expect(localStorage.getItem("theme")).toBe("light");
+
     // The system's: no saved choice, and the page in the system's scheme.
     await userEvent.click(toggle());
     await expect(toggle()).toHaveAccessibleName(
-      "Color scheme: system. Switch to light.",
+      "Color scheme: system. Switch to dark.",
     );
     await expect(root).toHaveAttribute("data-theme", system);
     await expect(localStorage.getItem("theme")).toBeNull();

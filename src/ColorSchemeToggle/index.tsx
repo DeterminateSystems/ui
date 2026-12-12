@@ -37,8 +37,8 @@ const styles = stylex.create({
   },
 });
 
-/** The order a press goes through, as on security.determinate.systems. */
-const CYCLE: readonly ColorSchemePreference[] = ["light", "dark", "auto"];
+/** The order a press goes through: the system's, then dark, then light. */
+const CYCLE: readonly ColorSchemePreference[] = ["auto", "dark", "light"];
 
 const ICONS = { light: LuSun, dark: LuMoon, auto: LuMonitor } as const;
 
@@ -49,8 +49,8 @@ const NAMES: Record<ColorSchemePreference, string> = {
 };
 
 /**
- * The color scheme: light, dark, or the system's, each press the next, as
- * security.determinate.systems' toggle goes. Its icon is the scheme chosen:
+ * The color scheme: the system's, dark, or light, each press the next.
+ * Its icon is the scheme chosen:
  * a sun, a moon, or a screen. It needs no provider: it keeps the choice in
  * localStorage and on `<html>`, where the head script
  * (`@determinate-systems/ui/color-scheme`) reads it, and every toggle on
