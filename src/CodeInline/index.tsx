@@ -1,3 +1,4 @@
+import { Button as BaseButton } from "@base-ui/react/button";
 import * as stylex from "@stylexjs/stylex";
 import type { FC } from "react";
 import { HiCheck, HiOutlineSquare2Stack } from "react-icons/hi2";
@@ -73,7 +74,7 @@ const CodeInline: FC<CodeInlineProps> = ({ code }) => {
 
   return (
     <span {...stylex.props(styles.wrapper)}>
-      <button
+      <BaseButton
         type="button"
         onClick={handleCopy}
         // The value, then what the button does with it, or has done.
@@ -90,7 +91,7 @@ const CodeInline: FC<CodeInlineProps> = ({ code }) => {
           aria-hidden="true"
           {...stylex.props(styles.icon, copied && styles.copied)}
         />
-      </button>
+      </BaseButton>
       {/* A screen reader hears the outcome without the button moving focus. */}
       <span role="status" {...stylex.props(a11y.visuallyHidden)}>
         {copied ? `Copied ${code}` : ""}
