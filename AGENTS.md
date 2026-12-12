@@ -1,0 +1,60 @@
+# AGENTS.md
+
+`@determinate-systems/ui` is Determinate Systems' React component library. Its components are used on sites like docs.determinate.systems. These are the rules for adding to it.
+
+## Look and feel
+
+The look is simple and clean but technical. It should never look generic or machine-made.
+
+- **Styling:** take it from developer-tool sites that manage both clean and technical:
+  - [Supabase](https://supabase.com)
+  - [Cloudflare](https://cloudflare.com)
+  - [Vercel](https://vercel.com)
+  - [Prisma](https://prisma.io)
+  - [Linear](https://linear.app)
+  - [Railway](https://railway.com)
+- **Brand:** our own site, [security.determinate.systems](https://security.determinate.systems), is the reference for the brand. That means thin borders, large radii, no shadows, and colour used sparingly.
+- **Starting a new component:** first look at how established libraries build it, then make it ours. Look at what parts they split it into, what props and variants they offer, and how they name things. Start with these:
+  - [shadcn/ui](https://ui.shadcn.com) and [Mantine](https://mantine.dev), the main baselines.
+  - [Radix Themes](https://www.radix-ui.com/themes)
+  - [Vercel's Geist](https://vercel.com/geist)
+  - [Park UI](https://park-ui.com)
+  - [Chakra UI](https://chakra-ui.com)
+
+## Behaviour and accessibility
+
+[Base UI](https://base-ui.com) (`@base-ui/react`) provides all interactivity and accessibility behaviour. This covers anything a user can click, type into, focus, open or close: buttons, tabs, menus, dialogs, tooltips and the like. Don't hand-roll keyboard handling, focus management or ARIA state that Base UI already provides.
+
+Links are the exception. A link stays a real `<a>`. Base UI has no link primitive, and an `<a>` is the right element for one.
+
+## Styles
+
+- **Write every style in [StyleX](https://stylexjs.com).** No CSS files, no SCSS, no inline `style` props. The one exception is a value that only exists at runtime, such as a Shiki token's colour.
+- **Take values from the theme. Don't hard-code them.**
+  - `src/theme/tokens.stylex.ts` holds the tokens: `colors`, `space`, `radii`, `fontSizes` and the like, plus the `brand` palette.
+  - `src/theme/styles.ts` holds the shared styles: `surface`, `transition`, `focusRing`, `control` and `a11y`. Compose these first in `stylex.props(...)`, then add the component's own styles.
+- **Dark mode comes from the tokens.** Colours are `light-dark()` values, so components don't need their own dark-mode styles.
+- **Inherit fonts.** Components don't set `font-family`. A button resets with `control.reset`, which inherits the page's font.
+- **Inherit the background** when it would just be the page's black or white. Set a background only when it's a different colour, such as a card in dark mode, a code well or a filled button.
+
+## Components
+
+- **Break every component into reusable subcomponents,** so the same thing always looks and behaves the same way.
+  - Build compound components like `Card.Header` / `Card.Title` / `Card.Body` and `Tabs.List` / `Tabs.Tab` / `Tabs.Panel`, rather than one component with many props.
+  - Build specific components from general ones. For example, `InstallCTA` is a `Tabs` with `Card` parts and a `Button`. It isn't a one-off.
+  - Before writing new markup or styles, check whether an existing component or shared style already does the job.
+- Each component lives in `src/<Name>/index.tsx`, with its stories in `src/<Name>/<Name>.stories.tsx`. Export it, and its prop types, from `src/index.ts`.
+- New runtime dependencies go in `rollup.config.mjs`'s externals.
+
+## Stories and checks
+
+- **Give every component stories.** The story tests run every story with [axe](https://github.com/dequelabs/axe-core), and an accessibility violation fails the build. A story with `play` tests the behaviour.
+- **Don't duplicate stories.** Don't leave an autodocs Docs page next to a story that already shows the same thing. Gallery-only story files get `tags: ["!autodocs"]`.
+- **Run all of these before committing:**
+
+  ```sh
+  npm run format          # Prettier
+  npm run build           # library build and types
+  npm test                # story tests, with axe; locally, set PLAYWRIGHT_CHANNEL=chrome
+  nix develop -c codespell src
+  ```
