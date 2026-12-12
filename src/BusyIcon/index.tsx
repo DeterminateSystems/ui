@@ -53,14 +53,15 @@ const styles = stylex.create({
     animationDelay: `calc(${motion.loop} * ${step / 4} - ${motion.loop})`,
   }),
 
-  // Done: the rest fill in, one after another, over a round.
+  // Done: the rest fill in, one after another, over half a round: done is
+  // news, so it's quicker than the work was.
   fill: (step: number) => ({
     fill: colors.border,
     animationName: fillUp,
-    animationDuration: `calc(${motion.loop} / 5)`,
+    animationDuration: `calc(${motion.loop} / 10)`,
     animationTimingFunction: "ease-out",
     animationFillMode: "forwards",
-    animationDelay: `calc(${motion.loop} * ${step / 5})`,
+    animationDelay: `calc(${motion.loop} * ${step / 10})`,
   }),
 });
 
@@ -74,7 +75,7 @@ const FACETS = [
   "M104.269,15.606L78.951,0.989L54.635,15.027L79.953,29.644L79.953,58.879L104.269,44.841L104.269,15.606Z",
 ] as const;
 
-/** When each facet fills in, once it's done: in fifths of a round. */
+/** When each facet fills in, once it's done: in tenths of a round. */
 const FILL_ORDER = [0, 3, 2, 3, 4, 5] as const;
 
 export interface BusyIconProps {
