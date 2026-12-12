@@ -82,6 +82,11 @@ export {
   type NavbarProps,
   default as Navbar,
 } from "./Navbar";
+export {
+  type PageLayoutProps,
+  type PageLayoutWidth,
+  default as PageLayout,
+} from "./PageLayout";
 
 export {
   type TabsLinkProps,

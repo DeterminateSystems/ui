@@ -314,6 +314,8 @@ export const sizes = stylex.defineVars({
   iconLg: step(6),
   /** A text input's height: a control's, with room for the text. */
   input: step(10),
+  /** How narrow a page's side pane may get before it wraps under. */
+  paneMin: step(64),
   /** The navbar's height, as security.determinate.systems' is. */
   navbar: step(18),
   /** How narrow a menu may get: wide enough for "Settings", and a badge. */
