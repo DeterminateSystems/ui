@@ -4,6 +4,7 @@ import {
   createContext,
   useContext,
   type FC,
+  type KeyboardEvent,
   type PropsWithChildren,
   type ReactNode,
 } from "react";
@@ -227,6 +228,7 @@ const List: FC<PropsWithChildren<TabsListProps>> = ({
 
   return (
     <div
+      onKeyDown={trailing ? arrowOntoTrailing : undefined}
       {...stylex.props(
         styles.list,
         card && styles.listCard,
@@ -238,6 +240,9 @@ const List: FC<PropsWithChildren<TabsListProps>> = ({
         // Arrowing onto a tab opens it: the panels are already there, so
         // there's nothing to wait for (the ARIA pattern's automatic mode).
         activateOnFocus
+        // With trailing links, the arrows run on to them from the last tab
+        // rather than wrapping round to the first (`arrowOntoTrailing`).
+        loopFocus={!trailing}
         {...stylex.props(styles.tablist)}
       >
         {children}
@@ -290,6 +295,35 @@ const Link: FC<PropsWithChildren<TabsLinkProps>> = ({
     <HiArrowUpRight aria-hidden="true" {...stylex.props(styles.arrow)} />
   </a>
 );
+
+/**
+ * Lets the arrow keys reach `trailing`'s links, which look like tabs: right
+ * from the last tab moves onto the first link, and left from the first link
+ * back to the last tab. The links stay outside the tablist, since they
+ * aren't tabs, and Tab reaches them too. Base UI moves between the tabs.
+ */
+function arrowOntoTrailing(event: KeyboardEvent<HTMLDivElement>) {
+  if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+
+  const row = event.currentTarget;
+  const tabs = Array.from(
+    row.querySelectorAll<HTMLElement>('[role="tab"]:not([data-disabled])'),
+  );
+  const links = Array.from(
+    row.querySelectorAll<HTMLElement>("a[href]:not([role])"),
+  );
+  const items = [...tabs, ...links];
+  const at = items.indexOf(event.target as HTMLElement);
+  const onLink = at >= tabs.length;
+  const onLastTab = at === tabs.length - 1;
+  if (at < 0 || (!onLink && !onLastTab)) return;
+
+  const next = items[at + (event.key === "ArrowRight" ? 1 : -1)];
+  if (!next || (onLastTab && event.key === "ArrowLeft")) return;
+
+  event.preventDefault();
+  next.focus();
+}
 
 export interface TabsPanelProps {
   /** Matches the `value` of the tab that opens it. */

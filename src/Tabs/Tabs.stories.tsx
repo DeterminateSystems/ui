@@ -108,3 +108,25 @@ export const KeyboardNavigation: Story = {
     await expect(canvas.getByRole("tab", { name: "Overview" })).toHaveFocus();
   },
 };
+
+/**
+ * With a trailing link, the arrow keys run on from the last tab onto the
+ * link and back, rather than wrapping round. The open tab stays open.
+ */
+export const KeyboardToLink: Story = {
+  ...BottomWithLink,
+  parameters: { chromatic: { disableSnapshot: true } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const linux = canvas.getByRole("tab", { name: "Linux" });
+    const nixos = canvas.getByRole("link", { name: "NixOS" });
+
+    await userEvent.click(linux);
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(nixos).toHaveFocus();
+    await expect(linux).toHaveAttribute("aria-selected", "true");
+
+    await userEvent.keyboard("{ArrowLeft}");
+    await expect(linux).toHaveFocus();
+  },
+};
