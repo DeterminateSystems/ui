@@ -52,6 +52,7 @@ export {
 } from "./CodeBlock";
 export { type CodeInlineProps, default as CodeInline } from "./CodeInline";
 export { default as ColorSchemeToggle } from "./ColorSchemeToggle";
+export { type CopyButtonProps, default as CopyButton } from "./CopyButton";
 export {
   type DropdownMenuContentProps,
   type DropdownMenuGroupProps,

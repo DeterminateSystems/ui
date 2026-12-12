@@ -1,23 +1,19 @@
-import { Button as BaseButton } from "@base-ui/react/button";
 import * as stylex from "@stylexjs/stylex";
 import { useMemo, type FC } from "react";
-import { HiCheck, HiOutlineSquare2Stack } from "react-icons/hi2";
 
+import CopyButton from "../CopyButton";
 import Group from "../Group";
 import { type HighlightLanguage, useHighlightedLines } from "../Highlight";
-import useCopy from "../hooks/useCopy";
-import { a11y, control, focusRing, transition } from "../theme/styles";
+import { focusRing } from "../theme/styles";
 import {
   colors,
   fontSizes,
-  fontWeights,
   fonts,
   lineHeights,
   radii,
   sizes,
   space,
 } from "../theme/tokens.stylex";
-import { gaps } from "../theme/layout";
 
 /*
   Laid out like security.determinate.systems' code block (`NixInput` there):
@@ -63,37 +59,8 @@ const styles = stylex.create({
     fontSize: fontSizes.xs,
     color: colors.mutedForeground,
   },
-  copy: {
-    display: "inline-flex",
-    alignItems: "center",
-    flexShrink: 0,
-    marginInlineStart: "auto",
-    minHeight: sizes.controlSm,
-    paddingInline: space.xs,
-    borderRadius: radii.sm,
-    backgroundColor: {
-      default: "transparent",
-      ":hover": colors.accent,
-    },
-    color: {
-      default: colors.mutedForeground,
-      ":hover": colors.foreground,
-    },
-    fontSize: fontSizes.xs,
-    fontWeight: fontWeights.medium,
-    cursor: "pointer",
-  },
-  copied: {
-    color: {
-      default: colors.foreground,
-      ":hover": colors.foreground,
-    },
-  },
-  icon: {
-    flexShrink: 0,
-    width: sizes.iconXs,
-    height: sizes.iconXs,
-  },
+  // At the strip's end, with or without a title before it.
+  copy: { marginInlineStart: "auto" },
   // Scrolls rather than wraps: a command broken mid-URL reads as two.
   // The lines pad themselves, so a highlighted one is tinted edge to edge.
   pre: {
@@ -220,7 +187,12 @@ const CodeBlock: FC<CodeBlockProps> = ({
         {title !== undefined && (
           <span {...stylex.props(styles.title)}>{title}</span>
         )}
-        <CopyButton code={code} what={what} />
+        <CopyButton
+          data={code}
+          what={`the ${what}`}
+          showText
+          xstyle={styles.copy}
+        />
       </Group>
       {/*
         Focusable, so a keyboard can scroll code wider than the well; named,
@@ -272,45 +244,5 @@ const Dots: FC = () => (
     <span {...stylex.props(styles.dot, styles.zoom)} />
   </Group>
 );
-
-/**
- * Copies `code`, and says so for a moment: on the button, and to a screen
- * reader through a status region, without moving focus.
- */
-const CopyButton: FC<{ code: string; what: string }> = ({ code, what }) => {
-  const [handleCopy, copied] = useCopy(code);
-  const Icon = copied ? HiCheck : HiOutlineSquare2Stack;
-
-  return (
-    <>
-      <BaseButton
-        type="button"
-        onClick={handleCopy}
-        {...stylex.props(
-          control.reset,
-          transition.colors,
-          focusRing.offset,
-          focusRing.inset,
-          styles.copy,
-          gaps.xs,
-          copied && styles.copied,
-        )}
-      >
-        <Icon aria-hidden="true" {...stylex.props(styles.icon)} />
-        {copied ? (
-          "Copied"
-        ) : (
-          <>
-            Copy
-            <span {...stylex.props(a11y.visuallyHidden)}> the {what}</span>
-          </>
-        )}
-      </BaseButton>
-      <span role="status" {...stylex.props(a11y.visuallyHidden)}>
-        {copied ? "Copied to the clipboard." : ""}
-      </span>
-    </>
-  );
-};
 
 export default CodeBlock;
