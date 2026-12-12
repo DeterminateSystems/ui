@@ -29,18 +29,14 @@ export const allModes = {
 } as const;
 
 /**
- * A story of the phone's layout, like the Navbar's Phone: at a phone's
- * width only, in both schemes. Under `allModes`, the tablet and desktop
- * modes widen it past the layout it shows, and its test fails.
+ * For a story of the phone's layout, like the Navbar's Phone: the tablet
+ * and desktop modes would widen it past the layout it shows, and fail its
+ * test. A story's modes are merged into `allModes`, not swapped for them,
+ * so they're turned off here. The light and dark modes set no width, so
+ * they keep the story's own phone viewport: it's still snapshotted in both
+ * schemes.
  */
 export const phoneModes = {
-  "phone light": {
-    simulatedSystemColorScheme: "light",
-    viewport: "mobile1",
-  },
-
-  "phone dark": {
-    simulatedSystemColorScheme: "dark",
-    viewport: "mobile1",
-  },
+  tablet: { disable: true },
+  desktop: { disable: true },
 } as const;
