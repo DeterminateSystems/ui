@@ -4,11 +4,7 @@ import type { FC, ReactNode } from "react";
 
 import { colors, fontSizes, fontWeights } from "../theme/tokens.stylex";
 
-/*
-  What `LabeledTextInput` and `LabeledRadioInput` share: the label, the help
-  under the control, and the error. On Base UI's Field, which ties each to
-  the control for a screen reader. Not exported: the two fields are.
-*/
+/* Shared by `LabeledTextInput` and `LabeledRadioInput`. Internal. */
 
 const styles = stylex.create({
   label: {
@@ -29,26 +25,21 @@ const styles = stylex.create({
   },
 });
 
-/** The field's name, over its control. */
 export const labelStyle = styles.label;
 
 export interface FieldTextProps {
-  /** Help under the control: what it's for, or what it takes. */
   help?: ReactNode;
-  /** What's wrong with the value. Shown, and the control marked invalid. */
+  /** Shown, and marks the control invalid. */
   error?: ReactNode;
 }
 
-/** Whether `error` says something. */
 export const hasError = (error: ReactNode): boolean =>
   error !== undefined && error !== null && error !== false && error !== "";
 
-/** The help and the error, under the control, the error first. */
 export const FieldText: FC<FieldTextProps> = ({ help, error }) => (
   <>
     {hasError(error) && (
-      // Shown whenever there's an error: the form library decides, not the
-      // browser's own validation.
+      // The form library decides, not the browser's validation.
       <Field.Error match {...stylex.props(styles.error)}>
         {error}
       </Field.Error>

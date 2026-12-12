@@ -11,13 +11,9 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/**
- * Each press, the next: the system's, then dark, then light. It sets `data-theme`
- * on `<html>` and saves the choice under `theme`, where the head script
- * reads it on the next page.
- */
+/** Cycles system, dark, and light, setting `data-theme` and saving the choice. */
 export const Default: Story = {
-  // Start with no saved choice, and leave the page as it found it.
+  // Start with no saved choice, and restore the page after.
   beforeEach: () => {
     const root = document.documentElement;
     const stored = localStorage.getItem("theme");
@@ -58,7 +54,6 @@ export const Default: Story = {
     await expect(root).toHaveAttribute("data-theme", "light");
     await expect(localStorage.getItem("theme")).toBe("light");
 
-    // The system's: no saved choice, and the page in the system's scheme.
     await userEvent.click(toggle());
     await expect(toggle()).toHaveAccessibleName(
       "Color scheme: system. Switch to dark.",

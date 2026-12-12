@@ -19,21 +19,16 @@ const styles = stylex.create({
   md: { maxWidth: sizes.containerMd },
   lg: { maxWidth: sizes.containerLg },
   xl: { maxWidth: sizes.containerXl },
-  // Padding is the content's own: a container inside a padded surface.
   flush: { paddingInline: 0 },
 });
 
 export interface ContainerProps extends LayoutProps {
-  /**
-   * How wide it grows: `sm` (40rem) for prose, `md` (48rem), `lg` (64rem,
-   * the default) or `xl` (80rem) for a full page.
-   */
+  /** `sm` 40rem, `md` 48rem, `lg` 64rem (the default), `xl` 80rem. */
   size?: "sm" | "md" | "lg" | "xl";
-  /** Drop the side padding, when what's around it already pads. */
   flush?: boolean;
 }
 
-/** Content centered at a readable width, padded from the screen's edges. */
+/** Centered content at a maximum width. */
 const Container: FC<ContainerProps> = ({
   as: Element = "div",
   xstyle,

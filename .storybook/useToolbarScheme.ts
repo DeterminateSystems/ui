@@ -12,12 +12,7 @@ function schemeOf(event: GlobalsEvent): Scheme | undefined {
   return value === "dark" || value === "light" ? value : undefined;
 }
 
-/**
- * The toolbar's color scheme, for a Docs page. A story gets it from the
- * preview's decorator, but decorators don't run on an MDX page, so the page
- * listens for the global itself: its value when the page opens, then each
- * time the toolbar flips it.
- */
+/** The toolbar's scheme, for Docs pages, where decorators don't run. */
 export function useToolbarScheme(): Scheme {
   const channel = addons.getChannel();
   const [scheme, setScheme] = useState<Scheme>(
@@ -34,7 +29,7 @@ export function useToolbarScheme(): Scheme {
     };
     channel.on(SET_GLOBALS, update);
     channel.on(GLOBALS_UPDATED, update);
-    // A change between the first render and now went to no listener.
+    // Catch a change made before we subscribed.
     update(channel.last(GLOBALS_UPDATED)?.[0]);
     return () => {
       channel.off(SET_GLOBALS, update);

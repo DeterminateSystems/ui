@@ -15,16 +15,10 @@ import {
 } from "./colorScheme";
 import { themes } from "./themes";
 
-// Storybook's own look, before the toolbar's first render: the scheme it
-// will be in, so a dark Storybook doesn't open on a white sidebar.
+// Open in the right scheme, not on a white sidebar.
 addons.setConfig({ theme: themes[startingColorScheme()] });
 
-/*
-  One button in the toolbar that flips everything between light and dark:
-  the stories, the Docs pages, and Storybook's own sidebar, toolbar and
-  panels. It starts on the last choice, else the browser's own setting
-  (`initialGlobals` in preview.tsx), and each click switches to the other.
-*/
+/** Flips the stories, Docs pages, and Storybook itself between light and dark. */
 function ColorSchemeToggle() {
   const [globals, updateGlobals] = useGlobals();
   const api = useStorybookApi();
@@ -36,9 +30,7 @@ function ColorSchemeToggle() {
       : "light";
   const next = scheme === "dark" ? "light" : "dark";
 
-  // Storybook's own look follows: on a click, and on a link that opens
-  // with the scheme in its URL. The choice is kept for the next load, and
-  // the page behind the frame follows, so nothing shows white between.
+  // Persist, and paint behind the frame so nothing flashes white.
   useEffect(() => {
     api.setOptions({ theme: themes[scheme] });
     rememberColorScheme(scheme);
@@ -48,8 +40,6 @@ function ColorSchemeToggle() {
   }, [api, scheme]);
 
   return (
-    // Storybook 11's toolbar button: an icon, named for a screen reader and
-    // in its tooltip by `ariaLabel`.
     <Button
       key="color-scheme"
       variant="ghost"

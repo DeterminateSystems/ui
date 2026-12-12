@@ -27,7 +27,6 @@ const styles = stylex.create({
     borderWidth: 0,
   },
   legend: { padding: 0, marginBlockEnd: space.xs },
-  // A row: the radio, then its text, which may run to a few lines.
   option: {
     display: "flex",
     alignItems: "flex-start",
@@ -44,7 +43,7 @@ const styles = stylex.create({
     flexShrink: 0,
     width: sizes.iconSm,
     height: sizes.iconSm,
-    // Level with the first line of text: the line's height, less its own.
+    // Centers it on the first line.
     marginBlockStart: `calc((1lh - ${sizes.iconSm}) / 2)`,
     padding: 0,
     borderWidth: 1,
@@ -78,50 +77,34 @@ const styles = stylex.create({
 });
 
 export interface RadioOptionProps {
-  /** The value the form gets when it's chosen. */
   value: string;
-  /** What it says beside the radio. */
   children: ReactNode;
 }
 
-/**
- * What `onChange` and `onBlur` get: the field's name and its value, as an
- * input's own events carry. Enough for React Hook Form's `register`, which
- * finds the field by `target.name`.
- */
+/** Shaped like an input's event, for React Hook Form's `register`. */
 export interface RadioInputEvent {
   target: { name: string; value: string };
   type: "change" | "blur";
 }
 
 export interface LabeledRadioInputProps {
-  /** The field's name, for the form, and for `register` from React Hook Form. */
   name: string;
-  /** The question the options answer, over them. */
   label: ReactNode;
-  /** The choices, in order. */
   options: RadioOptionProps[];
-  /** The value chosen to begin with. */
   selected?: string;
-  /** What's wrong with the choice. Shown, and the group marked invalid. */
+  /** Shown, and marks the group invalid. */
   error?: ReactNode;
-  /** Help under the options. */
   help?: ReactNode;
   required?: boolean;
   disabled?: boolean;
-  /** A choice is made. */
   onChange?: (event: RadioInputEvent) => void;
-  /** Focus leaves the group: not as the arrow keys move between options. */
+  /** Focus leaves the group, not moves within it. */
   onBlur?: (event: RadioInputEvent) => void;
-  /** The group's hidden input, which holds the value: `register`'s ref. */
+  /** The hidden input holding the value: `register`'s ref. */
   ref?: Ref<HTMLInputElement>;
 }
 
-/**
- * A set of choices, one at a time, under a question: Base UI's radio group,
- * whose arrow keys move between them. Spread React Hook Form's `register`
- * onto it as onto an input.
- */
+/** A radio group. Takes React Hook Form's `register` like an input. */
 const LabeledRadioInput: FC<LabeledRadioInputProps> = ({
   name,
   label,
@@ -136,7 +119,7 @@ const LabeledRadioInput: FC<LabeledRadioInputProps> = ({
   ref,
 }) => {
   const invalid = hasError(error);
-  // The choice so far, for `onBlur`: the group keeps its own, uncontrolled.
+  // For `onBlur`; the group itself is uncontrolled.
   const [value, setValue] = useState(selected ?? "");
 
   return (

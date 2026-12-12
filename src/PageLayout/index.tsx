@@ -7,25 +7,20 @@ import Stack from "../Stack";
 import { colors, sizes, space } from "../theme/tokens.stylex";
 
 const styles = stylex.create({
-  // At least a screen tall, so the footer sits at the bottom of a short
-  // page. The page's own colors are here, not on any component: they
-  // inherit them from it.
+  // Full height keeps the footer at the bottom. Components inherit these colors.
   page: {
     minHeight: "100dvh",
     backgroundColor: colors.background,
     color: colors.foreground,
   },
-  // Room over and under the page, whether or not a header is above it.
   main: { flexGrow: 1, paddingBlock: space.xl },
-  // Set off from the page by a rule, as the navbar is above it.
   footer: {
     paddingBlock: space.lg,
     borderTopWidth: 1,
     borderTopStyle: "solid",
     borderTopColor: colors.border,
   },
-  // The page's own content: two shares of the row, and never narrower than
-  // prose, or the screen. Beside it, the panes take one share.
+  // Twice the panes' share of the row.
   content: {
     flexGrow: 2,
     flexShrink: 1,
@@ -41,30 +36,20 @@ const styles = stylex.create({
 });
 
 export interface PageLayoutProps {
-  /** Over the page, edge to edge: a navbar, and a banner over it, say. */
+  /** Edge to edge, like a navbar. */
   header?: ReactNode;
 
-  /** The page itself. */
   content: ReactNode;
 
-  /**
-   * Side panes beside the content, which wrap under it on a narrow screen:
-   * a table of contents, say. Each is keyed by its own key, or else its place.
-   */
+  /** Beside the content, or under it on a narrow screen. */
   panes?: ReactElement[];
 
-  /** Under the page, at the bottom of the screen on a short one. */
   footer?: ReactNode;
 
-  /**
-   * How wide the content grows: `full`, as wide as the navbar (80rem), or
-   * `narrow` (64rem), so that on a wide screen the navbar and the content
-   * make a T, as on FlakeHub. Defaults to `full`.
-   */
+  /** `full` (80rem, the default) or `narrow` (64rem), for FlakeHub's T shape. */
   width?: PageLayoutWidth;
 }
 
-/** How wide a page's content grows. */
 export type PageLayoutWidth = "full" | "narrow";
 
 const containerSizes = {
@@ -72,10 +57,7 @@ const containerSizes = {
   narrow: "lg",
 } as const satisfies Record<PageLayoutWidth, ContainerProps["size"]>;
 
-/**
- * A site's page: a header, the content (and side panes), and a footer, on
- * the page's background, white or near-black as the scheme has it.
- */
+/** A page: header, content, side panes, and footer. Sets the page's colors. */
 const PageLayout: FC<PageLayoutProps> = ({
   header,
   content,

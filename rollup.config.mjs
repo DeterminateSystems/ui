@@ -8,10 +8,8 @@ import { transform } from "lightningcss";
 import { defineConfig } from "rollup";
 
 /**
- * Empties the output directory before the first build, so a file from an
- * old entry point doesn't linger in it. Once only: a watch rebuild writes
- * every file again, and clearing then would leave `lib/` empty while it
- * builds.
+ * Empties `dir` before the first build only, so watch rebuilds don't leave
+ * it empty.
  *
  * @param {string} dir
  * @returns {import("rollup").Plugin}
@@ -30,8 +28,7 @@ function clean(dir) {
 }
 
 /**
- * Emits the plain-CSS reset next to StyleX's stylesheet, minified. It's the
- * one stylesheet that isn't a component's: consumers import it once.
+ * Emits the reset, minified, as `reset.min.css`.
  *
  * @returns {import("rollup").Plugin}
  */
@@ -59,8 +56,7 @@ function reset() {
 }
 
 export default defineConfig({
-  // The library, and on its own, so a site's <head> can import it without
-  // React or CSS: the color scheme's script.
+  // `color-scheme` stands alone, free of React, for a site's <head>.
   input: {
     index: "src/index.ts",
     "color-scheme": "src/color-scheme.ts",
@@ -73,7 +69,6 @@ export default defineConfig({
   jsx: {
     mode: "automatic",
   },
-  // Dependencies stay imports, for the consumer's bundler to resolve once.
   external: (id) =>
     [
       "react",
@@ -95,8 +90,6 @@ export default defineConfig({
       ],
       noEmitOnError: true,
     }),
-    // Compiles every `stylex.create` to class names, and collects their CSS
-    // into one stylesheet for consumers to import.
     stylex({
       fileName: "index.min.css",
       unstable_moduleResolution: { type: "commonJS" },

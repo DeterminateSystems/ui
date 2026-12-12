@@ -18,7 +18,6 @@ import { useToolbarScheme } from "./useToolbarScheme";
 import { allModes } from "./modes";
 
 const styles = stylex.create({
-  // Around the story, in the toolbar's scheme.
   wrapper: {
     display: "flex",
     flexWrap: "wrap",
@@ -33,7 +32,7 @@ const styles = stylex.create({
   fill: {
     minHeight: "100vh",
   },
-  // Edge to edge, for a page's own frame, like a navbar.
+  // Edge to edge, like a navbar.
   bleed: {
     display: "block",
     padding: 0,
@@ -41,12 +40,9 @@ const styles = stylex.create({
 });
 
 const viewports = structuredClone(MINIMAL_VIEWPORTS);
-// The original mobile1 width is 320px.
-// We've only seen 400 pageviews from something smaller than 360px.
-// Measured of the 180 days prior to 2025-08-14.
+// Under 360px wide is rare: 400 pageviews in the 180 days before 2025-08-14.
 viewports.mobile1.styles.width = "360px";
 
-/** A Docs page in Storybook's theme for the toolbar's scheme. */
 function ThemedDocs(props: React.PropsWithChildren<DocsContainerProps>) {
   const scheme = useToolbarScheme();
   return <DocsContainer {...props} theme={themes[scheme]} />;
@@ -55,15 +51,13 @@ function ThemedDocs(props: React.PropsWithChildren<DocsContainerProps>) {
 const preview: Preview = {
   decorators: [withColorScheme],
 
-  // The toolbar's sun and moon (manager.tsx) flip this; it opens on the
-  // browser's own setting. Chromatic's modes set it per snapshot.
+  // Flipped by manager.tsx, and set per snapshot by Chromatic's modes.
   initialGlobals: {
     [COLOR_SCHEME_GLOBAL]: startingColorScheme(),
   },
 
   parameters: {
-    // The wrapper pads the story itself, and fills the canvas behind it.
-    // A story with `bleed: true` runs edge to edge, like a navbar.
+    // The wrapper pads the story; `bleed: true` runs it edge to edge.
     layout: "fullscreen",
 
     chromatic: {
@@ -81,19 +75,14 @@ const preview: Preview = {
       },
     },
 
-    // Docs pages in the toolbar's scheme, as Storybook's own look is.
     docs: {
       container: ThemedDocs,
     },
 
     a11y: {
-      // Every story is checked with axe in `npm test`, and a violation fails
-      // it (and CI). A story can opt out with `a11y: { test: "todo" }`.
+      // `npm test` fails on any axe violation.
       test: "error",
-      // Base UI's focus guards: aria-hidden spans either side of an open
-      // popup that catch Tab and hand focus on, so it moves into and out of
-      // the popup in order. axe calls a focusable aria-hidden element a
-      // violation, but a screen reader never stops on one.
+      // Base UI's focus guards are aria-hidden but focusable by design.
       context: {
         exclude: ["[data-base-ui-focus-guard]"],
       },
@@ -103,12 +92,7 @@ const preview: Preview = {
   tags: ["autodocs"],
 };
 
-/**
- * Renders the story in the toolbar's scheme, on a wrapper of its own, so the
- * scheme stays the story's. In the story view the wrapper fills the canvas,
- * so dark mode reaches its edges; on a Docs page it's only as tall as the
- * story.
- */
+/** The story in the toolbar's scheme, filling the canvas in story view. */
 const Wrapper: React.FC<
   React.PropsWithChildren<{
     scheme: ColorScheme;
@@ -138,15 +122,9 @@ function withColorScheme(Story: React.FC, context: StoryContext) {
   const scheme: ColorScheme =
     context.globals[COLOR_SCHEME_GLOBAL] === "dark" ? "dark" : "light";
 
-  // The page behind the story, too, in the story view: between stories
-  // Storybook unmounts the old one and shows the bare page for a moment,
-  // which would otherwise be the browser's own (white, in a light system)
-  // under a dark story. A Docs page follows too, as its own look does
-  // (`ThemedDocs`), so its native controls are dark on dark.
+  // The page behind the story too, so nothing flashes between stories.
   applyTheme(document.documentElement, scheme);
-  // preview-head.html's first guess, which would outrank the class; and
-  // the page's background, kept in step with it, so between stories (when
-  // Storybook shows the bare page) there's no flash of the other scheme.
+  // Drop preview-head.html's guess, which would outrank the class.
   document.documentElement.style.removeProperty("color-scheme");
   document.documentElement.style.setProperty(
     "--sb-page",

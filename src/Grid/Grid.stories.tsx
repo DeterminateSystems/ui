@@ -25,13 +25,11 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** As many columns as fit: resize the preview to see it drop them. */
+/** Resize the preview to see columns drop. */
 export const Default: Story = {};
 
-/** A fixed number of columns, whatever the width. */
 export const Columns: Story = { args: { columns: 3 } };
 
-/** On a phone: one column. */
 export const Narrow: Story = {
   globals: { viewport: { value: "mobile1" } },
   parameters: { chromatic: { modes: phoneModes } },

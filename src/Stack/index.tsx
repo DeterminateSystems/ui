@@ -15,16 +15,13 @@ const styles = stylex.create({
 });
 
 export interface StackProps extends LayoutProps {
-  /** The space between children, from the space scale: `md` by default. */
+  /** Defaults to `md`. */
   gap?: Gap;
-  /**
-   * Where children sit across the stack's width: `stretch` (the default)
-   * fills it, or `start`, `center` or `end` keeps each to its own width.
-   */
+  /** Defaults to `stretch`. */
   align?: "stretch" | "start" | "center" | "end";
 }
 
-/** Children in a column, evenly spaced. */
+/** A column. */
 const Stack: FC<StackProps> = ({
   as: Element = "div",
   xstyle,

@@ -1,15 +1,9 @@
 import { create } from "storybook/theming";
 
-/*
-  Storybook's own look, in each scheme: its sidebar, toolbar and panels,
-  and the Docs pages. From the theme's palette (src/theme/tokens.stylex.ts),
-  as fixed values: Storybook's theme takes colors, not CSS variables.
-*/
+/* Storybook's own theme. Plain values: it doesn't take CSS variables. */
 
 const shared = {
-  // The logo beside the name. Storybook takes the title as HTML when there's
-  // no `brandImage`, which would replace the name rather than sit beside it.
-  // Inline styles, as this is Storybook's own page, without StyleX.
+  // HTML title, as `brandImage` would replace the name.
   brandTitle: [
     '<span style="display: inline-flex; align-items: center; gap: 10px;">',
     '<img src="./detsys-brandmark.svg" alt="" height="22" style="height: 22px; width: auto;" />',
@@ -28,9 +22,7 @@ export const themes = {
     ...shared,
     base: "light",
     colorPrimary: "#0d4d9c", // primary
-    // The selected story's fill, and a tint of it on hover: the foreground,
-    // as Vercel's and Linear's sidebars are, not brand blue, which made the
-    // sidebar the loudest thing on the page.
+    // Foreground, not brand blue, as on Vercel and Linear.
     colorSecondary: "#13131a",
     appBg: "#ffffff", // background: the sidebar white, its hover and selection gray
     appContentBg: "#ffffff", // background
@@ -49,8 +41,7 @@ export const themes = {
     ...shared,
     base: "dark",
     colorPrimary: "#1e9fd9", // link, in the dark
-    // The selected story's fill, under white text: ocean blue, as sky blue
-    // is too light for it.
+    // Sky blue is too light under white text.
     colorSecondary: "#086bb5",
     appBg: "#13131a", // card
     appContentBg: "#0b0b10", // background

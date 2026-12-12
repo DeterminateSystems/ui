@@ -10,21 +10,12 @@ import {
   fontWeights,
   radii,
   space,
-  syntax,
 } from "../src/theme/tokens.stylex";
 
-/*
-  Every color in the theme, for the Colors page (Colors.mdx), the way
-  Tailwind's color page lays out its palette: a row per family, a swatch
-  per color, and under each its name and the value it resolves to. Once
-  per scheme, each panel setting its own `color-scheme`, so the page needs
-  no toolbar. A color added to `colors` and not to a row below still
-  shows, under "Other".
-*/
+/* The Colors page, once per scheme. Colors in no row show under "Other". */
 
 type Tokens = Record<string, string>;
 
-/** A defineVars or defineConsts object's colors, without StyleX's own keys. */
 function entries(tokens: object): [string, string][] {
   return Object.entries(tokens as Tokens).filter(
     ([name, value]) => !name.startsWith("__") && typeof value === "string",
@@ -39,18 +30,13 @@ function pick(tokens: object, names: string[]): [string, string][] {
   });
 }
 
-const statusTones = ["info", "success", "highlight", "warning", "danger"];
-
 const colorRows: [string, string[]][] = [
   [
     "Surfaces",
-    ["background", "card", "muted", "accent", "border", "borderHover"],
+    ["background", "muted", "accent", "border", "borderHover", "ring"],
   ],
-  ["Text", ["foreground", "mutedForeground", "link"]],
-  ["Primary", ["primary", "primaryHover", "primaryForeground", "ring"]],
-  ["Status", statusTones],
-  ["Status, solid", statusTones.map((tone) => `${tone}Solid`)],
-  ["Window", ["windowClose", "windowMinimize", "windowZoom"]],
+  ["Text", ["foreground", "mutedForeground"]],
+  ["Status", ["info", "success", "highlight", "warning", "danger"]],
 ];
 
 const named = new Set(colorRows.flatMap(([, names]) => names));
@@ -61,11 +47,10 @@ const rows: [string, [string, string][]][] = [
       [label, pick(colors, names)] as [string, [string, string][]],
   ),
   ["Other", entries(colors).filter(([name]) => !named.has(name))],
-  ["Code", entries(syntax)],
   ["Brand", entries(brand)],
 ];
 
-/** `rgb(…)`, as the browser resolves a color, as `#rrggbb`. */
+/** `rgb(…)` to `#rrggbb`. */
 function toHex(rgb: string): string {
   const parts = rgb.match(/[\d.]+/g)?.map(Number);
   if (!rgb.startsWith("rgb") || !parts || parts.length < 3) return rgb;
@@ -80,8 +65,7 @@ const Swatch = ({ name, value }: { name: string; value: string }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [resolved, setResolved] = useState("");
 
-  // What the color comes to here, in this scheme. Every render, as a
-  // scheme change re-renders the story without changing the props.
+  // Every render: a scheme change doesn't change the props.
   useLayoutEffect(() => {
     if (ref.current) {
       setResolved(toHex(getComputedStyle(ref.current).backgroundColor));
@@ -96,7 +80,7 @@ const Swatch = ({ name, value }: { name: string; value: string }) => {
           aspectRatio: "1 / 1",
           backgroundColor: value,
           borderRadius: radii.sm,
-          // A hairline inside the edge, so white on white still shows.
+          // So white on white still shows.
           boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${colors.foreground} 10%, transparent)`,
         }}
       />
@@ -117,7 +101,6 @@ const Swatch = ({ name, value }: { name: string; value: string }) => {
   );
 };
 
-// The panel's own colors and spacing, over the Docs page's heading styles.
 const heading = {
   margin: 0,
   padding: 0,
@@ -160,7 +143,6 @@ const Rows = () => (
   </Stack>
 );
 
-/** The palette in one scheme, on that scheme's page colors. */
 const Panel = ({ scheme }: { scheme: "light" | "dark" }) => (
   <section
     aria-label={`${scheme} scheme`}
@@ -189,7 +171,6 @@ const Panel = ({ scheme }: { scheme: "light" | "dark" }) => (
   </section>
 );
 
-/** Every color, in the light scheme and then the dark. */
 const ColorPalette = () => (
   <Stack gap="xl">
     <Panel scheme="light" />

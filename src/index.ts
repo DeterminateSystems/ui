@@ -1,5 +1,4 @@
-// Color scheme: its types. Its functions and head script are on their own
-// entry, `@determinate-systems/ui/color-scheme`, for a page's <head>.
+// The rest is in `@determinate-systems/ui/color-scheme`.
 export type { ColorScheme, ColorSchemePreference } from "./color-scheme";
 
 // Layout

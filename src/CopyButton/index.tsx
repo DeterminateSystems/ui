@@ -36,7 +36,6 @@ const styles = stylex.create({
     fontWeight: fontWeights.medium,
     cursor: "pointer",
   },
-  // A square, for the icon alone.
   iconOnly: { width: sizes.controlSm },
   withText: { paddingInline: space.xs },
   copied: {
@@ -45,7 +44,6 @@ const styles = stylex.create({
       ":hover": colors.foreground,
     },
   },
-  // The check, once it's copied: green, for done.
   check: { color: colors.success },
   icon: {
     flexShrink: 0,
@@ -55,26 +53,18 @@ const styles = stylex.create({
 });
 
 export interface CopyButtonProps {
-  /** What a press puts on the clipboard. */
   data: string;
 
-  /**
-   * What it copies, for a screen reader: "the command" reads as "Copy the
-   * command". Defaults to "the text".
-   */
+  /** Completes the name "Copy …". Defaults to "the text". */
   what?: string;
 
-  /** Says "Copy" beside the icon, rather than the icon alone. */
   showText?: boolean;
 
-  /** StyleX styles of its own, after the button's: its place in a row. */
+  /** StyleX styles applied after the button's own. */
   xstyle?: StyleXStyles;
 }
 
-/**
- * Copies `data`, and says so for a moment: a check on the button, and
- * "Copied to the clipboard." to a screen reader, without moving focus.
- */
+/** Copies `data`, and announces it without moving focus. */
 const CopyButton: FC<CopyButtonProps> = ({
   data,
   what = "the text",
@@ -105,9 +95,7 @@ const CopyButton: FC<CopyButtonProps> = ({
           aria-hidden="true"
           {...stylex.props(styles.icon, copied && styles.check)}
         />
-        {/* It says "Copied" once it has, but its name stays "Copy …", so
-            each button on a page keeps its own: the status below tells a
-            screen reader it copied. */}
+        {/* The name stays "Copy …"; the status announces the copy. */}
         {showText && (
           <span aria-hidden="true">{copied ? "Copied" : "Copy"}</span>
         )}

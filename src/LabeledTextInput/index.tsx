@@ -43,23 +43,16 @@ export type LabeledTextInputProps = Omit<
   ComponentPropsWithRef<"input">,
   "type" | "className" | "style"
 > & {
-  /** The field's name, for the form, and for `register` from React Hook Form. */
   name: string;
-  /** What to enter, over the input. */
   label: ReactNode;
-  /** What's wrong with the value. Shown, and the input marked invalid. */
+  /** Shown, and marks the input invalid. */
   error?: ReactNode;
-  /** Help under the input: what it's for, or what it takes. */
   help?: ReactNode;
-  /** The kind of text. Defaults to `text`. */
+  /** Defaults to `text`. */
   type?: "text" | "email" | "url" | "search" | "tel" | "password";
 };
 
-/**
- * A text input with its label, and help or an error under it. Every other
- * prop goes to the `<input>`, so React Hook Form's `register` spreads onto
- * it as onto a plain one.
- */
+/** A labeled text input. Other props go to the `<input>`, so `register` spreads onto it. */
 const LabeledTextInput: FC<LabeledTextInputProps> = ({
   label,
   error,

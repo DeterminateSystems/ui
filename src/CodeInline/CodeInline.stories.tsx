@@ -23,17 +23,15 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** In a sentence, as the docs use it. */
 export const Default: Story = {};
 
-/** A long value wraps inside the chip instead of running off the page. */
+/** A long value wraps. */
 export const LongValue: Story = {
   args: { code: "https://api.flakehub.com/login/okta/callback" },
   globals: { viewport: { value: "mobile1" } },
   parameters: { chromatic: { modes: phoneModes } },
 };
 
-/** A screen reader hears the value, then what the button does. */
 export const AccessibleName: Story = {
   parameters: { chromatic: { disableSnapshot: true } },
   play: async ({ canvasElement }) => {

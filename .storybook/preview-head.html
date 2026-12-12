@@ -1,9 +1,5 @@
 <script>
-  // Before anything renders, so a reload or a new story doesn't flash the
-  // other scheme: the URL's, else the toolbar's last choice
-  // (colorScheme.ts), else the browser's. The colors are the theme's
-  // background, as --sb-page, which Storybook's loaders take too (below);
-  // the decorator keeps it in step from here.
+  // Sets the scheme before anything renders, so nothing flashes.
   (function () {
     var scheme;
     var match = /simulatedSystemColorScheme:(light|dark)/.exec(location.search);
@@ -28,11 +24,7 @@
   })();
 </script>
 <style>
-  /*
-    The page, and Storybook's own loaders over it, in the scheme's
-    background. The loaders are white otherwise, in either scheme: a white
-    flash before each story in dark.
-  */
+  /* Storybook's loaders are white otherwise, even in dark mode. */
   html {
     background-color: var(--sb-page);
   }

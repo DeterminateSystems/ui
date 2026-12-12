@@ -9,7 +9,6 @@ const meta = {
   title: "Layout/PageLayout",
   component: PageLayout,
   args: { content: null },
-  // A whole page, edge to edge, and links in it go nowhere.
   parameters: { bleed: true, controls: { disable: true } },
   decorators: [withInertLinks],
 } satisfies Meta<typeof PageLayout>;
@@ -17,7 +16,6 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** A header, the page, and a footer at the bottom of the screen. */
 export const Default: Story = {
   render: () => (
     <PageLayout
@@ -50,10 +48,7 @@ export const Default: Story = {
   },
 };
 
-/**
- * A narrow width: the content narrower than the navbar over it, as on
- * FlakeHub, so the two make a T on a wide screen.
- */
+/** The content narrower than the navbar, as on FlakeHub. */
 export const Narrow: Story = {
   globals: { viewport: { value: "desktop" } },
   render: () => (
@@ -84,10 +79,7 @@ export const Narrow: Story = {
   ),
 };
 
-/**
- * Panes beside the page, as a flake's page has its versions: they wrap
- * under the content on a narrow screen.
- */
+/** Panes wrap under the content on a narrow screen. */
 export const WithPanes: Story = {
   globals: { viewport: { value: "desktop" } },
   render: () => (

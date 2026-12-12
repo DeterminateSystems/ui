@@ -10,14 +10,14 @@ const meta = {
   argTypes: {
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
   },
-  // The facets light up in turn: a snapshot would catch any of them.
+  // Otherwise a snapshot catches a random frame.
   parameters: { chromatic: { pauseAnimationAtEnd: true } },
 } satisfies Meta<typeof BusyIcon>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** At work: a facet lights up in turn, round and round. */
+/** Working. */
 export const Default: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("status")).toHaveAttribute(
@@ -28,7 +28,7 @@ export const Default: Story = {
   },
 };
 
-/** Done: the facets fill in, in order, and stay lit. */
+/** Done. */
 export const Complete: Story = {
   args: { complete: true },
   play: async ({ canvas }) => {
@@ -36,7 +36,6 @@ export const Complete: Story = {
   },
 };
 
-/** Beside text, in a form, and on its own. */
 export const Sizes: Story = {
   parameters: { controls: { disable: true } },
   render: () => (

@@ -1,34 +1,10 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { colors, motion, radii } from "./tokens.stylex";
+import { colors, motion } from "./tokens.stylex";
 
-/*
-  Styles every component shares, so a behavior is written once: compose
-  them with a component's own in `stylex.props(...)`. Later styles win, so
-  put these first.
-*/
+/* Shared styles: put them first in `stylex.props(...)`, as later ones win. */
 
-/**
- * A card's look, security.determinate.systems': a large radius, a border,
- * no shadow. Its contents are clipped to the corners. `Card` is this with
- * padding; `Tabs` is this with its own.
- */
-export const surface = stylex.create({
-  card: {
-    overflow: "hidden",
-    borderWidth: 1,
-    borderStyle: "solid",
-    borderColor: colors.border,
-    borderRadius: radii.xl,
-    backgroundColor: colors.card,
-    color: colors.foreground,
-  },
-});
-
-/**
- * Color changes ease in and out, at the theme's pace. Not the outline's:
- * a focus ring should be there the moment focus is.
- */
+/** Not the outline: focus should show at once. */
 export const transition = stylex.create({
   colors: {
     transitionProperty:
@@ -38,11 +14,6 @@ export const transition = stylex.create({
   },
 });
 
-/**
- * The keyboard focus outline, in the theme's ring color. `offset` stands
- * clear of a control on the page; `inset` draws inside one that sits flush
- * against an edge.
- */
 export const focusRing = stylex.create({
   offset: {
     outlineStyle: {
@@ -61,12 +32,7 @@ export const focusRing = stylex.create({
   },
 });
 
-/**
- * A `<button>` as plain as a `<span>`: the browser's own font, border,
- * fill and spacing gone, so it takes its type from the text around it like
- * anything else, with or without the reset. Put it first; the component's
- * own styles add back what it wants.
- */
+/** A `<button>` that inherits its type, with or without the reset. */
 export const control = stylex.create({
   reset: {
     appearance: "none",
@@ -83,7 +49,6 @@ export const control = stylex.create({
   },
 });
 
-/** Read by a screen reader, not shown. */
 export const a11y = stylex.create({
   visuallyHidden: {
     position: "absolute",

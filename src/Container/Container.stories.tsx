@@ -23,7 +23,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
-/** Prose, at a readable width. */
 export const Prose: Story = {
   args: {
     size: "sm",

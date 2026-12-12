@@ -23,8 +23,6 @@ jobs:
         if: success() || failure()
       - run: nix develop -c npm run build
         if: success() || failure()
-      # Every story, in a real browser: its play function, then axe, which
-      # fails the run on any accessibility violation. The dev shell supplies
-      # Playwright's Chromium.
+      # Every story's play function, then axe.
       - run: nix develop -c npm test
         if: success() || failure()

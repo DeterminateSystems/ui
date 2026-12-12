@@ -34,9 +34,7 @@
               pkgs.process-compose
             ];
 
-            # The browsers for the story tests, from Nix rather than
-            # `playwright install`. They're built for one Playwright release,
-            # so package.json pins `playwright` to this one's version.
+            # Built for one Playwright release: package.json pins to it.
             PLAYWRIGHT_BROWSERS_PATH = pkgs.playwright-driver.browsers;
             PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS = "true";
             PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";

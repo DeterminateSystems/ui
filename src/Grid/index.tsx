@@ -7,8 +7,6 @@ const styles = stylex.create({
   grid: {
     display: "grid",
   },
-  // As many columns as fit, each at least `min` wide, none wider than the
-  // grid: one column, on a screen narrower than `min`.
   fit: (min: string) => ({
     gridTemplateColumns: `repeat(auto-fill, minmax(min(${min}, 100%), 1fr))`,
   }),
@@ -18,19 +16,15 @@ const styles = stylex.create({
 });
 
 export interface GridProps extends LayoutProps {
-  /** The space between cells, from the space scale: `md` by default. */
+  /** Defaults to `md`. */
   gap?: Gap;
-  /**
-   * How narrow a column may get before the grid drops one: a length, like
-   * `16rem` (the default). The grid fits as many columns as there's room
-   * for, so it needs no breakpoints.
-   */
+  /** A column's minimum width. Defaults to `16rem`. */
   minChildWidth?: string;
-  /** A fixed number of equal columns, in place of `minChildWidth`. */
+  /** A fixed column count, instead of `minChildWidth`. */
   columns?: number;
 }
 
-/** Equal columns, as many as fit, cells evenly spaced. */
+/** Equal columns, as many as fit. */
 const Grid: FC<GridProps> = ({
   as: Element = "div",
   xstyle,

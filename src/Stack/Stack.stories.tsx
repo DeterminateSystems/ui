@@ -27,10 +27,9 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
-/** Each child at its own width, at the start. */
 export const AlignStart: Story = { args: { align: "start" } };
 
-/** As a list: the bullets go, and it's still a list to a screen reader. */
+/** Still a list to a screen reader. */
 export const AsList: Story = {
   args: {
     as: "ul",

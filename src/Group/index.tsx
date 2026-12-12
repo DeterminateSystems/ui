@@ -36,23 +36,17 @@ const justifies = {
 } as const;
 
 export interface GroupProps extends LayoutProps {
-  /** The space between children, from the space scale: `sm` by default. */
+  /** Defaults to `sm`. */
   gap?: Gap;
-  /**
-   * Where children sit in the row's height: `center` (the default),
-   * `start`, `end`, or `baseline` to line up their text.
-   */
+  /** Defaults to `center`. */
   align?: keyof typeof aligns;
-  /**
-   * Where the row's children gather: `start` (the default), `center`,
-   * `end`, or `between`, spread out to either end.
-   */
+  /** Defaults to `start`. */
   justify?: keyof typeof justifies;
-  /** Wrap onto more lines when the row runs out of room. On by default. */
+  /** Defaults to `true`. */
   wrap?: boolean;
 }
 
-/** Children in a row, aligned and spaced, wrapping when it's full. */
+/** A row. */
 const Group: FC<GroupProps> = ({
   as: Element = "div",
   xstyle,

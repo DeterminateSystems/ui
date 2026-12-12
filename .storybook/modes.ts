@@ -28,14 +28,7 @@ export const allModes = {
   },
 } as const;
 
-/**
- * For a story of the phone's layout, like a navbar's on a phone: the tablet
- * and desktop modes would widen it past the layout it shows, and fail its
- * test. A story's modes are merged into `allModes`, not swapped for them,
- * so they're turned off here. The light and dark modes set no width, so
- * they keep the story's own phone viewport: it's still snapshotted in both
- * schemes.
- */
+/** For a phone-width story: modes merge, so the wide ones are turned off. */
 export const phoneModes = {
   tablet: { disable: true },
   desktop: { disable: true },

@@ -31,7 +31,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
-/** Spread out to either end, as a header's title and its actions. */
 export const Between: Story = {
   args: {
     justify: "between",
@@ -42,7 +41,6 @@ export const Between: Story = {
   },
 };
 
-/** More than fits: the row wraps. */
 export const Wrapping: Story = {
   args: {
     children: Array.from({ length: 12 }, (_, i) => (

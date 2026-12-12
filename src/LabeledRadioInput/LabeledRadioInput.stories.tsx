@@ -39,11 +39,6 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/**
- * A question and its choices. A choice calls `onChange`, and leaving the
- * group calls `onBlur`, as an input's events would: with the field's name
- * and the value.
- */
 export const Default: Story = {
   play: async ({ args, canvas, userEvent }) => {
     await expect(
@@ -59,16 +54,14 @@ export const Default: Story = {
       type: "change",
     });
 
-    // The arrow keys move the choice, as a radio group's do, and moving
-    // between options isn't leaving the group.
+    // Moving between options isn't a blur.
     await userEvent.keyboard("{ArrowUp}");
     await expect(
       canvas.getByRole("radio", { name: /My personal account/ }),
     ).toBeChecked();
     await expect(args.onBlur).not.toHaveBeenCalled();
 
-    // Leaving it is: `onBlur` names the field and its value, as
-    // React Hook Form needs to mark it touched.
+    // Leaving the group is.
     await userEvent.tab();
     await expect(args.onBlur).toHaveBeenLastCalledWith({
       target: { name: "orgType", value: "Personal" },
@@ -77,12 +70,10 @@ export const Default: Story = {
   },
 };
 
-/** One chosen to begin with. */
 export const Selected: Story = {
   args: { selected: "Personal" },
 };
 
-/** An error, under the choices, with help. */
 export const WithError: Story = {
   args: {
     required: true,
@@ -91,7 +82,6 @@ export const WithError: Story = {
   },
 };
 
-/** Disabled: the choice is made, and can't change. */
 export const Disabled: Story = {
   args: { selected: "Business", disabled: true },
 };

@@ -1,10 +1,7 @@
 /*
-  Lifted from tailwindcss v4.1.12 on 2025-08-18, with Tailwind's `--theme()`
-  calls replaced by plain values:
+  Tailwind v4.1.12's preflight, with `--theme()` replaced by plain values,
+  plus the color scheme at the bottom:
   https://github.com/tailwindlabs/tailwindcss/blob/7779d3d080cae568c097e87b50e4a730f4f9592b/packages/tailwindcss/preflight.css
-
-  Everything else the package styles is a StyleX component; this file is only
-  the reset, plus the color-scheme default at the bottom.
 */
 
 /*
@@ -386,21 +383,11 @@ input:where([type="button"], [type="reset"], [type="submit"]),
   display: none !important;
 }
 
-/*
-  Follow the operating system's light or dark setting until something says
-  otherwise. Every color token is a `light-dark()` pair, so this one property
-  is what switches them; the head script and `ColorSchemeToggle` set it on
-  `<html>` once they know the scheme.
-*/
+/* The system's scheme, until `data-theme` says otherwise. */
 :root {
   color-scheme: light dark;
 }
 
-/*
-  The reader's choice, on `<html>` as `data-theme`: set before the page
-  paints by the head script (`@determinate-systems/ui/color-scheme`), and
-  kept up by `ColorSchemeToggle` after that.
-*/
 :root[data-theme="light"] {
   color-scheme: light;
 }

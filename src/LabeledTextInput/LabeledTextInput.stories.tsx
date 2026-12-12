@@ -14,7 +14,6 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** A label over the input. */
 export const Default: Story = {
   play: async ({ canvas, userEvent }) => {
     const input = canvas.getByRole("textbox", { name: "Organization name" });
@@ -23,7 +22,6 @@ export const Default: Story = {
   },
 };
 
-/** Help under the input, which a screen reader reads with it. */
 export const WithHelp: Story = {
   args: {
     help: "Your organization name will be part of flake URLs and can't be changed.",
@@ -37,7 +35,6 @@ export const WithHelp: Story = {
   },
 };
 
-/** An error: shown under the input, which is marked invalid. */
 export const WithError: Story = {
   args: {
     name: "email",
@@ -53,7 +50,6 @@ export const WithError: Story = {
   },
 };
 
-/** Disabled, with help that says why. */
 export const Disabled: Story = {
   args: {
     defaultValue: "determinatesystems",

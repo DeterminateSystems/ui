@@ -16,12 +16,7 @@ import {
 } from "../src/theme/tokens.stylex";
 import { useToolbarScheme } from "./useToolbarScheme";
 
-/*
-  The theme's type, for the Fonts page (Fonts.mdx): the two families, then
-  each size, weight and line height, set in itself, with its name and the
-  value it comes to. The specimens' styles are the tokens being shown, so
-  they're set inline, from the tokens.
-*/
+/* The Fonts page. Specimens are inline: their styles are the tokens shown. */
 
 const styles = stylex.create({
   name: { flex: "0 0 14rem" },
@@ -35,7 +30,7 @@ function entries(tokens: object): [string, string][] {
   );
 }
 
-/** What a `var(--…)` comes to on the page, once it's there. */
+/** A `var(--…)`'s computed value. */
 function useResolved(value: string): string {
   const [resolved, setResolved] = useState("");
   useLayoutEffect(() => {
@@ -53,7 +48,6 @@ function useResolved(value: string): string {
 
 const SAMPLE = "Determinate Nix builds the same thing every time";
 
-/** A row: the token's name and value, then the specimen. */
 const Row = ({
   name,
   value,
@@ -65,8 +59,6 @@ const Row = ({
 }) => {
   const resolved = useResolved(value);
   return (
-    // The name in a column of its own, the specimen in the rest: below
-    // the name, once there isn't room for both.
     <Group gap="md" align="start">
       <Stack gap="xxs" xstyle={styles.name}>
         <code style={{ fontFamily: fonts.mono }}>{name}</code>
@@ -157,11 +149,6 @@ const LineHeights = () => (
   </Section>
 );
 
-/**
- * Every type token: families, sizes, weights and line heights. On the
- * theme's own page colors, in the toolbar's scheme, so muted text is muted
- * against what it's meant to be on.
- */
 const Typography = () => {
   const scheme = useToolbarScheme();
 
