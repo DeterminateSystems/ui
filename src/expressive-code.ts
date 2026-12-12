@@ -8,7 +8,7 @@ import { brand, codeDark, codeLight } from "./theme/tokens.stylex";
   terminal's title bar) takes the code well's background and border.
 
   Its own entry point, `@determinate-systems/ui/expressive-code`, with no
-  React and no CSS, so an Astro config can import it:
+  React and no CSS, so a site's config file can import it:
 
     import { determinateDark, determinateLight } from "@determinate-systems/ui/expressive-code";
 

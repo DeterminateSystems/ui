@@ -38,20 +38,13 @@ export default defineConfig({
 });
 ```
 
-The library reads it at build time, through its Vite plugin or its Astro integration:
+The library reads it at build time, through its Vite plugin or its Next.js wrapper:
 
 ```typescript
 // vite.config.ts
 import determinateUI from "@determinate-systems/ui/vite";
 
 export default defineConfig({ plugins: [determinateUI()] });
-```
-
-```javascript
-// astro.config.mjs
-import determinateUI from "@determinate-systems/ui/astro";
-
-export default defineConfig({ integrations: [determinateUI()] });
 ```
 
 ```typescript
@@ -63,25 +56,20 @@ export default withDeterminateUI({
 });
 ```
 
-Next.js's wrapper works with Turbopack and webpack alike. One of the three is required, even with no config file. The grammars are [Shiki's](https://shiki.style/languages), from `@shikijs/langs`, and a site's bundles carry only the ones it lists. `@determinate-systems/ui/langs` has two that Shiki lacks: Rego and netrc. A block in a language that isn't listed shows as plain text.
+Next.js's wrapper works with Turbopack and webpack alike. One of the two is required, even with no config file. The grammars are [Shiki's](https://shiki.style/languages), from `@shikijs/langs`, and a site's bundles carry only the ones it lists. `@determinate-systems/ui/langs` has two that Shiki lacks: Rego and netrc. A block in a language that isn't listed shows as plain text.
 
 ### Expressive Code
 
 Sites that highlight code with [Expressive Code](https://expressive-code.com) can use the same colours as the `Highlight` component. The two themes are in their own entry point, which has no React and no CSS, so a config file can import it:
 
 ```javascript
-// astro.config.mjs
-import expressiveCode from "astro-expressive-code";
 import {
   determinateDark,
   determinateLight,
 } from "@determinate-systems/ui/expressive-code";
 
-export default defineConfig({
-  integrations: [
-    expressiveCode({ themes: [determinateDark, determinateLight] }),
-  ],
-});
+// Expressive Code's options, wherever the site sets them.
+const options = { themes: [determinateDark, determinateLight] };
 ```
 
 By default, Expressive Code switches between the two with the operating system's dark mode. To follow your site's own switch instead, set its `themeCssSelector` option.

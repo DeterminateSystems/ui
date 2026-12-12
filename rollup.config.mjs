@@ -2,12 +2,32 @@
 
 import fs from "node:fs";
 
-import cjs from "@rollup/plugin-commonjs";
-import resolve from "@rollup/plugin-node-resolve";
 import ts from "@rollup/plugin-typescript";
 import stylex from "@stylexjs/rollup-plugin";
 import { transform } from "lightningcss";
 import { defineConfig } from "rollup";
+
+/**
+ * Empties the output directory before the first build, so a file from an
+ * old entry point doesn't linger in it. Once only: a watch rebuild writes
+ * every file again, and clearing then would leave `lib/` empty while it
+ * builds.
+ *
+ * @param {string} dir
+ * @returns {import("rollup").Plugin}
+ */
+function clean(dir) {
+  let done = false;
+
+  return {
+    name: "clean",
+    buildStart() {
+      if (done) return;
+      fs.rmSync(dir, { recursive: true, force: true });
+      done = true;
+    },
+  };
+}
 
 /**
  * Emits the plain-CSS reset next to StyleX's stylesheet, minified. It's the
@@ -47,11 +67,10 @@ export default defineConfig({
     "expressive-code": "src/expressive-code.ts",
     "install-target": "src/install-target.ts",
     // A site's config: its helper, our own grammars for it, and the Vite
-    // plugin and Astro integration that read it.
+    // plugin and Next.js wrapper that read it.
     config: "src/config.ts",
     langs: "src/langs.ts",
     vite: "src/vite.ts",
-    astro: "src/astro.ts",
     next: "src/next.ts",
     "empty-config": "src/empty-config.ts",
   },
@@ -81,7 +100,7 @@ export default defineConfig({
       "@shikijs/langs",
     ].some((dep) => id === dep || id.startsWith(`${dep}/`)),
   plugins: [
-    resolve(),
+    clean("lib"),
     ts({
       declaration: true,
       declarationDir: "lib",
@@ -101,6 +120,5 @@ export default defineConfig({
       lightningcssOptions: { minify: true },
     }),
     reset(),
-    cjs(),
   ],
 });

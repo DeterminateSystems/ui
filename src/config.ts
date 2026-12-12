@@ -3,8 +3,8 @@ import type { LanguageRegistration } from "@shikijs/core";
 /*
   A site's settings for the library, in one file at its root,
   `determinate-ui.config.ts`, as Expressive Code's are in `ec.config.mjs`.
-  The Vite plugin (`@determinate-systems/ui/vite`) or the Astro integration
-  (`@determinate-systems/ui/astro`) reads it at build time.
+  The Vite plugin (`@determinate-systems/ui/vite`) or the Next.js wrapper
+  (`@determinate-systems/ui/next`) reads it at build time.
 
     import { defineConfig } from "@determinate-systems/ui/config";
     import { rego } from "@determinate-systems/ui/langs";
