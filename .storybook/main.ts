@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 import type { InlineConfig } from "vite";
 
-// Pre-bundle every Base UI part. Bundling one late reloads the page, which
+// Pre-bundle every Base UI part, and next-themes. Bundling one late reloads the page, which
 // fails tests and loads React twice.
 const src = fileURLToPath(new URL("../src", import.meta.url));
 const baseUIParts = [
@@ -48,7 +48,7 @@ const config: StorybookConfig = {
 
     return mergeConfig<InlineConfig, InlineConfig>(config, {
       plugins: [stylex.vite()],
-      optimizeDeps: { include: baseUIParts },
+      optimizeDeps: { include: [...baseUIParts, "next-themes"] },
       server: {
         // Tokens first, or a constant like `media.sm` can be read too early.
         warmup: {

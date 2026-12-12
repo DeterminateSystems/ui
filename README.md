@@ -9,7 +9,7 @@
 
 - **Layout:** `Stack` (a column), `Group` (a row), `Grid`, and `Container`, spaced on one scale, and `PageLayout`, a page's header, content, side panes, and footer, on the page's background.
 - **Components:** `BusyIcon`, `CodeInline`, `ColorSchemeToggle`, `CopyButton`, `LabeledRadioInput`, and `LabeledTextInput`.
-- **Dark mode:** `ColorSchemeToggle`, and a `<head>` script, `colorSchemeScript`, that sets the reader's choice before the page paints.
+- **Dark mode:** `ColorSchemeToggle` and `ThemeProvider`, from next-themes, and a `<head>` script, `colorSchemeScript`, for sites that render in the browser.
 
 Storybook has every component with its options and examples, and pages for the theme's colors and fonts.
 See [Development](#development) to run it.
@@ -45,30 +45,45 @@ The components use Work Sans and Fira Code but don't ship them, so add them to y
 
 Components follow the `color-scheme` of the element they sit in.
 By default, that's your operating system's setting.
-To let readers choose, put a `ColorSchemeToggle` anywhere, in your site's header, for example.
-It needs no provider around your app:
+To let readers choose, wrap your app in `ThemeProvider` and put a `ColorSchemeToggle` inside it, in your site's header, for example:
 
 ```tsx
-import { ColorSchemeToggle } from "@determinate-systems/ui";
+import { ColorSchemeToggle, ThemeProvider } from "@determinate-systems/ui";
 
-<ColorSchemeToggle />;
+<ThemeProvider>
+  <ColorSchemeToggle />
+  {/* the rest of your app */}
+</ThemeProvider>;
 ```
 
+`ThemeProvider` is [next-themes](https://github.com/pacocoursey/next-themes)'s, and `useTheme` is exported too.
 The toggle cycles through the system's setting, dark, and light.
-It keeps the reader's choice in local storage under `theme`, and removes it when the reader goes back to the system's setting.
-It puts the scheme on `<html>` as a `data-theme` attribute, `light` or `dark`, so your own CSS can use it too.
-Every toggle on the page stays in step, and so do other tabs.
+The choice is kept in local storage under `theme`, and the scheme goes on `<html>` as a `data-theme` attribute, `light` or `dark`, so your own CSS can use it too.
 
-Put the script from `colorSchemeScript` in your `<head>` too.
-It reads the stored choice, or else the system's setting, and sets `data-theme` before anything renders, so the first paint is in the right scheme.
-While there's no stored choice, it follows the system's setting as it changes.
-Its entry point has no React and no CSS, so a server-rendered layout can import it:
+On a server-rendered site, `ThemeProvider` sets `data-theme` before the page paints.
+On a site that renders in the browser, like a Vite app, put `colorSchemeScript` in your `index.html`'s `<head>` to do the same, or the page flashes the other scheme while React loads:
 
-```tsx
-import { colorSchemeScript } from "@determinate-systems/ui/color-scheme";
-
-<script dangerouslySetInnerHTML={{ __html: colorSchemeScript }} />;
+```html
+<script>
+  (function () {
+    var root = document.documentElement;
+    var media = matchMedia("(prefers-color-scheme: dark)");
+    function apply() {
+      var theme;
+      try {
+        theme = localStorage.getItem("theme");
+      } catch (e) {}
+      if (theme !== "light" && theme !== "dark")
+        theme = media.matches ? "dark" : "light";
+      root.dataset.theme = theme;
+    }
+    apply();
+    media.addEventListener("change", apply);
+  })();
+</script>
 ```
+
+It's exported as a string from `@determinate-systems/ui/color-scheme`, if your build can inline it.
 
 ## Development
 

@@ -103,6 +103,7 @@ export default defineConfig({
       "react-icons",
       "@stylexjs/stylex",
       "@base-ui/react",
+      "next-themes",
     ].some((dep) => id === dep || id.startsWith(`${dep}/`)),
   plugins: [
     clean("lib"),

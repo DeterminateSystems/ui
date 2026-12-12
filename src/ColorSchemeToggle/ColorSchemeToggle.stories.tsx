@@ -1,18 +1,26 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
-import { setColorSchemePreference } from "../color-scheme";
+import { ThemeProvider } from "next-themes";
+
 import ColorSchemeToggle from "./";
 
 const meta = {
   title: "Components/ColorSchemeToggle",
   component: ColorSchemeToggle,
+  decorators: [
+    (Story) => (
+      <ThemeProvider>
+        <Story />
+      </ThemeProvider>
+    ),
+  ],
 } satisfies Meta<typeof ColorSchemeToggle>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Cycles system, dark, and light, setting `data-theme` and saving the choice. */
+/** Cycles system, dark, and light, inside `ThemeProvider`. */
 export const Default: Story = {
   // The toggle sets the scheme, so the wrapper mustn't pin one.
   parameters: { manageColorScheme: false },
@@ -22,7 +30,7 @@ export const Default: Story = {
     const stored = localStorage.getItem("theme");
     const attribute = root.getAttribute("data-theme");
     const inline = root.style.colorScheme;
-    setColorSchemePreference("auto");
+    localStorage.removeItem("theme");
     return () => {
       if (stored === null) localStorage.removeItem("theme");
       else localStorage.setItem("theme", stored);
@@ -62,6 +70,6 @@ export const Default: Story = {
       "Color scheme: system. Switch to dark.",
     );
     await expect(root).toHaveAttribute("data-theme", system);
-    await expect(localStorage.getItem("theme")).toBeNull();
+    await expect(localStorage.getItem("theme")).toBe("system");
   },
 };

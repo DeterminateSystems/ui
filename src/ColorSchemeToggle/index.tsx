@@ -1,14 +1,10 @@
 import { Button } from "@base-ui/react/button";
 import * as stylex from "@stylexjs/stylex";
-import { useSyncExternalStore, type FC } from "react";
+import { useTheme } from "next-themes";
+import { useEffect, useState, type FC } from "react";
 import { LuMonitor, LuMoon, LuSun } from "react-icons/lu";
 
-import {
-  readColorSchemePreference,
-  setColorSchemePreference,
-  subscribeColorScheme,
-  type ColorSchemePreference,
-} from "../color-scheme";
+import type { ColorSchemePreference } from "../color-scheme";
 import { control, focusRing, transition } from "../theme/styles";
 import { colors, radii, sizes } from "../theme/tokens.stylex";
 
@@ -37,30 +33,31 @@ const styles = stylex.create({
   },
 });
 
-const CYCLE: readonly ColorSchemePreference[] = ["auto", "dark", "light"];
+const CYCLE: readonly ColorSchemePreference[] = ["system", "dark", "light"];
 
-const ICONS = { light: LuSun, dark: LuMoon, auto: LuMonitor } as const;
+const ICONS = { light: LuSun, dark: LuMoon, system: LuMonitor } as const;
 
 const NAMES: Record<ColorSchemePreference, string> = {
   light: "light",
   dark: "dark",
-  auto: "system",
+  system: "system",
 };
 
-/** Cycles system, dark, and light. Needs no provider. */
+/** Cycles system, dark, and light. Needs `ThemeProvider` around the app. */
 const ColorSchemeToggle: FC = () => {
-  const preference = useSyncExternalStore(
-    subscribeColorScheme,
-    readColorSchemePreference,
-    // The server's snapshot, so hydration doesn't mismatch.
-    () => "auto" as const,
-  );
+  const { theme, setTheme } = useTheme();
+  // The choice is only known in the browser: "system" until then, as on
+  // the server, so hydration doesn't mismatch.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const preference: ColorSchemePreference =
+    mounted && (theme === "light" || theme === "dark") ? theme : "system";
   const next = CYCLE[(CYCLE.indexOf(preference) + 1) % CYCLE.length]!;
   const Icon = ICONS[preference];
 
   return (
     <Button
-      onClick={() => setColorSchemePreference(next)}
+      onClick={() => setTheme(next)}
       aria-label={`Color scheme: ${NAMES[preference]}. Switch to ${NAMES[next]}.`}
       title={`Color scheme: ${NAMES[preference]}`}
       {...stylex.props(

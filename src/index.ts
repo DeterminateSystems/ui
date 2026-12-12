@@ -1,5 +1,6 @@
-// The rest is in `@determinate-systems/ui/color-scheme`.
+// Color scheme. The head script is in `@determinate-systems/ui/color-scheme`.
 export type { ColorScheme, ColorSchemePreference } from "./color-scheme";
+export { ThemeProvider, useTheme } from "next-themes";
 
 // Layout
 export { type ContainerProps, default as Container } from "./Container";
