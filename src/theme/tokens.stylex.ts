@@ -164,6 +164,8 @@ export const codeLight = stylex.defineConsts({
   string: "#b4530f", // brand orange, darkened
   constant: "#8b2cbf", // brand violet
   variable: "#0d4d9c", // brand rich blue
+  inserted: status.success,
+  deleted: status.danger,
 });
 
 export const codeDark = stylex.defineConsts({
@@ -177,6 +179,8 @@ export const codeDark = stylex.defineConsts({
   string: "#f39a4d", // brand orange, lightened
   constant: "#b57ae0", // brand violet, lightened
   variable: "#6fa8ee", // brand rich blue, lightened
+  inserted: "#3dd68c", // success, pale
+  deleted: "#ff9592", // danger, pale
 });
 
 /**
@@ -198,6 +202,10 @@ export const syntax = stylex.defineVars({
   constant: `light-dark(${codeLight.constant}, ${codeDark.constant})`,
   /** Variables, attributes and keys. */
   variable: `light-dark(${codeLight.variable}, ${codeDark.variable})`,
+  /** A diff's added lines: the success colour. */
+  inserted: `light-dark(${codeLight.inserted}, ${codeDark.inserted})`,
+  /** A diff's removed lines: the danger colour. */
+  deleted: `light-dark(${codeLight.deleted}, ${codeDark.deleted})`,
 });
 
 /*

@@ -8,7 +8,10 @@ export type { HighlightLanguage };
 export interface HighlightProps {
   /** The code, as it should be copied. */
   code: string;
-  /** Its language: `shellscript` (or `bash`, `sh`), `nix`, `json`, `yaml`, `toml`. */
+  /**
+   * Its language, by name or a code fence's alias: `shell`, `nix`, `yaml`,
+   * `terraform`, `rust`, `python`… `text` for plain output.
+   */
   lang: HighlightLanguage;
 }
 

@@ -11,7 +11,9 @@ export type CodeColors = Record<
   | "function"
   | "string"
   | "constant"
-  | "variable",
+  | "variable"
+  | "inserted"
+  | "deleted",
   string
 >;
 
@@ -51,6 +53,15 @@ function tokenColors(syntax: CodeColors): ThemeRegistration["tokenColors"] {
         "support.function",
         "support.function.builtin",
         "meta.function-call",
+        // Types and classes, which the programming languages mark.
+        "entity.name.type",
+        "entity.name.class",
+        "support.type",
+        "support.class",
+        // Markdown's headings, and a shell session's prompt.
+        "markup.heading",
+        "entity.other.prompt-prefix",
+        "punctuation.separator.prompt",
       ],
       settings: { foreground: syntax.function },
     },
@@ -90,6 +101,23 @@ function tokenColors(syntax: CodeColors): ThemeRegistration["tokenColors"] {
     {
       scope: ["punctuation", "meta.brace"],
       settings: { foreground: syntax.plain },
+    },
+    // A diff's lines, after punctuation, so the + and - take the colour.
+    {
+      scope: ["markup.inserted", "punctuation.definition.inserted"],
+      settings: { foreground: syntax.inserted },
+    },
+    {
+      scope: ["markup.deleted", "punctuation.definition.deleted"],
+      settings: { foreground: syntax.deleted },
+    },
+    {
+      scope: ["markup.bold"],
+      settings: { fontStyle: "bold" },
+    },
+    {
+      scope: ["markup.italic"],
+      settings: { fontStyle: "italic" },
     },
   ];
 }

@@ -87,6 +87,130 @@ edition = 2021
 [features]
 default = ["cli"]`,
   },
+  {
+    label: "Shell session",
+    lang: "console",
+    code: `$ nix --version
+nix (Determinate Nix 3.9.1) 2.30.2
+$ determinate-nixd status
+Logged in to FlakeHub as hackerman`,
+  },
+  {
+    label: "Diff",
+    lang: "diff",
+    code: `   inputs = {
+-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
++    nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0.1";
+   };`,
+  },
+  {
+    label: "INI",
+    lang: "ini",
+    code: `# /etc/nix/nix.custom.conf
+[settings]
+lazy-trees = true
+max-jobs = auto`,
+  },
+  {
+    label: "netrc",
+    lang: "netrc",
+    code: `# /etc/determinate/netrc.custom
+machine cache.example.com password password-for-cache-example-com
+machine artifactory.example.com login nix-reader password <access-token>`,
+  },
+  {
+    label: "Rego",
+    lang: "rego",
+    code: `package flake
+
+import data.allowed_refs as allowed_refs
+import future.keywords.in
+
+# Allow only refs from the allowed list
+default allow := false
+
+allow if {
+    input.ref in allowed_refs
+    count(input.paths) > 0
+}`,
+  },
+  {
+    label: "Terraform",
+    lang: "terraform",
+    code: `resource "flakehub_flake" "app" {
+  name       = "my-org/app"
+  visibility = "private"
+  labels     = ["nix", "rust"]
+}`,
+  },
+  {
+    label: "Dockerfile",
+    lang: "dockerfile",
+    code: `FROM nixos/nix:latest
+RUN nix build "github:my-org/app" --out-link /app
+ENTRYPOINT ["/app/bin/app"]`,
+  },
+  {
+    label: "Rust",
+    lang: "rust",
+    code: `/// Prints the closure's size.
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let size: u64 = std::fs::metadata("result")?.len();
+    println!("{size} bytes");
+    Ok(())
+}`,
+  },
+  {
+    label: "Python",
+    lang: "python",
+    code: `import subprocess
+
+def build(flake: str) -> str:
+    """Build a flake and return its store path."""
+    out = subprocess.run(["nix", "build", flake, "--print-out-paths"],
+                         capture_output=True, text=True, check=True)
+    return out.stdout.strip()`,
+  },
+  {
+    label: "TypeScript",
+    lang: "typescript",
+    code: `interface Flake {
+  name: string;
+  version: \`\${number}.\${number}.\${number}\`;
+}
+
+export async function latest(org: string): Promise<Flake[]> {
+  const res = await fetch(\`https://api.flakehub.com/f/\${org}\`);
+  return res.json();
+}`,
+  },
+  {
+    label: "SQL",
+    lang: "sql",
+    code: `SELECT name, COUNT(*) AS releases
+FROM flakes
+WHERE visibility = 'public'
+GROUP BY name
+ORDER BY releases DESC
+LIMIT 10;`,
+  },
+  {
+    label: "PowerShell",
+    lang: "powershell",
+    code: `# Install WSL, then Determinate Nix inside it
+wsl --install --distribution Ubuntu
+wsl -- bash -c "curl -fsSL https://install.determinate.systems/nix | sh -s -- install"`,
+  },
+  {
+    label: "Markdown",
+    lang: "markdown",
+    code: `## Install
+
+Run the installer, then **restart your shell**:
+
+- macOS and Linux
+- WSL, on Windows`,
+  },
 ];
 
 /** A code block, like the install command's, to show it in. */

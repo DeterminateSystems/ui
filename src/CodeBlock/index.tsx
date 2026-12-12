@@ -137,6 +137,9 @@ const SHELL = new Set<HighlightLanguage>([
   "bash",
   "sh",
   "shell",
+  "zsh",
+  "shellsession",
+  "console",
 ]);
 
 /** Code in a framed well, highlighted, with a button that copies it. */
