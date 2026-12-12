@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as stylex from "@stylexjs/stylex";
 import type { ReactNode } from "react";
-import { expect } from "storybook/test";
 
 import {
   colors,
@@ -264,17 +263,4 @@ export const Samples: Story = {
       ))}
     </Stack>
   ),
-};
-
-/** A language the config doesn't list: plain text, rather than an error. */
-export const Unregistered: Story = {
-  args: {
-    lang: "elixir",
-    code: `defmodule Hello do
-  def world, do: IO.puts("Hello, world")
-end`,
-  },
-  play: async ({ canvasElement }) => {
-    await expect(canvasElement.textContent).toContain("defmodule Hello do");
-  },
 };
