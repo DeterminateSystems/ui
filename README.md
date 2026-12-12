@@ -54,7 +54,16 @@ import determinateUI from "@determinate-systems/ui/astro";
 export default defineConfig({ integrations: [determinateUI()] });
 ```
 
-The plugin is required, even with no config file. The grammars are [Shiki's](https://shiki.style/languages), from `@shikijs/langs`, and a site's bundles carry only the ones it lists. `@determinate-systems/ui/langs` has two that Shiki lacks: Rego and netrc. A block in a language that isn't listed shows as plain text.
+```typescript
+// next.config.ts
+import { withDeterminateUI } from "@determinate-systems/ui/next";
+
+export default withDeterminateUI({
+  // the site's own Next.js config
+});
+```
+
+Next.js's wrapper works with Turbopack and webpack alike. One of the three is required, even with no config file. The grammars are [Shiki's](https://shiki.style/languages), from `@shikijs/langs`, and a site's bundles carry only the ones it lists. `@determinate-systems/ui/langs` has two that Shiki lacks: Rego and netrc. A block in a language that isn't listed shows as plain text.
 
 ### Expressive Code
 

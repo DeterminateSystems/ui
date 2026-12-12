@@ -11,6 +11,8 @@
     "./langs": "./lib/langs.js",
     "./vite": "./lib/vite.js",
     "./astro": "./lib/astro.js",
+    "./next": "./lib/next.js",
+    "./empty-config": "./lib/empty-config.js",
     "./*.css": "./lib/*.css"
   },
   "types": "./lib/index.d.ts",

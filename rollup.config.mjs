@@ -52,6 +52,8 @@ export default defineConfig({
     langs: "src/langs.ts",
     vite: "src/vite.ts",
     astro: "src/astro.ts",
+    next: "src/next.ts",
+    "empty-config": "src/empty-config.ts",
   },
   output: {
     dir: "lib",
