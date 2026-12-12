@@ -229,34 +229,45 @@ export const lineHeights = stylex.defineVars({
   relaxed: "1.625",
 });
 
-/** A 4px scale. */
+/*
+  Spacing, sizes and radii are steps of one unit, as Tailwind's are: change
+  `unit` (with `stylex.createTheme`) and the whole UI grows or shrinks
+  together. Type sizes and content widths are their own.
+*/
+export const scale = stylex.defineVars({
+  unit: "0.25rem",
+});
+
+/** `n` units: `step(4)` is 1rem at the default unit. */
+const step = (n: number) => `calc(${scale.unit} * ${n})`;
+
 export const space = stylex.defineVars({
-  xxs: "0.25rem",
-  xs: "0.5rem",
-  sm: "0.75rem",
-  md: "1rem",
-  lg: "1.5rem",
-  xl: "2rem",
+  xxs: step(1),
+  xs: step(2),
+  sm: step(3),
+  md: step(4),
+  lg: step(6),
+  xl: step(8),
 });
 
 /** Fixed dimensions: controls and the icons inside them. */
 export const sizes = stylex.defineVars({
   /** A quiet control's height, like a nav item or a tab. */
-  control: "2.25rem",
+  control: step(9),
   /** A small control inside something else, like a copy button. */
-  controlSm: "2rem",
+  controlSm: step(8),
   /** A badge's height, beside text, and beside a heading. */
-  badgeSm: "1.25rem",
-  badge: "1.5rem",
+  badgeSm: step(5),
+  badge: step(6),
   /** An icon's tile on a card. */
-  cardIcon: "3rem",
+  cardIcon: step(12),
   /** A terminal window's control dots. */
-  dot: "0.625rem",
-  iconXs: "0.875rem",
-  iconSm: "1rem",
-  iconMd: "1.125rem",
+  dot: step(2.5),
+  iconXs: step(3.5),
+  iconSm: step(4),
+  iconMd: step(4.5),
   /** An image that stands in for an icon, like the macOS package. */
-  iconLg: "1.5rem",
+  iconLg: step(6),
   /**
    * How wide a card grows before it stops: room for the install command on
    * one line, in the mono font at the small size.
@@ -266,11 +277,11 @@ export const sizes = stylex.defineVars({
 
 export const radii = stylex.defineVars({
   /** Small controls: a nav item, a copy button. */
-  sm: "0.375rem",
+  sm: step(1.5),
   /** A well inside a card, like a code block. */
-  md: "0.75rem",
+  md: step(3),
   /** A card. */
-  lg: "1rem",
+  lg: step(4),
   /** A pill: the primary button. */
   full: "9999px",
 });

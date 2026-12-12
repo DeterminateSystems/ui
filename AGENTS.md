@@ -32,9 +32,10 @@ Links are the exception. A link stays a real `<a>`. Base UI has no link primitiv
 - **Write every style in [StyleX](https://stylexjs.com).** No CSS files, no SCSS, no inline `style` props. The one exception is a value that only exists at runtime, such as a Shiki token's colour.
 - **Take values from the theme. Don't hard-code them.**
   - `src/theme/tokens.stylex.ts` holds the tokens: `colors`, `space`, `radii`, `fontSizes` and the like, plus the `brand` palette.
+  - Spacing, sizes and radii are steps of one unit, `scale.unit` (0.25rem), as Tailwind's are. Add one with `step(n)`, not a length. Type sizes and content widths are their own.
   - `src/theme/styles.ts` holds the shared styles: `surface`, `transition`, `focusRing`, `control` and `a11y`. Compose these first in `stylex.props(...)`, then add the component's own styles.
 - **Dark mode comes from the tokens.** Colours are `light-dark()` values, so components don't need their own dark-mode styles.
-- **Inherit fonts.** Components don't set `font-family`. A button resets with `control.reset`, which inherits the page's font.
+- **Inherit fonts.** Components don't set `font-family`, except `fonts.mono` for code and code-like text, such as a file name. A button resets with `control.reset`, which inherits the page's font.
 - **Inherit the background** when it would just be the page's black or white. Set a background only when it's a different colour, such as a card in dark mode, a code well or a filled button.
 
 ## Components
