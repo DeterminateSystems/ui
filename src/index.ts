@@ -29,6 +29,7 @@ export {
   type CardTitleProps,
   default as Card,
 } from "./Card";
+export { type CodeBlockProps, default as CodeBlock } from "./CodeBlock";
 export { type CodeInlineProps, default as CodeInline } from "./CodeInline";
 
 export {

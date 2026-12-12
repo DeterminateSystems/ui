@@ -6,9 +6,9 @@ import { SiNixos } from "react-icons/si";
 
 import Button from "../Button";
 import Card from "../Card";
+import CodeBlock from "../CodeBlock";
 import Tabs from "../Tabs";
 import { sizes, space } from "../theme/tokens.stylex";
-import InstallCommand from "./InstallCommand";
 import pkgIcon from "./pkgIcon";
 import {
   INSTALL_COMMAND,
@@ -69,11 +69,6 @@ const styles = stylex.create({
     flexDirection: "column",
     alignItems: "flex-start",
     gap: space.lg,
-  },
-  header: {
-    display: "flex",
-    flexDirection: "column",
-    gap: space.xs,
   },
   command: {
     alignSelf: "stretch",
@@ -143,10 +138,10 @@ const InstallCTA: FC<InstallCTAProps> = ({
         {targets.map((target) => (
           <Tabs.Panel key={target} value={target}>
             <div {...stylex.props(styles.body)}>
-              <div {...stylex.props(styles.header)}>
+              <Card.Header>
                 <Card.Title as="p">Get Determinate for {target}</Card.Title>
                 <Card.Description>{panels[target].lead}</Card.Description>
-              </div>
+              </Card.Header>
 
               {target === InstallTarget.MacOS ? (
                 <Button
@@ -165,7 +160,13 @@ const InstallCTA: FC<InstallCTAProps> = ({
                 </Button>
               ) : (
                 <div {...stylex.props(styles.command)}>
-                  {command ?? <InstallCommand command={INSTALL_COMMAND} />}
+                  {command ?? (
+                    <CodeBlock
+                      code={INSTALL_COMMAND}
+                      lang="shellscript"
+                      label="Install command"
+                    />
+                  )}
                 </div>
               )}
             </div>

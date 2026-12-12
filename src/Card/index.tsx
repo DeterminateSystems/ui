@@ -184,13 +184,27 @@ type PartProps<E extends HTMLElement = HTMLDivElement> = Omit<
   "className" | "style"
 >;
 
-/** The card's link, for its title to carry and its corners to mark. */
-interface CardLink {
+/**
+ * What the parts know of their card: its link, for the title to carry and
+ * the corners to mark, and that there is a card at all. Outside one, on
+ * another surface like a `Tabs` panel, the parts space their contents but
+ * leave the padding to what they're in.
+ */
+interface CardState {
+  inCard: boolean;
   href?: string;
   external: boolean;
 }
 
-const CardLinkContext = createContext<CardLink>({ external: false });
+const CardContext = createContext<CardState>({
+  inCard: false,
+  external: false,
+});
+
+/** A part's side padding, in a card. */
+function usePart() {
+  return useContext(CardContext).inCard && styles.part;
+}
 
 export interface CardProps extends PartProps {
   /**
@@ -224,7 +238,7 @@ const Card = ({
   external = false,
   ...rest
 }: CardProps) => (
-  <CardLinkContext.Provider value={{ href, external }}>
+  <CardContext.Provider value={{ inCard: true, href, external }}>
     <div
       {...rest}
       {...stylex.props(
@@ -235,12 +249,12 @@ const Card = ({
         href !== undefined && styles.linked,
       )}
     />
-  </CardLinkContext.Provider>
+  </CardContext.Provider>
 );
 
 /** The title and description, at the top. */
 const Header: FC<PartProps> = (props) => (
-  <div {...props} {...stylex.props(styles.part, styles.header)} />
+  <div {...props} {...stylex.props(usePart(), styles.header)} />
 );
 
 export interface CardTitleProps extends PartProps<HTMLHeadingElement> {
@@ -256,7 +270,7 @@ const Title: FC<CardTitleProps> = ({
   children,
   ...rest
 }) => {
-  const { href, external } = useContext(CardLinkContext);
+  const { href, external } = useContext(CardContext);
 
   return (
     <Element {...rest} {...stylex.props(styles.title)}>
@@ -289,7 +303,7 @@ const Description: FC<PartProps<HTMLParagraphElement>> = (props) => (
 
 /** The card's content. */
 const Body: FC<PartProps> = (props) => (
-  <div {...props} {...stylex.props(styles.part)} />
+  <div {...props} {...stylex.props(usePart())} />
 );
 
 export interface CardFooterProps extends PartProps {
@@ -301,7 +315,7 @@ export interface CardFooterProps extends PartProps {
 const Footer: FC<CardFooterProps> = ({ divided = false, ...rest }) => (
   <div
     {...rest}
-    {...stylex.props(styles.part, styles.footer, divided && styles.divided)}
+    {...stylex.props(usePart(), styles.footer, divided && styles.divided)}
   />
 );
 
@@ -318,7 +332,7 @@ export interface CardCornersProps extends PartProps {
  * the end shows an arrow out of the box, unless `end` is given.
  */
 const Corners: FC<CardCornersProps> = ({ start, end, ...rest }) => {
-  const { href, external } = useContext(CardLinkContext);
+  const { href, external } = useContext(CardContext);
   const trailing =
     end ??
     (href !== undefined && external ? (
@@ -329,7 +343,7 @@ const Corners: FC<CardCornersProps> = ({ start, end, ...rest }) => {
     ) : null);
 
   return (
-    <div {...rest} {...stylex.props(styles.part, styles.corners)}>
+    <div {...rest} {...stylex.props(usePart(), styles.corners)}>
       {start}
       {trailing != null && (
         <div {...stylex.props(styles.cornerEnd)}>{trailing}</div>
@@ -351,7 +365,7 @@ const Icon: FC<CardIconProps> = ({ icon: Glyph }) => (
 
 /** A quiet line in the mono face, last: where the link goes, a date. */
 const Meta: FC<PartProps<HTMLParagraphElement>> = (props) => (
-  <p {...props} {...stylex.props(styles.part, styles.meta)} />
+  <p {...props} {...stylex.props(usePart(), styles.meta)} />
 );
 
 Card.Corners = Corners;
