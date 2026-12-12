@@ -312,6 +312,10 @@ export const sizes = stylex.defineVars({
   iconMd: step(4.5),
   /** An image that stands in for an icon, like the macOS package. */
   iconLg: step(6),
+  /** `BusyIcon`'s sizes: beside text, in a button, and on its own. */
+  busySm: step(4),
+  busyMd: step(8),
+  busyLg: step(12),
   /** A text input's height: a control's, with room for the text. */
   input: step(10),
   /** How narrow a page's side pane may get before it wraps under. */
@@ -366,4 +370,12 @@ export const motion = stylex.defineVars({
     "@media (prefers-reduced-motion: reduce)": "0s",
   },
   easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+  /**
+   * One round of a loop, like `BusyIcon`'s; nothing, for a reader who has
+   * asked for less motion, so it stands still.
+   */
+  loop: {
+    default: "0.8s",
+    "@media (prefers-reduced-motion: reduce)": "0s",
+  },
 });
