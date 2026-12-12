@@ -11,12 +11,13 @@ import { expect, waitFor } from "storybook/test";
 
 import Avatar from "../Avatar";
 import Badge from "../Badge";
+import Brandmark from "../Brandmark";
 import Button from "../Button";
 import ColorSchemeToggle from "../ColorSchemeToggle";
 import DropdownMenu from "../DropdownMenu";
 import { phoneModes } from "../../.storybook/modes";
 import Navbar from "../Navbar";
-import { Brandmark, Heading, PageBody, Text, withInertLinks } from "../stories";
+import { Heading, PageBody, Text, withInertLinks } from "../stories";
 
 /*
   A suggested bar for FlakeHub, built from `Navbar` and the library's other

@@ -5,7 +5,6 @@ import { HiCheck } from "react-icons/hi2";
 
 import Container from "../Container";
 import Group from "../Group";
-import brandmark from "../../.storybook/public/detsys-brandmark.svg";
 import Stack from "../Stack";
 import {
   colors,
@@ -60,8 +59,6 @@ const styles = stylex.create({
     backgroundColor: colors.muted,
     fontSize: fontSizes.sm,
   },
-
-  brandmark: { width: "auto", height: sizes.iconLg },
 
   check: {
     flexShrink: 0,
@@ -176,11 +173,6 @@ export const Checklist: FC<{ items: ReactNode[] }> = ({ items }) => (
 /** A stand-in for content: what a layout's story lays out. */
 export const Placeholder: FC<{ children: ReactNode }> = ({ children }) => (
   <div {...stylex.props(styles.box)}>{children}</div>
-);
-
-/** Determinate's brandmark, for a story's navbar: decoration beside a name. */
-export const Brandmark: FC = () => (
-  <img src={brandmark} alt="" {...stylex.props(styles.brandmark)} />
 );
 
 /** A page's content, under a navbar: centered, and spaced from it. */

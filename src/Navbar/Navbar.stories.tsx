@@ -7,10 +7,11 @@ import {
 import { expect, waitFor, within } from "storybook/test";
 
 import Avatar from "../Avatar";
+import Brandmark from "../Brandmark";
 import Button from "../Button";
 import ColorSchemeToggle from "../ColorSchemeToggle";
 import DropdownMenu from "../DropdownMenu";
-import { Brandmark, Heading, PageBody, Text, withInertLinks } from "../stories";
+import { Heading, PageBody, Text, withInertLinks } from "../stories";
 import { phoneModes } from "../../.storybook/modes";
 import Navbar from "./";
 
