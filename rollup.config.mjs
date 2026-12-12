@@ -99,6 +99,9 @@ export default defineConfig({
       "@shikijs/core",
       "@shikijs/engine-javascript",
       "@shikijs/langs",
+      "expressive-code",
+      "@expressive-code/plugin-collapsible-sections",
+      "@expressive-code/plugin-line-numbers",
     ].some((dep) => id === dep || id.startsWith(`${dep}/`)),
   plugins: [
     clean("lib"),

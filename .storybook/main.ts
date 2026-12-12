@@ -56,7 +56,8 @@ const config: StorybookConfig = {
         determinateUI({ configFile: siteConfig }),
       ],
       optimizeDeps: {
-        include: shikiLangs,
+        // So too Expressive Code, which only its stories import.
+        include: [...shikiLangs, "expressive-code", "hast-util-to-html"],
       },
       server: {
         // StyleX's dev stylesheet is built from the files compiled so far.

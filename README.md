@@ -116,21 +116,32 @@ The Next.js wrapper works with both Turbopack and webpack.
 
 ### Expressive Code
 
-If your site highlights code with [Expressive Code](https://expressive-code.com), it can use the same colors as `Highlight`.
-The two themes have their own entry point, with no React and no CSS, so a config file can import them:
+If your site renders code at build time with [Expressive Code](https://expressive-code.com), `expressiveCode()` gives you our setup in one call.
+It returns Expressive Code's options with our themes, the same colors as `Highlight`, and the code well's look.
+It switches themes with the `data-theme` attribute that `ColorProvider` and the head script set, and falls back to the operating system's setting without one.
+You pass it the languages Shiki doesn't ship, the same way as in `determinate-ui.config.ts`:
 
 ```javascript
-import {
-  determinateDark,
-  determinateLight,
-} from "@determinate-systems/ui/expressive-code";
+// ec.config.mjs, with Astro
+import { defineEcConfig } from "astro-expressive-code";
+import { expressiveCode } from "@determinate-systems/ui/expressive-code";
+import { rego } from "@determinate-systems/ui/langs";
 
-// Pass these wherever your site sets Expressive Code's options.
-const options = { themes: [determinateDark, determinateLight] };
+export default defineEcConfig(expressiveCode({ languages: [rego] }));
 ```
 
-Expressive Code switches between the two with the operating system's dark mode.
-To follow your site's own switch instead, set its `themeCssSelector` option.
+Elsewhere, pass the result to `rehype-expressive-code` or to `new ExpressiveCode()`.
+Every directive Expressive Code ships works in a code fence's meta:
+
+- `title="flake.nix"` and `frame="terminal"` for frames
+- `{2, 4-6}`, `ins={3}`, `del={4}`, `"text"`, and `/regex/` for markers
+- `showLineNumbers` and `startLineNumber=42` for line numbers
+- `collapse={10-20}` for collapsible sections
+- `wrap` for long lines
+
+To add directives of your own, pass more plugins in `plugins`.
+Any other Expressive Code option you pass wins over ours.
+If you only want the colors, the `determinateLight` and `determinateDark` themes are exported too.
 
 ### Install target
 
