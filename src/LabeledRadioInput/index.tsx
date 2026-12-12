@@ -3,7 +3,7 @@ import { Fieldset } from "@base-ui/react/fieldset";
 import { Radio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
 import * as stylex from "@stylexjs/stylex";
-import type { FC, ReactNode, Ref } from "react";
+import { useState, type FC, type ReactNode, type Ref } from "react";
 
 import { FieldText, hasError, labelStyle } from "../LabeledInput";
 import { gaps } from "../theme/layout";
@@ -85,12 +85,13 @@ export interface RadioOptionProps {
 }
 
 /**
- * What a change gives `onChange`: the field's name and the chosen value,
- * as an input's change event does. Enough for React Hook Form's `register`.
+ * What `onChange` and `onBlur` get: the field's name and its value, as an
+ * input's own events carry. Enough for React Hook Form's `register`, which
+ * finds the field by `target.name`.
  */
-export interface RadioChangeEvent {
+export interface RadioInputEvent {
   target: { name: string; value: string };
-  type: "change";
+  type: "change" | "blur";
 }
 
 export interface LabeledRadioInputProps {
@@ -109,8 +110,9 @@ export interface LabeledRadioInputProps {
   required?: boolean;
   disabled?: boolean;
   /** A choice is made. */
-  onChange?: (event: RadioChangeEvent) => void;
-  onBlur?: () => void;
+  onChange?: (event: RadioInputEvent) => void;
+  /** Focus leaves the group: not as the arrow keys move between options. */
+  onBlur?: (event: RadioInputEvent) => void;
   /** The group's hidden input, which holds the value: `register`'s ref. */
   ref?: Ref<HTMLInputElement>;
 }
@@ -134,6 +136,8 @@ const LabeledRadioInput: FC<LabeledRadioInputProps> = ({
   ref,
 }) => {
   const invalid = hasError(error);
+  // The choice so far, for `onBlur`: the group keeps its own, uncontrolled.
+  const [value, setValue] = useState(selected ?? "");
 
   return (
     <Field.Root
@@ -149,13 +153,17 @@ const LabeledRadioInput: FC<LabeledRadioInputProps> = ({
             defaultValue={selected}
             required={required}
             inputRef={ref}
-            onValueChange={(value) =>
+            onValueChange={(next) => {
+              setValue(String(next));
               onChange?.({
-                target: { name, value: String(value) },
+                target: { name, value: String(next) },
                 type: "change",
-              })
-            }
-            onBlur={onBlur}
+              });
+            }}
+            onBlur={(event) => {
+              if (event.currentTarget.contains(event.relatedTarget)) return;
+              onBlur?.({ target: { name, value }, type: "blur" });
+            }}
           />
         }
         {...stylex.props(styles.fieldset, gaps.sm)}

@@ -31,6 +31,7 @@ const meta = {
       },
     ],
     onChange: fn(),
+    onBlur: fn(),
   },
   decorators: [withWidth("32rem")],
 } satisfies Meta<typeof LabeledRadioInput>;
@@ -39,8 +40,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * A question and its choices. A choice calls `onChange` as an input's
- * change event would, with the field's name and the value.
+ * A question and its choices. A choice calls `onChange`, and leaving the
+ * group calls `onBlur`, as an input's events would: with the field's name
+ * and the value.
  */
 export const Default: Story = {
   play: async ({ args, canvas, userEvent }) => {
@@ -57,11 +59,21 @@ export const Default: Story = {
       type: "change",
     });
 
-    // The arrow keys move the choice, as a radio group's do.
+    // The arrow keys move the choice, as a radio group's do, and moving
+    // between options isn't leaving the group.
     await userEvent.keyboard("{ArrowUp}");
     await expect(
       canvas.getByRole("radio", { name: /My personal account/ }),
     ).toBeChecked();
+    await expect(args.onBlur).not.toHaveBeenCalled();
+
+    // Leaving it is: `onBlur` names the field and its value, as
+    // React Hook Form needs to mark it touched.
+    await userEvent.tab();
+    await expect(args.onBlur).toHaveBeenLastCalledWith({
+      target: { name: "orgType", value: "Personal" },
+      type: "blur",
+    });
   },
 };
 

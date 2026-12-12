@@ -27,7 +27,7 @@ export { default as ColorSchemeToggle } from "./ColorSchemeToggle";
 export { type CopyButtonProps, default as CopyButton } from "./CopyButton";
 export {
   type LabeledRadioInputProps,
-  type RadioChangeEvent,
+  type RadioInputEvent,
   type RadioOptionProps,
   default as LabeledRadioInput,
 } from "./LabeledRadioInput";
