@@ -1,10 +1,10 @@
 import { Button as BaseButton } from "@base-ui/react/button";
 import * as stylex from "@stylexjs/stylex";
-import type { FC } from "react";
+import { useMemo, type FC } from "react";
 import { HiCheck, HiOutlineSquare2Stack } from "react-icons/hi2";
 
 import Group from "../Group";
-import Highlight, { type HighlightLanguage } from "../Highlight";
+import { type HighlightLanguage, useHighlightedLines } from "../Highlight";
 import useCopy from "../hooks/useCopy";
 import { a11y, control, focusRing, transition } from "../theme/styles";
 import {
@@ -95,14 +95,49 @@ const styles = stylex.create({
     height: sizes.iconXs,
   },
   // Scrolls rather than wraps: a command broken mid-URL reads as two.
+  // The lines pad themselves, so a highlighted one is tinted edge to edge.
   pre: {
     margin: 0,
     overflowX: "auto",
     paddingBlock: space.sm,
-    paddingInline: space.md,
     fontSize: fontSizes.sm,
     lineHeight: lineHeights.relaxed,
     color: colors.foreground,
+  },
+  /*
+    One row a line, as wide as the longest, so a tint reaches past the
+    well's edge as it scrolls. With numbers, the rows share the gutter's
+    column through subgrid, so the numbers line up at any width.
+  */
+  lines: {
+    display: "grid",
+    gridTemplateColumns: "minmax(0, 1fr)",
+    columnGap: space.md,
+    width: "max-content",
+    minWidth: "100%",
+  },
+  numbered: {
+    gridTemplateColumns: "auto minmax(0, 1fr)",
+  },
+  line: {
+    display: "grid",
+    gridColumn: "1 / -1",
+    gridTemplateColumns: "subgrid",
+    // An empty line keeps its height.
+    minHeight: "1lh",
+    paddingInline: space.md,
+  },
+  // A `<mark>`, tinted, with a bar at its start: the line to look at.
+  highlighted: {
+    color: "inherit",
+    backgroundColor: `color-mix(in srgb, ${colors.oceanBlue} 14%, transparent)`,
+    backgroundImage: `linear-gradient(to right, ${colors.oceanBlue} 0 2px, transparent 2px)`,
+  },
+  // Not selected or copied with the code, and not read out.
+  number: {
+    textAlign: "end",
+    userSelect: "none",
+    color: colors.mutedForeground,
   },
 });
 
@@ -130,6 +165,28 @@ export interface CodeBlockProps {
    * command". Defaults to the title, or else "Command" or "Code".
    */
   label?: string;
+
+  /** Numbers each line, in a gutter: for code a reader refers to by line. */
+  showLineNumbers?: boolean;
+
+  /**
+   * Lines to draw the eye to, numbered from 1: each a line or a range, as
+   * `[2, "5-7"]`. A screen reader hears them as highlighted.
+   */
+  highlightLines?: readonly LineRange[];
+}
+
+/** A line, or a range of them: `3`, or `"5-7"`. */
+export type LineRange = number | `${number}-${number}`;
+
+/** The line numbers `ranges` cover. */
+function lineSet(ranges: readonly LineRange[] = []): Set<number> {
+  const lines = new Set<number>();
+  for (const range of ranges) {
+    const [from, to = from] = String(range).split("-").map(Number);
+    for (let line = from!; line <= to!; line++) lines.add(line);
+  }
+  return lines;
 }
 
 const SHELL = new Set<HighlightLanguage>([
@@ -149,8 +206,12 @@ const CodeBlock: FC<CodeBlockProps> = ({
   frame = lang !== undefined && SHELL.has(lang) ? "terminal" : "editor",
   title,
   label,
+  showLineNumbers = false,
+  highlightLines,
 }) => {
   const what = frame === "terminal" ? "command" : "code";
+  const lines = useHighlightedLines(code, lang);
+  const highlighted = useMemo(() => lineSet(highlightLines), [highlightLines]);
 
   return (
     <div {...stylex.props(styles.well)}>
@@ -173,8 +234,30 @@ const CodeBlock: FC<CodeBlockProps> = ({
         }
         {...stylex.props(focusRing.offset, focusRing.inset, styles.pre)}
       >
-        <code>
-          {lang === undefined ? code : <Highlight code={code} lang={lang} />}
+        <code
+          {...stylex.props(styles.lines, showLineNumbers && styles.numbered)}
+        >
+          {lines.map((line, index) => {
+            // Lines in order, and never reordered: the index is the line.
+            const number = index + 1;
+            const Line = highlighted.has(number) ? "mark" : "span";
+            return (
+              <Line
+                key={index}
+                {...stylex.props(
+                  styles.line,
+                  Line === "mark" && styles.highlighted,
+                )}
+              >
+                {showLineNumbers && (
+                  <span aria-hidden="true" {...stylex.props(styles.number)}>
+                    {number}
+                  </span>
+                )}
+                <span>{line}</span>
+              </Line>
+            );
+          })}
         </code>
       </pre>
     </div>

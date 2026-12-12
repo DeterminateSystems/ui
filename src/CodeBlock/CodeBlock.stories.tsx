@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
 import { phoneModes } from "../../.storybook/modes";
 import { withWidth } from "../stories";
@@ -51,6 +52,38 @@ export const TerminalWithTitle: Story = {
     code: `fh login
 fh init
 git push origin main # FlakeHub publishes on push`,
+  },
+};
+
+/** Numbered lines, for code a reader refers to by line. The numbers aren't copied. */
+export const LineNumbers: Story = {
+  args: {
+    ...Editor.args,
+    showLineNumbers: true,
+  },
+};
+
+/** Highlighted lines, singly or as ranges: here, the input and the outputs. */
+export const HighlightedLines: Story = {
+  args: {
+    ...Editor.args,
+    highlightLines: [2, "4-8"],
+  },
+  play: async ({ canvas }) => {
+    // Each highlighted line is a `<mark>`, which a screen reader announces.
+    const marks = canvas
+      .getByRole("region", { name: "flake.nix" })
+      .querySelectorAll("mark");
+    await expect(marks).toHaveLength(6);
+  },
+};
+
+/** Both, as an editor shows them. */
+export const LineNumbersAndHighlightedLines: Story = {
+  args: {
+    ...Editor.args,
+    showLineNumbers: true,
+    highlightLines: [5, 6],
   },
 };
 
