@@ -61,6 +61,8 @@ const theme: ThemeRegistration = {
         "variable.other",
         "entity.other.attribute-name",
         "support.type.property-name",
+        // YAML's keys.
+        "entity.name.tag",
         "meta.object-literal.key",
       ],
       settings: { foreground: syntax.variable },
