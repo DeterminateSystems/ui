@@ -248,6 +248,8 @@ export const sizes = stylex.defineVars({
   /** A badge's height, beside text, and beside a heading. */
   badgeSm: "1.25rem",
   badge: "1.5rem",
+  /** An icon's tile on a card. */
+  cardIcon: "3rem",
   /** A terminal window's control dots. */
   dot: "0.625rem",
   iconXs: "0.875rem",

@@ -1,13 +1,24 @@
 import * as stylex from "@stylexjs/stylex";
-import { createContext, useContext, type FC, type HTMLAttributes } from "react";
+import {
+  createContext,
+  useContext,
+  type FC,
+  type HTMLAttributes,
+  type ReactNode,
+} from "react";
+import type { IconType } from "react-icons";
+import { HiArrowTopRightOnSquare } from "react-icons/hi2";
 
-import { surface, transition } from "../theme/styles";
+import { a11y, surface, transition } from "../theme/styles";
 import {
   colors,
   fontSizes,
   fontWeights,
+  fonts,
   lineHeights,
   media,
+  radii,
+  sizes,
   space,
 } from "../theme/tokens.stylex";
 
@@ -16,12 +27,14 @@ import {
   In parts, as shadcn's are:
 
     <Card>
+      <Card.Corners start={<Card.Icon icon={HiShieldCheck} />} end={<Badge>New</Badge>} />
       <Card.Header>
         <Card.Title>Title</Card.Title>
         <Card.Description>A line under it.</Card.Description>
       </Card.Header>
       <Card.Body>…</Card.Body>
       <Card.Footer divided>…</Card.Footer>
+      <Card.Meta>determinate.systems</Card.Meta>
     </Card>
 
   The card spaces its parts; each part pads its own sides. With
@@ -115,6 +128,51 @@ const styles = stylex.create({
     lineHeight: lineHeights.normal,
     color: colors.mutedForeground,
   },
+
+  // The top row: something in each upper corner, above the title.
+  corners: {
+    display: "flex",
+    alignItems: "flex-start",
+    justifyContent: "space-between",
+    gap: space.sm,
+  },
+  // Alone, the end corner keeps to its side.
+  cornerEnd: {
+    marginInlineStart: "auto",
+  },
+  external: {
+    display: "block",
+    width: sizes.iconSm,
+    height: sizes.iconSm,
+    color: colors.mutedForeground,
+  },
+
+  // A tile for an icon: a tint of the link colour, the icon in it.
+  icon: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    width: sizes.cardIcon,
+    height: sizes.cardIcon,
+    borderRadius: radii.md,
+    color: colors.link,
+    backgroundColor: "color-mix(in srgb, currentColor 12%, transparent)",
+  },
+  iconGlyph: {
+    width: sizes.iconMd,
+    height: sizes.iconMd,
+  },
+
+  meta: {
+    margin: 0,
+    fontFamily: fonts.mono,
+    fontSize: fontSizes.sm,
+    color: colors.mutedForeground,
+    // One line: a long address trails off rather than breaking mid-word.
+    whiteSpace: "nowrap",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+  },
 });
 
 /**
@@ -126,8 +184,13 @@ type PartProps<E extends HTMLElement = HTMLDivElement> = Omit<
   "className" | "style"
 >;
 
-/** The card's `href`, for its title to carry. */
-const CardLinkContext = createContext<string | undefined>(undefined);
+/** The card's link, for its title to carry and its corners to mark. */
+interface CardLink {
+  href?: string;
+  external: boolean;
+}
+
+const CardLinkContext = createContext<CardLink>({ external: false });
 
 export interface CardProps extends PartProps {
   /**
@@ -145,11 +208,23 @@ export interface CardProps extends PartProps {
    * nothing else clickable: it would sit under the stretched link.
    */
   href?: string;
+
+  /**
+   * With `href`, the link goes to another site: it opens in a new tab, says
+   * so to a screen reader, and `Card.Corners` shows an arrow out of the box
+   * in its end corner, unless something else is there.
+   */
+  external?: boolean;
 }
 
 /** A bordered surface that groups related content. */
-const Card = ({ padding = "default", href, ...rest }: CardProps) => (
-  <CardLinkContext.Provider value={href}>
+const Card = ({
+  padding = "default",
+  href,
+  external = false,
+  ...rest
+}: CardProps) => (
+  <CardLinkContext.Provider value={{ href, external }}>
     <div
       {...rest}
       {...stylex.props(
@@ -181,15 +256,26 @@ const Title: FC<CardTitleProps> = ({
   children,
   ...rest
 }) => {
-  const href = useContext(CardLinkContext);
+  const { href, external } = useContext(CardLinkContext);
 
   return (
     <Element {...rest} {...stylex.props(styles.title)}>
       {href === undefined ? (
         children
       ) : (
-        <a href={href} data-card-link="" {...stylex.props(styles.titleLink)}>
+        <a
+          href={href}
+          data-card-link=""
+          {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+          {...stylex.props(styles.titleLink)}
+        >
           {children}
+          {external && (
+            <span {...stylex.props(a11y.visuallyHidden)}>
+              {" "}
+              (opens in a new tab)
+            </span>
+          )}
         </a>
       )}
     </Element>
@@ -219,10 +305,62 @@ const Footer: FC<CardFooterProps> = ({ divided = false, ...rest }) => (
   />
 );
 
+export interface CardCornersProps extends PartProps {
+  /** In the upper left (the start, in a right-to-left page the right). */
+  start?: ReactNode;
+  /** In the upper right: a `Badge`, say. */
+  end?: ReactNode;
+}
+
+/**
+ * A row along the top, above the title, with something in either corner:
+ * a `Card.Icon` in the start, a `Badge` in the end. On an `external` card
+ * the end shows an arrow out of the box, unless `end` is given.
+ */
+const Corners: FC<CardCornersProps> = ({ start, end, ...rest }) => {
+  const { href, external } = useContext(CardLinkContext);
+  const trailing =
+    end ??
+    (href !== undefined && external ? (
+      <HiArrowTopRightOnSquare
+        aria-hidden="true"
+        {...stylex.props(styles.external)}
+      />
+    ) : null);
+
+  return (
+    <div {...rest} {...stylex.props(styles.part, styles.corners)}>
+      {start}
+      {trailing != null && (
+        <div {...stylex.props(styles.cornerEnd)}>{trailing}</div>
+      )}
+    </div>
+  );
+};
+
+export interface CardIconProps {
+  icon: IconType;
+}
+
+/** An icon on a tinted tile, for `Card.Corners`' start: what the card's about. */
+const Icon: FC<CardIconProps> = ({ icon: Glyph }) => (
+  <div aria-hidden="true" {...stylex.props(styles.icon)}>
+    <Glyph {...stylex.props(styles.iconGlyph)} />
+  </div>
+);
+
+/** A quiet line in the mono face, last: where the link goes, a date. */
+const Meta: FC<PartProps<HTMLParagraphElement>> = (props) => (
+  <p {...props} {...stylex.props(styles.part, styles.meta)} />
+);
+
+Card.Corners = Corners;
+Card.Icon = Icon;
 Card.Header = Header;
 Card.Title = Title;
 Card.Description = Description;
 Card.Body = Body;
 Card.Footer = Footer;
+Card.Meta = Meta;
 
 export default Card;
