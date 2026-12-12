@@ -55,6 +55,33 @@ function reset() {
   };
 }
 
+/**
+ * Adds the color scheme rules to StyleX's stylesheet, as StyleX can't
+ * select `:root[data-theme]`.
+ *
+ * @returns {import("rollup").Plugin}
+ */
+function colorScheme() {
+  const source = "src/styles/color-scheme.css";
+
+  return {
+    name: "color-scheme",
+    buildStart() {
+      this.addWatchFile(source);
+    },
+    generateBundle(_, bundle) {
+      const sheet = bundle["index.min.css"];
+      if (sheet?.type !== "asset") this.error("No index.min.css to add to");
+      const { code } = transform({
+        filename: source,
+        code: fs.readFileSync(source),
+        minify: true,
+      });
+      sheet.source = String(sheet.source) + code.toString();
+    },
+  };
+}
+
 export default defineConfig({
   // `color-scheme` stands alone, free of React, for a site's <head>.
   input: {
@@ -95,6 +122,7 @@ export default defineConfig({
       unstable_moduleResolution: { type: "commonJS" },
       lightningcssOptions: { minify: true },
     }),
+    colorScheme(),
     reset(),
   ],
 });

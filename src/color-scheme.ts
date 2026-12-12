@@ -20,14 +20,12 @@ const DARK_QUERY = "(prefers-color-scheme: dark)";
 /** For `<head>`: sets the scheme before the first paint. */
 export const colorSchemeScript = `(function () {
   var root = document.documentElement;
-  var media = matchMedia("${DARK_QUERY}");
+  var media = matchMedia("(prefers-color-scheme: dark)");
   function apply() {
-    var stored = null;
-    try { stored = localStorage.getItem("${COLOR_SCHEME_STORAGE_KEY}"); } catch (e) {}
-    var scheme = stored === "light" || stored === "dark" ? stored
-      : media.matches ? "dark" : "light";
-    root.setAttribute("${COLOR_SCHEME_ATTRIBUTE}", scheme);
-    root.style.colorScheme = scheme;
+    var theme;
+    try { theme = localStorage.getItem("theme"); } catch (e) {}
+    if (theme !== "light" && theme !== "dark") theme = media.matches ? "dark" : "light";
+    root.dataset.theme = theme;
   }
   apply();
   media.addEventListener("change", apply);
@@ -54,7 +52,6 @@ function applyColorScheme() {
   const scheme = preference === "auto" ? systemColorScheme() : preference;
   const root = document.documentElement;
   root.setAttribute(COLOR_SCHEME_ATTRIBUTE, scheme);
-  root.style.colorScheme = scheme;
 }
 
 export function setColorSchemePreference(preference: ColorSchemePreference) {
