@@ -34,6 +34,20 @@
   }
 
   /*
+    A Docs page, set apart from the stories a little: its label muted, its
+    icon the theme's link blue. Not on the selected row, which keeps its
+    own colours.
+  */
+  .sidebar-item[data-nodetype="document"]:not([data-selected="true"]) {
+    color: light-dark(#55556a, #b5b5c4) !important;
+  }
+  .sidebar-item[data-nodetype="document"]:not([data-selected="true"])
+    svg[type] {
+    color: light-dark(#0d4d9c, #1e9fd9) !important;
+    opacity: 1;
+  }
+
+  /*
     A row under the pointer or the keyboard: a grey tint (the theme's
     accent, a step darker than the page), the text its own colour.
     Storybook's is a blue tint and blue text, set outside the theme. The
