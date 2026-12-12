@@ -18,6 +18,14 @@ type Story = StoryObj<typeof meta>;
  */
 export const Default: Story = {
   args: { what: "the FlakeHub resource name" },
+};
+
+/**
+ * Clicked: it copies the value, shows a check for a moment, and tells a
+ * screen reader the value is on the clipboard.
+ */
+export const Copied: Story = {
+  args: { what: "the FlakeHub resource name" },
   // The test's browser grants no clipboard: stand in for it.
   beforeEach: () => {
     const writeText = spyOn(
