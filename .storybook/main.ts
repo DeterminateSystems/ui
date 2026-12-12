@@ -1,5 +1,5 @@
 import type { StorybookConfig } from "@storybook/react-vite";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 import type { InlineConfig } from "vite";
@@ -16,6 +16,23 @@ const shikiLangs = [
     /from "(@shikijs\/langs\/[\w-]+)"/g,
   ),
 ].map((match) => match[1]);
+
+// So too Base UI's parts: the components import each on its own entry
+// (`@base-ui/react/field`), and a part only one story uses is otherwise met
+// late, with the same reload, and two copies of React after it.
+const src = fileURLToPath(new URL("../src", import.meta.url));
+const baseUIParts = [
+  ...new Set(
+    readdirSync(src, { recursive: true, encoding: "utf8" })
+      .filter((file) => /\.tsx?$/.test(file))
+      .flatMap((file) => [
+        ...readFileSync(`${src}/${file}`, "utf8").matchAll(
+          /from "(@base-ui\/react\/[\w-]+)"/g,
+        ),
+      ])
+      .map((match) => match[1]!),
+  ),
+];
 
 const config: StorybookConfig = {
   stories: [
@@ -56,8 +73,13 @@ const config: StorybookConfig = {
         determinateUI({ configFile: siteConfig }),
       ],
       optimizeDeps: {
-        // So too Expressive Code, which only its stories import.
-        include: [...shikiLangs, "expressive-code", "hast-util-to-html"],
+        // And Expressive Code, which only its stories import.
+        include: [
+          ...shikiLangs,
+          ...baseUIParts,
+          "expressive-code",
+          "hast-util-to-html",
+        ],
       },
       server: {
         // StyleX's dev stylesheet is built from the files compiled so far.
