@@ -59,8 +59,8 @@ const styles = stylex.create({
   },
   checked: {
     borderColor: {
-      default: colors.primary,
-      ":hover": colors.primary,
+      default: colors.foreground,
+      ":hover": colors.foreground,
     },
   },
   invalid: {
@@ -73,7 +73,7 @@ const styles = stylex.create({
     width: "50%",
     height: "50%",
     borderRadius: radii.full,
-    backgroundColor: colors.primary,
+    backgroundColor: colors.foreground,
   },
 });
 
