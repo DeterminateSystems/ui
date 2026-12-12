@@ -17,6 +17,11 @@ export {
 export { type BadgeProps, default as Badge } from "./Badge";
 export { type ButtonProps, default as Button } from "./Button";
 export {
+  type CalloutProps,
+  type CalloutTitleProps,
+  default as Callout,
+} from "./Callout";
+export {
   type HighlightLanguage,
   type HighlightProps,
   default as Highlight,
