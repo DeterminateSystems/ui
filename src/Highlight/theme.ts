@@ -2,20 +2,39 @@ import type { ThemeRegistration } from "@shikijs/core";
 
 import { syntax } from "../theme/tokens.stylex";
 
-/*
-  A Shiki theme whose colours are the theme's `syntax` variables, not hex
-  values: each is a `var(...)` that resolves per color scheme, so one
-  theme serves light and dark. TextMate scopes, most general first; Shiki
-  lets a more specific scope win.
-*/
-const theme: ThemeRegistration = {
-  name: "determinate",
-  type: "light",
-  colors: {
-    "editor.foreground": syntax.plain,
-    "editor.background": "transparent",
-  },
-  tokenColors: [
+/** A colour for each kind of token the theme tells apart. */
+export type CodeColors = Record<
+  | "plain"
+  | "comment"
+  | "keyword"
+  | "function"
+  | "string"
+  | "constant"
+  | "variable",
+  string
+>;
+
+/**
+ * A Shiki (and VS Code) theme that maps TextMate scopes to `code`'s colours,
+ * most general scope first; Shiki lets a more specific scope win. `colors`
+ * are the editor's own, like its background.
+ */
+export function codeTheme(
+  name: string,
+  type: "light" | "dark",
+  code: CodeColors,
+  colors: Record<string, string>,
+): ThemeRegistration {
+  return {
+    name,
+    type,
+    colors,
+    tokenColors: tokenColors(code),
+  };
+}
+
+function tokenColors(syntax: CodeColors): ThemeRegistration["tokenColors"] {
+  return [
     {
       scope: ["comment", "punctuation.definition.comment"],
       settings: { foreground: syntax.comment, fontStyle: "italic" },
@@ -71,7 +90,17 @@ const theme: ThemeRegistration = {
       scope: ["punctuation", "meta.brace"],
       settings: { foreground: syntax.plain },
     },
-  ],
-};
+  ];
+}
+
+/**
+ * `Highlight`'s theme. Its colours are the `syntax` variables, not hex
+ * values: each is a `var(...)` that resolves per color scheme, so one theme
+ * serves light and dark. The block around the code sets the background.
+ */
+const theme = codeTheme("determinate", "light", syntax, {
+  "editor.foreground": syntax.plain,
+  "editor.background": "transparent",
+});
 
 export default theme;

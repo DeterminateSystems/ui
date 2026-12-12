@@ -39,7 +39,12 @@ function reset() {
 }
 
 export default defineConfig({
-  input: "src/index.ts",
+  // The library, and the code themes for Expressive Code on their own, so
+  // a site's config can import them without React or CSS.
+  input: {
+    index: "src/index.ts",
+    "expressive-code": "src/expressive-code.ts",
+  },
   output: {
     dir: "lib",
     format: "esm",

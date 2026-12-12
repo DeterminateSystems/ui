@@ -22,6 +22,27 @@ And, add this to your `<head>` so fonts work:
 
 Components are styled with [StyleX](https://stylexjs.com), compiled at build time into `index.min.css`, so consuming projects don't need StyleX tooling of their own. Dark mode follows the `color-scheme` of the element a component sits in: by default the operating system's setting, or whatever `ColorProvider` picks.
 
+### Expressive Code
+
+Sites that highlight code with [Expressive Code](https://expressive-code.com) can use the same colours as the `Highlight` component. The two themes are in their own entry point, which has no React and no CSS, so a config file can import it:
+
+```javascript
+// astro.config.mjs
+import expressiveCode from "astro-expressive-code";
+import {
+  determinateDark,
+  determinateLight,
+} from "@determinate-systems/ui/expressive-code";
+
+export default defineConfig({
+  integrations: [
+    expressiveCode({ themes: [determinateDark, determinateLight] }),
+  ],
+});
+```
+
+By default, Expressive Code switches between the two with the operating system's dark mode. To follow your site's own switch instead, set its `themeCssSelector` option.
+
 ## Development
 
 Run `npm run storybook` to start Storybook on port 6006 (`npm run storybook -- -p 6007` if that port is taken). It compiles StyleX itself, so it doesn't need a build of `lib/`. `process-compose` runs Storybook alongside `npm run watch`, which rebuilds `lib/` as you edit.

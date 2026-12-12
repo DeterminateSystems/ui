@@ -39,13 +39,6 @@ const palette = {
   darkBorder: "#2c2c3e",
   darkBorderStrong: "#41415a",
   grayLight: "#b3b3b3",
-  // Brand hues moved for code: each stays 4.5:1 or better against the
-  // code well (`colors.muted`) in its scheme.
-  orangeDark: "#b4530f",
-  orangeLight: "#f39a4d",
-  magentaLight: "#f06bb8",
-  violetLight: "#b57ae0",
-  richBlueLight: "#6fa8ee",
 } as const;
 
 /**
@@ -114,24 +107,53 @@ export const colors = stylex.defineVars({
   windowZoom: "#28c840",
 });
 
+/*
+  Code's colours, one set per scheme, from the brand palette. Each stays
+  4.5:1 or better against the code well (`colors.muted`) in its scheme.
+  Constants, so they're plain hex values at runtime too: the Expressive
+  Code themes (`src/expressive-code.ts`) are built from them.
+*/
+export const codeLight = stylex.defineConsts({
+  background: palette.gray50,
+  border: palette.gray200,
+  plain: palette.gray900,
+  comment: palette.gray600,
+  keyword: "#cd1e88", // brand magenta
+  function: "#086bb5", // brand ocean blue
+  string: "#b4530f", // brand orange, darkened
+  constant: "#8b2cbf", // brand violet
+  variable: "#0d4d9c", // brand rich blue
+});
+
+export const codeDark = stylex.defineConsts({
+  background: palette.darkSurface2,
+  border: palette.darkBorder,
+  plain: palette.white,
+  comment: palette.grayLight,
+  keyword: "#f06bb8", // brand magenta, lightened
+  function: "#1e9fd9", // brand sky blue
+  string: "#f39a4d", // brand orange, lightened
+  constant: "#b57ae0", // brand violet, lightened
+  variable: "#6fa8ee", // brand rich blue, lightened
+});
+
 /**
- * Code's colours, from the brand palette. `Highlight`'s Shiki theme maps
- * TextMate scopes to these, so code follows the color scheme like
- * everything else.
+ * Code's colours as variables that follow the color scheme. `Highlight`'s
+ * Shiki theme maps TextMate scopes to these.
  */
 export const syntax = stylex.defineVars({
   /** Anything without a rule of its own. */
-  plain: `light-dark(${palette.gray900}, ${palette.white})`,
-  comment: `light-dark(${palette.gray600}, ${palette.grayLight})`,
+  plain: `light-dark(${codeLight.plain}, ${codeDark.plain})`,
+  comment: `light-dark(${codeLight.comment}, ${codeDark.comment})`,
   /** Keywords, and operators like `|`. */
-  keyword: `light-dark(${brand.magenta}, ${palette.magentaLight})`,
+  keyword: `light-dark(${codeLight.keyword}, ${codeDark.keyword})`,
   /** Commands, functions, and what's called. */
-  function: `light-dark(${brand.oceanBlue}, ${brand.skyBlue})`,
-  string: `light-dark(${palette.orangeDark}, ${palette.orangeLight})`,
+  function: `light-dark(${codeLight.function}, ${codeDark.function})`,
+  string: `light-dark(${codeLight.string}, ${codeDark.string})`,
   /** Numbers, constants, and a command's flags. */
-  constant: `light-dark(${brand.violet}, ${palette.violetLight})`,
+  constant: `light-dark(${codeLight.constant}, ${codeDark.constant})`,
   /** Variables, attributes and keys. */
-  variable: `light-dark(${brand.richBlue}, ${palette.richBlueLight})`,
+  variable: `light-dark(${codeLight.variable}, ${codeDark.variable})`,
 });
 
 /*

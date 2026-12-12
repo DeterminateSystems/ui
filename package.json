@@ -5,6 +5,7 @@
   "sideEffects": false,
   "exports": {
     ".": "./lib/index.js",
+    "./expressive-code": "./lib/expressive-code.js",
     "./*.css": "./lib/*.css"
   },
   "types": "./lib/index.d.ts",
