@@ -27,6 +27,11 @@ const styles = stylex.create({
   fill: {
     minHeight: "100vh",
   },
+  // Edge to edge, for a page's own frame, like a navbar.
+  bleed: {
+    display: "block",
+    padding: 0,
+  },
 });
 
 const viewports = structuredClone(MINIMAL_VIEWPORTS);
@@ -46,6 +51,7 @@ const preview: Preview = {
 
   parameters: {
     // The wrapper pads the story itself, and fills the canvas behind it.
+    // A story with `bleed: true` runs edge to edge, like a navbar.
     layout: "fullscreen",
 
     chromatic: {
@@ -67,6 +73,13 @@ const preview: Preview = {
       // Every story is checked with axe in `npm test`, and a violation fails
       // it (and CI). A story can opt out with `a11y: { test: "todo" }`.
       test: "error",
+      // Base UI's focus guards: aria-hidden spans either side of an open
+      // popup that catch Tab and hand focus on, so it moves into and out of
+      // the popup in order. axe calls a focusable aria-hidden element a
+      // violation, but a screen reader never stops on one.
+      context: {
+        exclude: ["[data-base-ui-focus-guard]"],
+      },
     },
   },
 
@@ -80,13 +93,24 @@ const preview: Preview = {
  * it's only as tall as the story.
  */
 const Wrapper: React.FC<
-  React.PropsWithChildren<{ scheme: ColorScheme; fill: boolean }>
-> = ({ children, scheme, fill }) => {
+  React.PropsWithChildren<{
+    scheme: ColorScheme;
+    fill: boolean;
+    bleed: boolean;
+  }>
+> = ({ children, scheme, fill, bleed }) => {
   // State rather than a ref, so the provider renders once the element exists.
   const [root, setRoot] = useState<HTMLElement | null>(null);
 
   return (
-    <div ref={setRoot} {...stylex.props(styles.wrapper, fill && styles.fill)}>
+    <div
+      ref={setRoot}
+      {...stylex.props(
+        styles.wrapper,
+        fill && styles.fill,
+        bleed && styles.bleed,
+      )}
+    >
       {root !== null && (
         <ColorProvider
           simulatedSystemColorScheme={scheme}
@@ -126,7 +150,11 @@ function withColorScheme(Story: React.FC, context: StoryContext) {
   document.documentElement.style.removeProperty("color-scheme");
 
   return (
-    <Wrapper scheme={scheme} fill={context.viewMode === "story"}>
+    <Wrapper
+      scheme={scheme}
+      fill={context.viewMode === "story"}
+      bleed={context.parameters.bleed === true}
+    >
       <Story />
     </Wrapper>
   );

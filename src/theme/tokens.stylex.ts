@@ -77,6 +77,7 @@ export const brand = stylex.defineConsts({
 export const media = stylex.defineConsts({
   sm: "@media (min-width: 40rem)",
   md: "@media (min-width: 48rem)",
+  lg: "@media (min-width: 64rem)",
   reducedMotion: "@media (prefers-reduced-motion: reduce)",
 });
 
@@ -281,6 +282,10 @@ export const sizes = stylex.defineVars({
   iconMd: step(4.5),
   /** An image that stands in for an icon, like the macOS package. */
   iconLg: step(6),
+  /** The navbar's height, as security.determinate.systems' is. */
+  navbar: step(18),
+  /** How narrow a menu may get: wide enough for "Settings", and a badge. */
+  menuMin: step(48),
   /** How wide a `Container` grows, for prose up to a full page. */
   containerSm: "40rem",
   containerMd: "48rem",
@@ -306,6 +311,15 @@ export const radii = stylex.defineVars({
   xl: step(4),
   /** A pill: the default button. */
   full: "9999px",
+});
+
+/**
+ * What sits over what: a sticky bar over the page, and a menu or a popover
+ * over the bar it hangs from.
+ */
+export const layers = stylex.defineConsts({
+  sticky: "40",
+  popover: "50",
 });
 
 export const motion = stylex.defineVars({

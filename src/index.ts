@@ -21,6 +21,7 @@ export { type StackProps, default as Stack } from "./Stack";
 export type { Gap, LayoutElement } from "./theme/layout";
 
 // Components
+export { type AvatarProps, default as Avatar } from "./Avatar";
 export { type BadgeProps, default as Badge } from "./Badge";
 export { type ButtonProps, default as Button } from "./Button";
 export {
@@ -45,6 +46,26 @@ export {
 } from "./Card";
 export { type CodeBlockProps, default as CodeBlock } from "./CodeBlock";
 export { type CodeInlineProps, default as CodeInline } from "./CodeInline";
+export { default as ColorSchemeToggle } from "./ColorSchemeToggle";
+export {
+  type MenuContentProps,
+  type MenuGroupProps,
+  type MenuItemProps,
+  type MenuLinkItemProps,
+  type MenuProps,
+  type MenuTriggerProps,
+  default as Menu,
+} from "./Menu";
+export {
+  type NavbarActionsProps,
+  type NavbarBrandProps,
+  type NavbarLinkProps,
+  type NavbarLinksProps,
+  type NavbarMenuLinkProps,
+  type NavbarMenuProps,
+  type NavbarProps,
+  default as Navbar,
+} from "./Navbar";
 
 export {
   type TabsLinkProps,

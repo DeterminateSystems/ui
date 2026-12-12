@@ -3,7 +3,9 @@ import * as stylex from "@stylexjs/stylex";
 import type { FC, ReactNode } from "react";
 import { HiCheck } from "react-icons/hi2";
 
+import Container from "../Container";
 import Group from "../Group";
+import brandmark from "./detsys-brandmark.svg";
 import Stack from "../Stack";
 import {
   colors,
@@ -24,6 +26,8 @@ import {
 
 const styles = stylex.create({
   width: (max: string) => ({ width: "100%", maxWidth: max }),
+  height: (min: string) => ({ minHeight: min }),
+  page: { paddingBlock: space.xl },
 
   text: { margin: 0, lineHeight: lineHeights.relaxed },
   sm: { fontSize: fontSizes.sm },
@@ -56,6 +60,8 @@ const styles = stylex.create({
     backgroundColor: colors.muted,
     fontSize: fontSizes.sm,
   },
+
+  brandmark: { width: "auto", height: sizes.iconLg },
 
   check: {
     flexShrink: 0,
@@ -101,6 +107,18 @@ export const withInertLinks: Decorator = (Story) => (
     <Story />
   </div>
 );
+
+/**
+ * A decorator: the story at least `min` tall, for something that opens
+ * below it, like a menu, so the preview has room for it.
+ */
+export const withHeight =
+  (min: string): Decorator =>
+  (Story) => (
+    <div {...stylex.props(styles.height(min))}>
+      <Story />
+    </div>
+  );
 
 export interface TextProps {
   /** `base` (the default), `sm`, `lg`, or `display` for a page's pitch. */
@@ -158,4 +176,16 @@ export const Checklist: FC<{ items: ReactNode[] }> = ({ items }) => (
 /** A stand-in for content: what a layout's story lays out. */
 export const Placeholder: FC<{ children: ReactNode }> = ({ children }) => (
   <div {...stylex.props(styles.box)}>{children}</div>
+);
+
+/** Determinate's brandmark, for a story's navbar: decoration beside a name. */
+export const Brandmark: FC = () => (
+  <img src={brandmark} alt="" {...stylex.props(styles.brandmark)} />
+);
+
+/** A page's content, under a navbar: centred, and spaced from it. */
+export const PageBody: FC<{ children: ReactNode }> = ({ children }) => (
+  <Container as="main" xstyle={styles.page}>
+    <Stack gap="lg">{children}</Stack>
+  </Container>
 );
