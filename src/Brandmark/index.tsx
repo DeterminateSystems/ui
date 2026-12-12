@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import { useId, type FC } from "react";
 
-import { sizes } from "../theme/tokens.stylex";
+import { motion, sizes } from "../theme/tokens.stylex";
 
 /*
   Determinate's mark: three overlapping hexagons, orange, blue and magenta.
@@ -11,6 +11,21 @@ import { sizes } from "../theme/tokens.stylex";
 
 const styles = stylex.create({
   mark: { flexShrink: 0, width: "auto" },
+  /*
+    A lift in brightness, as security.determinate.systems' logo has, kept
+    within the mark's own pixels: when it's hovered, or the link around it
+    is (one that carries `stylex.defaultMarker()`, as `Navbar.Brand` does).
+  */
+  hover: {
+    filter: {
+      default: null,
+      ":hover": "brightness(1.15)",
+      [stylex.when.ancestor(":hover")]: "brightness(1.15)",
+    },
+    transitionProperty: "filter",
+    transitionTimingFunction: motion.easing,
+    transitionDuration: motion.duration,
+  },
   sm: { height: sizes.iconSm },
   md: { height: sizes.iconLg },
   lg: { height: sizes.cardIcon },
@@ -25,10 +40,20 @@ export interface BrandmarkProps {
 
   /** Its height: `sm` beside small text, `md` in a navbar, `lg` on its own. */
   size?: "sm" | "md" | "lg";
+
+  /**
+   * Brightens on hover, for a mark that's a link, like a navbar's home
+   * link. In `Navbar.Brand`, hovering the name brightens it too.
+   */
+  hover?: boolean;
 }
 
 /** Determinate's brandmark. */
-const Brandmark: FC<BrandmarkProps> = ({ label, size = "md" }) => {
+const Brandmark: FC<BrandmarkProps> = ({
+  label,
+  size = "md",
+  hover = false,
+}) => {
   // Each mark's own gradient ids, so two on a page don't share them.
   // useId's colons aren't safe inside url(#…).
   const id = `brandmark-${useId().replace(/[^\w-]/g, "")}`;
@@ -40,7 +65,7 @@ const Brandmark: FC<BrandmarkProps> = ({ label, size = "md" }) => {
       {...(label === undefined
         ? { "aria-hidden": true }
         : { role: "img", "aria-label": label })}
-      {...stylex.props(styles.mark, styles[size])}
+      {...stylex.props(styles.mark, styles[size], hover && styles.hover)}
     >
       <defs>
         <linearGradient

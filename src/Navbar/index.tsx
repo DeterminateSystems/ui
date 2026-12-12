@@ -353,7 +353,14 @@ const Brand: FC<NavbarBrandProps> = ({ href, render, label, children }) => {
         href,
         "aria-label": label,
         children,
-        ...stylex.props(focusRing.offset, styles.brand, gaps.sm),
+        // The marker: a `Brandmark` with `hover` brightens as the whole
+        // link is hovered, not only the mark.
+        ...stylex.props(
+          focusRing.offset,
+          styles.brand,
+          gaps.sm,
+          stylex.defaultMarker(),
+        ),
       }}
     />
   );

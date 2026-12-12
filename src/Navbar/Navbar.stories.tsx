@@ -37,7 +37,7 @@ export const Default: Story = {
     <>
       <Navbar>
         <Navbar.Brand href="/">
-          <Brandmark />
+          <Brandmark hover />
           Determinate
         </Navbar.Brand>
         <Navbar.Links>
@@ -77,7 +77,7 @@ export const SignedIn: Story = {
     <>
       <Navbar>
         <Navbar.Brand href="/">
-          <Brandmark />
+          <Brandmark hover />
           Determinate
         </Navbar.Brand>
         <Navbar.Links>
@@ -137,7 +137,7 @@ export const WithMenu: Story = {
     <>
       <Navbar label="Security">
         <Navbar.Brand href="/" label="Determinate Systems, home">
-          <Brandmark />
+          <Brandmark hover />
         </Navbar.Brand>
         <Navbar.Links>
           <Navbar.Link href="/cves/dashboard" active>
@@ -231,7 +231,7 @@ export const Phone: Story = {
     <>
       <Navbar>
         <Navbar.Brand href="/">
-          <Brandmark />
+          <Brandmark hover />
           Determinate
         </Navbar.Brand>
         <Navbar.Links>

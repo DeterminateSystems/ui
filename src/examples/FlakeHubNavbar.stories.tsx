@@ -46,7 +46,7 @@ export const SignedIn: Story = {
     <>
       <Navbar label="FlakeHub">
         <Navbar.Brand href="/">
-          <Brandmark />
+          <Brandmark hover />
           FlakeHub
         </Navbar.Brand>
         <Navbar.Links>
@@ -131,7 +131,7 @@ export const SignedOut: Story = {
     <>
       <Navbar label="FlakeHub">
         <Navbar.Brand href="/">
-          <Brandmark />
+          <Brandmark hover />
           FlakeHub
         </Navbar.Brand>
         <Navbar.Links>
@@ -191,7 +191,7 @@ export const Phone: Story = {
     <>
       <Navbar label="FlakeHub">
         <Navbar.Brand href="/">
-          <Brandmark />
+          <Brandmark hover />
           FlakeHub
         </Navbar.Brand>
         <Navbar.Links>

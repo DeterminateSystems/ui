@@ -37,6 +37,19 @@ export const Sizes: Story = {
   ),
 };
 
+/**
+ * Brightens on hover, as security.determinate.systems' logo does: for a
+ * mark that's a link. Hover it to see.
+ */
+export const Hover: Story = {
+  args: { hover: true, size: "lg" },
+  play: async ({ canvas, userEvent }) => {
+    const mark = canvas.getByRole("img", { name: "Determinate Systems" });
+    await userEvent.hover(mark);
+    await expect(getComputedStyle(mark).transitionProperty).toBe("filter");
+  },
+};
+
 /** Beside the name, the mark is decoration: a screen reader skips it. */
 export const Decorative: Story = {
   args: { label: undefined },
