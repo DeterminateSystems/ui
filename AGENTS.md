@@ -1,6 +1,6 @@
 # AGENTS.md
 
-`@determinate-systems/ui` is Determinate Systems' React component library. Its components are used on sites like docs.determinate.systems. These are the rules for adding to it.
+`@determinate-systems/ui` is Determinate Systems' React component library. Its components are used on sites like docs.determinate.systems and FlakeHub. These are the rules for adding to it.
 
 ## Look and feel
 
@@ -29,7 +29,7 @@ Links are the exception. A link stays a real `<a>`. Base UI has no link primitiv
 
 ## Styles
 
-- **Write every style in [StyleX](https://stylexjs.com).** No CSS files, no SCSS, no inline `style` props. The one exception is a value that only exists at runtime, such as a Shiki token's color.
+- **Write every style in [StyleX](https://stylexjs.com).** No CSS files, no SCSS, no inline `style` props. The CSS reset, `src/styles/reset.css`, is the one stylesheet of its own. The one exception to the rest is a value that only exists at runtime, such as a color that comes from data.
 - **Take values from the theme. Don't hard-code them.**
   - `src/theme/tokens.stylex.ts` holds the tokens: `colors`, `space`, `radii`, `fontSizes` and the like, plus the `brand` palette.
   - Spacing, sizes and radii are steps of one unit, `scale.unit` (0.25rem), as Tailwind's are. A new one is a token, added in that file with `step(n)`, not a length. Type sizes and content widths are their own.
@@ -46,7 +46,7 @@ Links are the exception. A link stays a real `<a>`. Base UI has no link primitiv
 ## Components
 
 - **Break every component into reusable subcomponents,** so the same thing always looks and behaves the same way.
-  - Build compound components like `Card.Header` / `Card.Title` / `Card.Body` and `Tabs.List` / `Tabs.Tab` / `Tabs.Panel`, rather than one component with many props.
+  - Build compound components, one root with named parts, the way Base UI's `Field.Root` / `Field.Label` / `Field.Control` are, rather than one component with many props.
   - Build specific components from general ones. For example, `PageLayout` is a `Stack`, a `Container`, and a `Group`. It isn't a one-off.
   - Before writing new markup or styles, check whether an existing component or shared style already does the job.
 - Each component lives in `src/<Name>/index.tsx`, with its stories in `src/<Name>/<Name>.stories.tsx`. Export it, and its prop types, from `src/index.ts`.

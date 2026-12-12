@@ -1,10 +1,9 @@
-# `@determinate-systems/ui`
+# Determinate UI
 
-The React components behind Determinate Systems' sites, such as [docs.determinate.systems](https://docs.determinate.systems) and [FlakeHub](https://flakehub.com).
-They're simple, technical, and on brand in light and dark mode.
+`@determinate-systems/ui` is the React component library behind Determinate Systems' sites, such as [docs.determinate.systems](https://docs.determinate.systems) and [FlakeHub](https://flakehub.com) (and others in the future).
 
-[Base UI](https://base-ui.com) handles everything you can click, type into, or open, along with its keyboard and screen reader behavior.
-[StyleX](https://stylexjs.com) styles everything, compiled at build time into one stylesheet, so your project doesn't need StyleX tooling of its own.
+[Base UI](https://base-ui.com) provides standard accessibility-friendly UI behaviors for everything you can click, type into, or open, along with standard keyboard and screen reader behavior.
+[StyleX](https://stylexjs.com) provides styling constructs, compiled at build time into one stylesheet, so your project doesn't need StyleX tooling of its own.
 
 ## What's in it
 
@@ -12,7 +11,7 @@ They're simple, technical, and on brand in light and dark mode.
 - **Components:** `BusyIcon`, `CodeInline`, `ColorSchemeToggle`, `CopyButton`, `LabeledRadioInput`, and `LabeledTextInput`.
 - **Theming:** `ColorProvider`, which picks light or dark mode and remembers the reader's choice.
 
-Storybook has every component with its options and examples.
+Storybook has every component with its options and examples, and pages for the theme's colors and fonts.
 See [Development](#development) to run it.
 
 ## Usage
