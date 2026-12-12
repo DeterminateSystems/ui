@@ -19,7 +19,7 @@ export const surface = stylex.create({
     borderWidth: 1,
     borderStyle: "solid",
     borderColor: colors.border,
-    borderRadius: radii.lg,
+    borderRadius: radii.xl,
     backgroundColor: colors.card,
     color: colors.foreground,
   },

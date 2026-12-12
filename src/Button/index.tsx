@@ -89,6 +89,11 @@ const styles = stylex.create({
     paddingInline: space.xl,
     fontSize: fontSizes.lg,
   },
+  // `rounded`: FlakeHub's navbar buttons, a radius that grows with the size.
+  smRounded: { borderRadius: radii.xs },
+  mdRounded: { borderRadius: radii.sm },
+  lgRounded: { borderRadius: radii.md },
+
   // With an icon, the leading padding narrows, so the pair looks centred.
   smIcon: { paddingInlineStart: space.xs },
   mdIcon: { paddingInlineStart: space.sm },
@@ -165,6 +170,7 @@ const solid = stylex.create({
 
 type Variant = "outline" | "primary" | "ghost";
 type Size = "sm" | "md" | "lg";
+type Shape = "pill" | "rounded";
 type Tone = "neutral" | "info" | "success" | "highlight" | "warning" | "danger";
 
 interface CommonProps {
@@ -177,6 +183,11 @@ interface CommonProps {
   tone?: Tone;
   /** `sm`, `md` (the default) or `lg`. */
   size?: Size;
+  /**
+   * `pill` (the default), fully rounded; or `rounded`, a rectangle with
+   * rounded corners, as in FlakeHub's navbar.
+   */
+  shape?: Shape;
   /**
    * Before the label: an icon, or an `<img>` like the macOS package. It's
    * decoration, so give an `<img>` an empty `alt`.
@@ -205,6 +216,7 @@ const Button: FC<ButtonProps> = ({
   variant = "outline",
   tone = "neutral",
   size = "md",
+  shape = "pill",
   icon,
   children,
   ...rest
@@ -223,6 +235,7 @@ const Button: FC<ButtonProps> = ({
             tinted[tone],
           ]),
     styles[size],
+    shape === "rounded" && styles[`${size}Rounded`],
     icon !== undefined && styles[`${size}Icon`],
   );
   const content = (

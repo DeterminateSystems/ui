@@ -276,13 +276,17 @@ export const sizes = stylex.defineVars({
 });
 
 export const radii = stylex.defineVars({
-  /** Small controls: a nav item, a copy button. */
+  /** A small rounded button. */
+  xs: step(1),
+  /** Small controls: a nav item, a copy button, a rounded button. */
   sm: step(1.5),
+  /** A large rounded button. */
+  md: step(2),
   /** A well inside a card, like a code block. */
-  md: step(3),
+  lg: step(3),
   /** A card. */
-  lg: step(4),
-  /** A pill: the primary button. */
+  xl: step(4),
+  /** A pill: the default button. */
   full: "9999px",
 });
 

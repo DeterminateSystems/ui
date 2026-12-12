@@ -31,6 +31,7 @@ const meta = {
     },
     tone: { control: "inline-radio", options: tones },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
+    shape: { control: "inline-radio", options: ["pill", "rounded"] },
   },
 } satisfies Meta<typeof Button>;
 
@@ -89,6 +90,33 @@ export const Tones: Story = {
               {labels[tone]}
             </Button>
           ))}
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+/**
+ * `shape="rounded"`: a rectangle with rounded corners, as in FlakeHub's
+ * navbar, the radius growing with the size.
+ */
+export const Rounded: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div style={{ display: "grid", gap: "1rem" }}>
+      {(["sm", "md", "lg"] as const).map((size) => (
+        <div
+          key={size}
+          style={{ display: "flex", gap: "0.75rem", alignItems: "center" }}
+        >
+          {(["outline", "primary", "ghost"] as const).map((variant) => (
+            <Button key={variant} variant={variant} size={size} shape="rounded">
+              {variant}
+            </Button>
+          ))}
+          <Button size={size} shape="rounded" icon={<HiArrowDownTray />}>
+            Download
+          </Button>
         </div>
       ))}
     </div>

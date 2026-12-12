@@ -174,7 +174,7 @@ const Panel = ({ scheme }: { scheme: "light" | "dark" }) => (
       color: colors.foreground,
       fontFamily: fonts.sans,
       padding: space.lg,
-      borderRadius: radii.lg,
+      borderRadius: radii.xl,
       border: `1px solid ${colors.border}`,
     }}
   >

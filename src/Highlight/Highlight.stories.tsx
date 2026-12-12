@@ -21,7 +21,7 @@ const styles = stylex.create({
     borderWidth: 1,
     borderStyle: "solid",
     borderColor: colors.border,
-    borderRadius: radii.md,
+    borderRadius: radii.lg,
     backgroundColor: colors.muted,
     fontSize: fontSizes.sm,
     lineHeight: lineHeights.relaxed,

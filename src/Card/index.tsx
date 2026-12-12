@@ -154,7 +154,7 @@ const styles = stylex.create({
     justifyContent: "center",
     width: sizes.cardIcon,
     height: sizes.cardIcon,
-    borderRadius: radii.md,
+    borderRadius: radii.lg,
     color: colors.link,
     backgroundColor: "color-mix(in srgb, currentColor 12%, transparent)",
   },

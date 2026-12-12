@@ -44,7 +44,7 @@ function frame(code: Code): Record<string, string> {
 
 /*
   Expressive Code reads these from a theme, so the house look comes with
-  it: no shadow, and a code well's radius (`radii.md`).
+  it: no shadow, and a code well's radius (`radii.lg`).
 */
 const styleOverrides = {
   borderRadius: "0.75rem",
