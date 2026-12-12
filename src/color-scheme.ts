@@ -33,7 +33,11 @@ export const colorSchemeScript = `(function () {
   media.addEventListener("change", apply);
 })();`;
 
+// The choice on this page, in case storage refuses it.
+let chosen: ColorSchemePreference | null = null;
+
 export function readColorSchemePreference(): ColorSchemePreference {
+  if (chosen !== null) return chosen;
   try {
     const stored = localStorage.getItem(COLOR_SCHEME_STORAGE_KEY);
     if (stored === "light" || stored === "dark") return stored;
@@ -54,6 +58,7 @@ function applyColorScheme() {
 }
 
 export function setColorSchemePreference(preference: ColorSchemePreference) {
+  chosen = preference;
   try {
     if (preference === "auto") {
       localStorage.removeItem(COLOR_SCHEME_STORAGE_KEY);
@@ -73,7 +78,10 @@ export function subscribeColorScheme(onChange: () => void): () => void {
     onChange();
   };
   const onStorage = (event: StorageEvent) => {
-    if (event.key === COLOR_SCHEME_STORAGE_KEY || event.key === null) update();
+    if (event.key === COLOR_SCHEME_STORAGE_KEY || event.key === null) {
+      chosen = null;
+      update();
+    }
   };
   window.addEventListener(CHANGE_EVENT, onChange);
   window.addEventListener("storage", onStorage);

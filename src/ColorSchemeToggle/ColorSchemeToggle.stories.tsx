@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
+import { setColorSchemePreference } from "../color-scheme";
 import ColorSchemeToggle from "./";
 
 const meta = {
@@ -13,13 +14,15 @@ type Story = StoryObj<typeof meta>;
 
 /** Cycles system, dark, and light, setting `data-theme` and saving the choice. */
 export const Default: Story = {
+  // The toggle sets the scheme, so the wrapper mustn't pin one.
+  parameters: { manageColorScheme: false },
   // Start with no saved choice, and restore the page after.
   beforeEach: () => {
     const root = document.documentElement;
     const stored = localStorage.getItem("theme");
     const attribute = root.getAttribute("data-theme");
     const inline = root.style.colorScheme;
-    localStorage.removeItem("theme");
+    setColorSchemePreference("auto");
     return () => {
       if (stored === null) localStorage.removeItem("theme");
       else localStorage.setItem("theme", stored);

@@ -123,7 +123,7 @@ const LabeledRadioInput: FC<LabeledRadioInputProps> = ({
   ref,
 }) => {
   const invalid = hasError(error);
-  const [chosen, setChosen] = useState(selected ?? "");
+  const [chosen, setChosen] = useState<string | null>(selected ?? null);
   // Always controlled, so a value the form sets shows, and a blur reports it.
   const value = controlled ?? chosen;
 
@@ -138,7 +138,7 @@ const LabeledRadioInput: FC<LabeledRadioInputProps> = ({
         render={
           <RadioGroup
             name={name}
-            value={value || null}
+            value={value}
             required={required}
             inputRef={ref}
             onValueChange={(next) => {
@@ -150,7 +150,7 @@ const LabeledRadioInput: FC<LabeledRadioInputProps> = ({
             }}
             onBlur={(event) => {
               if (event.currentTarget.contains(event.relatedTarget)) return;
-              onBlur?.({ target: { name, value }, type: "blur" });
+              onBlur?.({ target: { name, value: value ?? "" }, type: "blur" });
             }}
           />
         }
