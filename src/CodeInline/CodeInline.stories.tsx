@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 
+import { Text, Width } from "../stories";
 import CodeInline from "./";
 
 const meta = {
@@ -9,9 +10,11 @@ const meta = {
   args: { code: "FlakeHub" },
   decorators: [
     (Story) => (
-      <p style={{ maxWidth: "36rem", lineHeight: 1.6 }}>
-        Set the application name to <Story /> and save it.
-      </p>
+      <Width max="36rem">
+        <Text>
+          Set the application name to <Story /> and save it.
+        </Text>
+      </Width>
     ),
   ],
 } satisfies Meta<typeof CodeInline>;

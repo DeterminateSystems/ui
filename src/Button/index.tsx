@@ -16,6 +16,7 @@ import {
   sizes,
   space,
 } from "../theme/tokens.stylex";
+import { gaps } from "../theme/layout";
 
 /*
   security.determinate.systems' buttons: pills, the type the page's own.
@@ -71,20 +72,17 @@ const styles = stylex.create({
   },
 
   sm: {
-    gap: space.xs,
     minHeight: sizes.controlSm,
     paddingInline: space.sm,
     fontSize: fontSizes.sm,
   },
   md: {
-    gap: space.xs,
     minHeight: sizes.control,
     paddingInline: space.md,
     fontSize: fontSizes.base,
   },
   // The size for a page's main action: the install card's download.
   lg: {
-    gap: space.sm,
     paddingBlock: space.sm,
     paddingInline: space.xl,
     fontSize: fontSizes.lg,
@@ -235,6 +233,8 @@ const Button: FC<ButtonProps> = ({
             tinted[tone],
           ]),
     styles[size],
+    // Between the icon and the label: wider at the large size.
+    gaps[size === "lg" ? "sm" : "xs"],
     shape === "rounded" && styles[`${size}Rounded`],
     icon !== undefined && styles[`${size}Icon`],
   );

@@ -1,10 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { FaGithub, FaMicrosoft } from "react-icons/fa6";
-import { HiCheck, HiCommandLine, HiCube, HiShieldCheck } from "react-icons/hi2";
+import { HiCommandLine, HiCube, HiShieldCheck } from "react-icons/hi2";
 import { SiOkta } from "react-icons/si";
 
 import Badge from "../Badge";
 import Button from "../Button";
+import LayoutGrid from "../Grid";
+import Stack from "../Stack";
+import { Checklist, Text, Width } from "../stories";
 import Card from "./";
 
 const meta = {
@@ -13,9 +16,9 @@ const meta = {
   decorators: [
     // A card's width, or a story's own `maxWidth`, like the grid's.
     (Story, { parameters }) => (
-      <div style={{ width: "100%", maxWidth: parameters.maxWidth ?? "28rem" }}>
+      <Width max={parameters.maxWidth ?? "28rem"}>
         <Story />
-      </div>
+      </Width>
     ),
   ],
   render: (args) => (
@@ -165,13 +168,7 @@ export const External: Story = {
 export const Grid: Story = {
   parameters: { controls: { disable: true }, maxWidth: "52rem" },
   render: () => (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fill, minmax(16rem, 1fr))",
-        gap: "1rem",
-      }}
-    >
+    <LayoutGrid minChildWidth="16rem">
       <Card href="https://docs.determinate.systems" external>
         <Card.Corners start={<Card.Icon icon={HiCommandLine} />} />
         <Card.Header>
@@ -193,7 +190,7 @@ export const Grid: Story = {
         </Card.Header>
         <Card.Meta>flakehub.com</Card.Meta>
       </Card>
-    </div>
+    </LayoutGrid>
   ),
 };
 
@@ -240,42 +237,16 @@ export const SignIn: Story = {
     <Card>
       <Card.Columns widths="narrow-start">
         <Card.Column hideWhenStacked>
-          <p
-            style={{
-              margin: 0,
-              fontSize: "2rem",
-              fontWeight: 300,
-              lineHeight: 1.25,
-            }}
-          >
+          <Text size="display">
             Privately share and cache flakes across your team
-          </p>
-          <ul
-            style={{
-              display: "grid",
-              gap: "0.75rem",
-              margin: 0,
-              padding: 0,
-              listStyle: "none",
-            }}
-          >
-            {[
+          </Text>
+          <Checklist
+            items={[
               "Private flakes for your organization",
               "A secure binary cache for your builds",
               "Semantic versioning for every flake",
-            ].map((point) => (
-              <li
-                key={point}
-                style={{ display: "flex", gap: "0.75rem", alignItems: "start" }}
-              >
-                <HiCheck
-                  aria-hidden="true"
-                  style={{ flexShrink: 0, marginTop: "0.25rem" }}
-                />
-                {point}
-              </li>
-            ))}
-          </ul>
+            ]}
+          />
         </Card.Column>
         <Card.Column>
           <Card.Header>
@@ -284,13 +255,13 @@ export const SignIn: Story = {
               New user? Register by choosing how you sign in.
             </Card.Description>
           </Card.Header>
-          <div style={{ display: "grid", gap: "0.75rem" }}>
+          <Stack gap="sm">
             {providers.map(({ icon, name }) => (
               <Button key={name} size="lg" shape="rounded" icon={icon}>
                 {name}
               </Button>
             ))}
-          </div>
+          </Stack>
         </Card.Column>
       </Card.Columns>
     </Card>

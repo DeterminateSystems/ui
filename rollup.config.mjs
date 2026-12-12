@@ -72,7 +72,12 @@ export default defineConfig({
     ts({
       declaration: true,
       declarationDir: "lib",
-      exclude: ["lib/**/*", "**/*.stories.ts", "**/*.stories.tsx"],
+      exclude: [
+        "lib/**/*",
+        "**/*.stories.ts",
+        "**/*.stories.tsx",
+        "src/stories/**",
+      ],
       noEmitOnError: true,
     }),
     // Compiles every `stylex.create` to class names, and collects their CSS

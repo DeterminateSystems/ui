@@ -3,6 +3,8 @@ import { HiLockClosed } from "react-icons/hi2";
 
 import CodeBlock from "../CodeBlock";
 import CodeInline from "../CodeInline";
+import Stack from "../Stack";
+import { Text, withWidth } from "../stories";
 import Callout from "./";
 
 const tones = [
@@ -38,13 +40,7 @@ const meta = {
     icon: { control: false },
     children: { control: false },
   },
-  decorators: [
-    (Story) => (
-      <div style={{ width: "100%", maxWidth: "40rem" }}>
-        <Story />
-      </div>
-    ),
-  ],
+  decorators: [withWidth("40rem")],
   render: ({ tone = "info", ...args }) => (
     <Callout tone={tone} {...args}>
       <Callout.Title>{examples[tone][0]}</Callout.Title>
@@ -63,14 +59,14 @@ export const Default: Story = {};
 export const Tones: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div style={{ display: "grid", gap: "1rem" }}>
+    <Stack>
       {tones.map((tone) => (
         <Callout key={tone} tone={tone}>
           <Callout.Title>{examples[tone][0]}</Callout.Title>
           <p>{examples[tone][1]}</p>
         </Callout>
       ))}
-    </div>
+    </Stack>
   ),
 };
 
@@ -107,7 +103,7 @@ export const WithCode: Story = {
 /** An icon of your own, or none with `icon={false}`. */
 export const Icons: Story = {
   render: () => (
-    <div style={{ display: "grid", gap: "1rem" }}>
+    <Stack>
       <Callout tone="neutral" icon={HiLockClosed}>
         <Callout.Title>Private flake</Callout.Title>
         <p>Only members of your organization can see it.</p>
@@ -115,24 +111,22 @@ export const Icons: Story = {
       <Callout tone="info" icon={false}>
         <p>No icon: the text has the width to itself.</p>
       </Callout>
-    </div>
+    </Stack>
   ),
 };
 
 /** In running text, between paragraphs. */
 export const InText: Story = {
   render: () => (
-    <div style={{ display: "grid", gap: "1rem", lineHeight: 1.625 }}>
-      <p style={{ margin: 0 }}>
+    <Stack>
+      <Text>
         Determinate Nix keeps your store in /nix, and the installer records
         everything it changed, so it can put the system back the way it was.
-      </p>
+      </Text>
       <Callout tone="warning">
         <p>Uninstalling removes everything under /nix.</p>
       </Callout>
-      <p style={{ margin: 0 }}>
-        To uninstall, run the uninstaller the installer left behind.
-      </p>
-    </div>
+      <Text>To uninstall, run the uninstaller the installer left behind.</Text>
+    </Stack>
   ),
 };

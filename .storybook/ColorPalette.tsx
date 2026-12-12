@@ -1,5 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 
+import Grid from "../src/Grid";
+import Stack from "../src/Stack";
 import {
   brand,
   colors,
@@ -125,7 +127,7 @@ const heading = {
 } as const;
 
 const Rows = () => (
-  <div style={{ display: "grid", gap: space.lg }}>
+  <Stack gap="lg">
     {rows
       .filter(([, swatches]) => swatches.length > 0)
       .map(([label, swatches]) => (
@@ -148,20 +150,14 @@ const Rows = () => (
           >
             {label}
           </h3>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(7.5rem, 1fr))",
-              gap: space.sm,
-            }}
-          >
+          <Grid minChildWidth="7.5rem" gap="sm">
             {swatches.map(([name, value]) => (
               <Swatch key={name} name={name} value={value} />
             ))}
-          </div>
+          </Grid>
         </div>
       ))}
-  </div>
+  </Stack>
 );
 
 /** The palette in one scheme, on that scheme's page colours. */
@@ -195,10 +191,10 @@ const Panel = ({ scheme }: { scheme: "light" | "dark" }) => (
 
 /** Every colour, in the light scheme and then the dark. */
 const ColorPalette = () => (
-  <div style={{ display: "grid", gap: space.xl }}>
+  <Stack gap="xl">
     <Panel scheme="light" />
     <Panel scheme="dark" />
-  </div>
+  </Stack>
 );
 
 export default ColorPalette;

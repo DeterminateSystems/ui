@@ -1,34 +1,15 @@
-import type { Decorator, Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
+import { withInertLinks, withWidth } from "../stories";
 import InstallCTA from "./";
 import { InstallTarget } from "./types";
-
-/**
- * NixOS is a link off to the docs site, which would only pull the preview off
- * the story. The component keeps its real behaviour; the click is swallowed
- * on the way up.
- */
-const withInertLinks: Decorator = (Story) => (
-  <div
-    style={{ width: "100%", maxWidth: "48rem" }}
-    onClickCapture={(event) => {
-      if (
-        event.target instanceof Element &&
-        event.target.closest("a[href^='http']:not([download])")
-      ) {
-        event.preventDefault();
-      }
-    }}
-  >
-    <Story />
-  </div>
-);
 
 const meta = {
   title: "Composite/InstallCTA",
   component: InstallCTA,
-  decorators: [withInertLinks],
+  // NixOS is a link off to the docs site.
+  decorators: [withInertLinks, withWidth("48rem")],
   argTypes: {
     initialTarget: {
       control: "select",

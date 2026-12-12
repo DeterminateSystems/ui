@@ -3,6 +3,7 @@ import { FaApple, FaLinux, FaWindows } from "react-icons/fa6";
 import { SiNixos } from "react-icons/si";
 import { expect, userEvent, within } from "storybook/test";
 
+import { withWidth } from "../stories";
 import Tabs from "./";
 
 const meta = {
@@ -12,13 +13,7 @@ const meta = {
   argTypes: {
     variant: { control: "inline-radio", options: ["card", "plain"] },
   },
-  decorators: [
-    (Story) => (
-      <div style={{ width: "100%", maxWidth: "36rem" }}>
-        <Story />
-      </div>
-    ),
-  ],
+  decorators: [withWidth("36rem")],
   render: (args) => (
     <Tabs {...args}>
       <Tabs.List label="Sections">

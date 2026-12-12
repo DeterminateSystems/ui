@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { withWidth } from "../stories";
 import CodeBlock from "./";
 
 const meta = {
@@ -16,13 +17,7 @@ const meta = {
     },
     frame: { control: "inline-radio", options: ["terminal", "editor"] },
   },
-  decorators: [
-    (Story) => (
-      <div style={{ width: "100%", maxWidth: "40rem" }}>
-        <Story />
-      </div>
-    ),
-  ],
+  decorators: [withWidth("40rem")],
 } satisfies Meta<typeof CodeBlock>;
 
 export default meta;

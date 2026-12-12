@@ -215,11 +215,15 @@ export const fontSizes = stylex.defineVars({
   base: "1rem",
   lg: "1.125rem",
   xl: "1.25rem",
+  xxl: "1.5rem",
+  /** A page's pitch, in a line or two. */
+  display: "2rem",
   /** Code in running text: relative, so it follows the text around it. */
   inlineCode: "0.875em",
 });
 
 export const fontWeights = stylex.defineVars({
+  light: "300",
   medium: "500",
   semibold: "600",
 });
@@ -269,6 +273,11 @@ export const sizes = stylex.defineVars({
   iconMd: step(4.5),
   /** An image that stands in for an icon, like the macOS package. */
   iconLg: step(6),
+  /** How wide a `Container` grows, for prose up to a full page. */
+  containerSm: "40rem",
+  containerMd: "48rem",
+  containerLg: "64rem",
+  containerXl: "80rem",
   /**
    * How wide a card grows before it stops: room for the install command on
    * one line, in the mono font at the small size.

@@ -7,8 +7,9 @@ import { SiNixos } from "react-icons/si";
 import Button from "../Button";
 import Card from "../Card";
 import CodeBlock from "../CodeBlock";
+import Stack from "../Stack";
 import Tabs from "../Tabs";
-import { sizes, space } from "../theme/tokens.stylex";
+import { sizes } from "../theme/tokens.stylex";
 import pkgIcon from "./pkgIcon";
 import {
   INSTALL_COMMAND,
@@ -63,12 +64,6 @@ function isPanelTarget(value: InstallTarget | undefined): value is PanelTarget {
 const styles = stylex.create({
   root: {
     maxWidth: sizes.cardMax,
-  },
-  body: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "flex-start",
-    gap: space.lg,
   },
   command: {
     alignSelf: "stretch",
@@ -137,7 +132,7 @@ const InstallCTA: FC<InstallCTAProps> = ({
       >
         {targets.map((target) => (
           <Tabs.Panel key={target} value={target}>
-            <div {...stylex.props(styles.body)}>
+            <Stack gap="lg" align="start">
               <Card.Header>
                 <Card.Title as="p">Get Determinate for {target}</Card.Title>
                 <Card.Description>{panels[target].lead}</Card.Description>
@@ -169,7 +164,7 @@ const InstallCTA: FC<InstallCTAProps> = ({
                   )}
                 </div>
               )}
-            </div>
+            </Stack>
           </Tabs.Panel>
         ))}
 

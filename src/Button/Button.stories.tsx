@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { HiArrowDownTray } from "react-icons/hi2";
 
+import Group from "../Group";
+import Stack from "../Stack";
 import Button from "./";
 
 const tones = [
@@ -55,12 +57,9 @@ export const Ghost: Story = {
 export const Gallery: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div style={{ display: "grid", gap: "1rem" }}>
+    <Stack>
       {(["sm", "md", "lg"] as const).map((size) => (
-        <div
-          key={size}
-          style={{ display: "flex", gap: "0.75rem", alignItems: "center" }}
-        >
+        <Group key={size} gap="sm">
           {(["outline", "primary", "ghost"] as const).map((variant) => (
             <Button key={variant} variant={variant} size={size}>
               {variant}
@@ -69,9 +68,9 @@ export const Gallery: Story = {
           <Button size={size} icon={<HiArrowDownTray />}>
             Download
           </Button>
-        </div>
+        </Group>
       ))}
-    </div>
+    </Stack>
   ),
 };
 
@@ -79,20 +78,17 @@ export const Gallery: Story = {
 export const Tones: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div style={{ display: "grid", gap: "1rem" }}>
+    <Stack>
       {(["outline", "primary", "ghost"] as const).map((variant) => (
-        <div
-          key={variant}
-          style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}
-        >
+        <Group key={variant} gap="sm">
           {tones.map((tone) => (
             <Button key={tone} variant={variant} tone={tone} size="sm">
               {labels[tone]}
             </Button>
           ))}
-        </div>
+        </Group>
       ))}
-    </div>
+    </Stack>
   ),
 };
 
@@ -103,12 +99,9 @@ export const Tones: Story = {
 export const Rounded: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div style={{ display: "grid", gap: "1rem" }}>
+    <Stack>
       {(["sm", "md", "lg"] as const).map((size) => (
-        <div
-          key={size}
-          style={{ display: "flex", gap: "0.75rem", alignItems: "center" }}
-        >
+        <Group key={size} gap="sm">
           {(["outline", "primary", "ghost"] as const).map((variant) => (
             <Button key={variant} variant={variant} size={size} shape="rounded">
               {variant}
@@ -117,9 +110,9 @@ export const Rounded: Story = {
           <Button size={size} shape="rounded" icon={<HiArrowDownTray />}>
             Download
           </Button>
-        </div>
+        </Group>
       ))}
-    </div>
+    </Stack>
   ),
 };
 

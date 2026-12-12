@@ -16,6 +16,8 @@ import {
   HiXCircle,
 } from "react-icons/hi2";
 
+import Group from "../Group";
+import Stack from "../Stack";
 import { a11y } from "../theme/styles";
 import {
   colors,
@@ -40,9 +42,6 @@ import {
 */
 const styles = stylex.create({
   callout: {
-    display: "grid",
-    gridTemplateColumns: "auto minmax(0, 1fr)",
-    columnGap: space.sm,
     paddingBlock: space.sm,
     paddingInline: space.md,
     borderWidth: 1,
@@ -50,10 +49,6 @@ const styles = stylex.create({
     borderColor: "color-mix(in srgb, currentColor 30%, transparent)",
     borderRadius: radii.lg,
     backgroundColor: "color-mix(in srgb, currentColor 8%, transparent)",
-  },
-  // No icon: the content has the width to itself.
-  bare: {
-    gridTemplateColumns: "minmax(0, 1fr)",
   },
 
   neutral: { color: colors.mutedForeground },
@@ -76,9 +71,8 @@ const styles = stylex.create({
 
   // The page's colour for the words; the tone only frames them.
   content: {
-    display: "flex",
-    flexDirection: "column",
-    gap: space.xs,
+    flexGrow: 1,
+    minWidth: 0,
     color: colors.foreground,
   },
   title: {
@@ -128,25 +122,28 @@ const Callout = ({ tone = "info", icon, children, ...rest }: CalloutProps) => {
   const Icon = icon === undefined ? tones[tone].icon : icon;
 
   return (
-    <div
+    <Group
       role="note"
       {...rest}
-      {...stylex.props(styles.callout, styles[tone], !Icon && styles.bare)}
+      gap="sm"
+      align="start"
+      wrap={false}
+      xstyle={[styles.callout, styles[tone]]}
     >
       {Icon && (
         <span aria-hidden="true" {...stylex.props(styles.icon)}>
           <Icon {...stylex.props(styles.glyph)} />
         </span>
       )}
-      <div {...stylex.props(styles.content)}>
+      <Stack gap="xs" xstyle={styles.content}>
         {!hasTitle(children) && (
           <span {...stylex.props(a11y.visuallyHidden)}>
             {tones[tone].name}:{" "}
           </span>
         )}
         {children}
-      </div>
-    </div>
+      </Stack>
+    </Group>
   );
 };
 

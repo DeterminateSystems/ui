@@ -9,6 +9,8 @@ import {
   radii,
   space,
 } from "../theme/tokens.stylex";
+import { Heading, withWidth } from "../stories";
+import Stack from "../Stack";
 import Highlight, { type HighlightLanguage } from "./";
 
 const styles = stylex.create({
@@ -103,13 +105,7 @@ const meta = {
   title: "Components/Highlight",
   component: Highlight,
   args: samples[0],
-  decorators: [
-    (Story) => (
-      <div style={{ width: "100%", maxWidth: "40rem" }}>
-        <Story />
-      </div>
-    ),
-  ],
+  decorators: [withWidth("40rem")],
   render: (args) => (
     <Block label="Example">
       <Highlight {...args} />
@@ -127,17 +123,17 @@ export const Default: Story = {};
 export const Samples: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div style={{ display: "grid", gap: "1.5rem" }}>
+    <Stack gap="lg">
       {samples.map(({ label, lang, code }) => (
-        <section key={lang} style={{ display: "grid", gap: "0.5rem" }}>
-          <h3 style={{ margin: 0, fontSize: "0.875rem", fontWeight: 600 }}>
+        <Stack as="section" key={lang} gap="xs">
+          <Heading as="h3" size="sm">
             {label}
-          </h3>
+          </Heading>
           <Block label={`${label} example`}>
             <Highlight lang={lang} code={code} />
           </Block>
-        </section>
+        </Stack>
       ))}
-    </div>
+    </Stack>
   ),
 };

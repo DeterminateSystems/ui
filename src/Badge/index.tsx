@@ -10,6 +10,7 @@ import {
   sizes,
   space,
 } from "../theme/tokens.stylex";
+import { gaps } from "../theme/layout";
 
 /*
   A small label: "New", "Beta", a version. Pills, like the buttons. A tone
@@ -21,7 +22,6 @@ const styles = stylex.create({
   base: {
     display: "inline-flex",
     alignItems: "center",
-    gap: space.xxs,
     borderWidth: 1,
     borderStyle: "solid",
     borderRadius: radii.full,
@@ -101,6 +101,7 @@ const Badge: FC<BadgeProps> = ({
     {...rest}
     {...stylex.props(
       styles.base,
+      gaps.xxs,
       styles[variant],
       styles[tone],
       styles[size],

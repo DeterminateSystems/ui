@@ -11,6 +11,8 @@ import {
 import type { IconType } from "react-icons";
 import { HiArrowUpRight } from "react-icons/hi2";
 
+import Group from "../Group";
+import { gaps } from "../theme/layout";
 import { control, focusRing, surface, transition } from "../theme/styles";
 import {
   colors,
@@ -61,16 +63,8 @@ const styles = stylex.create({
   plain: {
     display: "flex",
     flexDirection: "column",
-    gap: space.md,
   },
 
-  // The row: the tablist, then anything after it that isn't a tab.
-  list: {
-    display: "flex",
-    flexWrap: "wrap",
-    alignItems: "center",
-    gap: space.xxs,
-  },
   // In a card, the list spans its width, ruled off from the panels.
   listCard: {
     paddingBlock: space.sm,
@@ -91,13 +85,11 @@ const styles = stylex.create({
   tablist: {
     display: "flex",
     flexWrap: "wrap",
-    gap: space.xxs,
   },
 
   tab: {
     display: "inline-flex",
     alignItems: "center",
-    gap: space.xs,
     height: sizes.control,
     paddingInline: {
       default: space.xs,
@@ -155,6 +147,7 @@ function tabStyles(selected = false) {
     transition.colors,
     focusRing.offset,
     styles.tab,
+    gaps.xs,
     selected && styles.tabSelected,
   );
 }
@@ -193,7 +186,9 @@ const Tabs = ({
       value={value}
       defaultValue={defaultValue}
       onValueChange={(next: string) => onValueChange?.(next)}
-      {...stylex.props(variant === "card" ? surface.card : styles.plain)}
+      {...stylex.props(
+        variant === "card" ? surface.card : [styles.plain, gaps.md],
+      )}
     >
       {children}
     </BaseTabs.Root>
@@ -227,13 +222,14 @@ const List: FC<PropsWithChildren<TabsListProps>> = ({
   const card = variant === "card";
 
   return (
-    <div
+    // The row: the tablist, then anything after it that isn't a tab.
+    <Group
+      gap="xxs"
       onKeyDown={trailing ? arrowOntoTrailing : undefined}
-      {...stylex.props(
-        styles.list,
+      xstyle={[
         card && styles.listCard,
         card && (placement === "top" ? styles.listTop : styles.listBottom),
-      )}
+      ]}
     >
       <BaseTabs.List
         aria-label={label}
@@ -243,12 +239,13 @@ const List: FC<PropsWithChildren<TabsListProps>> = ({
         // With trailing links, the arrows run on to them from the last tab
         // rather than wrapping round to the first (`arrowOntoTrailing`).
         loopFocus={!trailing}
-        {...stylex.props(styles.tablist)}
+        // Base UI's element, so the layouts' gap rather than a Group.
+        {...stylex.props(styles.tablist, gaps.xxs)}
       >
         {children}
       </BaseTabs.List>
       {trailing}
-    </div>
+    </Group>
   );
 };
 
@@ -302,7 +299,7 @@ const Link: FC<PropsWithChildren<TabsLinkProps>> = ({
  * back to the last tab. The links stay outside the tablist, since they
  * aren't tabs, and Tab reaches them too. Base UI moves between the tabs.
  */
-function arrowOntoTrailing(event: KeyboardEvent<HTMLDivElement>) {
+function arrowOntoTrailing(event: KeyboardEvent<HTMLElement>) {
   if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
 
   const row = event.currentTarget;

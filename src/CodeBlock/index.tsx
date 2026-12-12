@@ -3,6 +3,7 @@ import * as stylex from "@stylexjs/stylex";
 import type { FC } from "react";
 import { HiCheck, HiOutlineSquare2Stack } from "react-icons/hi2";
 
+import Group from "../Group";
 import Highlight, { type HighlightLanguage } from "../Highlight";
 import useCopy from "../hooks/useCopy";
 import { a11y, control, focusRing, transition } from "../theme/styles";
@@ -16,6 +17,7 @@ import {
   sizes,
   space,
 } from "../theme/tokens.stylex";
+import { gaps } from "../theme/layout";
 
 /*
   Laid out like security.determinate.systems' code block (`NixInput` there):
@@ -37,19 +39,12 @@ const styles = stylex.create({
     backgroundColor: colors.muted,
   },
   header: {
-    display: "flex",
-    alignItems: "center",
-    gap: space.sm,
     paddingBlock: space.xxs,
     paddingInlineStart: space.md,
     paddingInlineEnd: space.xxs,
     borderBottomWidth: 1,
     borderBottomStyle: "solid",
     borderBottomColor: colors.border,
-  },
-  dots: {
-    display: "flex",
-    gap: space.xs,
   },
   dot: {
     width: sizes.dot,
@@ -71,7 +66,6 @@ const styles = stylex.create({
   copy: {
     display: "inline-flex",
     alignItems: "center",
-    gap: space.xs,
     flexShrink: 0,
     marginInlineStart: "auto",
     minHeight: sizes.controlSm,
@@ -157,13 +151,13 @@ const CodeBlock: FC<CodeBlockProps> = ({
 
   return (
     <div {...stylex.props(styles.well)}>
-      <div {...stylex.props(styles.header)}>
+      <Group gap="sm" wrap={false} xstyle={styles.header}>
         {frame === "terminal" && <Dots />}
         {title !== undefined && (
           <span {...stylex.props(styles.title)}>{title}</span>
         )}
         <CopyButton code={code} what={what} />
-      </div>
+      </Group>
       {/*
         Focusable, so a keyboard can scroll code wider than the well; named,
         so a screen reader says what it landed on.
@@ -186,11 +180,11 @@ const CodeBlock: FC<CodeBlockProps> = ({
 
 /** A terminal window's three controls, as macOS draws them. Decoration. */
 const Dots: FC = () => (
-  <span aria-hidden="true" {...stylex.props(styles.dots)}>
+  <Group aria-hidden="true" gap="xs" wrap={false}>
     <span {...stylex.props(styles.dot, styles.close)} />
     <span {...stylex.props(styles.dot, styles.minimize)} />
     <span {...stylex.props(styles.dot, styles.zoom)} />
-  </span>
+  </Group>
 );
 
 /**
@@ -212,6 +206,7 @@ const CopyButton: FC<{ code: string; what: string }> = ({ code, what }) => {
           focusRing.offset,
           focusRing.inset,
           styles.copy,
+          gaps.xs,
           copied && styles.copied,
         )}
       >

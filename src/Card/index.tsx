@@ -11,6 +11,8 @@ import {
 import type { IconType } from "react-icons";
 import { HiArrowTopRightOnSquare } from "react-icons/hi2";
 
+import Group from "../Group";
+import Stack from "../Stack";
 import { a11y, surface, transition } from "../theme/styles";
 import {
   colors,
@@ -54,10 +56,6 @@ import {
   edges.
 */
 const styles = stylex.create({
-  card: {
-    display: "flex",
-    flexDirection: "column",
-  },
   // A linked card: the title's link is stretched over it (see
   // `titleLink`), and the card answers its hover and focus. Its border
   // firms up and its fill steps down, as a nav item's does.
@@ -91,7 +89,6 @@ const styles = stylex.create({
     },
   },
   padded: {
-    gap: space.lg,
     paddingBlock: {
       default: space.lg,
       [media.sm]: space.xl,
@@ -108,17 +105,6 @@ const styles = stylex.create({
       default: space.lg,
       [media.sm]: space.xl,
     },
-  },
-  header: {
-    display: "flex",
-    flexDirection: "column",
-    gap: space.xs,
-  },
-  footer: {
-    display: "flex",
-    flexWrap: "wrap",
-    alignItems: "center",
-    gap: space.sm,
   },
   // Ruled off from the body, the rule running the card's full width.
   divided: {
@@ -145,13 +131,6 @@ const styles = stylex.create({
     color: colors.mutedForeground,
   },
 
-  // The top row: something in each upper corner, above the title.
-  corners: {
-    display: "flex",
-    alignItems: "flex-start",
-    justifyContent: "space-between",
-    gap: space.sm,
-  },
   // Alone, the end corner keeps to its side.
   cornerEnd: {
     marginInlineStart: "auto",
@@ -204,9 +183,6 @@ const styles = stylex.create({
     },
   },
   column: {
-    display: "flex",
-    flexDirection: "column",
-    gap: space.lg,
     padding: {
       default: space.lg,
       [media.sm]: space.xl,
@@ -322,16 +298,16 @@ const Card = ({
 
   return (
     <CardContext.Provider value={{ inCard: true, href, external }}>
-      <div
+      <Stack
         {...rest}
-        {...stylex.props(
+        gap={padding === "default" ? "lg" : "none"}
+        xstyle={[
           surface.card,
           transition.colors,
-          styles.card,
           padding === "default" && styles.padded,
           columns && styles.hasColumns,
           href !== undefined && styles.linked,
-        )}
+        ]}
       />
     </CardContext.Provider>
   );
@@ -339,7 +315,7 @@ const Card = ({
 
 /** The title and description, at the top. */
 const Header: FC<PartProps> = (props) => (
-  <div {...props} {...stylex.props(usePart(), styles.header)} />
+  <Stack {...props} gap="xs" xstyle={usePart()} />
 );
 
 export interface CardTitleProps extends PartProps<HTMLHeadingElement> {
@@ -398,10 +374,7 @@ export interface CardFooterProps extends PartProps {
 
 /** Actions or details, at the bottom, in a row. */
 const Footer: FC<CardFooterProps> = ({ divided = false, ...rest }) => (
-  <div
-    {...rest}
-    {...stylex.props(usePart(), styles.footer, divided && styles.divided)}
-  />
+  <Group {...rest} gap="sm" xstyle={[usePart(), divided && styles.divided]} />
 );
 
 export interface CardCornersProps extends PartProps {
@@ -428,12 +401,19 @@ const Corners: FC<CardCornersProps> = ({ start, end, ...rest }) => {
     ) : null);
 
   return (
-    <div {...rest} {...stylex.props(usePart(), styles.corners)}>
+    <Group
+      {...rest}
+      gap="sm"
+      align="start"
+      justify="between"
+      wrap={false}
+      xstyle={usePart()}
+    >
       {start}
       {trailing != null && (
         <div {...stylex.props(styles.cornerEnd)}>{trailing}</div>
       )}
-    </div>
+    </Group>
   );
 };
 
@@ -493,12 +473,10 @@ const Column: FC<CardColumnProps> = ({ hideWhenStacked = false, ...rest }) => {
 
   return (
     <CardContext.Provider value={{ ...card, inCard: false }}>
-      <div
+      <Stack
         {...rest}
-        {...stylex.props(
-          styles.column,
-          hideWhenStacked && styles.hiddenStacked,
-        )}
+        gap="lg"
+        xstyle={[styles.column, hideWhenStacked && styles.hiddenStacked]}
       />
     </CardContext.Provider>
   );

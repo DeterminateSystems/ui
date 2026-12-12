@@ -1,7 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { HiExclamationTriangle, HiSparkles } from "react-icons/hi2";
 
+import { Heading, Text } from "../stories";
 import Card from "../Card";
+import Group from "../Group";
+import Stack from "../Stack";
 import Badge from "./";
 
 const tones = [
@@ -42,22 +45,19 @@ export const Default: Story = {};
 export const Gallery: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div style={{ display: "grid", gap: "1rem" }}>
+    <Stack>
       {(["subtle", "outline"] as const).map((variant) =>
         (["sm", "md"] as const).map((size) => (
-          <div
-            key={`${variant}-${size}`}
-            style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}
-          >
+          <Group key={`${variant}-${size}`} gap="xs">
             {tones.map((tone) => (
               <Badge key={tone} tone={tone} variant={variant} size={size}>
                 {labels[tone]}
               </Badge>
             ))}
-          </div>
+          </Group>
         )),
       )}
-    </div>
+    </Stack>
   ),
 };
 
@@ -65,7 +65,7 @@ export const Gallery: Story = {
 export const WithIcon: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+    <Group gap="xs">
       <Badge tone="highlight" icon={<HiSparkles />}>
         New
       </Badge>
@@ -78,7 +78,7 @@ export const WithIcon: Story = {
       <Badge tone="warning" size="md" icon={<HiExclamationTriangle />}>
         Deprecated
       </Badge>
-    </div>
+    </Group>
   ),
 };
 
@@ -86,22 +86,15 @@ export const WithIcon: Story = {
 export const InContext: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div style={{ display: "grid", gap: "1.5rem", maxWidth: "28rem" }}>
-      <h2
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "0.5rem",
-          margin: 0,
-          fontSize: "1.5rem",
-        }}
-      >
-        FlakeHub Cache <Badge size="md">Beta</Badge>
-      </h2>
-      <p style={{ margin: 0 }}>
+    <Stack gap="lg">
+      <Group as="header" gap="xs">
+        <Heading size="lg">FlakeHub Cache</Heading>
+        <Badge size="md">Beta</Badge>
+      </Group>
+      <Text>
         Run <code>fh apply</code> to switch a machine to a new closure{" "}
         <Badge tone="info">Linux only</Badge>
-      </p>
+      </Text>
       <Card>
         <Card.Header>
           <Card.Title>
@@ -115,6 +108,6 @@ export const InContext: Story = {
           </Card.Description>
         </Card.Header>
       </Card>
-    </div>
+    </Stack>
   ),
 };
