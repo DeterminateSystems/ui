@@ -1,34 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import * as stylex from "@stylexjs/stylex";
-import type { ReactNode } from "react";
 
-import {
-  colors,
-  fontSizes,
-  lineHeights,
-  radii,
-  space,
-} from "../theme/tokens.stylex";
-import { Heading, withWidth } from "../stories";
+import CodeBlock from "../CodeBlock";
+import { withWidth } from "../stories";
 import Stack from "../Stack";
 import Highlight, { type HighlightLanguage } from "./";
-
-const styles = stylex.create({
-  // A plain code block, like the install command's, to show it in.
-  pre: {
-    margin: 0,
-    paddingBlock: space.sm,
-    paddingInline: space.md,
-    overflowX: "auto",
-    borderWidth: 1,
-    borderStyle: "solid",
-    borderColor: colors.border,
-    borderRadius: radii.lg,
-    backgroundColor: colors.muted,
-    fontSize: fontSizes.sm,
-    lineHeight: lineHeights.relaxed,
-  },
-});
 
 const samples: { label: string; lang: HighlightLanguage; code: string }[] = [
   {
@@ -213,27 +188,19 @@ Run the installer, then **restart your shell**:
   },
 ];
 
-/** A code block, like the install command's, to show it in. */
-const Block = ({ label, children }: { label: string; children: ReactNode }) => (
-  <pre
-    tabIndex={0}
-    role="region"
-    aria-label={label}
-    {...stylex.props(styles.pre)}
-  >
-    <code>{children}</code>
-  </pre>
-);
-
 const meta = {
   title: "Components/Highlight",
   component: Highlight,
   args: samples[0],
   decorators: [withWidth("40rem")],
+  // As a site uses it: in its own `<pre>` and `<code>`, which set the font
+  // and keep the lines.
   render: (args) => (
-    <Block label="Example">
-      <Highlight {...args} />
-    </Block>
+    <pre>
+      <code>
+        <Highlight {...args} />
+      </code>
+    </pre>
   ),
 } satisfies Meta<typeof Highlight>;
 
@@ -252,14 +219,7 @@ export const Samples: Story = {
   render: () => (
     <Stack gap="lg">
       {samples.map(({ label, lang, code }) => (
-        <Stack as="section" key={lang} gap="xs">
-          <Heading as="h3" size="sm">
-            {label}
-          </Heading>
-          <Block label={`${label} example`}>
-            <Highlight lang={lang} code={code} />
-          </Block>
-        </Stack>
+        <CodeBlock key={lang} title={label} lang={lang} code={code} />
       ))}
     </Stack>
   ),
