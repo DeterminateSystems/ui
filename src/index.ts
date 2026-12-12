@@ -44,3 +44,9 @@ export {
   default as InstallCTA,
   detectInstallTarget,
 } from "./InstallCTA";
+export {
+  INSTALL_TARGET_SLUGS,
+  type InstallTargetScriptOptions,
+  type InstallTargetSlug,
+  installTargetScript,
+} from "./InstallCTA/script";

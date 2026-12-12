@@ -6,6 +6,7 @@
   "exports": {
     ".": "./lib/index.js",
     "./expressive-code": "./lib/expressive-code.js",
+    "./install-target": "./lib/install-target.js",
     "./*.css": "./lib/*.css"
   },
   "types": "./lib/index.d.ts",
