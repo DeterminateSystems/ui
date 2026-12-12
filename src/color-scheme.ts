@@ -14,14 +14,9 @@ export type ColorSchemePreference = ColorScheme | "system";
  * first paint.
  */
 export const colorSchemeScript = `(function () {
-  var root = document.documentElement;
-  var media = matchMedia("(prefers-color-scheme: dark)");
-  function apply() {
-    var theme;
-    try { theme = localStorage.getItem("theme"); } catch (e) {}
-    if (theme !== "light" && theme !== "dark") theme = media.matches ? "dark" : "light";
-    root.dataset.theme = theme;
-  }
-  apply();
-  media.addEventListener("change", apply);
+  var theme;
+  try { theme = localStorage.getItem("theme"); } catch (e) {}
+  if (theme !== "light" && theme !== "dark")
+    theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.dataset.theme = theme;
 })();`;

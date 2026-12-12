@@ -123,6 +123,10 @@ function withColorScheme(Story: React.FC, context: StoryContext) {
       ...`${themeForScheme("light")} ${themeForScheme("dark")}`.split(" "),
     );
     root.style.removeProperty("color-scheme");
+    root.style.setProperty(
+      "--sb-page",
+      `light-dark(${themes.light.appContentBg}, ${themes.dark.appContentBg})`,
+    );
     return <Story />;
   }
 
