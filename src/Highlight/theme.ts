@@ -58,10 +58,10 @@ function tokenColors(syntax: CodeColors): ThemeRegistration["tokenColors"] {
       settings: { foreground: syntax.string },
     },
     {
-      // A shell command's bare arguments (a URL, a subcommand): plain, so the
-      // commands, flags and pipes stand out.
+      // A shell command's bare arguments (a URL, a subcommand): the muted
+      // comment colour, upright, so the commands, flags and pipes stand out.
       scope: ["string.unquoted.argument"],
-      settings: { foreground: syntax.plain },
+      settings: { foreground: syntax.comment },
     },
     {
       scope: [
