@@ -24,7 +24,6 @@ export interface StackProps extends LayoutProps {
 /** A column. */
 const Stack: FC<StackProps> = ({
   as: Element = "div",
-  xstyle,
   gap = "md",
   align = "stretch",
   ...rest
@@ -34,13 +33,7 @@ const Stack: FC<StackProps> = ({
     <Element
       role={list.role}
       {...rest}
-      {...stylex.props(
-        list.style,
-        styles.stack,
-        gaps[gap],
-        styles[align],
-        xstyle,
-      )}
+      {...stylex.props(list.style, styles.stack, gaps[gap], styles[align])}
     />
   );
 };

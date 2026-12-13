@@ -37,7 +37,7 @@ Links are the exception. A link stays a real `<a>`. Base UI has no link primitiv
   - Spacing, sizes and radii are steps of one unit, `scale.unit` (0.25rem), as Tailwind's are. A new one is a token, added in that file with `step(n)`, not a length. Type sizes and content widths are their own.
   - `src/theme/styles.ts` holds the shared styles: `transition`, `focusRing`, `control` and `a11y`. Compose these first in `stylex.props(...)`, then add the component's own styles.
 - **Lay out with the layout components.** Space children with `Stack` (a column), `Group` (a row) and `Grid` (columns), and center a page with `Container`. Don't write `display: flex` and a `gap` by hand.
-  - A part adds its own padding or border through the layout's `xstyle` prop: `<Stack gap="xs" xstyle={styles.header}>`.
+  - Components take variants, not styles. A part that needs its own padding or border is its own element, with a layout inside it.
   - Where a layout can't be the element, such as Base UI's own, compose `gaps` from `src/theme/layout.ts`, so the gap still comes from the scale.
   - A list laid out as one is `as="ul"`. The layout keeps it a list to screen readers.
 - **Dark mode comes from the tokens.** Colors are `light-dark()` values, so components don't need their own dark-mode styles.
@@ -48,7 +48,7 @@ Links are the exception. A link stays a real `<a>`. Base UI has no link primitiv
 
 - **Break every component into reusable subcomponents,** so the same thing always looks and behaves the same way.
   - Build compound components, one root with named parts, the way Base UI's `Field.Root` / `Field.Label` / `Field.Control` are, rather than one component with many props.
-  - Build specific components from general ones. For example, `PageLayout` is a `Stack` and a `Container`. It isn't a one-off.
+  - Build specific components from general ones. For example, `PageLayout` puts its content in a `Container` and a `Stack`. It isn't a one-off.
   - Before writing new markup or styles, check whether an existing component or shared style already does the job.
 - Each component lives in `src/<Name>/index.tsx`, with its stories in `src/<Name>/<Name>.stories.tsx`. Export it, and its prop types, from `src/index.ts`.
 - **Sites render in the browser today, and may use server components later.** Start a component with `"use client"` when it uses hooks or event handlers, or passes a function to a Base UI part. Leave it off otherwise.

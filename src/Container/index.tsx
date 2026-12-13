@@ -20,21 +20,22 @@ const styles = stylex.create({
   lg: { maxWidth: sizes.containerLg },
   xl: { maxWidth: sizes.containerXl },
   "2xl": { maxWidth: sizes.container2xl },
-  flush: { paddingInline: 0 },
+  slim: { paddingInline: space.sm },
+  none: { paddingInline: 0 },
 });
 
 export interface ContainerProps extends LayoutProps {
   /** `sm` 40rem, `md` 48rem, `lg` 64rem (the default), `xl` 80rem, `2xl` 90rem. */
   size?: "sm" | "md" | "lg" | "xl" | "2xl";
-  flush?: boolean;
+  /** Space at the sides: `base` grows with the screen, `slim` stays small. */
+  gutters?: "base" | "slim" | "none";
 }
 
 /** Centered content at a maximum width. */
 const Container: FC<ContainerProps> = ({
   as: Element = "div",
-  xstyle,
   size = "lg",
-  flush = false,
+  gutters = "base",
   ...rest
 }) => (
   <Element
@@ -42,8 +43,7 @@ const Container: FC<ContainerProps> = ({
     {...stylex.props(
       styles.container,
       styles[size],
-      flush && styles.flush,
-      xstyle,
+      gutters !== "base" && styles[gutters],
     )}
   />
 );

@@ -2,7 +2,6 @@
 
 import { Button as BaseButton } from "@base-ui/react/button";
 import * as stylex from "@stylexjs/stylex";
-import type { StyleXStyles } from "@stylexjs/stylex";
 import type { FC } from "react";
 import { HiCheck, HiOutlineSquare2Stack } from "react-icons/hi2";
 
@@ -61,9 +60,6 @@ export interface CopyButtonProps {
   what?: string;
 
   showText?: boolean;
-
-  /** StyleX styles applied after the button's own. */
-  xstyle?: StyleXStyles;
 }
 
 /** Copies `data`, and announces it without moving focus. */
@@ -71,7 +67,6 @@ const CopyButton: FC<CopyButtonProps> = ({
   data,
   what = "the text",
   showText = false,
-  xstyle,
 }) => {
   const [handleCopy, copied] = useCopy(data);
   const Icon = copied ? HiCheck : HiOutlineSquare2Stack;
@@ -90,7 +85,6 @@ const CopyButton: FC<CopyButtonProps> = ({
           gaps.xs,
           showText ? styles.withText : styles.iconOnly,
           copied && styles.copied,
-          xstyle,
         )}
       >
         <Icon

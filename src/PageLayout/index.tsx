@@ -6,8 +6,11 @@ import Stack from "../Stack";
 import { colors, space } from "../theme/tokens.stylex";
 
 const styles = stylex.create({
-  // Full height keeps the footer at the bottom. Components inherit these colors.
+  // Full height, with the main part growing, keeps the footer at the bottom.
+  // Components inherit these colors.
   page: {
+    display: "flex",
+    flexDirection: "column",
     minHeight: "100dvh",
     backgroundColor: colors.background,
     color: colors.foreground,
@@ -15,10 +18,6 @@ const styles = stylex.create({
   main: {
     flexGrow: 1,
     paddingBlock: space.xl,
-  },
-  // Slim gutters, so the narrow content keeps more of its width.
-  narrowMain: {
-    paddingInline: space.sm,
   },
   footer: {
     paddingBlock: space.lg,
@@ -42,10 +41,11 @@ export interface PageLayoutProps {
 
 export type PageLayoutWidth = "wide" | "narrow";
 
-const containerSizes = {
-  wide: "2xl",
-  narrow: "lg",
-} as const satisfies Record<PageLayoutWidth, ContainerProps["size"]>;
+// Narrow has slim gutters, so its content keeps more of its width.
+const containers = {
+  wide: { size: "2xl", gutters: "base" },
+  narrow: { size: "lg", gutters: "slim" },
+} as const satisfies Record<PageLayoutWidth, ContainerProps>;
 
 /** A page: header, content, and footer. Sets the page's colors. */
 const PageLayout: FC<PageLayoutProps> = ({
@@ -54,19 +54,17 @@ const PageLayout: FC<PageLayoutProps> = ({
   footer,
   width = "wide",
 }) => (
-  <Stack gap="none" xstyle={styles.page}>
+  <div {...stylex.props(styles.page)}>
     {header}
-    <Container
-      as="main"
-      size={containerSizes[width]}
-      xstyle={[styles.main, width === "narrow" && styles.narrowMain]}
-    >
-      <Stack gap="lg">{content}</Stack>
-    </Container>
+    <main {...stylex.props(styles.main)}>
+      <Container {...containers[width]}>
+        <Stack gap="lg">{content}</Stack>
+      </Container>
+    </main>
     {footer != null && typeof footer !== "boolean" && (
       <footer {...stylex.props(styles.footer)}>{footer}</footer>
     )}
-  </Stack>
+  </div>
 );
 
 export default PageLayout;
