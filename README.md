@@ -1,6 +1,6 @@
 # Determinate UI
 
-`@determinate-systems/ui` is the React component library behind Determinate Systems' sites, such as [docs.determinate.systems](https://docs.determinate.systems) and [FlakeHub](https://flakehub.com) (and others in the future).
+`@determinate-systems/ui` is Determinate Systems' React component library.
 
 [Base UI](https://base-ui.com) provides standard accessibility-friendly UI behaviors for everything you can click, type into, or open, along with standard keyboard and screen reader behavior.
 [StyleX](https://stylexjs.com) provides the styles.

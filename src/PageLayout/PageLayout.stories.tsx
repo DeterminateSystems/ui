@@ -52,7 +52,7 @@ export const Wide: Story = {
   },
 };
 
-/** The content narrower than the navbar, as on FlakeHub. */
+/** The content narrower than the navbar. */
 export const Narrow: Story = {
   globals: { viewport: { value: "desktop" } },
   parameters: { chromatic: { modes: desktopModes } },

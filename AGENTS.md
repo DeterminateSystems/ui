@@ -1,6 +1,6 @@
 # AGENTS.md
 
-`@determinate-systems/ui` is Determinate Systems' React component library. Its components are used on sites like docs.determinate.systems and FlakeHub. These are the rules for adding to it.
+`@determinate-systems/ui` is Determinate Systems' React component library. These are the rules for adding to it.
 
 ## Look and feel
 
