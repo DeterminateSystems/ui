@@ -21,12 +21,12 @@ const meta = {
       <Placeholder key="installer">
         DeterminateSystems/nix-installer, for macOS, Linux, and WSL
       </Placeholder>,
-      <Placeholder key="crane">ipetkov/crane</Placeholder>,
+      <Placeholder key="fh">DeterminateSystems/fh</Placeholder>,
       <Placeholder key="hardware">
         NixOS/nixos-hardware, with modules for laptops, desktops, and boards
       </Placeholder>,
-      <Placeholder key="flake-parts">hercules-ci/flake-parts</Placeholder>,
-      <Placeholder key="sops">Mic92/sops-nix</Placeholder>,
+      <Placeholder key="nix-src">DeterminateSystems/nix-src</Placeholder>,
+      <Placeholder key="home-manager">nix-community/home-manager</Placeholder>,
     ],
   },
 } satisfies Meta<typeof Grid>;
