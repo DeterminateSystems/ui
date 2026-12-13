@@ -110,6 +110,20 @@ export const Heading: FC<HeadingProps> = ({
   </Element>
 );
 
+const paddings = stylex.create({
+  sm: { paddingBlock: space.sm },
+  lg: { paddingBlock: space.lg },
+  xl: { paddingBlock: space.xl },
+});
+
+/** Space above and below, as a page puts around its header, content, and footer. */
+export const Padding: FC<{
+  block: "sm" | "lg" | "xl";
+  children: ReactNode;
+}> = ({ block, children }) => (
+  <div {...stylex.props(paddings[block])}>{children}</div>
+);
+
 export const Placeholder: FC<{ children: ReactNode }> = ({ children }) => (
   <div {...stylex.props(styles.box)}>{children}</div>
 );

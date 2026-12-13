@@ -3,7 +3,14 @@ import { expect } from "storybook/test";
 
 import { desktopModes, phoneModes, tabletModes } from "../../.storybook/modes";
 import Container from "../Container";
-import { Heading, Placeholder, Text, withInertLinks } from "../stories";
+import Stack from "../Stack";
+import {
+  Heading,
+  Padding,
+  Placeholder,
+  Text,
+  withInertLinks,
+} from "../stories";
 import PageLayout from "./";
 
 const meta = {
@@ -25,23 +32,29 @@ export const Wide: Story = {
     <PageLayout
       header={
         <Container as="header" size="2xl">
-          <Placeholder>Navbar</Placeholder>
+          <Padding block="sm">
+            <Placeholder>Navbar</Placeholder>
+          </Padding>
         </Container>
       }
       content={
-        <>
-          <Heading size="lg">Flakes</Heading>
-          <Text>
-            Discover flakes from the Nix community, publish your own, and share
-            private flakes across your organization.
-          </Text>
-        </>
+        <Padding block="xl">
+          <Stack gap="lg">
+            <Heading size="lg">Flakes</Heading>
+            <Text>
+              Discover flakes from the Nix community, publish your own, and
+              share private flakes across your organization.
+            </Text>
+          </Stack>
+        </Padding>
       }
       footer={
         <Container size="2xl">
-          <Text size="sm" muted>
-            © Determinate Systems
-          </Text>
+          <Padding block="lg">
+            <Text size="sm" muted>
+              © Determinate Systems
+            </Text>
+          </Padding>
         </Container>
       }
     />
@@ -61,23 +74,29 @@ export const Narrow: Story = {
       width="narrow"
       header={
         <Container as="header" size="2xl">
-          <Placeholder>Navbar</Placeholder>
+          <Padding block="sm">
+            <Placeholder>Navbar</Placeholder>
+          </Padding>
         </Container>
       }
       content={
-        <>
-          <Heading size="lg">Register an organization</Heading>
-          <Text>
-            Organizations publish flakes, share private ones, and manage who can
-            see them.
-          </Text>
-        </>
+        <Padding block="xl">
+          <Stack gap="lg">
+            <Heading size="lg">Register an organization</Heading>
+            <Text>
+              Organizations publish flakes, share private ones, and manage who
+              can see them.
+            </Text>
+          </Stack>
+        </Padding>
       }
       footer={
         <Container size="2xl">
-          <Text size="sm" muted>
-            © Determinate Systems
-          </Text>
+          <Padding block="lg">
+            <Text size="sm" muted>
+              © Determinate Systems
+            </Text>
+          </Padding>
         </Container>
       }
     />
@@ -92,23 +111,29 @@ export const Tablet: Story = {
     <PageLayout
       header={
         <Container as="header" size="2xl">
-          <Placeholder>Navbar</Placeholder>
+          <Padding block="sm">
+            <Placeholder>Navbar</Placeholder>
+          </Padding>
         </Container>
       }
       content={
-        <>
-          <Heading size="lg">Flakes</Heading>
-          <Text>
-            Discover flakes from the Nix community, publish your own, and share
-            private flakes across your organization.
-          </Text>
-        </>
+        <Padding block="xl">
+          <Stack gap="lg">
+            <Heading size="lg">Flakes</Heading>
+            <Text>
+              Discover flakes from the Nix community, publish your own, and
+              share private flakes across your organization.
+            </Text>
+          </Stack>
+        </Padding>
       }
       footer={
         <Container size="2xl">
-          <Text size="sm" muted>
-            © Determinate Systems
-          </Text>
+          <Padding block="lg">
+            <Text size="sm" muted>
+              © Determinate Systems
+            </Text>
+          </Padding>
         </Container>
       }
     />
@@ -123,23 +148,29 @@ export const Phone: Story = {
     <PageLayout
       header={
         <Container as="header" size="2xl">
-          <Placeholder>Navbar</Placeholder>
+          <Padding block="sm">
+            <Placeholder>Navbar</Placeholder>
+          </Padding>
         </Container>
       }
       content={
-        <>
-          <Heading size="lg">Flakes</Heading>
-          <Text>
-            Discover flakes from the Nix community, publish your own, and share
-            private flakes across your organization.
-          </Text>
-        </>
+        <Padding block="xl">
+          <Stack gap="lg">
+            <Heading size="lg">Flakes</Heading>
+            <Text>
+              Discover flakes from the Nix community, publish your own, and
+              share private flakes across your organization.
+            </Text>
+          </Stack>
+        </Padding>
       }
       footer={
         <Container size="2xl">
-          <Text size="sm" muted>
-            © Determinate Systems
-          </Text>
+          <Padding block="lg">
+            <Text size="sm" muted>
+              © Determinate Systems
+            </Text>
+          </Padding>
         </Container>
       }
     />
