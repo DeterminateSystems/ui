@@ -78,6 +78,8 @@ export default defineConfig({
   // `color-scheme` stands alone, free of React, for a site's <head>.
   input: {
     index: "src/index.ts",
+    // The head script, and `ThemeProvider` without every component.
+    "color-scheme": "src/color-scheme.ts",
     "theme/tokens.stylex": "src/theme/tokens.stylex.ts",
   },
   // The site's bundler tree-shakes. Ours would leave StyleX calls unbound.
@@ -120,7 +122,11 @@ export default defineConfig({
       ],
       noEmitOnError: true,
     }),
-    // What every page needs, whatever components it uses.
-    stylesheet(["src/styles/reset.css"], "global.min.css"),
+    // What every page needs, whatever components it uses. The color scheme
+    // rules are here, as StyleX can't select `:root[data-theme]`.
+    stylesheet(
+      ["src/styles/reset.css", "src/styles/color-scheme.css"],
+      "global.min.css",
+    ),
   ],
 });

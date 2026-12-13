@@ -1,6 +1,6 @@
 // Color scheme
 export type { ColorScheme, ColorSchemePreference } from "./color-scheme";
-export { useTheme } from "next-themes";
+export { ThemeProvider, useTheme } from "./color-scheme";
 
 // Layout
 export { type ContainerProps, default as Container } from "./Container";
@@ -24,7 +24,6 @@ export {
   type LabeledTextInputProps,
   default as LabeledTextInput,
 } from "./LabeledTextInput";
-export { type RootLayoutProps, default as RootLayout } from "./RootLayout";
 export {
   type PageLayoutProps,
   type PageLayoutWidth,

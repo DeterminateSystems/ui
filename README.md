@@ -10,16 +10,14 @@ The package ships them uncompiled, and your site compiles them along with its ow
 
 - **Layout:** `Stack` (a column), `Group` (a row), `Grid`, and `Container`, spaced on one scale, and `PageLayout`, a page's header, content, side panes, and footer, on the page's background.
 - **Components:** `BusyIcon`, `CodeInline`, `ColorSchemeToggle`, `CopyButton`, `LabeledRadioInput`, and `LabeledTextInput`.
-- **Root layout:** `RootLayout`, a Next.js app's `<html>`, with the fonts and dark mode.
-- **Dark mode:** `ColorSchemeToggle`, with next-themes.
+- **Dark mode:** `ColorSchemeToggle` and `ThemeProvider`, from next-themes, and a `<head>` script, `colorSchemeScript`.
 
 Storybook has every component with its options and examples, and pages for the theme's colors and fonts.
 See [Development](#development) to run it.
 
 ## Usage
 
-The library is for [Next.js](https://nextjs.org) sites using the App Router.
-Install it:
+Install the package:
 
 ```shell
 npm install @determinate-systems/ui
@@ -28,93 +26,41 @@ npm install @determinate-systems/ui
 ### Compiling StyleX
 
 The package ships its StyleX styles uncompiled, so your site compiles them along with its own.
-Install StyleX's Babel and PostCSS plugins:
-
-```shell
-npm install @stylexjs/stylex
-npm install --save-dev @stylexjs/babel-plugin @stylexjs/postcss-plugin
-```
-
-Have Next.js compile the package, and point StyleX's PostCSS plugin at it and at your own code:
+With Vite, add StyleX's plugin, which finds this package and compiles it with your own code:
 
 ```javascript
-// next.config.mjs
-export default { transpilePackages: ["@determinate-systems/ui"] };
+// vite.config.js
+import stylex from "@stylexjs/unplugin";
+
+export default defineConfig({
+  plugins: [stylex.vite({ lightningcssOptions: { minify: true } }), react()],
+});
 ```
 
-```javascript
-// babel.config.js
-const stylex = [
-  "@stylexjs/babel-plugin",
-  {
-    dev: process.env.NODE_ENV === "development",
-    runtimeInjection: false,
-    unstable_moduleResolution: { type: "commonJS", rootDir: __dirname },
-  },
-];
-
-module.exports = { presets: ["next/babel"], plugins: [stylex] };
-```
-
-```javascript
-// postcss.config.js
-module.exports = {
-  plugins: {
-    "@stylexjs/postcss-plugin": {
-      include: [
-        "app/**/*.{js,jsx,ts,tsx}",
-        "node_modules/@determinate-systems/ui/lib/**/*.js",
-      ],
-      // StyleX alone. `next/babel` would rewrite the tokens past what StyleX can read.
-      babelConfig: {
-        babelrc: false,
-        configFile: false,
-        parserOpts: { plugins: ["jsx", "typescript"] },
-        plugins: [
-          [
-            "@stylexjs/babel-plugin",
-            {
-              runtimeInjection: false,
-              unstable_moduleResolution: {
-                type: "commonJS",
-                rootDir: __dirname,
-              },
-            },
-          ],
-        ],
-      },
-    },
-  },
-};
-```
-
-Put StyleX's placeholder in a stylesheet of your own, `app/stylex.css`:
-
-```css
-@stylex;
-```
+For other bundlers, see StyleX's [installation guide](https://stylexjs.com/docs/learn/installation/).
 
 Your `package.json` needs a [`browserslist`](https://github.com/browserslist/browserslist) of browsers with [`light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark), as this one's is.
 For older browsers, StyleX rewrites `light-dark()` to follow the system's setting, and dark mode ignores the reader's choice.
 
-### The root layout
+### Styles and fonts
 
-Use `RootLayout` in `app/layout.tsx`, and import the global stylesheet and your StyleX stylesheet there:
+Import the global stylesheet once, at your app's root.
+It has what every page needs, whichever components it uses: a reset (Tailwind's [Preflight](https://tailwindcss.com/docs/preflight)) and the dark mode rules.
 
-```tsx
-// app/layout.tsx
+```javascript
 import "@determinate-systems/ui/global.min.css";
-import "./stylex.css";
-import RootLayout from "@determinate-systems/ui/RootLayout";
-
-export default function Layout({ children }: { children: React.ReactNode }) {
-  return <RootLayout>{children}</RootLayout>;
-}
 ```
 
-`RootLayout` renders `<html>` and `<body>`.
-It loads the fonts, Work Sans and Fira Code, and sets the color scheme before the page paints.
-The global stylesheet has the rest of what every page needs: a reset, Tailwind's [Preflight](https://tailwindcss.com/docs/preflight).
+The components use Work Sans and Fira Code but don't ship them, so add them to your `<head>`:
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+  rel="stylesheet"
+/>
+```
 
 ### Components
 
@@ -133,22 +79,44 @@ Your own StyleX styles can use the theme's tokens:
 import { colors, space } from "@determinate-systems/ui/tokens.stylex";
 ```
 
-Components that need the browser are marked `"use client"`, so server components can use them too.
-
 ### Dark mode
 
-Components follow your operating system's setting until the reader picks one with `ColorSchemeToggle`:
+Components follow your operating system's setting until the reader picks one.
+To let them, wrap your app in `ThemeProvider` and put a `ColorSchemeToggle` inside it, in your site's header, for example:
 
 ```tsx
+import { ThemeProvider } from "@determinate-systems/ui/color-scheme";
 import ColorSchemeToggle from "@determinate-systems/ui/ColorSchemeToggle";
 
-<ColorSchemeToggle />;
+<ThemeProvider>
+  <ColorSchemeToggle />
+  {/* the rest of your app */}
+</ThemeProvider>;
 ```
 
-It cycles through the system's setting, dark, and light.
-`RootLayout` has [next-themes](https://github.com/pacocoursey/next-themes)'s `ThemeProvider` inside it, which keeps the choice in local storage under `theme`.
-It also puts the scheme on `<html>` as a `data-theme` attribute, `light` or `dark`, which your own CSS can use.
-`useTheme` is exported too.
+`ThemeProvider` is [next-themes](https://github.com/pacocoursey/next-themes)'s, and `useTheme` is exported beside it.
+The toggle cycles through the system's setting, dark, and light.
+The choice is kept in local storage under `theme`, and the scheme goes on `<html>` as a `data-theme` attribute, `light` or `dark`, so your own CSS can use it too.
+
+Put this script in your `index.html`'s `<head>`, so the page has the right scheme before React loads, rather than flashing the other one:
+
+```html
+<script>
+  (function () {
+    var theme;
+    try {
+      theme = localStorage.getItem("theme");
+    } catch (e) {}
+    if (theme !== "light" && theme !== "dark")
+      theme = matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+    document.documentElement.dataset.theme = theme;
+  })();
+</script>
+```
+
+It's exported as a string, `colorSchemeScript`, from the same place, if your build can inline it.
 
 ## Development
 

@@ -5,6 +5,7 @@
   "sideEffects": false,
   "exports": {
     ".": "./lib/index.js",
+    "./color-scheme": "./lib/color-scheme.js",
     "./tokens.stylex": "./lib/theme/tokens.stylex.js",
     "./*.css": "./lib/*.css",
     "./package.json": "./package.json",

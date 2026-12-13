@@ -3,7 +3,7 @@ import * as stylex from "@stylexjs/stylex";
 /*
   Every token is a CSS variable (`defineVars`), so `stylex.createTheme` can
   override it. Colors are `light-dark()` pairs, switched by the inherited
-  `color-scheme`, which `RootLayout` sets. Values follow
+  `color-scheme` (see `src/color-scheme.ts`). Values follow
   security.determinate.systems.
 */
 
