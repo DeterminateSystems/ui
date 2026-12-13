@@ -1,5 +1,4 @@
 import * as stylex from "@stylexjs/stylex";
-import type { StyleXStyles } from "@stylexjs/stylex";
 import type { HTMLAttributes } from "react";
 
 import { space } from "./tokens.stylex";
@@ -110,7 +109,4 @@ export type LayoutProps = Omit<
 > & {
   /** Default `div`. */
   as?: LayoutElement;
-
-  /** StyleX styles applied after the layout's own. */
-  xstyle?: StyleXStyles;
 };

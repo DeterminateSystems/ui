@@ -20,6 +20,14 @@ import { useToolbarScheme } from "./useToolbarScheme";
 
 const styles = stylex.create({
   name: { flex: "0 0 14rem" },
+  token: { fontFamily: fonts.mono },
+  value: {
+    fontFamily: fonts.mono,
+    fontSize: fontSizes.xs,
+    color: colors.mutedForeground,
+    overflowWrap: "anywhere",
+  },
+  specimen: { flex: "1 1 20rem", minWidth: 0 },
 });
 
 type Tokens = Record<string, string>;
@@ -60,20 +68,13 @@ const Row = ({
   const resolved = useResolved(value);
   return (
     <Group gap="md" align="start">
-      <Stack gap="xxs" xstyle={styles.name}>
-        <code style={{ fontFamily: fonts.mono }}>{name}</code>
-        <span
-          style={{
-            fontFamily: fonts.mono,
-            fontSize: fontSizes.xs,
-            color: colors.mutedForeground,
-            overflowWrap: "anywhere",
-          }}
-        >
-          {resolved}
-        </span>
-      </Stack>
-      <div style={{ flex: "1 1 20rem", minWidth: 0 }}>{children}</div>
+      <div {...stylex.props(styles.name)}>
+        <Stack gap="xxs">
+          <code {...stylex.props(styles.token)}>{name}</code>
+          <span {...stylex.props(styles.value)}>{resolved}</span>
+        </Stack>
+      </div>
+      <div {...stylex.props(styles.specimen)}>{children}</div>
     </Group>
   );
 };

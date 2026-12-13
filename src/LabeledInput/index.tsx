@@ -38,16 +38,16 @@ export const hasError = (error: ReactNode): boolean =>
 
 export const FieldText: FC<FieldTextProps> = ({ help, error }) => (
   <>
-    {hasError(error) && (
+    {hasError(error) ? (
       // The form library decides, not the browser's validation.
       <Field.Error match {...stylex.props(styles.error)}>
         {error}
       </Field.Error>
-    )}
-    {help !== undefined && (
+    ) : null}
+    {help !== undefined ? (
       <Field.Description {...stylex.props(styles.help)}>
         {help}
       </Field.Description>
-    )}
+    ) : null}
   </>
 );

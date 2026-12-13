@@ -49,7 +49,6 @@ export interface GroupProps extends LayoutProps {
 /** A row. */
 const Group: FC<GroupProps> = ({
   as: Element = "div",
-  xstyle,
   gap = "sm",
   align = "center",
   justify = "start",
@@ -67,7 +66,6 @@ const Group: FC<GroupProps> = ({
         gaps[gap],
         aligns[align],
         justifies[justify],
-        xstyle,
       )}
     />
   );
