@@ -48,9 +48,10 @@ const styles = stylex.create({
     padding: 0,
     borderWidth: 1,
     borderStyle: "solid",
+    // Darker than an input's border, as a ring this small needs 3:1 contrast.
     borderColor: {
-      default: colors.borderHover,
-      ":hover": colors.mutedForeground,
+      default: colors.mutedForeground,
+      ":hover": colors.foreground,
     },
     borderRadius: radii.full,
     backgroundColor: "transparent",
