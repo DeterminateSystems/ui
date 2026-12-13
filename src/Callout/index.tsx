@@ -79,10 +79,6 @@ const styles = stylex.create({
     width: sizes.controlXs,
     height: sizes.controlXs,
     borderRadius: radii.sm,
-    backgroundColor: {
-      default: "transparent",
-      ":hover": colors.accent,
-    },
     color: {
       default: colors.mutedForeground,
       ":hover": colors.foreground,
@@ -93,6 +89,22 @@ const styles = stylex.create({
     margin: 0,
     fontWeight: fontWeights.semibold,
   },
+});
+
+const hover = (color: string) => ({
+  backgroundColor: {
+    default: "transparent",
+    ":hover": `color-mix(in srgb, ${color} 16%, transparent)`,
+  },
+});
+
+const closeHovers = stylex.create({
+  neutral: hover(colors.mutedForeground),
+  info: hover(colors.info),
+  success: hover(colors.success),
+  highlight: hover(colors.highlight),
+  warning: hover(colors.warning),
+  danger: hover(colors.danger),
 });
 
 export type CalloutTone =
@@ -166,6 +178,7 @@ const Callout = ({
                 transition.colors,
                 focusRing.offset,
                 styles.closeButton,
+                closeHovers[tone],
               )}
             >
               <HiXMark aria-hidden="true" {...stylex.props(styles.glyph)} />

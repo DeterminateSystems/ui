@@ -134,14 +134,41 @@ export const Icons: Story = {
 
 /** With `dismissId`, a close button. Once closed, it stays closed, until the story reloads. */
 export const Dismissible: Story = {
+  parameters: { controls: { disable: true } },
   beforeEach: () => {
-    localStorage.removeItem("dismissed:callout-story");
+    for (const tone of tones) {
+      localStorage.removeItem(`dismissed:callout-story-${tone}`);
+    }
   },
   render: () => (
-    <Callout tone="highlight" dismissId="callout-story">
-      <Callout.Title>New in 3.9</Callout.Title>
-      <Text>Lazy trees make evaluation up to 3× faster.</Text>
-    </Callout>
+    <Stack>
+      <Callout tone="neutral" dismissId="callout-story-neutral">
+        <Callout.Title>Note</Callout.Title>
+        <Text>Flakes are on by default in Determinate Nix.</Text>
+      </Callout>
+      <Callout tone="info" dismissId="callout-story-info">
+        <Callout.Title>Linux only</Callout.Title>
+        <Text>This feature needs systemd.</Text>
+      </Callout>
+      <Callout tone="success" dismissId="callout-story-success">
+        <Callout.Title>Tip</Callout.Title>
+        <Text>Run it with --json to read the output in a script.</Text>
+      </Callout>
+      <Callout tone="highlight" dismissId="callout-story-highlight">
+        <Callout.Title>New in 3.9</Callout.Title>
+        <Text>Lazy trees make evaluation up to 3× faster.</Text>
+      </Callout>
+      <Callout tone="warning" dismissId="callout-story-warning">
+        <Callout.Title>Back up your store first</Callout.Title>
+        <Text>
+          Uninstalling removes everything under <code>/nix</code>.
+        </Text>
+      </Callout>
+      <Callout tone="danger" dismissId="callout-story-danger">
+        <Callout.Title>This can&apos;t be undone</Callout.Title>
+        <Text>Deleting a cache deletes every path in it.</Text>
+      </Callout>
+    </Stack>
   ),
 };
 
