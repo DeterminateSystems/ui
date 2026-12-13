@@ -60,7 +60,7 @@ export const Narrow: Story = {
     <PageLayout
       width="narrow"
       header={
-        <Container as="header" size="xl">
+        <Container as="header" size="2xl">
           <Placeholder>Navbar</Placeholder>
         </Container>
       }
@@ -74,7 +74,7 @@ export const Narrow: Story = {
         </>
       }
       footer={
-        <Container size="xl">
+        <Container size="2xl">
           <Text size="sm" muted>
             © Determinate Systems
           </Text>
