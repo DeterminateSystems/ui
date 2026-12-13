@@ -30,16 +30,17 @@ export interface PageLayoutProps {
 
   footer?: ReactNode;
 
-  /** `wide` (90rem, the default), or `narrow` (80rem, stepped, with slim gutters), so the content is narrower than the navbar. */
+  /** `wide` (90rem, the default), or `narrow` (80rem, stepped), so the content is narrower than the navbar. */
   width?: PageLayoutWidth;
 }
 
 export type PageLayoutWidth = "wide" | "narrow";
 
-// Narrow has slim gutters, so its content keeps more of its width.
+// Both have the same gutters, so where the narrow width fills the page, its
+// content lines up with a navbar's rather than starting outside it.
 const containers = {
   wide: { size: "2xl", gutters: "base" },
-  narrow: { size: "xl", gutters: "slim", stepped: true },
+  narrow: { size: "xl", gutters: "base", stepped: true },
 } as const satisfies Record<PageLayoutWidth, ContainerProps>;
 
 /** A page: header, content, and footer. Sets the page's colors, and leaves the spacing to the page. */
