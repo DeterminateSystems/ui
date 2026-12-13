@@ -29,7 +29,6 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Cycles system, dark, and light, inside `ThemeProvider`. */
 export const Default: Story = {
   // The toggle sets the scheme, so the wrapper mustn't pin one.
   parameters: { manageColorScheme: false },
