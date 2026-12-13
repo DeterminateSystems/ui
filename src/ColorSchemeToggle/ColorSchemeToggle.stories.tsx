@@ -47,7 +47,7 @@ export const Default: Story = {
       root.style.colorScheme = inline;
     };
   },
-  play: async ({ canvasElement, globals }) => {
+  play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const root = document.documentElement;
     const toggle = () => canvas.getByRole("button", { name: /^Color scheme/ });
@@ -55,7 +55,13 @@ export const Default: Story = {
       ? "dark"
       : "light";
     const order = ["system", "dark", "light"] as const;
-    const start = order.indexOf(toolbarScheme(globals));
+    // Where the toggle is: the toolbar's scheme, unless Chromatic reran the
+    // story without remounting it.
+    const label = toggle().getAttribute("aria-label") ?? "";
+    const start = order.findIndex((setting) =>
+      label.startsWith(`Color scheme: ${setting}.`),
+    );
+    await expect(start).toBeGreaterThanOrEqual(0);
 
     // Round the cycle, back to where it started.
     for (let step = 0; step <= order.length; step++) {
