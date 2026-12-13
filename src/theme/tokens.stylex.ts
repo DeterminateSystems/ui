@@ -55,8 +55,12 @@ export const colors = stylex.defineVars({
   /** A well, like inline code. */
   muted: `light-dark(${palette.gray50}, ${palette.darkSurface2})`,
   mutedForeground: `light-dark(${palette.gray600}, ${palette.grayLight})`,
-  /** A hovered quiet control. */
-  accent: `light-dark(${palette.gray100}, ${palette.darkSurface3})`,
+  /**
+   * A hovered quiet control. Translucent, so it shows on whatever is behind
+   * the control, a well or a tinted footer as much as the page: about
+   * `gray100` on white, and `darkSurface3` on the dark page.
+   */
+  accent: "light-dark(rgb(19 19 26 / 8%), rgb(255 255 255 / 10%))",
   border: `light-dark(${palette.gray200}, ${palette.darkBorder})`,
   borderHover: `light-dark(${palette.gray300}, ${palette.darkBorderStrong})`,
 
