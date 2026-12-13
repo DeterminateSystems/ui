@@ -8,7 +8,7 @@ The package ships them uncompiled, and your site compiles them along with its ow
 
 ## What's in it
 
-- **Layout:** `Stack` (a column), `Group` (a row), `Grid`, and `Container`, spaced on one scale, and `PageLayout`, a page's header, content, side panes, and footer, on the page's background.
+- **Layout:** `Stack` (a column), `Group` (a row), `Grid`, and `Container`, spaced on one scale, and `PageLayout`, a page's header, content, and footer, on the page's background, in a wide or a narrow width.
 - **Components:** `BusyIcon`, `CodeInline`, `ColorSchemeToggle`, `CopyButton`, `LabeledRadioInput`, and `LabeledTextInput`.
 - **Dark mode:** `ColorSchemeToggle` and `ThemeProvider`, from next-themes, and a `<head>` script, `colorSchemeScript`.
 

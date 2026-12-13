@@ -48,7 +48,7 @@ Links are the exception. A link stays a real `<a>`. Base UI has no link primitiv
 
 - **Break every component into reusable subcomponents,** so the same thing always looks and behaves the same way.
   - Build compound components, one root with named parts, the way Base UI's `Field.Root` / `Field.Label` / `Field.Control` are, rather than one component with many props.
-  - Build specific components from general ones. For example, `PageLayout` is a `Stack`, a `Container`, and a `Group`. It isn't a one-off.
+  - Build specific components from general ones. For example, `PageLayout` is a `Stack` and a `Container`. It isn't a one-off.
   - Before writing new markup or styles, check whether an existing component or shared style already does the job.
 - Each component lives in `src/<Name>/index.tsx`, with its stories in `src/<Name>/<Name>.stories.tsx`. Export it, and its prop types, from `src/index.ts`.
 - **Sites render in the browser today, and may use server components later.** Start a component with `"use client"` when it uses hooks or event handlers, or passes a function to a Base UI part. Leave it off otherwise.

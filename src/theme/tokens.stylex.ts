@@ -133,8 +133,6 @@ export const sizes = stylex.defineVars({
   busyMd: step(8),
   busyLg: step(12),
   input: step(10),
-  /** A side pane's width before it wraps. */
-  paneMin: step(64),
   containerSm: "40rem",
   containerMd: "48rem",
   containerLg: "64rem",
