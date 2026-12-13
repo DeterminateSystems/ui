@@ -39,14 +39,6 @@
             PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS = "true";
             PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
           };
-
-          publish = pkgs.mkShellNoCC {
-            name = "publish";
-
-            buildInputs = [
-              pkgs.nodejs_latest
-            ];
-          };
         }
       );
     };
