@@ -49,6 +49,17 @@ export const media = stylex.defineConsts({
   xl: "@media (min-width: 80rem)",
 });
 
+/**
+ * The breakpoints as ranges of the nearest container's width. They don't
+ * overlap, as StyleX doesn't keep overlapping queries in order.
+ */
+export const steps = stylex.defineConsts({
+  sm: "@container (40rem <= width < 48rem)",
+  md: "@container (48rem <= width < 64rem)",
+  lg: "@container (64rem <= width < 80rem)",
+  xl: "@container (width >= 80rem)",
+});
+
 export const colors = stylex.defineVars({
   background: `light-dark(${palette.white}, ${palette.darkPage})`,
   foreground: `light-dark(${palette.gray900}, ${palette.white})`,

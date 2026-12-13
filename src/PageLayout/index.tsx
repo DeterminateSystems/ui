@@ -15,7 +15,9 @@ const styles = stylex.create({
     backgroundColor: colors.background,
     color: colors.foreground,
   },
+  // A container, so the narrow width steps by the space it has.
   main: {
+    containerType: "inline-size",
     flexGrow: 1,
     paddingBlock: space.xl,
   },
@@ -32,7 +34,7 @@ export interface PageLayoutProps {
 
   footer?: ReactNode;
 
-  /** `wide` (90rem, the default), or `narrow` (80rem, with slim gutters), so the content is narrower than the navbar. */
+  /** `wide` (90rem, the default), or `narrow` (80rem, stepped, with slim gutters), so the content is narrower than the navbar. */
   width?: PageLayoutWidth;
 }
 
@@ -41,7 +43,7 @@ export type PageLayoutWidth = "wide" | "narrow";
 // Narrow has slim gutters, so its content keeps more of its width.
 const containers = {
   wide: { size: "2xl", gutters: "base" },
-  narrow: { size: "xl", gutters: "slim" },
+  narrow: { size: "xl", gutters: "slim", stepped: true },
 } as const satisfies Record<PageLayoutWidth, ContainerProps>;
 
 /** A page: header, content, and footer. Sets the page's colors. */
