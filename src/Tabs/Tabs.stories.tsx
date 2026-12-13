@@ -11,7 +11,7 @@ const meta = {
   component: Tabs,
   args: { defaultValue: "overview" },
   argTypes: {
-    variant: { control: "inline-radio", options: ["card", "plain"] },
+    variant: { control: "inline-radio", options: ["card", "outline", "plain"] },
   },
   decorators: [withWidth("36rem")],
   render: (args) => (
@@ -35,6 +35,11 @@ type Story = StoryObj<typeof meta>;
 
 /** A card, with the list along its top. */
 export const Card: Story = {};
+
+/** The card's frame, on the background it sits on. */
+export const Outline: Story = {
+  args: { variant: "outline" },
+};
 
 /** The parts alone, for a page that frames them itself. */
 export const Plain: Story = {

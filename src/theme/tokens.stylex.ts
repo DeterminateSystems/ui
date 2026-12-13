@@ -65,6 +65,8 @@ export const colors = stylex.defineVars({
   border: `light-dark(${palette.gray200}, ${palette.darkBorder})`,
   borderHover: `light-dark(${palette.gray300}, ${palette.darkBorderStrong})`,
   card: `light-dark(${palette.white}, ${palette.darkSurface1})`,
+  /** An outline button's fill: a step off the page in light, a card's in dark. */
+  control: `light-dark(${palette.gray50}, ${palette.darkSurface1})`,
   link: `light-dark(${brand.richBlue}, ${brand.skyBlue})`,
 
   /** The one loud control. */

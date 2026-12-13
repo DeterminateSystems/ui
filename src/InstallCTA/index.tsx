@@ -131,6 +131,7 @@ const InstallCTA: FC<InstallCTAProps> = ({
   return (
     <div {...stylex.props(styles.root)}>
       <Tabs
+        variant="outline"
         value={active}
         onValueChange={(value) => {
           const target = parseInstallTarget(value);

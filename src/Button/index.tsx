@@ -51,7 +51,7 @@ const styles = stylex.create({
   outline: {
     borderColor: colors.border,
     backgroundColor: {
-      default: colors.card,
+      default: colors.control,
       ":hover:not(:disabled, [data-disabled])": colors.accent,
     },
     color: colors.foreground,
@@ -123,8 +123,8 @@ const tinted = stylex.create({
   outline: {
     borderColor: "color-mix(in srgb, currentColor 35%, transparent)",
     backgroundColor: {
-      default: colors.card,
-      [HOVER]: `color-mix(in srgb, currentColor 10%, ${colors.card})`,
+      default: colors.control,
+      [HOVER]: `color-mix(in srgb, currentColor 10%, ${colors.control})`,
     },
   },
   ghost: {

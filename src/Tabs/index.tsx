@@ -45,7 +45,7 @@ import {
   items: quiet text, a pale fill under the open tab.
 */
 
-type Variant = "card" | "plain";
+type Variant = "card" | "outline" | "plain";
 
 interface TabsContextValue {
   variant: Variant;
@@ -144,15 +144,25 @@ const styles = stylex.create({
 });
 
 /** By variant: a card's frame, and its list and panels' padding and rules. */
-const roots = { card: surface.card, plain: [styles.plain, gaps.md] } as const;
+const roots = {
+  card: surface.card,
+  outline: surface.outline,
+  plain: [styles.plain, gaps.md],
+} as const;
+const framedList = {
+  top: [styles.listCard, styles.listTop],
+  bottom: [styles.listCard, styles.listBottom],
+} as const;
 const lists = {
-  card: {
-    top: [styles.listCard, styles.listTop],
-    bottom: [styles.listCard, styles.listBottom],
-  },
+  card: framedList,
+  outline: framedList,
   plain: { top: null, bottom: null },
 } as const;
-const panels = { card: styles.panelCard, plain: null } as const;
+const panels = {
+  card: styles.panelCard,
+  outline: styles.panelCard,
+  plain: null,
+} as const;
 
 function tabStyles(selected = false) {
   return stylex.props(
@@ -177,7 +187,8 @@ export interface TabsProps {
 
   /**
    * `card` (the default) frames the tabs in a bordered card, pads each
-   * panel, and rules the list off from them; `plain` is the parts alone.
+   * panel, and rules the list off from them; `outline` is the same frame
+   * on the background it sits on; `plain` is the parts alone.
    */
   variant?: Variant;
 }
