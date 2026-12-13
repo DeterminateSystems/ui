@@ -164,4 +164,6 @@ export const motion = stylex.defineVars({
     default: "0.5s",
     "@media (prefers-reduced-motion: reduce)": "0s",
   },
+  /** A loop's slow fade, when motion is reduced. */
+  calm: "2s",
 });

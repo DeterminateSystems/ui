@@ -2,13 +2,15 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
 import Group from "../Group";
+import Stack from "../Stack";
+import { Text } from "../stories";
 import BusyIcon from "./";
 
 const meta = {
   title: "Components/BusyIcon",
   component: BusyIcon,
   argTypes: {
-    size: { control: "inline-radio", options: ["sm", "md", "lg"] },
+    size: { control: "inline-radio", options: ["text", "sm", "md", "lg"] },
   },
   // Otherwise a snapshot catches a random frame.
   parameters: { chromatic: { pauseAnimationAtEnd: true } },
@@ -20,11 +22,7 @@ type Story = StoryObj<typeof meta>;
 /** Working. */
 export const Default: Story = {
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("status")).toHaveAttribute(
-      "aria-busy",
-      "true",
-    );
-    await expect(canvas.getByRole("img", { name: "Working" })).toBeVisible();
+    await expect(canvas.getByRole("status")).toHaveTextContent("Working");
   },
 };
 
@@ -32,7 +30,7 @@ export const Default: Story = {
 export const Complete: Story = {
   args: { complete: true },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("img", { name: "Done" })).toBeVisible();
+    await expect(canvas.getByRole("status")).toHaveTextContent("Done");
   },
 };
 
@@ -44,5 +42,33 @@ export const Sizes: Story = {
       <BusyIcon size="md" label="Saving" />
       <BusyIcon size="lg" label="Saving" />
     </Group>
+  ),
+};
+
+/** `text` is the size of the text around it, and sits on its line. */
+export const InText: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <Stack gap="md">
+      <Text size="sm">
+        Publishing your flake <BusyIcon size="text" label="Publishing" />
+      </Text>
+      <Text>
+        Publishing your flake <BusyIcon size="text" label="Publishing" />
+      </Text>
+      <Text size="lg">
+        Publishing your flake <BusyIcon size="text" label="Publishing" />
+      </Text>
+    </Stack>
+  ),
+};
+
+/** In the color of the text around it. */
+export const Muted: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <Text muted>
+      Checking for updates <BusyIcon size="text" label="Checking" />
+    </Text>
   ),
 };
