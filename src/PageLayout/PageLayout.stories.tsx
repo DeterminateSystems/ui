@@ -232,14 +232,20 @@ export const ThreeColumns: Story = {
     />
   ),
   play: async ({ canvas, canvasElement }) => {
+    const window = canvasElement.ownerDocument.defaultView!;
+    const toc = canvas.getByText("On this page");
+    // Chromatic's phone and tablet modes: the panes hide below `lg`.
+    if (!window.matchMedia("(min-width: 64rem)").matches) {
+      await expect(toc).not.toBeVisible();
+      return;
+    }
     const navbar = canvas.getByText("Navbar");
     // Past the header, but short of the footer, which pushes the columns up.
-    canvasElement.ownerDocument.defaultView?.scrollTo(0, 200);
+    window.scrollTo(0, 200);
     await waitFor(() =>
       expect(navbar.getBoundingClientRect().bottom).toBeLessThan(0),
     );
-    for (const column of ["Navigation", "On this page"]) {
-      const element = canvas.getByText(column);
+    for (const element of [canvas.getByText("Navigation"), toc]) {
       await expect(element).toBeVisible();
       await expect(element.getBoundingClientRect().top).toBeGreaterThanOrEqual(
         0,
