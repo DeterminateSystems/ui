@@ -79,6 +79,29 @@ export const Narrow: Story = {
   ),
 };
 
+/** As wide as a 90rem navbar, as on the docs site. */
+export const Wide: Story = {
+  globals: { viewport: { value: "desktop" } },
+  render: () => (
+    <PageLayout
+      width="wide"
+      header={
+        <Container as="header" size="2xl">
+          <Placeholder>Navbar</Placeholder>
+        </Container>
+      }
+      content={
+        <>
+          <Heading size="lg">Network allowlist configuration</Heading>
+          <Text>
+            In a locked-down network, allow the domains Determinate reaches.
+          </Text>
+        </>
+      }
+    />
+  ),
+};
+
 /** Panes wrap under the content on a narrow screen. */
 export const WithPanes: Story = {
   globals: { viewport: { value: "desktop" } },

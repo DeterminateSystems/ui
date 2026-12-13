@@ -9,7 +9,7 @@ const meta = {
   component: Container,
   parameters: { layout: "fullscreen" },
   argTypes: {
-    size: { control: "inline-radio", options: ["sm", "md", "lg", "xl"] },
+    size: { control: "inline-radio", options: ["sm", "md", "lg", "xl", "2xl"] },
   },
   args: {
     children: (

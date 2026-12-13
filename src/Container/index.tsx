@@ -19,12 +19,13 @@ const styles = stylex.create({
   md: { maxWidth: sizes.containerMd },
   lg: { maxWidth: sizes.containerLg },
   xl: { maxWidth: sizes.containerXl },
+  "2xl": { maxWidth: sizes.container2xl },
   flush: { paddingInline: 0 },
 });
 
 export interface ContainerProps extends LayoutProps {
-  /** `sm` 40rem, `md` 48rem, `lg` 64rem (the default), `xl` 80rem. */
-  size?: "sm" | "md" | "lg" | "xl";
+  /** `sm` 40rem, `md` 48rem, `lg` 64rem (the default), `xl` 80rem, `2xl` 90rem. */
+  size?: "sm" | "md" | "lg" | "xl" | "2xl";
   flush?: boolean;
 }
 

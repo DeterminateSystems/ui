@@ -46,13 +46,14 @@ export interface PageLayoutProps {
 
   footer?: ReactNode;
 
-  /** `full` (80rem, the default) or `narrow` (64rem), for FlakeHub's T shape. */
+  /** `wide` (90rem), `full` (80rem, the default), or `narrow` (64rem), for FlakeHub's T shape. */
   width?: PageLayoutWidth;
 }
 
-export type PageLayoutWidth = "full" | "narrow";
+export type PageLayoutWidth = "wide" | "full" | "narrow";
 
 const containerSizes = {
+  wide: "2xl",
   full: "xl",
   narrow: "lg",
 } as const satisfies Record<PageLayoutWidth, ContainerProps["size"]>;

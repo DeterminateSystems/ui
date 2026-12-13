@@ -133,6 +133,7 @@ export const sizes = stylex.defineVars({
   containerMd: "48rem",
   containerLg: "64rem",
   containerXl: "80rem",
+  container2xl: "90rem",
 });
 
 export const radii = stylex.defineVars({
