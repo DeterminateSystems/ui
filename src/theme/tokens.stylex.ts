@@ -116,6 +116,11 @@ export const space = stylex.defineVars({
   md: step(4),
   lg: step(6),
   xl: step(8),
+  "2xl": step(10),
+  "3xl": step(12),
+  "4xl": step(16),
+  "5xl": step(20),
+  "6xl": step(24),
 });
 
 export const sizes = stylex.defineVars({
