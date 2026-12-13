@@ -56,7 +56,7 @@ const PageLayout: FC<PageLayoutProps> = ({
         <Stack gap="lg">{content}</Stack>
       </Container>
     </main>
-    {footer != null && typeof footer !== "boolean" && <footer>{footer}</footer>}
+    {footer ? <footer>{footer}</footer> : null}
   </div>
 );
 

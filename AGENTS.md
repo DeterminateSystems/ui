@@ -50,6 +50,7 @@ Links are the exception. A link stays a real `<a>`. Base UI has no link primitiv
   - Build compound components, one root with named parts, the way Base UI's `Field.Root` / `Field.Label` / `Field.Control` are, rather than one component with many props.
   - Build specific components from general ones. For example, `PageLayout` puts its content in a `Container` and a `Stack`. It isn't a one-off.
   - Before writing new markup or styles, check whether an existing component or shared style already does the job.
+- **Render conditionally with a ternary,** `{footer ? <footer>{footer}</footer> : null}`, not `&&`, as [React's docs](https://react.dev/learn/conditional-rendering) recommend: `{count && …}` renders a stray `0` when `count` is 0.
 - Each component lives in `src/<Name>/index.tsx`, with its stories in `src/<Name>/<Name>.stories.tsx`. Export it, and its prop types, from `src/index.ts`.
 - **Sites render in the browser today, and may use server components later.** Start a component with `"use client"` when it uses hooks or event handlers, or passes a function to a Base UI part. Leave it off otherwise.
 - New runtime dependencies go in `rollup.config.mjs`'s externals.

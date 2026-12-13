@@ -92,9 +92,9 @@ const CopyButton: FC<CopyButtonProps> = ({
           {...stylex.props(styles.icon, copied && styles.check)}
         />
         {/* The name stays "Copy …"; the status announces the copy. */}
-        {showText && (
+        {showText ? (
           <span aria-hidden="true">{copied ? "Copied" : "Copy"}</span>
-        )}
+        ) : null}
         <span {...stylex.props(a11y.visuallyHidden)}>Copy {what}</span>
       </BaseButton>
       <span role="status" {...stylex.props(a11y.visuallyHidden)}>
