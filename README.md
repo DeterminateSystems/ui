@@ -3,83 +3,152 @@
 `@determinate-systems/ui` is the React component library behind Determinate Systems' sites, such as [docs.determinate.systems](https://docs.determinate.systems) and [FlakeHub](https://flakehub.com) (and others in the future).
 
 [Base UI](https://base-ui.com) provides standard accessibility-friendly UI behaviors for everything you can click, type into, or open, along with standard keyboard and screen reader behavior.
-[StyleX](https://stylexjs.com) provides styling constructs, compiled at build time into one stylesheet, so your project doesn't need StyleX tooling of its own.
+[StyleX](https://stylexjs.com) provides the styles.
+The package ships them uncompiled, and your site compiles them along with its own, so your stylesheet holds only the components you use.
 
 ## What's in it
 
 - **Layout:** `Stack` (a column), `Group` (a row), `Grid`, and `Container`, spaced on one scale, and `PageLayout`, a page's header, content, side panes, and footer, on the page's background.
 - **Components:** `BusyIcon`, `CodeInline`, `ColorSchemeToggle`, `CopyButton`, `LabeledRadioInput`, and `LabeledTextInput`.
-- **Dark mode:** `ColorSchemeToggle` and `ThemeProvider`, from next-themes, and a `<head>` script, `colorSchemeScript`, for sites that render in the browser.
+- **Root layout:** `RootLayout`, a Next.js app's `<html>`, with the fonts and dark mode.
+- **Dark mode:** `ColorSchemeToggle`, with next-themes.
 
 Storybook has every component with its options and examples, and pages for the theme's colors and fonts.
 See [Development](#development) to run it.
 
 ## Usage
 
-Install the package:
+The library is for [Next.js](https://nextjs.org) sites using the App Router.
+Install it:
 
 ```shell
 npm install @determinate-systems/ui
 ```
 
-Import the two stylesheets once, at your app's root.
-The first is a reset (Tailwind's [Preflight](https://tailwindcss.com/docs/preflight)), and the second has every component's styles:
+### Compiling StyleX
+
+The package ships its StyleX styles uncompiled, so your site compiles them along with its own.
+Install StyleX's Babel and PostCSS plugins:
+
+```shell
+npm install @stylexjs/stylex
+npm install --save-dev @stylexjs/babel-plugin @stylexjs/postcss-plugin
+```
+
+Have Next.js compile the package, and point StyleX's PostCSS plugin at it and at your own code:
 
 ```javascript
-import "@determinate-systems/ui/reset.min.css";
-import "@determinate-systems/ui/index.min.css";
+// next.config.mjs
+export default { transpilePackages: ["@determinate-systems/ui"] };
 ```
 
-The components use Work Sans and Fira Code but don't ship them, so add them to your `<head>`:
+```javascript
+// babel.config.js
+const stylex = [
+  "@stylexjs/babel-plugin",
+  {
+    dev: process.env.NODE_ENV === "development",
+    runtimeInjection: false,
+    unstable_moduleResolution: { type: "commonJS", rootDir: __dirname },
+  },
+];
 
-```html
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-  href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
-  rel="stylesheet"
-/>
+module.exports = { presets: ["next/babel"], plugins: [stylex] };
 ```
+
+```javascript
+// postcss.config.js
+module.exports = {
+  plugins: {
+    "@stylexjs/postcss-plugin": {
+      include: [
+        "app/**/*.{js,jsx,ts,tsx}",
+        "node_modules/@determinate-systems/ui/lib/**/*.js",
+      ],
+      // StyleX alone. `next/babel` would rewrite the tokens past what StyleX can read.
+      babelConfig: {
+        babelrc: false,
+        configFile: false,
+        parserOpts: { plugins: ["jsx", "typescript"] },
+        plugins: [
+          [
+            "@stylexjs/babel-plugin",
+            {
+              runtimeInjection: false,
+              unstable_moduleResolution: {
+                type: "commonJS",
+                rootDir: __dirname,
+              },
+            },
+          ],
+        ],
+      },
+    },
+  },
+};
+```
+
+Put StyleX's placeholder in a stylesheet of your own, `app/stylex.css`:
+
+```css
+@stylex;
+```
+
+Your `package.json` needs a [`browserslist`](https://github.com/browserslist/browserslist) of browsers with [`light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark), as this one's is.
+For older browsers, StyleX rewrites `light-dark()` to follow the system's setting, and dark mode ignores the reader's choice.
+
+### The root layout
+
+Use `RootLayout` in `app/layout.tsx`, and import the global stylesheet and your StyleX stylesheet there:
+
+```tsx
+// app/layout.tsx
+import "@determinate-systems/ui/global.min.css";
+import "./stylex.css";
+import RootLayout from "@determinate-systems/ui/RootLayout";
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return <RootLayout>{children}</RootLayout>;
+}
+```
+
+`RootLayout` renders `<html>` and `<body>`.
+It loads the fonts, Work Sans and Fira Code, and sets the color scheme before the page paints.
+The global stylesheet has the rest of what every page needs: a reset, Tailwind's [Preflight](https://tailwindcss.com/docs/preflight).
+
+### Components
+
+Import each component from its own path:
+
+```tsx
+import CodeInline from "@determinate-systems/ui/CodeInline";
+```
+
+StyleX compiles every module your build loads.
+Importing from the package's root loads every component, so your CSS gets every component's styles, used or not.
+
+Your own StyleX styles can use the theme's tokens:
+
+```tsx
+import { colors, space } from "@determinate-systems/ui/tokens.stylex";
+```
+
+Components that need the browser are marked `"use client"`, so server components can use them too.
 
 ### Dark mode
 
-Components follow the `color-scheme` of the element they sit in.
-By default, that's your operating system's setting.
-To let readers choose, wrap your app in `ThemeProvider` and put a `ColorSchemeToggle` inside it, in your site's header, for example:
+Components follow your operating system's setting until the reader picks one with `ColorSchemeToggle`:
 
 ```tsx
-import { ColorSchemeToggle, ThemeProvider } from "@determinate-systems/ui";
+import ColorSchemeToggle from "@determinate-systems/ui/ColorSchemeToggle";
 
-<ThemeProvider>
-  <ColorSchemeToggle />
-  {/* the rest of your app */}
-</ThemeProvider>;
+<ColorSchemeToggle />;
 ```
 
-`ThemeProvider` is [next-themes](https://github.com/pacocoursey/next-themes)'s, and `useTheme` is exported too.
-The toggle cycles through the system's setting, dark, and light.
-The choice is kept in local storage under `theme`, and the scheme goes on `<html>` as a `data-theme` attribute, `light` or `dark`, so your own CSS can use it too.
-
-On a server-rendered site, `ThemeProvider` sets `data-theme` before the page paints.
-On a site that renders in the browser, like a Vite app, put `colorSchemeScript` in your `index.html`'s `<head>` to do the same, or the page flashes the other scheme while React loads:
-
-```html
-<script>
-  (function () {
-    var theme;
-    try {
-      theme = localStorage.getItem("theme");
-    } catch (e) {}
-    if (theme !== "light" && theme !== "dark")
-      theme = matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
-    document.documentElement.dataset.theme = theme;
-  })();
-</script>
-```
-
-It's exported as a string from `@determinate-systems/ui/color-scheme`, if your build can inline it.
+It cycles through the system's setting, dark, and light.
+`RootLayout` has [next-themes](https://github.com/pacocoursey/next-themes)'s `ThemeProvider` inside it, which keeps the choice in local storage under `theme`.
+It also puts the scheme on `<html>` as a `data-theme` attribute, `light` or `dark`, which your own CSS can use.
+`useTheme` is exported too.
 
 ## Development
 

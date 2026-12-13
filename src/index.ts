@@ -1,6 +1,6 @@
-// Color scheme. The head script is in `@determinate-systems/ui/color-scheme`.
+// Color scheme
 export type { ColorScheme, ColorSchemePreference } from "./color-scheme";
-export { ThemeProvider, useTheme } from "next-themes";
+export { useTheme } from "next-themes";
 
 // Layout
 export { type ContainerProps, default as Container } from "./Container";
@@ -24,6 +24,7 @@ export {
   type LabeledTextInputProps,
   default as LabeledTextInput,
 } from "./LabeledTextInput";
+export { type RootLayoutProps, default as RootLayout } from "./RootLayout";
 export {
   type PageLayoutProps,
   type PageLayoutWidth,

@@ -4,7 +4,6 @@ import type React from "react";
 import type { Preview, StoryContext } from "@storybook/react-vite";
 
 import "../src/styles/reset.css";
-import "../src/styles/color-scheme.css";
 import { applyTheme, themeForScheme } from "../src/theme";
 import type { ColorScheme } from "../src/color-scheme";
 import { MINIMAL_VIEWPORTS } from "storybook/viewport";
@@ -117,7 +116,7 @@ function withColorScheme(Story: React.FC, context: StoryContext) {
   const { manageColorScheme = true } = context.parameters;
 
   if (!manageColorScheme) {
-    // Leave the scheme to `data-theme`, as on a site.
+    // Leave the scheme to `ThemeProvider`, as on a site.
     const root = document.documentElement;
     root.classList.remove(
       ...`${themeForScheme("light")} ${themeForScheme("dark")}`.split(" "),

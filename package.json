@@ -5,8 +5,10 @@
   "sideEffects": false,
   "exports": {
     ".": "./lib/index.js",
-    "./color-scheme": "./lib/color-scheme.js",
-    "./*.css": "./lib/*.css"
+    "./tokens.stylex": "./lib/theme/tokens.stylex.js",
+    "./*.css": "./lib/*.css",
+    "./package.json": "./package.json",
+    "./*": "./lib/*/index.js"
   },
   "types": "./lib/index.d.ts",
   "files": [
@@ -34,7 +36,6 @@
     "@storybook/addon-vitest": "^11.0.5",
     "@storybook/icons": "^2.2.0",
     "@storybook/react-vite": "^11.0.5",
-    "@stylexjs/rollup-plugin": "^0.19.2",
     "@stylexjs/unplugin": "^0.19.2",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.3",

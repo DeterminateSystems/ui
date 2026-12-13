@@ -3,7 +3,6 @@
 import fs from "node:fs";
 
 import ts from "@rollup/plugin-typescript";
-import stylex from "@stylexjs/rollup-plugin";
 import { transform } from "lightningcss";
 import { defineConfig } from "rollup";
 
@@ -28,56 +27,49 @@ function clean(dir) {
 }
 
 /**
- * Emits the reset, minified, as `reset.min.css`.
+ * Emits `sources`, joined and minified, as `fileName`.
  *
+ * @param {string[]} sources
+ * @param {string} fileName
  * @returns {import("rollup").Plugin}
  */
-function reset() {
-  const source = "src/styles/reset.css";
-
+function stylesheet(sources, fileName) {
   return {
-    name: "reset",
+    name: `stylesheet:${fileName}`,
     buildStart() {
-      this.addWatchFile(source);
+      for (const source of sources) this.addWatchFile(source);
     },
     generateBundle() {
       const { code } = transform({
-        filename: source,
-        code: fs.readFileSync(source),
+        filename: fileName,
+        code: Buffer.concat(sources.map((source) => fs.readFileSync(source))),
         minify: true,
       });
-      this.emitFile({
-        type: "asset",
-        fileName: "reset.min.css",
-        source: code,
-      });
+      this.emitFile({ type: "asset", fileName, source: code });
     },
   };
 }
 
 /**
- * Adds the color scheme rules to StyleX's stylesheet, as StyleX can't
- * select `:root[data-theme]`.
+ * Keeps `"use client"` atop the modules that start with it, where Rollup
+ * would drop it.
  *
  * @returns {import("rollup").Plugin}
  */
-function colorScheme() {
-  const source = "src/styles/color-scheme.css";
+function useClient() {
+  const ids = new Set();
 
   return {
-    name: "color-scheme",
-    buildStart() {
-      this.addWatchFile(source);
+    name: "use-client",
+    transform(code, id) {
+      const directive = /^\s*["']use client["'];?/;
+      if (!directive.test(code)) return null;
+      ids.add(id);
+      // Kept as a statement without tree-shaking, below the imports.
+      return { code: code.replace(directive, ""), map: null };
     },
-    generateBundle(_, bundle) {
-      const sheet = bundle["index.min.css"];
-      if (sheet?.type !== "asset") this.error("No index.min.css to add to");
-      const { code } = transform({
-        filename: source,
-        code: fs.readFileSync(source),
-        minify: true,
-      });
-      sheet.source = String(sheet.source) + code.toString();
+    banner(chunk) {
+      return ids.has(chunk.facadeModuleId) ? '"use client";' : "";
     },
   };
 }
@@ -86,12 +78,18 @@ export default defineConfig({
   // `color-scheme` stands alone, free of React, for a site's <head>.
   input: {
     index: "src/index.ts",
-    "color-scheme": "src/color-scheme.ts",
+    "theme/tokens.stylex": "src/theme/tokens.stylex.ts",
   },
+  // The site's bundler tree-shakes. Ours would leave StyleX calls unbound.
+  treeshake: false,
   output: {
     dir: "lib",
     format: "esm",
     sourcemap: true,
+    // StyleX stays uncompiled, for each site to compile. It needs
+    // `defineVars` in a `.stylex.js` file of its own, so keep every module.
+    preserveModules: true,
+    preserveModulesRoot: "src",
   },
   jsx: {
     mode: "automatic",
@@ -105,8 +103,12 @@ export default defineConfig({
       "@base-ui/react",
       "next-themes",
     ].some((dep) => id === dep || id.startsWith(`${dep}/`)),
+  onwarn(warning, warn) {
+    if (warning.code !== "MODULE_LEVEL_DIRECTIVE") warn(warning);
+  },
   plugins: [
     clean("lib"),
+    useClient(),
     ts({
       declaration: true,
       declarationDir: "lib",
@@ -118,12 +120,7 @@ export default defineConfig({
       ],
       noEmitOnError: true,
     }),
-    stylex({
-      fileName: "index.min.css",
-      unstable_moduleResolution: { type: "commonJS" },
-      lightningcssOptions: { minify: true },
-    }),
-    colorScheme(),
-    reset(),
+    // What every page needs, whatever components it uses.
+    stylesheet(["src/styles/reset.css"], "global.min.css"),
   ],
 });

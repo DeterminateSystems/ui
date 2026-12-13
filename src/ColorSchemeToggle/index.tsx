@@ -1,3 +1,5 @@
+"use client";
+
 import { Button } from "@base-ui/react/button";
 import * as stylex from "@stylexjs/stylex";
 import { useTheme } from "next-themes";
@@ -43,7 +45,7 @@ const NAMES: Record<ColorSchemePreference, string> = {
   system: "system",
 };
 
-/** Cycles system, dark, and light. Needs `ThemeProvider` around the app. */
+/** Cycles system, dark, and light. Needs `RootLayout` around the app. */
 const ColorSchemeToggle: FC = () => {
   const { theme, setTheme } = useTheme();
   // The choice is only known in the browser: "system" until then, as on
