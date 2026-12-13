@@ -25,14 +25,20 @@ const fillUp = stylex.keyframes({
   "100%": { fill: LIT },
 });
 
+// The wrapper, by size: `text` sits level with the text, as an icon in a line does.
+const wrappers = stylex.create({
+  text: { verticalAlign: "-0.125em" },
+  sm: {},
+  md: {},
+  lg: {},
+});
+
 const styles = stylex.create({
   // Flex, so no line box adds space under the icon.
   root: {
     display: "inline-flex",
     flexShrink: 0,
   },
-  // Level with the text, as an icon in a line is.
-  inline: { verticalAlign: "-0.125em" },
   icon: {
     display: "block",
     aspectRatio: "1",
@@ -129,10 +135,7 @@ const BusyIcon: FC<BusyIconProps> = ({
   label = "Working",
   completeLabel = "Done",
 }) => (
-  <span
-    role="status"
-    {...stylex.props(styles.root, size === "text" && styles.inline)}
-  >
+  <span role="status" {...stylex.props(styles.root, wrappers[size])}>
     <svg
       viewBox="0 0 104 104"
       aria-hidden="true"

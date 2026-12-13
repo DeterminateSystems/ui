@@ -9,11 +9,6 @@ const styles = stylex.create({
     boxSizing: "border-box",
     width: "100%",
     marginInline: "auto",
-    paddingInline: {
-      default: space.md,
-      [media.sm]: space.lg,
-      [media.md]: space.xl,
-    },
   },
   sm: { maxWidth: sizes.containerSm },
   md: { maxWidth: sizes.containerMd },
@@ -28,6 +23,14 @@ const styles = stylex.create({
       [steps.md]: sizes.containerMd,
       [steps.lg]: sizes.containerLg,
       [steps.xl]: sizes.containerXl,
+    },
+  },
+  // Gutters.
+  base: {
+    paddingInline: {
+      default: space.md,
+      [media.sm]: space.lg,
+      [media.md]: space.xl,
     },
   },
   slim: { paddingInline: space.sm },
@@ -59,7 +62,7 @@ const Container: FC<ContainerProps> = ({
     {...stylex.props(
       styles.container,
       styles[size],
-      gutters !== "base" && styles[gutters],
+      styles[gutters],
       stepped && styles.stepped,
     )}
   />
