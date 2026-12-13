@@ -83,13 +83,6 @@ export default defineConfig({
     "theme/tokens.stylex": "src/theme/tokens.stylex.ts",
     // The install target's head script, free of React too.
     "install-target": "src/install-target.ts",
-    // A site's config: its helper, our grammars, the Vite plugin and Next.js
-    // wrapper that read it, and the empty one when a site has none.
-    config: "src/config.ts",
-    langs: "src/langs.ts",
-    vite: "src/vite.ts",
-    next: "src/next.ts",
-    "empty-config": "src/empty-config.ts",
   },
   // The site's bundler tree-shakes. Ours would leave StyleX calls unbound.
   treeshake: false,
@@ -105,13 +98,8 @@ export default defineConfig({
   jsx: {
     mode: "automatic",
   },
-  // The site's config module, which its plugin serves, and Node's built-ins,
-  // which the plugins use.
   external: (id) =>
-    id === "@determinate-systems/ui/site-config" ||
-    id.startsWith("node:") ||
     [
-      "vite",
       "react",
       "react-dom",
       "react-icons",

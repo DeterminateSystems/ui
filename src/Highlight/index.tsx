@@ -14,11 +14,7 @@ export type { HighlightLanguage };
 export interface HighlightProps {
   /** The code, as it should be copied. */
   code: string;
-  /**
-   * Its language, by name or a code fence's alias: `shell`, `nix`, `yaml`
-   * and the rest built in, or one the site's config lists.
-   * `text` for plain output, and for a language that isn't known.
-   */
+  /** `shellscript`, `shellsession` (`console`), or `text` for plain. */
   lang: HighlightLanguage;
 }
 

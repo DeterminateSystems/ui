@@ -15,7 +15,7 @@ const meta = {
   argTypes: {
     lang: {
       control: "select",
-      options: [undefined, "shellscript", "nix", "json", "yaml", "toml"],
+      options: [undefined, "shellscript", "console"],
     },
     frame: { control: "inline-radio", options: ["terminal", "editor"] },
   },
@@ -31,17 +31,18 @@ export const Terminal: Story = {};
 /** A file: an editor's frame, with its name. */
 export const Editor: Story = {
   args: {
-    title: "flake.nix",
-    lang: "nix",
-    code: `{
-  inputs.nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0.1";
+    title: "install.sh",
+    lang: "shellscript",
+    frame: "editor",
+    code: `#!/usr/bin/env bash
+set -euo pipefail
 
-  outputs = { self, nixpkgs }: {
-    # A package for every system.
-    packages.x86_64-linux.default =
-      nixpkgs.legacyPackages.x86_64-linux.hello;
-  };
-}`,
+# Install Determinate Nix, then check it.
+curl -fsSL https://install.determinate.systems/nix \\
+  | sh -s -- install --no-confirm
+
+. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+nix --version`,
   },
 };
 
@@ -63,18 +64,18 @@ export const LineNumbers: Story = {
   },
 };
 
-/** Highlighted lines, singly or as ranges: here, the input and the outputs. */
+/** Highlighted lines, singly or as ranges: here, the options and the install. */
 export const HighlightedLines: Story = {
   args: {
     ...Editor.args,
-    highlightLines: [2, "4-8"],
+    highlightLines: [2, "5-6"],
   },
   play: async ({ canvas }) => {
     // Each highlighted line is a `<mark>`, which a screen reader announces.
     const marks = canvas
-      .getByRole("region", { name: "flake.nix" })
+      .getByRole("region", { name: "install.sh" })
       .querySelectorAll("mark");
-    await expect(marks).toHaveLength(6);
+    await expect(marks).toHaveLength(3);
   },
 };
 
