@@ -46,6 +46,7 @@ export const media = stylex.defineConsts({
   sm: "@media (min-width: 40rem)",
   md: "@media (min-width: 48rem)",
   lg: "@media (min-width: 64rem)",
+  xl: "@media (min-width: 80rem)",
 });
 
 export const colors = stylex.defineVars({

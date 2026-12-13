@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect } from "storybook/test";
+import { expect, waitFor } from "storybook/test";
 
 import Container from "../Container";
+import Stack from "../Stack";
 import { Heading, Placeholder, Text, withInertLinks } from "../stories";
 import PageLayout from "./";
 
@@ -134,4 +135,115 @@ export const WithPanes: Story = {
       }
     />
   ),
+};
+
+/** A docs page: navigation on the left, a table of contents on the right, both staying in view. */
+export const ThreeColumns: Story = {
+  globals: { viewport: { value: "desktop" } },
+  render: () => (
+    <PageLayout
+      width="wide"
+      stickyTop="0px"
+      panesFrom="lg"
+      header={
+        <Container as="header" size="2xl">
+          <Placeholder>Navbar</Placeholder>
+        </Container>
+      }
+      sidebar={<Placeholder>Navigation</Placeholder>}
+      content={
+        <>
+          <Heading size="lg">Network allowlist configuration</Heading>
+          <Stack>
+            <Heading size="md">Required domains</Heading>
+            <Text>
+              Allow these in every network: FlakeHub, its cache, and the
+              installer. Determinate Nix reaches them to fetch flakes, pull
+              store paths, and check for updates.
+            </Text>
+            <Placeholder>Domain list</Placeholder>
+          </Stack>
+          <Stack>
+            <Heading size="md">Optional domains</Heading>
+            <Text>
+              Allow these when you sign in through GitHub, Entra, or Okta, so
+              the login flow can reach your identity provider.
+            </Text>
+            <Placeholder>Domain list</Placeholder>
+          </Stack>
+          <Stack>
+            <Heading size="md">GitHub domains</Heading>
+            <Text>
+              Allow these when your flakes live on GitHub, or when you sign in
+              to FlakeHub with a GitHub account.
+            </Text>
+            <Placeholder>Domain list</Placeholder>
+          </Stack>
+          <Stack>
+            <Heading size="md">IP addresses</Heading>
+            <Text>
+              Where a firewall works by address rather than name, allow the
+              ranges FlakeHub publishes, and check them again when they change.
+            </Text>
+            <Placeholder>Address list</Placeholder>
+          </Stack>
+          <Stack>
+            <Heading size="md">Entra domains</Heading>
+            <Text>
+              Allow these when your organization signs in to FlakeHub through
+              Microsoft Entra ID.
+            </Text>
+            <Placeholder>Domain list</Placeholder>
+          </Stack>
+          <Stack>
+            <Heading size="md">Okta domains</Heading>
+            <Text>
+              Allow your Okta organization's domain when you sign in to FlakeHub
+              through Okta.
+            </Text>
+            <Placeholder>Domain list</Placeholder>
+          </Stack>
+          <Stack>
+            <Heading size="md">Proxies</Heading>
+            <Text>
+              A proxy that inspects TLS needs its certificate trusted by
+              Determinate Nix, or every fetch fails its checks.
+            </Text>
+            <Placeholder>Proxy settings</Placeholder>
+          </Stack>
+          <Stack>
+            <Heading size="md">Checking access</Heading>
+            <Text>
+              Run a build that pulls from FlakeHub Cache. If it substitutes
+              store paths rather than building them, the allowlist works.
+            </Text>
+            <Placeholder>Command</Placeholder>
+          </Stack>
+        </>
+      }
+      panes={[<Placeholder key="toc">On this page</Placeholder>]}
+      footer={
+        <Container size="2xl">
+          <Text size="sm" muted>
+            © Determinate Systems
+          </Text>
+        </Container>
+      }
+    />
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    const navbar = canvas.getByText("Navbar");
+    // Past the header, but short of the footer, which pushes the columns up.
+    canvasElement.ownerDocument.defaultView?.scrollTo(0, 200);
+    await waitFor(() =>
+      expect(navbar.getBoundingClientRect().bottom).toBeLessThan(0),
+    );
+    for (const column of ["Navigation", "On this page"]) {
+      const element = canvas.getByText(column);
+      await expect(element).toBeVisible();
+      await expect(element.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+        0,
+      );
+    }
+  },
 };
