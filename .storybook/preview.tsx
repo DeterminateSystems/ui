@@ -93,10 +93,13 @@ const preview: Preview = {
   tags: ["autodocs"],
 };
 
-/** The story in the toolbar's scheme, filling the canvas in story view. */
+/**
+ * The story, centered and padded, filling the canvas in story view. In the
+ * toolbar's scheme, unless the story leaves it to `data-theme`.
+ */
 const Wrapper: React.FC<
   React.PropsWithChildren<{
-    scheme: ColorScheme;
+    scheme?: ColorScheme;
     fill: boolean;
     bleed: boolean;
   }>
@@ -107,7 +110,10 @@ const Wrapper: React.FC<
     bleed && styles.bleed,
   );
   return (
-    <div {...props} className={`${className} ${themeForScheme(scheme)}`}>
+    <div
+      {...props}
+      className={scheme ? `${className} ${themeForScheme(scheme)}` : className}
+    >
       {children}
     </div>
   );
@@ -127,7 +133,14 @@ function withColorScheme(Story: React.FC, context: StoryContext) {
       "--sb-page",
       `light-dark(${themes.light.appContentBg}, ${themes.dark.appContentBg})`,
     );
-    return <Story />;
+    return (
+      <Wrapper
+        fill={context.viewMode === "story"}
+        bleed={context.parameters.bleed === true}
+      >
+        <Story />
+      </Wrapper>
+    );
   }
 
   const scheme: ColorScheme =
