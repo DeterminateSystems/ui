@@ -16,6 +16,10 @@ const styles = stylex.create({
     flexGrow: 1,
     paddingBlock: space.xl,
   },
+  // Slim gutters, so the narrow content keeps more of its width.
+  narrowMain: {
+    paddingInline: space.sm,
+  },
   footer: {
     paddingBlock: space.lg,
     borderTopWidth: 1,
@@ -32,7 +36,7 @@ export interface PageLayoutProps {
 
   footer?: ReactNode;
 
-  /** `wide` (90rem, the default), or `narrow` (64rem), for FlakeHub's T shape. */
+  /** `wide` (90rem, the default), or `narrow` (64rem, with slim gutters), so the content is narrower than the navbar. */
   width?: PageLayoutWidth;
 }
 
@@ -52,7 +56,11 @@ const PageLayout: FC<PageLayoutProps> = ({
 }) => (
   <Stack gap="none" xstyle={styles.page}>
     {header}
-    <Container as="main" size={containerSizes[width]} xstyle={styles.main}>
+    <Container
+      as="main"
+      size={containerSizes[width]}
+      xstyle={[styles.main, width === "narrow" && styles.narrowMain]}
+    >
       <Stack gap="lg">{content}</Stack>
     </Container>
     {footer != null && typeof footer !== "boolean" && (
