@@ -3,7 +3,7 @@ import type { FC, ReactNode } from "react";
 
 import Container, { type ContainerProps } from "../Container";
 import Stack from "../Stack";
-import { colors, space } from "../theme/tokens.stylex";
+import { colors } from "../theme/tokens.stylex";
 
 const styles = stylex.create({
   // Full height, with the main part growing, keeps the footer at the bottom.
@@ -19,10 +19,6 @@ const styles = stylex.create({
   main: {
     containerType: "inline-size",
     flexGrow: 1,
-    paddingBlock: space.xl,
-  },
-  footer: {
-    paddingBlock: space.lg,
   },
 });
 
@@ -46,7 +42,7 @@ const containers = {
   narrow: { size: "xl", gutters: "slim", stepped: true },
 } as const satisfies Record<PageLayoutWidth, ContainerProps>;
 
-/** A page: header, content, and footer. Sets the page's colors. */
+/** A page: header, content, and footer. Sets the page's colors, and leaves the spacing to the page. */
 const PageLayout: FC<PageLayoutProps> = ({
   header,
   content,
@@ -60,9 +56,7 @@ const PageLayout: FC<PageLayoutProps> = ({
         <Stack gap="lg">{content}</Stack>
       </Container>
     </main>
-    {footer != null && typeof footer !== "boolean" && (
-      <footer {...stylex.props(styles.footer)}>{footer}</footer>
-    )}
+    {footer != null && typeof footer !== "boolean" && <footer>{footer}</footer>}
   </div>
 );
 
