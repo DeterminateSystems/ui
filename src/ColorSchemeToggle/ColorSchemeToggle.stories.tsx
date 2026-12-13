@@ -5,15 +5,24 @@ import { ThemeProvider } from "next-themes";
 
 import ColorSchemeToggle from "./";
 
+/** The Storybook toolbar's scheme. */
+function toolbarScheme(globals: Record<string, unknown>): "light" | "dark" {
+  return globals.simulatedSystemColorScheme === "dark" ? "dark" : "light";
+}
+
 const meta = {
   title: "Components/ColorSchemeToggle",
   component: ColorSchemeToggle,
   decorators: [
-    (Story) => (
-      <ThemeProvider>
-        <Story />
-      </ThemeProvider>
-    ),
+    // Starts in the toolbar's scheme, and starts again when it changes.
+    (Story, { globals }) => {
+      const scheme = toolbarScheme(globals);
+      return (
+        <ThemeProvider key={scheme} defaultTheme={scheme}>
+          <Story />
+        </ThemeProvider>
+      );
+    },
   ],
 } satisfies Meta<typeof ColorSchemeToggle>;
 
@@ -24,16 +33,13 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   // The toggle sets the scheme, so the wrapper mustn't pin one.
   parameters: { manageColorScheme: false },
-  // Start in the toolbar's scheme, not the system's, and restore the page after.
-  beforeEach: ({ globals }) => {
+  // Start with no saved choice, and restore the page after.
+  beforeEach: () => {
     const root = document.documentElement;
     const stored = localStorage.getItem("theme");
     const attribute = root.getAttribute("data-theme");
     const inline = root.style.colorScheme;
-    localStorage.setItem(
-      "theme",
-      globals.simulatedSystemColorScheme === "dark" ? "dark" : "light",
-    );
+    localStorage.removeItem("theme");
     return () => {
       if (stored === null) localStorage.removeItem("theme");
       else localStorage.setItem("theme", stored);
@@ -42,7 +48,7 @@ export const Default: Story = {
       root.style.colorScheme = inline;
     };
   },
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement, globals }) => {
     const canvas = within(canvasElement);
     const root = document.documentElement;
     const toggle = () => canvas.getByRole("button", { name: /^Color scheme/ });
@@ -50,9 +56,7 @@ export const Default: Story = {
       ? "dark"
       : "light";
     const order = ["system", "dark", "light"] as const;
-    const start = order.indexOf(
-      localStorage.getItem("theme") as (typeof order)[number],
-    );
+    const start = order.indexOf(toolbarScheme(globals));
 
     // Round the cycle, back to where it started.
     for (let step = 0; step <= order.length; step++) {
@@ -61,10 +65,13 @@ export const Default: Story = {
       await expect(toggle()).toHaveAccessibleName(
         `Color scheme: ${current}. Switch to ${next}.`,
       );
-      await expect(root).toHaveAttribute(
-        "data-theme",
-        current === "system" ? system : current,
-      );
+      // Checked after a click, which sets it: a rerun can leave it unset.
+      if (step > 0) {
+        await expect(root).toHaveAttribute(
+          "data-theme",
+          current === "system" ? system : current,
+        );
+      }
       if (step < order.length) await userEvent.click(toggle());
     }
     await expect(localStorage.getItem("theme")).toBe(order[start]);
