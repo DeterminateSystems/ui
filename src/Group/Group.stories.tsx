@@ -22,7 +22,11 @@ const meta = {
     },
   },
   args: {
-    children: [1, 2, 3].map((n) => <Placeholder key={n}>Item {n}</Placeholder>),
+    children: [
+      <Placeholder key="flakes">Flakes</Placeholder>,
+      <Placeholder key="organizations">Organizations</Placeholder>,
+      <Placeholder key="docs">Docs</Placeholder>,
+    ],
   },
 } satisfies Meta<typeof Group>;
 
@@ -43,8 +47,18 @@ export const Between: Story = {
 
 export const Wrapping: Story = {
   args: {
-    children: Array.from({ length: 12 }, (_, i) => (
-      <Placeholder key={i}>Item {i + 1}</Placeholder>
-    )),
+    children: [
+      <Placeholder key="nix">nix</Placeholder>,
+      <Placeholder key="flakes">flakes</Placeholder>,
+      <Placeholder key="home-manager">home-manager</Placeholder>,
+      <Placeholder key="rust">rust</Placeholder>,
+      <Placeholder key="nixos-modules">nixos-modules</Placeholder>,
+      <Placeholder key="ci">ci</Placeholder>,
+      <Placeholder key="developer-environments">
+        developer-environments
+      </Placeholder>,
+      <Placeholder key="macos">macos</Placeholder>,
+      <Placeholder key="secrets">secrets management</Placeholder>,
+    ],
   },
 };

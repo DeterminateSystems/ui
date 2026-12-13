@@ -16,9 +16,18 @@ const meta = {
   },
   args: {
     minChildWidth: "12rem",
-    children: Array.from({ length: 6 }, (_, i) => (
-      <Placeholder key={i}>Cell {i + 1}</Placeholder>
-    )),
+    children: [
+      <Placeholder key="nixpkgs">NixOS/nixpkgs</Placeholder>,
+      <Placeholder key="installer">
+        DeterminateSystems/nix-installer, for macOS, Linux, and WSL
+      </Placeholder>,
+      <Placeholder key="crane">ipetkov/crane</Placeholder>,
+      <Placeholder key="hardware">
+        NixOS/nixos-hardware, with modules for laptops, desktops, and boards
+      </Placeholder>,
+      <Placeholder key="flake-parts">hercules-ci/flake-parts</Placeholder>,
+      <Placeholder key="sops">Mic92/sops-nix</Placeholder>,
+    ],
   },
 } satisfies Meta<typeof Grid>;
 

@@ -18,7 +18,16 @@ const meta = {
     },
   },
   args: {
-    children: [1, 2, 3].map((n) => <Placeholder key={n}>Item {n}</Placeholder>),
+    children: [
+      <Placeholder key="install">Install Determinate Nix</Placeholder>,
+      <Placeholder key="login">
+        Log in to FlakeHub with your GitHub account.
+      </Placeholder>,
+      <Placeholder key="publish">
+        Publish your flake on every release, and use it from any machine your
+        organization has given access to.
+      </Placeholder>,
+    ],
   },
 } satisfies Meta<typeof Stack>;
 
