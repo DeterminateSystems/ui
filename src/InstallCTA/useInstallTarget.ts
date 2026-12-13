@@ -49,7 +49,7 @@ function useInstallTarget<T extends InstallTarget>(
   );
 
   useEffect(() => {
-    if (initial !== undefined) return;
+    if (isAllowed(initial)) return;
 
     const detected = detectInstallTarget();
     setTarget(

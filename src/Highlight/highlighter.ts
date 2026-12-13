@@ -8,7 +8,7 @@ import shellscript from "@shikijs/langs/shellscript";
 import shellsession from "@shikijs/langs/shellsession";
 import toml from "@shikijs/langs/toml";
 import yaml from "@shikijs/langs/yaml";
-import config from "virtual:determinate-ui/config";
+import config from "@determinate-systems/ui/site-config";
 
 import theme from "./theme";
 
@@ -31,9 +31,10 @@ const defaults = [
 /**
  * Names that borrow another language's grammar, once a site lists it:
  * TSX and JSX are TypeScript's and JavaScript's, C++ is C's (C++'s own is
- * half a megabyte). `output` is plain text.
+ * half a megabyte). `output` is plain text. A site that lists a name's own
+ * grammar gets that instead.
  */
-const langAlias = {
+const borrowed: Record<string, string> = {
   tsx: "typescript",
   jsx: "javascript",
   cpp: "c",
@@ -81,9 +82,17 @@ let highlighter: HighlighterCore | undefined;
  * WebAssembly one, is what makes that possible.
  */
 export function getHighlighter(): HighlighterCore {
-  highlighter ??= createHighlighterCoreSync({
+  if (highlighter) return highlighter;
+  const langs = [...defaults, ...(config.languages ?? [])].flat();
+  const names = new Set(
+    langs.flatMap((lang) => [lang.name, ...(lang.aliases ?? [])]),
+  );
+  const langAlias = Object.fromEntries(
+    Object.entries(borrowed).filter(([name]) => !names.has(name)),
+  );
+  highlighter = createHighlighterCoreSync({
     themes: [theme],
-    langs: [...defaults, ...(config.languages ?? []).flat()],
+    langs,
     langAlias,
     // Forgiving: a grammar pattern the engine can't take is skipped rather
     // than failing the language.

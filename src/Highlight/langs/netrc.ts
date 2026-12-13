@@ -13,27 +13,23 @@ const netrc = {
   scopeName: "source.netrc",
   fileTypes: ["netrc", ".netrc"],
   patterns: [
+    { include: "#comment" },
     {
-      name: "comment.line.number-sign.netrc",
-      match: "(#).*$",
-      captures: {
-        1: { name: "punctuation.definition.comment.netrc" },
-      },
+      // The host a set of credentials is for, on the same line or the next.
+      begin: "\\b(machine)\\b",
+      beginCaptures: { 1: { name: "keyword.other.netrc" } },
+      end: "(\\S+)",
+      endCaptures: { 1: { name: "entity.name.function.host.netrc" } },
+      applyEndPatternLast: true,
+      patterns: [{ include: "#comment" }],
     },
     {
-      // The host a set of credentials is for.
-      match: "\\b(machine)\\s+(\\S+)",
-      captures: {
-        1: { name: "keyword.other.netrc" },
-        2: { name: "entity.name.function.host.netrc" },
-      },
-    },
-    {
-      match: "\\b(login|password|account)\\s+(\\S+)",
-      captures: {
-        1: { name: "keyword.other.netrc" },
-        2: { name: "string.unquoted.netrc" },
-      },
+      begin: "\\b(login|password|account)\\b",
+      beginCaptures: { 1: { name: "keyword.other.netrc" } },
+      end: "(\\S+)",
+      endCaptures: { 1: { name: "string.unquoted.netrc" } },
+      applyEndPatternLast: true,
+      patterns: [{ include: "#comment" }],
     },
     {
       // Credentials for any machine not named.
@@ -41,6 +37,15 @@ const netrc = {
       match: "\\b(default|macdef)\\b",
     },
   ],
+  repository: {
+    comment: {
+      name: "comment.line.number-sign.netrc",
+      match: "(#).*$",
+      captures: {
+        1: { name: "punctuation.definition.comment.netrc" },
+      },
+    },
+  },
 } as unknown as LanguageRegistration;
 
 export default [netrc];

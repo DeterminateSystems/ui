@@ -11,7 +11,7 @@
     "./langs": "./lib/langs.js",
     "./vite": "./lib/vite.js",
     "./next": "./lib/next.js",
-    "./empty-config": "./lib/empty-config.js",
+    "./site-config": "./lib/empty-config.js",
     "./tokens.stylex": "./lib/theme/tokens.stylex.js",
     "./*.css": "./lib/*.css",
     "./package.json": "./package.json",

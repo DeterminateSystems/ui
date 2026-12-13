@@ -327,18 +327,18 @@ const Button: FC<ButtonProps> = ({
     styles[size],
     gaps[iconGaps[size]],
     corners[shape][size],
-    icon !== undefined && iconPaddings[size],
-    endIcon !== undefined && endIconPaddings[size],
+    icon ? iconPaddings[size] : null,
+    endIcon ? endIconPaddings[size] : null,
   );
   const content = (
     <>
-      {icon !== undefined ? (
+      {icon ? (
         <span aria-hidden="true" {...stylex.props(styles.icon)}>
           {icon}
         </span>
       ) : null}
       {children}
-      {endIcon !== undefined ? (
+      {endIcon ? (
         <span aria-hidden="true" {...stylex.props(styles.icon)}>
           {endIcon}
         </span>

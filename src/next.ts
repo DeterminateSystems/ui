@@ -5,8 +5,7 @@ import path from "node:path";
   Next.js's counterpart to the Vite plugin. Next builds with Turbopack or
   webpack, so this points the library's config import at the site's
   `determinate-ui.config.ts`: through Turbopack's resolve alias, and for
-  webpack, which takes `virtual:` for a URL scheme it can't read, by
-  rewriting the import before webpack resolves it:
+  webpack by rewriting the import before webpack resolves it:
 
     // next.config.ts
     import { withDeterminateUI } from "@determinate-systems/ui/next";
@@ -16,9 +15,8 @@ import path from "node:path";
   typed only as far as this reads and writes it.
 */
 
-const MODULE = "virtual:determinate-ui/config";
 const PACKAGE = "@determinate-systems/ui";
-const EMPTY = `${PACKAGE}/empty-config`;
+const MODULE = `${PACKAGE}/site-config`;
 
 const CONFIG_FILES = [
   "determinate-ui.config.ts",
@@ -28,6 +26,9 @@ const CONFIG_FILES = [
 ];
 
 export interface WithDeterminateUIOptions {
+  /** The app's directory, if not the one `next` runs in: for `next build app`. */
+  root?: string;
+
   /** The config file, if not `determinate-ui.config.ts` at the root. */
   configFile?: string;
 }
@@ -36,6 +37,9 @@ type WebpackConfig = { plugins?: unknown[] };
 
 /** The part of the context Next passes its webpack hook that this uses. */
 type WebpackContext = {
+  dir: string;
+  dev: boolean;
+  isServer: boolean;
   webpack: {
     NormalModuleReplacementPlugin: new (
       pattern: RegExp,
@@ -61,7 +65,7 @@ export function withDeterminateUI<Config extends NextConfig>(
   nextConfig: Config = {} as Config,
   options: WithDeterminateUIOptions = {},
 ): Config {
-  const root = process.cwd();
+  const root = path.resolve(options.root ?? process.cwd());
   const file = options.configFile
     ? path.resolve(root, options.configFile)
     : CONFIG_FILES.map((name) => path.join(root, name)).find((candidate) =>
@@ -77,26 +81,29 @@ export function withDeterminateUI<Config extends NextConfig>(
     ...nextConfig,
 
     // Next compiles the library, rather than leaving it to Node on the
-    // server, where its config import would go unresolved.
+    // server, so the config import reaches the alias.
     transpilePackages: [...(nextConfig.transpilePackages ?? []), PACKAGE],
 
+    // Without a config file, the import is the package's empty config.
     turbopack: {
       ...nextConfig.turbopack,
       resolveAlias: {
         ...nextConfig.turbopack?.resolveAlias,
-        [MODULE]: relative ?? EMPTY,
+        ...(relative ? { [MODULE]: relative } : {}),
       },
     },
 
     webpack: (config: WebpackConfig, context: WebpackContext) => {
       const resolved = webpack ? webpack(config, context) : config;
-      resolved.plugins = [
-        ...(resolved.plugins ?? []),
-        new context.webpack.NormalModuleReplacementPlugin(
-          /^virtual:determinate-ui\/config$/,
-          file ?? EMPTY,
-        ),
-      ];
+      if (file) {
+        resolved.plugins = [
+          ...(resolved.plugins ?? []),
+          new context.webpack.NormalModuleReplacementPlugin(
+            /^@determinate-systems\/ui\/site-config$/,
+            file,
+          ),
+        ];
+      }
       return resolved;
     },
   };

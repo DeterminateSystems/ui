@@ -4,19 +4,19 @@ import path from "node:path";
 import type { Plugin } from "vite";
 
 /*
-  The Vite plugin that gives the library a site's config. It serves
-  `determinate-ui.config.ts`, from the project's root, as a module the
-  library imports: the languages `Highlight` knows are settled when the
-  site builds, and nothing is registered as a page runs. With no config
-  file, the module is empty, and the built-in languages are all there is.
+  The Vite plugin that gives the library a site's config. It points the
+  library's config import at `determinate-ui.config.ts`, from the
+  project's root: the languages `Highlight` knows are settled when the site
+  builds, and nothing is registered as a page runs. Without the plugin or a
+  config file, the import is the package's empty config, and the built-in
+  languages are all there is.
 
     // vite.config.ts
     import determinateUI from "@determinate-systems/ui/vite";
     export default defineConfig({ plugins: [determinateUI()] });
 */
 
-const MODULE = "virtual:determinate-ui/config";
-const RESOLVED = `\0${MODULE}`;
+const MODULE = "@determinate-systems/ui/site-config";
 const PACKAGE = "@determinate-systems/ui";
 
 const CONFIG_FILES = [
@@ -40,10 +40,9 @@ export default function determinateUI(
     name: PACKAGE,
     enforce: "pre",
 
-    // The library imports the config module, which only this plugin can
-    // resolve: so Vite compiles the library, rather than pre-bundling it
-    // in the browser or leaving it to Node on the server, where the import
-    // would go unresolved.
+    // Vite compiles the library, rather than pre-bundling it in the browser
+    // or leaving it to Node on the server, so the config import reaches
+    // this plugin.
     config: () => ({
       optimizeDeps: { exclude: [PACKAGE] },
       ssr: { noExternal: [PACKAGE] },
@@ -58,13 +57,7 @@ export default function determinateUI(
     },
 
     resolveId(id) {
-      return id === MODULE ? RESOLVED : undefined;
-    },
-
-    load(id) {
-      if (id !== RESOLVED) return undefined;
-      if (file === undefined) return "export default {};";
-      return `export { default } from ${JSON.stringify(file)};`;
+      return id === MODULE ? file : undefined;
     },
   };
 }

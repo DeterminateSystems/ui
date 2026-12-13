@@ -148,12 +148,16 @@ export interface CodeBlockProps {
 /** A line, or a range of them: `3`, or `"5-7"`. */
 export type LineRange = number | `${number}-${number}`;
 
-/** The line numbers `ranges` cover. */
-function lineSet(ranges: readonly LineRange[] = []): Set<number> {
+/** The line numbers `ranges` cover, of the `count` lines there are. */
+function lineSet(
+  ranges: readonly LineRange[] = [],
+  count: number,
+): Set<number> {
   const lines = new Set<number>();
   for (const range of ranges) {
     const [from, to = from] = String(range).split("-").map(Number);
-    for (let line = from!; line <= to!; line++) lines.add(line);
+    const last = Math.min(to!, count);
+    for (let line = Math.max(from!, 1); line <= last; line++) lines.add(line);
   }
   return lines;
 }
@@ -180,7 +184,10 @@ const CodeBlock: FC<CodeBlockProps> = ({
 }) => {
   const what = frame === "terminal" ? "command" : "code";
   const lines = useHighlightedLines(code, lang);
-  const highlighted = useMemo(() => lineSet(highlightLines), [highlightLines]);
+  const highlighted = useMemo(
+    () => lineSet(highlightLines, lines.length),
+    [highlightLines, lines.length],
+  );
 
   return (
     <div {...stylex.props(styles.well)}>

@@ -4,6 +4,7 @@ import * as stylex from "@stylexjs/stylex";
 import {
   Children,
   createContext,
+  Fragment,
   isValidElement,
   useContext,
   type FC,
@@ -297,6 +298,15 @@ export interface CardProps extends PartProps {
   external?: boolean;
 }
 
+function hasColumns(children: ReactNode): boolean {
+  return Children.toArray(children).some(
+    (child) =>
+      isValidElement<{ children?: ReactNode }>(child) &&
+      (child.type === Columns ||
+        (child.type === Fragment && hasColumns(child.props.children))),
+  );
+}
+
 /** A bordered surface that groups related content. */
 const Card = ({
   padding = "base",
@@ -306,9 +316,7 @@ const Card = ({
   ...rest
 }: CardProps) => {
   // Columns pad themselves, out to the card's edges.
-  const columns = Children.toArray(children).some(
-    (child) => isValidElement(child) && child.type === Columns,
-  );
+  const columns = hasColumns(children);
 
   return (
     <CardContext.Provider value={{ inCard: true, href, external }}>

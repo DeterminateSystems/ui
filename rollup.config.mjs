@@ -108,7 +108,7 @@ export default defineConfig({
   // The site's config module, which its plugin serves, and Node's built-ins,
   // which the plugins use.
   external: (id) =>
-    id === "virtual:determinate-ui/config" ||
+    id === "@determinate-systems/ui/site-config" ||
     id.startsWith("node:") ||
     [
       "vite",
