@@ -45,7 +45,11 @@ const NAMES: Record<ColorSchemePreference, string> = {
   system: "system",
 };
 
-/** Cycles system, dark, and light. Needs `ThemeProvider` around the app. */
+/**
+ * Cycles system, dark, and light. Needs `ThemeProvider` around the app, and
+ * `colorSchemeScript` and `global.min.css`'s rules, which show the icon for
+ * the reader's choice before React runs.
+ */
 const ColorSchemeToggle: FC = () => {
   const { theme, setTheme } = useTheme();
   // The choice is only known in the browser: "system" until then, as on
@@ -55,7 +59,12 @@ const ColorSchemeToggle: FC = () => {
   const preference: ColorSchemePreference =
     mounted && (theme === "light" || theme === "dark") ? theme : "system";
   const next = CYCLE[(CYCLE.indexOf(preference) + 1) % CYCLE.length]!;
-  const Icon = ICONS[preference];
+
+  // Keeps `data-theme-preference`, which picks the icon, in step with the
+  // choice once it changes here.
+  useEffect(() => {
+    if (mounted) document.documentElement.dataset.themePreference = preference;
+  }, [mounted, preference]);
 
   return (
     <Button
@@ -69,7 +78,17 @@ const ColorSchemeToggle: FC = () => {
         styles.toggle,
       )}
     >
-      <Icon aria-hidden="true" {...stylex.props(styles.icon)} />
+      {CYCLE.map((choice) => {
+        const Icon = ICONS[choice];
+        return (
+          <Icon
+            key={choice}
+            aria-hidden="true"
+            data-color-scheme-icon={choice}
+            {...stylex.props(styles.icon)}
+          />
+        );
+      })}
     </Button>
   );
 };

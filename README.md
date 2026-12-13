@@ -98,20 +98,24 @@ import ColorSchemeToggle from "@determinate-systems/ui/ColorSchemeToggle";
 The toggle cycles through the system's setting, dark, and light.
 The choice is kept in local storage under `theme`, and the scheme goes on `<html>` as a `data-theme` attribute, `light` or `dark`, so your own CSS can use it too.
 
-Put this script in your `index.html`'s `<head>`, so the page has the right scheme before React loads, rather than flashing the other one:
+Put this script in your `index.html`'s `<head>`, so the page has the right scheme, and the toggle the right icon, before React loads, rather than flashing the other one:
 
 ```html
 <script>
   (function () {
-    var theme;
+    var preference;
     try {
-      theme = localStorage.getItem("theme");
+      preference = localStorage.getItem("theme");
     } catch (e) {}
-    if (theme !== "light" && theme !== "dark")
-      theme = matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
-    document.documentElement.dataset.theme = theme;
+    if (preference !== "light" && preference !== "dark") preference = "system";
+    var root = document.documentElement;
+    root.dataset.themePreference = preference;
+    root.dataset.theme =
+      preference === "system"
+        ? matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light"
+        : preference;
   })();
 </script>
 ```

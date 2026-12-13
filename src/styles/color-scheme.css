@@ -10,3 +10,17 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 }
+
+/*
+  ColorSchemeToggle renders an icon for each choice and shows the one for
+  `data-theme-preference`, which colorSchemeScript sets before the first
+  paint. Without the attribute, it shows the system icon.
+*/
+:root:not([data-theme-preference="light"], [data-theme-preference="dark"])
+  [data-color-scheme-icon]:not([data-color-scheme-icon="system"]),
+:root[data-theme-preference="light"]
+  [data-color-scheme-icon]:not([data-color-scheme-icon="light"]),
+:root[data-theme-preference="dark"]
+  [data-color-scheme-icon]:not([data-color-scheme-icon="dark"]) {
+  display: none;
+}
