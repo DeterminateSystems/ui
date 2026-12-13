@@ -153,6 +153,7 @@ export const space = stylex.defineVars({
 export const sizes = stylex.defineVars({
   control: step(9),
   controlSm: step(8),
+  controlXs: step(6),
   iconXs: step(3.5),
   iconSm: step(4),
   iconMd: step(4.5),

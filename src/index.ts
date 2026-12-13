@@ -16,6 +16,12 @@ export type {
 
 // Components
 export { type BusyIconProps, default as BusyIcon } from "./BusyIcon";
+export {
+  type CalloutProps,
+  type CalloutTitleProps,
+  type CalloutTone,
+  default as Callout,
+} from "./Callout";
 export { type CodeInlineProps, default as CodeInline } from "./CodeInline";
 export { default as ColorSchemeToggle } from "./ColorSchemeToggle";
 export { type CopyButtonProps, default as CopyButton } from "./CopyButton";
