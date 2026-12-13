@@ -3,6 +3,9 @@ command = "npm ci && npm run build && npm run build-storybook"
 publish = "storybook-static"
 
 [build.environment]
+# Vitest 5 needs Node 22.12 or later, and Vite 8 needs 20.19 or later.
+# Netlify's default image can be older, so pin the major version.
+NODE_VERSION = "22"
 # This is a hack that prevents Netlify from running `npm install`, as we
 # only want to run `npm ci`, which actually uses the `package-lock.json` lockfile.
 # Source: https://answers.netlify.com/t/how-can-i-use-npm-ci-instead-of-npm-install/12570/14

@@ -1,50 +1,132 @@
 // @ts-check
 
-import cjs from "@rollup/plugin-commonjs";
-import resolve from "@rollup/plugin-node-resolve";
-import sass from "rollup-plugin-sass";
-import svg from "rollup-plugin-svg-import";
+import fs from "node:fs";
+
 import ts from "@rollup/plugin-typescript";
+import { transform } from "lightningcss";
 import { defineConfig } from "rollup";
 
+/**
+ * Empties `dir` before the first build only, so watch rebuilds don't leave
+ * it empty.
+ *
+ * @param {string} dir
+ * @returns {import("rollup").Plugin}
+ */
+function clean(dir) {
+  let done = false;
+
+  return {
+    name: "clean",
+    buildStart() {
+      if (done) return;
+      fs.rmSync(dir, { recursive: true, force: true });
+      done = true;
+    },
+  };
+}
+
+/**
+ * Emits `sources`, joined and minified, as `fileName`.
+ *
+ * @param {string[]} sources
+ * @param {string} fileName
+ * @returns {import("rollup").Plugin}
+ */
+function stylesheet(sources, fileName) {
+  return {
+    name: `stylesheet:${fileName}`,
+    buildStart() {
+      for (const source of sources) this.addWatchFile(source);
+    },
+    generateBundle() {
+      const { code } = transform({
+        filename: fileName,
+        code: Buffer.concat(sources.map((source) => fs.readFileSync(source))),
+        minify: true,
+      });
+      this.emitFile({ type: "asset", fileName, source: code });
+    },
+  };
+}
+
+/**
+ * Keeps `"use client"` atop the modules that start with it, where Rollup
+ * would drop it.
+ *
+ * @returns {import("rollup").Plugin}
+ */
+function useClient() {
+  const ids = new Set();
+
+  return {
+    name: "use-client",
+    transform(code, id) {
+      const directive = /^\s*["']use client["'];?/;
+      if (!directive.test(code)) return null;
+      ids.add(id);
+      // Kept as a statement without tree-shaking, below the imports.
+      return { code: code.replace(directive, ""), map: null };
+    },
+    banner(chunk) {
+      return ids.has(chunk.facadeModuleId) ? '"use client";' : "";
+    },
+  };
+}
+
 export default defineConfig({
-  input: "src/index.ts",
+  // `color-scheme` stands alone, free of React, for a site's <head>.
+  input: {
+    index: "src/index.ts",
+    // The head script, and `ThemeProvider` without every component.
+    "color-scheme": "src/color-scheme.ts",
+    "theme/tokens.stylex": "src/theme/tokens.stylex.ts",
+  },
+  // The site's bundler tree-shakes. Ours would leave StyleX calls unbound.
+  treeshake: false,
   output: {
     dir: "lib",
     format: "esm",
     sourcemap: true,
+    // StyleX stays uncompiled, for each site to compile. It needs
+    // `defineVars` in a `.stylex.js` file of its own, so keep every module.
+    preserveModules: true,
+    preserveModulesRoot: "src",
   },
   jsx: {
     mode: "automatic",
   },
-  external: [/node_modules\/react\//],
+  external: (id) =>
+    [
+      "react",
+      "react-dom",
+      "react-icons",
+      "@stylexjs/stylex",
+      "@base-ui/react",
+      "next-themes",
+    ].some((dep) => id === dep || id.startsWith(`${dep}/`)),
+  onwarn(warning, warn) {
+    if (warning.code !== "MODULE_LEVEL_DIRECTIVE") warn(warning);
+  },
   plugins: [
-    svg({
-      stringify: true,
-    }),
-    resolve(),
+    clean("lib"),
+    useClient(),
     ts({
       declaration: true,
       declarationDir: "lib",
-      exclude: ["lib/**/*", "**/*.stories.ts", "**/*.stories.d.ts"],
+      exclude: [
+        "lib/**/*",
+        "**/*.stories.ts",
+        "**/*.stories.tsx",
+        "src/stories/**",
+      ],
       noEmitOnError: true,
     }),
-    sass({
-      api: "modern",
-      options: {
-        style: "compressed",
-      },
-      exclude: ["./src/sass/preflight.scss"],
-      output: "lib/index.min.css",
-    }),
-    sass({
-      api: "modern",
-      options: {
-        style: "compressed",
-      },
-      include: ["./src/sass/preflight.scss"],
-      output: "lib/reset.min.css",
-    }),
-    cjs(),
+    // What every page needs, whatever components it uses. The color scheme
+    // rules are here, as StyleX can't select `:root[data-theme]`.
+    stylesheet(
+      ["src/styles/reset.css", "src/styles/color-scheme.css"],
+      "global.min.css",
+    ),
   ],
 });

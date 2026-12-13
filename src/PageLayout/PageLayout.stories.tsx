@@ -1,66 +1,153 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
-import PageLayout from ".";
-import { Placeholder } from "../Placeholder";
-import Header from "../Header";
-import DetSysIcon from "../DetSysIcon";
-import ColorSchemeToggle from "../ColorSchemeToggle";
-import Navigation from "../Navigation";
+import { desktopModes, phoneModes, tabletModes } from "../../.storybook/modes";
+import Container from "../Container";
+import { Heading, Placeholder, Text, withInertLinks } from "../stories";
+import PageLayout from "./";
 
 const meta = {
-  title: "Template/PageLayout",
-  argTypes: {
-    width: { options: ["full"] },
-
-    // Marked these all as function instead of an "object" control due to:
-    // https://github.com/storybookjs/storybook/issues/32202
-    header: { type: "function" },
-    footer: { type: "function" },
-    panes: { type: "function" },
-    content: { type: "function" },
-  },
+  title: "Layout/PageLayout",
   component: PageLayout,
+  args: { content: null },
+  parameters: { bleed: true, controls: { disable: true } },
+  decorators: [withInertLinks],
 } satisfies Meta<typeof PageLayout>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  args: {
-    width: "full",
-    header: <Placeholder height="2em" label="Header" />,
-    footer: <Placeholder height="2em" label="Footer" />,
-    panes: [
-      <Placeholder key="pane-1" height="3em" label="Pane 1" />,
-      <Placeholder key="pane-2" height="3em" label="Pane 2" />,
-    ],
-    content: <Placeholder height="15em" label="Content" />,
+/** As wide as a 90rem navbar, as on the docs site. */
+export const Wide: Story = {
+  globals: { viewport: { value: "desktop" } },
+  parameters: { chromatic: { modes: desktopModes } },
+  render: () => (
+    <PageLayout
+      header={
+        <Container as="header" size="2xl">
+          <Placeholder>Navbar</Placeholder>
+        </Container>
+      }
+      content={
+        <>
+          <Heading size="lg">Flakes</Heading>
+          <Text>
+            Discover flakes from the Nix community, publish your own, and share
+            private flakes across your organization.
+          </Text>
+        </>
+      }
+      footer={
+        <Container size="2xl">
+          <Text size="sm" muted>
+            © Determinate Systems
+          </Text>
+        </Container>
+      }
+    />
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("main")).toBeVisible();
+    await expect(canvas.getByRole("contentinfo")).toBeVisible();
   },
 };
 
-export const FleshedOut: Story = {
-  args: {
-    header: (
-      <Header
-        logo={
-          <>
-            <DetSysIcon size="base" />
-            <h1 style={{ margin: 0 }}>DetSys</h1>
-          </>
-        }
-        elements={[
-          <ColorSchemeToggle key="color-scheme-toggle" />,
-          <Navigation
-            key="nav"
-            elements={[
-              <Placeholder key="lorem" height="100%" label="Lorem" />,
-              <Placeholder key="ipsum" height="100%" label="Ipsum" />,
-            ]}
-          />,
-        ]}
-      />
-    ),
-    content: <div style={{ height: "100em" }} />,
-    panes: [<Placeholder height="3em" label="Pane 1" />],
+/** The content narrower than the navbar, as on FlakeHub. */
+export const Narrow: Story = {
+  globals: { viewport: { value: "desktop" } },
+  parameters: { chromatic: { modes: desktopModes } },
+  render: () => (
+    <PageLayout
+      width="narrow"
+      header={
+        <Container as="header" size="xl">
+          <Placeholder>Navbar</Placeholder>
+        </Container>
+      }
+      content={
+        <>
+          <Heading size="lg">Register an organization</Heading>
+          <Text>
+            Organizations publish flakes, share private ones, and manage who can
+            see them.
+          </Text>
+        </>
+      }
+      footer={
+        <Container size="xl">
+          <Text size="sm" muted>
+            © Determinate Systems
+          </Text>
+        </Container>
+      }
+    />
+  ),
+};
+
+/** On a tablet, the content takes the width, less the side padding. */
+export const Tablet: Story = {
+  globals: { viewport: { value: "tablet" } },
+  parameters: { chromatic: { modes: tabletModes } },
+  render: () => (
+    <PageLayout
+      header={
+        <Container as="header" size="2xl">
+          <Placeholder>Navbar</Placeholder>
+        </Container>
+      }
+      content={
+        <>
+          <Heading size="lg">Flakes</Heading>
+          <Text>
+            Discover flakes from the Nix community, publish your own, and share
+            private flakes across your organization.
+          </Text>
+        </>
+      }
+      footer={
+        <Container size="2xl">
+          <Text size="sm" muted>
+            © Determinate Systems
+          </Text>
+        </Container>
+      }
+    />
+  ),
+};
+
+/** On a phone, with the narrowest side padding. */
+export const Phone: Story = {
+  globals: { viewport: { value: "mobile1" } },
+  parameters: { chromatic: { modes: phoneModes } },
+  render: () => (
+    <PageLayout
+      header={
+        <Container as="header" size="2xl">
+          <Placeholder>Navbar</Placeholder>
+        </Container>
+      }
+      content={
+        <>
+          <Heading size="lg">Flakes</Heading>
+          <Text>
+            Discover flakes from the Nix community, publish your own, and share
+            private flakes across your organization.
+          </Text>
+        </>
+      }
+      footer={
+        <Container size="2xl">
+          <Text size="sm" muted>
+            © Determinate Systems
+          </Text>
+        </Container>
+      }
+    />
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    // Nothing runs off the side of the screen.
+    const page = canvasElement.ownerDocument.documentElement;
+    await expect(page.scrollWidth).toBeLessThanOrEqual(page.clientWidth);
+    await expect(canvas.getByRole("main")).toBeVisible();
   },
 };

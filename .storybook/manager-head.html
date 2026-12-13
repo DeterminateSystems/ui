@@ -1,0 +1,83 @@
+<script>
+  // Sets the scheme before Storybook renders, so a reload doesn't flash.
+  (function () {
+    var scheme;
+    var match = /simulatedSystemColorScheme:(light|dark)/.exec(location.search);
+    if (match) scheme = match[1];
+    if (!scheme) {
+      try {
+        var stored = localStorage.getItem("determinate-ui:color-scheme");
+        if (stored === "light" || stored === "dark") scheme = stored;
+      } catch (e) {}
+    }
+    if (!scheme) {
+      scheme = matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+    }
+    var root = document.documentElement;
+    root.dataset.scheme = scheme;
+    root.style.colorScheme = scheme;
+    root.style.backgroundColor = scheme === "dark" ? "#13131a" : "#ffffff";
+  })();
+</script>
+<style>
+  /* Sidebar icons in the row's color: color is for the selection. */
+  [data-nodetype] svg[type] {
+    color: inherit !important;
+    opacity: 0.6;
+  }
+
+  /* Docs pages: a muted label and a blue icon. */
+  .sidebar-item[data-nodetype="document"]:not([data-selected="true"]) {
+    color: light-dark(#55556a, #b5b5c4) !important;
+  }
+  .sidebar-item[data-nodetype="document"]:not([data-selected="true"])
+    svg[type] {
+    color: light-dark(#0d4d9c, #1e9fd9) !important;
+    opacity: 1;
+  }
+
+  /* Hover and focus: a gray tint, not Storybook's blue. */
+  .sidebar-item:not([data-selected="true"]):is(:hover, [data-focus-visible]) {
+    color: inherit !important;
+  }
+  .sidebar-item:not([data-selected="true"]):is(
+      :hover,
+      [data-focus-visible]
+    )::before {
+    background-color: light-dark(#f1f1f4, #252532) !important;
+  }
+
+  /* Selected, in light: a darker gray and bold text. Dark keeps the blue. */
+  html[data-scheme="light"] .sidebar-item[data-selected="true"] {
+    color: #13131a !important;
+  }
+  html[data-scheme="light"] .sidebar-item[data-selected="true"]::before {
+    background-color: #e4e4ea !important;
+  }
+
+  /* The "…" menu's fill and shadow follow the gray. */
+  html[data-scheme="light"]
+    .sidebar-item[data-selected="true"]
+    [data-testid="context-menu"] {
+    background-color: #e4e4ea !important;
+    box-shadow: #e4e4ea 0 0 5px 5px !important;
+    color: #13131a !important;
+  }
+
+  /* The "…" menu's dots in the foreground, visible on the gray. */
+  .sidebar-item:is(:hover, [data-focus-visible], [data-selected="true"])
+    [data-testid="context-menu"],
+  .sidebar-item:is(:hover, [data-focus-visible], [data-selected="true"])
+    [data-testid="context-menu"]
+    svg {
+    color: light-dark(#13131a, #ffffff) !important;
+  }
+
+  /* Guide lines stop at a filled row. */
+  .sidebar-item:is([data-selected="true"], :hover, [data-focus-visible])
+    [data-indent-line] {
+    visibility: hidden;
+  }
+</style>

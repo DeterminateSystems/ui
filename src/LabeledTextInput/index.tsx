@@ -1,46 +1,90 @@
-import React, { type FC } from "react";
+import { Field } from "@base-ui/react/field";
+import * as stylex from "@stylexjs/stylex";
+import type { ComponentPropsWithRef, FC, ReactNode } from "react";
 
-import "./index.scss";
-import clsx from "clsx";
-import LabeledInput from "../LabeledInput";
+import { FieldText, hasError, labelStyle } from "../LabeledInput";
+import { gaps } from "../theme/layout";
+import { control, focusRing, transition } from "../theme/styles";
+import { colors, fontSizes, radii, sizes, space } from "../theme/tokens.stylex";
+
+const styles = stylex.create({
+  root: { display: "flex", flexDirection: "column" },
+  input: {
+    width: "100%",
+    minHeight: sizes.input,
+    paddingInline: space.sm,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: {
+      default: colors.border,
+      ":hover": colors.borderHover,
+      ":focus-visible": colors.ring,
+    },
+    borderRadius: radii.md,
+    // A phone zooms into anything smaller than 16px.
+    fontSize: fontSizes.base,
+    color: colors.foreground,
+    "::placeholder": { color: colors.mutedForeground },
+  },
+  invalid: {
+    borderColor: {
+      default: colors.danger,
+      ":hover": colors.danger,
+      ":focus-visible": colors.danger,
+    },
+  },
+  disabled: {
+    cursor: "not-allowed",
+    opacity: 0.6,
+  },
+});
 
 export type LabeledTextInputProps = Omit<
-  React.ComponentPropsWithRef<"input">,
-  "type" | "className"
+  ComponentPropsWithRef<"input">,
+  "type" | "className" | "style"
 > & {
   name: string;
-  label: React.ReactNode;
-  error?: React.ReactNode;
-  help?: React.ReactNode;
+  label: ReactNode;
+  /** Shown, and marks the input invalid. */
+  error?: ReactNode;
+  help?: ReactNode;
+  /** Defaults to `text`. */
+  type?: "text" | "email" | "url" | "search" | "tel" | "password";
 };
 
+/** A labeled text input. Other props go to the `<input>`, so `register` spreads onto it. */
 const LabeledTextInput: FC<LabeledTextInputProps> = ({
-  id,
   label,
   error,
   help,
-  defaultValue,
+  type = "text",
+  disabled,
   ...props
 }) => {
+  const invalid = hasError(error);
+
   return (
-    <LabeledInput label={label} error={error} help={help} id={id}>
-      {({ labelId, controlId, errorId, describedById }) => (
-        <input
-          {...props}
-          id={controlId}
-          type="text"
-          aria-labelledby={labelId}
-          aria-invalid={!!error}
-          aria-errormessage={errorId}
-          aria-describedby={describedById}
-          defaultValue={defaultValue}
-          className={clsx(
-            "labeled-text-input",
-            error && "labeled-text-input--error",
-          )}
-        />
-      )}
-    </LabeledInput>
+    <Field.Root
+      name={props.name}
+      invalid={invalid}
+      disabled={disabled}
+      {...stylex.props(styles.root, gaps.xs)}
+    >
+      <Field.Label {...stylex.props(labelStyle)}>{label}</Field.Label>
+      <Field.Control
+        {...props}
+        type={type}
+        {...stylex.props(
+          control.reset,
+          transition.colors,
+          focusRing.offset,
+          styles.input,
+          invalid && styles.invalid,
+          disabled && styles.disabled,
+        )}
+      />
+      <FieldText help={help} error={invalid ? error : undefined} />
+    </Field.Root>
   );
 };
 

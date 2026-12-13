@@ -4,7 +4,7 @@
   };
 
   outputs =
-    { nixpkgs, ... }:
+    inputs:
     let
       systems = [
         "aarch64-darwin"
@@ -14,33 +14,32 @@
 
       forEachSystem =
         f:
-        nixpkgs.lib.genAttrs systems (
+        inputs.nixpkgs.lib.genAttrs systems (
           system:
-          let
-            pkgs = nixpkgs.legacyPackages.${system};
-          in
-          f pkgs
+          f {
+            pkgs = inputs.nixpkgs.legacyPackages.${system};
+          }
         );
     in
     {
-      devShells = forEachSystem (pkgs: {
-        default = pkgs.mkShellNoCC {
-          name = "determinate-ui";
+      devShells = forEachSystem (
+        { pkgs }:
+        {
+          default = pkgs.mkShellNoCC {
+            name = "determinate-ui";
 
-          buildInputs = [
-            pkgs.codespell
-            pkgs.nodejs_latest
-            pkgs.process-compose
-          ];
-        };
+            buildInputs = [
+              pkgs.codespell
+              pkgs.nodejs_latest
+              pkgs.process-compose
+            ];
 
-        publish = pkgs.mkShellNoCC {
-          name = "publish";
-
-          buildInputs = [
-            pkgs.nodejs_latest
-          ];
-        };
-      });
+            # Built for one Playwright release: package.json pins to it.
+            PLAYWRIGHT_BROWSERS_PATH = pkgs.playwright-driver.browsers;
+            PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS = "true";
+            PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
+          };
+        }
+      );
     };
 }

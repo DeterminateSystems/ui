@@ -1,6 +1,43 @@
+<script>
+  // Sets the scheme before anything renders, so nothing flashes.
+  (function () {
+    var scheme;
+    var match = /simulatedSystemColorScheme:(light|dark)/.exec(location.search);
+    if (match) scheme = match[1];
+    if (!scheme) {
+      try {
+        var stored = localStorage.getItem("determinate-ui:color-scheme");
+        if (stored === "light" || stored === "dark") scheme = stored;
+      } catch (e) {}
+    }
+    if (!scheme) {
+      scheme = matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+    }
+    var root = document.documentElement;
+    root.style.colorScheme = scheme;
+    root.style.setProperty(
+      "--sb-page",
+      scheme === "dark" ? "#0b0b10" : "#ffffff",
+    );
+  })();
+</script>
+<style>
+  /* Storybook's loaders are white otherwise, even in dark mode. */
+  html {
+    background-color: var(--sb-page);
+  }
+  .sb-preparing-story,
+  .sb-preparing-docs,
+  .sb-previewBlock,
+  .sb-argstableBlock-body td {
+    background-color: var(--sb-page) !important;
+  }
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
-  href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+  href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
   rel="stylesheet"
 />

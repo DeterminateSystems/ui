@@ -1,25 +1,66 @@
-import React, { useState } from "react";
+import * as stylex from "@stylexjs/stylex";
+import type React from "react";
 
 import type { Preview, StoryContext } from "@storybook/react-vite";
 
-import "../lib/reset.min.css";
-import "../lib/index.min.css";
-import "./preview.scss";
-import ColorProvider from "../src/ColorProvider";
-import type { ColorScheme } from "../src/ColorContext";
+import "../src/styles/reset.css";
+import "../src/styles/color-scheme.css";
+import { applyTheme, themeForScheme } from "../src/theme";
+import type { ColorScheme } from "../src/color-scheme";
 import { MINIMAL_VIEWPORTS } from "storybook/viewport";
+import {
+  DocsContainer,
+  type DocsContainerProps,
+} from "@storybook/addon-docs/blocks";
+
+import { COLOR_SCHEME_GLOBAL, startingColorScheme } from "./colorScheme";
+import { themes } from "./themes";
+import { useToolbarScheme } from "./useToolbarScheme";
 import { allModes } from "./modes";
 
+const styles = stylex.create({
+  wrapper: {
+    display: "flex",
+    flexWrap: "wrap",
+    justifyContent: "center",
+    alignItems: "flex-start",
+    alignContent: "flex-start",
+    padding: {
+      default: "1rem",
+      "@media (min-width: 48rem)": "2rem",
+    },
+  },
+  fill: {
+    minHeight: "100vh",
+  },
+  // Edge to edge, like a navbar.
+  bleed: {
+    display: "block",
+    padding: 0,
+  },
+});
+
 const viewports = structuredClone(MINIMAL_VIEWPORTS);
-// The original mobile1 width is 320px.
-// We've only seen 400 pageviews from something smaller than 360px.
-// Measured of the 180 days prior to 2025-08-14.
+// Under 360px wide is rare: 400 pageviews in the 180 days before 2025-08-14.
 viewports.mobile1.styles.width = "360px";
 
+function ThemedDocs(props: React.PropsWithChildren<DocsContainerProps>) {
+  const scheme = useToolbarScheme();
+  return <DocsContainer {...props} theme={themes[scheme]} />;
+}
+
 const preview: Preview = {
-  decorators: [withSimulatedColorSchemes],
+  decorators: [withColorScheme],
+
+  // Flipped by manager.tsx, and set per snapshot by Chromatic's modes.
+  initialGlobals: {
+    [COLOR_SCHEME_GLOBAL]: startingColorScheme(),
+  },
 
   parameters: {
+    // The wrapper pads the story; `bleed: true` runs it edge to edge.
+    layout: "fullscreen",
+
     chromatic: {
       modes: allModes,
     },
@@ -35,78 +76,94 @@ const preview: Preview = {
       },
     },
 
+    docs: {
+      container: ThemedDocs,
+    },
+
     a11y: {
-      // 'todo' - show a11y violations in the test UI only
-      // 'error' - fail CI on a11y violations
-      // 'off' - skip a11y checks entirely
-      test: "todo",
+      // `npm test` fails on any axe violation.
+      test: "error",
+      // Base UI's focus guards are aria-hidden but focusable by design.
+      context: {
+        exclude: ["[data-base-ui-focus-guard]"],
+      },
     },
   },
 
   tags: ["autodocs"],
 };
 
-// Helper to force a story's color scheme context
+/**
+ * The story, centered and padded, filling the canvas in story view. In the
+ * toolbar's scheme, unless the story leaves it to `data-theme`.
+ */
 const Wrapper: React.FC<
   React.PropsWithChildren<{
-    simulatedSystemColorScheme: ColorScheme;
+    scheme?: ColorScheme;
+    fill: boolean;
+    bleed: boolean;
   }>
-> = ({ children, simulatedSystemColorScheme }) => {
-  // Stash the <div> element as a ref. Using state forces a re-render when the
-  // element changes, so it's a better choice than createRef would be.
-  const [root, setRoot] = useState<HTMLElement | null>(null);
-
+> = ({ children, scheme, fill, bleed }) => {
+  const { className = "", ...props } = stylex.props(
+    styles.wrapper,
+    fill && styles.fill,
+    bleed && styles.bleed,
+  );
   return (
-    <div ref={setRoot} className="preview-wrapper">
-      {root !== null && (
-        <ColorProvider
-          simulatedSystemColorScheme={simulatedSystemColorScheme}
-          preferredColorScheme="auto"
-          useLocalStorage={false}
-          root={root}
-        >
-          {children}
-        </ColorProvider>
-      )}
+    <div
+      {...props}
+      className={scheme ? `${className} ${themeForScheme(scheme)}` : className}
+    >
+      {children}
     </div>
   );
 };
 
-function withSimulatedColorSchemes(Story: React.FC, context: StoryContext) {
-  const { simulatedSystemColorScheme } = context.globals;
-  const { manageColorProvider = true } = context.parameters;
+function withColorScheme(Story: React.FC, context: StoryContext) {
+  const { manageColorScheme = true } = context.parameters;
 
-  if (!manageColorProvider) {
-    return <Story />;
+  if (!manageColorScheme) {
+    // Leave the scheme to `data-theme`, as on a site.
+    const root = document.documentElement;
+    root.classList.remove(
+      ...`${themeForScheme("light")} ${themeForScheme("dark")}`.split(" "),
+    );
+    root.style.removeProperty("color-scheme");
+    root.style.setProperty(
+      "--sb-page",
+      `light-dark(${themes.light.appContentBg}, ${themes.dark.appContentBg})`,
+    );
+    return (
+      <Wrapper
+        fill={context.viewMode === "story"}
+        bleed={context.parameters.bleed === true}
+      >
+        <Story />
+      </Wrapper>
+    );
   }
 
+  const scheme: ColorScheme =
+    context.globals[COLOR_SCHEME_GLOBAL] === "dark" ? "dark" : "light";
+
+  // The page behind the story too, so nothing flashes between stories.
+  applyTheme(document.documentElement, scheme);
+  // Drop preview-head.html's guess, which would outrank the class.
+  document.documentElement.style.removeProperty("color-scheme");
+  document.documentElement.style.setProperty(
+    "--sb-page",
+    themes[scheme].appContentBg,
+  );
+
   return (
-    <>
-      {simulatedSystemColorScheme !== "dark" && (
-        <Wrapper simulatedSystemColorScheme="light">
-          <Story />
-        </Wrapper>
-      )}
-      {simulatedSystemColorScheme !== "light" && (
-        <Wrapper simulatedSystemColorScheme="dark">
-          <Story />
-        </Wrapper>
-      )}
-    </>
+    <Wrapper
+      scheme={scheme}
+      fill={context.viewMode === "story"}
+      bleed={context.parameters.bleed === true}
+    >
+      <Story />
+    </Wrapper>
   );
 }
-
-export const globalTypes = {
-  simulatedSystemColorScheme: {
-    name: "Color scheme",
-    description: "Select the light or dark theme",
-    defaultValue: "light",
-    toolbar: {
-      icon: "contrast",
-      items: ["light", "dark", "light & dark"],
-      dynamicTitle: true,
-    },
-  },
-};
 
 export default preview;

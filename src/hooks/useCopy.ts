@@ -8,12 +8,7 @@ import {
 
 const delay = 1_000;
 
-/**
- * A React hook that provides copy-to-clipboard functionality with temporary visual feedback.
- *
- * Returns a copy handler and a boolean indicating whether the data was recently copied.
- * The copied state automatically resets after 1 second.
- */
+/** A copy handler, and whether `data` was copied in the last second. */
 function useCopy(
   data: string,
 ): [(event?: SyntheticEvent<Element>) => void, boolean] {
@@ -44,6 +39,15 @@ function useCopy(
     },
     [data],
   );
+
+  // New data hasn't been copied yet.
+  useEffect(() => {
+    setCopied(false);
+    if (timeoutId.current !== null) {
+      clearTimeout(timeoutId.current);
+      timeoutId.current = null;
+    }
+  }, [data]);
 
   useEffect(() => {
     return () => {

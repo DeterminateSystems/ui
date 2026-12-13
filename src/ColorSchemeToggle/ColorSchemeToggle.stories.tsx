@@ -1,141 +1,84 @@
-import type { Meta, StoryContext, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, userEvent, within } from "storybook/test";
 
-import ColorSchemeToggle from ".";
-import ColorProvider from "../ColorProvider";
-import { useState } from "react";
-import "../../lib/index.min.css";
-import { expect } from "storybook/test";
+import { ThemeProvider } from "next-themes";
+
+import ColorSchemeToggle from "./";
+
+/** The Storybook toolbar's scheme. */
+function toolbarScheme(globals: Record<string, unknown>): "light" | "dark" {
+  return globals.simulatedSystemColorScheme === "dark" ? "dark" : "light";
+}
 
 const meta = {
-  title: "Atoms/ColorSchemeToggle",
+  title: "Components/ColorSchemeToggle",
   component: ColorSchemeToggle,
-  parameters: {
-    manageColorProvider: false,
-  },
+  decorators: [
+    // Starts in the toolbar's scheme, and starts again when it changes.
+    (Story, { globals }) => {
+      const scheme = toolbarScheme(globals);
+      return (
+        <ThemeProvider key={scheme} defaultTheme={scheme}>
+          <Story />
+        </ThemeProvider>
+      );
+    },
+  ],
 } satisfies Meta<typeof ColorSchemeToggle>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-// export const Default: Story = {};
-
-function withColorScheme(Story: React.FC, context: StoryContext) {
-  // Stash the <div> element as a ref. Using state forces a re-render when the
-  // element changes, so it's a better choice than createRef would be.
-  const [root, setRoot] = useState<HTMLElement | null>(null);
-
-  return (
-    <div
-      ref={setRoot}
-      style={{
-        display: "flex",
-        flexWrap: "wrap",
-        justifyContent: "center",
-        padding: "2rem",
-      }}
-    >
-      {root !== null && (
-        <ColorProvider
-          preferredColorScheme={context.parameters.preferredColorScheme}
-          simulatedSystemColorScheme={context.parameters.simulatedColorScheme}
-          useLocalStorage={false}
-          root={root}
-        >
-          <Story />
-        </ColorProvider>
-      )}
-    </div>
-  );
-}
-
-export const AutoOnDark: Story = {
-  parameters: {
-    preferredColorScheme: "auto",
-    simulatedColorScheme: "dark",
+export const Default: Story = {
+  // The toggle sets the scheme, so the wrapper mustn't pin one.
+  parameters: { manageColorScheme: false },
+  // Start with no saved choice, and restore the page after.
+  beforeEach: () => {
+    const root = document.documentElement;
+    const stored = localStorage.getItem("theme");
+    const attribute = root.getAttribute("data-theme");
+    const inline = root.style.colorScheme;
+    localStorage.removeItem("theme");
+    return () => {
+      if (stored === null) localStorage.removeItem("theme");
+      else localStorage.setItem("theme", stored);
+      if (attribute === null) root.removeAttribute("data-theme");
+      else root.setAttribute("data-theme", attribute);
+      root.style.colorScheme = inline;
+    };
   },
-  decorators: [withColorScheme],
-  play: async ({ canvas, userEvent }) => {
-    expect(canvas.getByTestId("color-scheme__icon")?.classList).toContain(
-      "color-scheme-toggle__icon--dark",
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const root = document.documentElement;
+    const toggle = () => canvas.getByRole("button", { name: /^Color scheme/ });
+    const system = matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+    const order = ["system", "dark", "light"] as const;
+    // Where the toggle is: the toolbar's scheme, unless Chromatic reran the
+    // story without remounting it.
+    const label = toggle().getAttribute("aria-label") ?? "";
+    const start = order.findIndex((setting) =>
+      label.startsWith(`Color scheme: ${setting}.`),
     );
+    await expect(start).toBeGreaterThanOrEqual(0);
 
-    await userEvent.click(canvas.getByLabelText("Dark mode (automatic)"));
-    expect(canvas.getByTestId("color-scheme__icon")?.classList).toContain(
-      "color-scheme-toggle__icon--dark",
-    );
-
-    await userEvent.click(canvas.getByLabelText("Dark mode"));
-    expect(canvas.getByTestId("color-scheme__icon")?.classList).toContain(
-      "color-scheme-toggle__icon--light",
-    );
-
-    await userEvent.click(canvas.getByLabelText("Light mode"));
-    expect(canvas.getByTestId("color-scheme__icon")?.classList).toContain(
-      "color-scheme-toggle__icon--dark",
-    );
-
-    canvas.getByLabelText("Dark mode (automatic)");
+    // Round the cycle, back to where it started.
+    for (let step = 0; step <= order.length; step++) {
+      const current = order[(start + step) % order.length]!;
+      const next = order[(start + step + 1) % order.length]!;
+      await expect(toggle()).toHaveAccessibleName(
+        `Color scheme: ${current}. Switch to ${next}.`,
+      );
+      // Checked after a click, which sets it: a rerun can leave it unset.
+      if (step > 0) {
+        await expect(root).toHaveAttribute(
+          "data-theme",
+          current === "system" ? system : current,
+        );
+      }
+      if (step < order.length) await userEvent.click(toggle());
+    }
+    await expect(localStorage.getItem("theme")).toBe(order[start]);
   },
-};
-
-export const AutoOnLight: Story = {
-  parameters: {
-    preferredColorScheme: "auto",
-    simulatedColorScheme: "light",
-  },
-  decorators: [withColorScheme],
-  play: async ({ canvas, userEvent }) => {
-    expect(canvas.getByTestId("color-scheme__icon")?.classList).toContain(
-      "color-scheme-toggle__icon--light",
-    );
-
-    await userEvent.click(canvas.getByLabelText("Light mode (automatic)"));
-    expect(canvas.getByTestId("color-scheme__icon")?.classList).toContain(
-      "color-scheme-toggle__icon--dark",
-    );
-
-    await userEvent.click(canvas.getByLabelText("Dark mode"));
-    expect(canvas.getByTestId("color-scheme__icon")?.classList).toContain(
-      "color-scheme-toggle__icon--light",
-    );
-
-    await userEvent.click(canvas.getByLabelText("Light mode"));
-    expect(canvas.getByTestId("color-scheme__icon")?.classList).toContain(
-      "color-scheme-toggle__icon--light",
-    );
-
-    canvas.getByLabelText("Light mode (automatic)");
-  },
-};
-
-export const PrefersLightOnLight: Story = {
-  parameters: {
-    preferredColorScheme: "light",
-    simulatedColorScheme: "light",
-  },
-  decorators: [withColorScheme],
-};
-
-export const PrefersLightOnDark: Story = {
-  parameters: {
-    preferredColorScheme: "light",
-    simulatedColorScheme: "dark",
-  },
-  decorators: [withColorScheme],
-};
-
-export const PrefersDarkOnDark: Story = {
-  parameters: {
-    preferredColorScheme: "dark",
-    simulatedColorScheme: "dark",
-  },
-  decorators: [withColorScheme],
-};
-
-export const PrefersDarkOnLight: Story = {
-  parameters: {
-    preferredColorScheme: "dark",
-    simulatedColorScheme: "light",
-  },
-  decorators: [withColorScheme],
 };

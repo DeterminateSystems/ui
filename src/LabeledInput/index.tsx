@@ -1,60 +1,53 @@
-import React, { useId, type FC } from "react";
+import { Field } from "@base-ui/react/field";
+import * as stylex from "@stylexjs/stylex";
+import type { FC, ReactNode } from "react";
 
-import "./index.scss";
+import { colors, fontSizes, fontWeights } from "../theme/tokens.stylex";
 
-export interface LabeledInputRenderProps {
-  controlId: string;
-  labelId: string;
-  errorId: string | undefined;
-  describedById: string | undefined;
+/* Shared by `LabeledTextInput` and `LabeledRadioInput`. Internal. */
+
+const styles = stylex.create({
+  label: {
+    fontSize: fontSizes.sm,
+    fontWeight: fontWeights.medium,
+    color: colors.foreground,
+  },
+  help: {
+    margin: 0,
+    fontSize: fontSizes.sm,
+    color: colors.mutedForeground,
+  },
+  error: {
+    margin: 0,
+    fontSize: fontSizes.sm,
+    fontWeight: fontWeights.medium,
+    color: colors.danger,
+  },
+});
+
+export const labelStyle = styles.label;
+
+export interface FieldTextProps {
+  help?: ReactNode;
+  /** Shown, and marks the control invalid. */
+  error?: ReactNode;
 }
 
-export interface LabeledInputProps {
-  id?: string;
-  label: React.ReactNode;
-  error?: React.ReactNode;
-  help?: React.ReactNode;
-  children: (props: LabeledInputRenderProps) => React.ReactNode;
-}
+export const hasError = (error: ReactNode): boolean =>
+  error !== undefined && error !== null && error !== false && error !== "";
 
-const LabeledInput: FC<LabeledInputProps> = ({
-  id,
-  label,
-  error,
-  help,
-  children,
-}) => {
-  const generatedId = useId();
-  const baseId = id ?? generatedId;
-  const labelId = `${baseId}__label`;
-  const controlId = `${baseId}__control`;
-  const errorId = error ? `${baseId}__error` : undefined;
-  const helpId = help ? `${baseId}__help` : undefined;
-
-  const describedById =
-    [errorId, helpId].filter(Boolean).join(" ") || undefined;
-
-  return (
-    <div className="labeled-input">
-      <label id={labelId} htmlFor={controlId}>
-        {label}
-      </label>
-
-      {children({ labelId, controlId, errorId, describedById })}
-
-      {error && (
-        <p id={errorId} role="alert" className="labeled-input__error">
-          {error}
-        </p>
-      )}
-
-      {help && (
-        <p id={helpId} className="labeled-input__help">
-          {help}
-        </p>
-      )}
-    </div>
-  );
-};
-
-export default LabeledInput;
+export const FieldText: FC<FieldTextProps> = ({ help, error }) => (
+  <>
+    {hasError(error) && (
+      // The form library decides, not the browser's validation.
+      <Field.Error match {...stylex.props(styles.error)}>
+        {error}
+      </Field.Error>
+    )}
+    {help !== undefined && (
+      <Field.Description {...stylex.props(styles.help)}>
+        {help}
+      </Field.Description>
+    )}
+  </>
+);

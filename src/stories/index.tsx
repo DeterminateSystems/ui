@@ -1,0 +1,117 @@
+import type { Decorator } from "@storybook/react-vite";
+import * as stylex from "@stylexjs/stylex";
+import type { FC, ReactNode } from "react";
+
+import {
+  colors,
+  fontSizes,
+  fontWeights,
+  lineHeights,
+  radii,
+  space,
+} from "../theme/tokens.stylex";
+
+/* Story helpers. Not part of the library. */
+
+const styles = stylex.create({
+  width: (max: string) => ({ width: "100%", maxWidth: max }),
+
+  text: { margin: 0, lineHeight: lineHeights.relaxed },
+  sm: { fontSize: fontSizes.sm },
+  base: { fontSize: fontSizes.base },
+  lg: { fontSize: fontSizes.lg },
+  display: {
+    fontSize: fontSizes.display,
+    fontWeight: fontWeights.light,
+    lineHeight: lineHeights.tight,
+  },
+  muted: { color: colors.mutedForeground },
+
+  heading: {
+    margin: 0,
+    fontWeight: fontWeights.semibold,
+    lineHeight: lineHeights.tight,
+  },
+  headingSm: { fontSize: fontSizes.sm },
+  headingLg: { fontSize: fontSizes.xxl },
+
+  box: {
+    paddingBlock: space.sm,
+    paddingInline: space.md,
+    borderWidth: 1,
+    borderStyle: "dashed",
+    borderColor: colors.borderHover,
+    borderRadius: radii.md,
+    backgroundColor: colors.muted,
+    // A long name, like `owner/repo`, breaks rather than overflow.
+    overflowWrap: "anywhere",
+    fontSize: fontSizes.sm,
+  },
+});
+
+export const Width: FC<{ max: string; children: ReactNode }> = ({
+  max,
+  children,
+}) => <div {...stylex.props(styles.width(max))}>{children}</div>;
+
+export const withWidth =
+  (max: string): Decorator =>
+  (Story) => (
+    <Width max={max}>
+      <Story />
+    </Width>
+  );
+
+/** Stops external links from navigating the preview away. */
+export const withInertLinks: Decorator = (Story) => (
+  <div
+    onClickCapture={(event) => {
+      if (
+        event.target instanceof Element &&
+        event.target.closest("a[href^='http']:not([download])")
+      ) {
+        event.preventDefault();
+      }
+    }}
+  >
+    <Story />
+  </div>
+);
+
+interface TextProps {
+  size?: "sm" | "base" | "lg" | "display";
+  muted?: boolean;
+  children: ReactNode;
+}
+
+export const Text: FC<TextProps> = ({ size = "base", muted, children }) => (
+  <p {...stylex.props(styles.text, styles[size], muted && styles.muted)}>
+    {children}
+  </p>
+);
+
+interface HeadingProps {
+  as?: "h2" | "h3" | "h4";
+  size?: "sm" | "md" | "lg";
+  children: ReactNode;
+}
+
+export const Heading: FC<HeadingProps> = ({
+  as: Element = "h2",
+  size = "md",
+  children,
+}) => (
+  <Element
+    {...stylex.props(
+      styles.heading,
+      size === "sm" && styles.headingSm,
+      size === "lg" && styles.headingLg,
+    )}
+  >
+    {children}
+  </Element>
+);
+
+export const Placeholder: FC<{ children: ReactNode }> = ({ children }) => (
+  <div {...stylex.props(styles.box)}>{children}</div>
+);

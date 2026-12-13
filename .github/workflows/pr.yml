@@ -23,3 +23,6 @@ jobs:
         if: success() || failure()
       - run: nix develop -c npm run build
         if: success() || failure()
+      # Every story's play function, then axe.
+      - run: nix develop -c npm test
+        if: success() || failure()

@@ -1,11 +1,38 @@
 import type { StorybookConfig } from "@storybook/react-vite";
+import { readdirSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
 import type { InlineConfig } from "vite";
 
+// Pre-bundle every Base UI part, and next-themes. Bundling one late reloads the page, which
+// fails tests and loads React twice.
+const src = fileURLToPath(new URL("../src", import.meta.url));
+const baseUIParts = [
+  ...new Set(
+    readdirSync(src, { recursive: true, encoding: "utf8" })
+      .filter((file) => /\.tsx?$/.test(file))
+      .flatMap((file) => [
+        ...readFileSync(`${src}/${file}`, "utf8").matchAll(
+          /from "(@base-ui\/react\/[\w-]+)"/g,
+        ),
+      ])
+      .map((match) => match[1]!),
+  ),
+];
+
 const config: StorybookConfig = {
-  stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
+  stories: [
+    "./*.mdx",
+    "../src/**/*.mdx",
+    "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
+  ],
+  features: {
+    sidebarOnboardingChecklist: false,
+  },
+  // Files served as they are: the logo, for the sidebar's brand.
+  staticDirs: ["./public"],
   addons: [
     "@storybook/addon-a11y",
-    // "@whitespace/storybook-addon-html", // 7.0.0 (current as of 2025-08-06) is incompatible with storyboox 9.x
     "@storybook/addon-docs",
     "@storybook/addon-vitest",
   ],
@@ -17,9 +44,16 @@ const config: StorybookConfig = {
   },
   viteFinal: async (config) => {
     const { mergeConfig } = await import("vite");
+    const { default: stylex } = await import("@stylexjs/unplugin");
 
     return mergeConfig<InlineConfig, InlineConfig>(config, {
+      plugins: [stylex.vite()],
+      optimizeDeps: { include: [...baseUIParts, "next-themes"] },
       server: {
+        // Tokens first, or a constant like `media.sm` can be read too early.
+        warmup: {
+          clientFiles: ["./src/theme/*.stylex.ts"],
+        },
         watch: {
           ignored: ["**/.direnv/**/*", "**/.jj/**/*", "**/node_modules/**/*"],
         },
@@ -28,6 +62,7 @@ const config: StorybookConfig = {
   },
   core: {
     builder: "@storybook/builder-vite",
+    disableWhatsNewNotifications: true,
   },
 };
 

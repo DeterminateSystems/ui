@@ -1,71 +1,59 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
-import LabeledTextInput from ".";
+import { withWidth } from "../stories";
+import LabeledTextInput from "./";
 
 const meta = {
-  title: "Molecules/LabeledTextInput",
+  title: "Components/LabeledTextInput",
   component: LabeledTextInput,
-  argTypes: {
-    name: {
-      control: "text",
-    },
-    label: {
-      control: "text",
-    },
-    error: {
-      control: "text",
-    },
-    help: {
-      control: "text",
-    },
-    defaultValue: { control: "text" },
-    disabled: { control: "boolean" },
-    required: { control: "boolean" },
-    pattern: { control: "text" },
-    minLength: { control: "number" },
-    maxLength: { control: "number" },
-    min: { control: "number" },
-    max: { control: "number" },
-  },
+  args: { name: "name", label: "Organization name" },
+  decorators: [withWidth("24rem")],
 } satisfies Meta<typeof LabeledTextInput>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const OrganizationName: Story = {
-  args: {
-    name: "organization_name",
-    label: "Organization name",
-    help: "Your organization name will be part of Flake URLs and cannot be changed.",
+export const Default: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const input = canvas.getByRole("textbox", { name: "Organization name" });
+    await userEvent.type(input, "determinatesystems");
+    await expect(input).toHaveValue("determinatesystems");
   },
 };
 
-export const OrganizationNamePlaceholder: Story = {
+export const WithHelp: Story = {
   args: {
-    name: "organization_name",
-    label: "Organization name",
-    placeholder: "Who are you?",
-    help: "Your organization name will be part of Flake URLs and cannot be changed.",
+    help: "Your organization name will be part of flake URLs and can't be changed.",
+  },
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole("textbox", { name: "Organization name" }),
+    ).toHaveAccessibleDescription(
+      "Your organization name will be part of flake URLs and can't be changed.",
+    );
   },
 };
 
-export const StaticOrganizationName: Story = {
+export const WithError: Story = {
   args: {
-    name: "organization_name",
-    label: "Organization name",
-    help: "Your organization is already registered and cannot be renamed.",
-    defaultValue: "my-example-organization",
+    name: "email",
+    label: "Contact email",
+    type: "email",
+    defaultValue: "ada@",
+    error: "Enter an email address, like ada@example.com.",
+  },
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole("textbox", { name: "Contact email" }),
+    ).toHaveAttribute("aria-invalid", "true");
+  },
+};
+
+export const Disabled: Story = {
+  args: {
+    defaultValue: "determinatesystems",
     disabled: true,
-  },
-};
-
-export const InvalidOrganizationName: Story = {
-  args: {
-    name: "organization_name",
-    label: "Organization name",
-    help: "Your organization is already registered and cannot be renamed.",
-    error:
-      "You must provide a valid organization name: Name must only contain `-` or ASCII alphanumeric characters.",
-    defaultValue: "my example organization!",
+    help: "Your organization is already registered and can't be renamed.",
   },
 };

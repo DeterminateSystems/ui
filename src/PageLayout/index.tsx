@@ -1,39 +1,64 @@
-import { type FC } from "react";
+import * as stylex from "@stylexjs/stylex";
+import type { FC, ReactNode } from "react";
 
-import "./index.scss";
-import React from "react";
+import Container, { type ContainerProps } from "../Container";
+import Stack from "../Stack";
+import { colors, space } from "../theme/tokens.stylex";
+
+const styles = stylex.create({
+  // Full height keeps the footer at the bottom. Components inherit these colors.
+  page: {
+    minHeight: "100dvh",
+    backgroundColor: colors.background,
+    color: colors.foreground,
+  },
+  main: {
+    flexGrow: 1,
+    paddingBlock: space.xl,
+  },
+  footer: {
+    paddingBlock: space.lg,
+    borderTopWidth: 1,
+    borderTopStyle: "solid",
+    borderTopColor: colors.border,
+  },
+});
 
 export interface PageLayoutProps {
-  width?: "full";
-  header?: React.ReactElement;
-  footer?: React.ReactElement;
-  panes?: React.ReactElement[];
-  content: React.ReactElement;
+  /** Edge to edge, like a navbar. */
+  header?: ReactNode;
+
+  content: ReactNode;
+
+  footer?: ReactNode;
+
+  /** `wide` (90rem, the default), or `narrow` (64rem), for FlakeHub's T shape. */
+  width?: PageLayoutWidth;
 }
 
+export type PageLayoutWidth = "wide" | "narrow";
+
+const containerSizes = {
+  wide: "2xl",
+  narrow: "lg",
+} as const satisfies Record<PageLayoutWidth, ContainerProps["size"]>;
+
+/** A page: header, content, and footer. Sets the page's colors. */
 const PageLayout: FC<PageLayoutProps> = ({
-  width = "full",
   header,
-  footer,
-  panes = [],
   content,
-}) => {
-  return (
-    <div className={`page-layout page-layout--${width}`}>
-      {header}
-      <main>
-        <div className="page-layout__content">{content}</div>
-        {panes.length > 0 && (
-          <div className="page-layout__panes">
-            {panes.map((pane, idx) => (
-              <div key={pane.key ?? idx}>{pane}</div>
-            ))}
-          </div>
-        )}
-      </main>
-      {!!footer && <footer>{footer}</footer>}
-    </div>
-  );
-};
+  footer,
+  width = "wide",
+}) => (
+  <Stack gap="none" xstyle={styles.page}>
+    {header}
+    <Container as="main" size={containerSizes[width]} xstyle={styles.main}>
+      <Stack gap="lg">{content}</Stack>
+    </Container>
+    {footer != null && typeof footer !== "boolean" && (
+      <footer {...stylex.props(styles.footer)}>{footer}</footer>
+    )}
+  </Stack>
+);
 
 export default PageLayout;
