@@ -1,6 +1,10 @@
 import type { Decorator } from "@storybook/react-vite";
 import * as stylex from "@stylexjs/stylex";
 import type { FC, ReactNode } from "react";
+import { HiCheck } from "react-icons/hi2";
+
+import Group from "../Group";
+import Stack from "../Stack";
 
 import {
   colors,
@@ -8,12 +12,21 @@ import {
   fontWeights,
   lineHeights,
   radii,
+  sizes,
   space,
 } from "../theme/tokens.stylex";
 
 /* Story helpers. Not part of the library. */
 
 const styles = stylex.create({
+  check: {
+    flexShrink: 0,
+    width: sizes.iconSm,
+    height: sizes.iconSm,
+    // Level with the first line of text.
+    marginBlockStart: `calc((1lh - ${sizes.iconSm}) / 2)`,
+    color: colors.success,
+  },
   width: (max: string) => ({ width: "100%", maxWidth: max }),
 
   text: { margin: 0, lineHeight: lineHeights.relaxed },
@@ -114,4 +127,18 @@ export const Heading: FC<HeadingProps> = ({
 
 export const Placeholder: FC<{ children: ReactNode }> = ({ children }) => (
   <div {...stylex.props(styles.box)}>{children}</div>
+);
+
+/** A list of points, each ticked: what a plan gives you. */
+export const Checklist: FC<{ items: ReactNode[] }> = ({ items }) => (
+  <Stack as="ul" gap="sm">
+    {items.map((item, i) => (
+      <li key={i}>
+        <Group gap="sm" align="start" wrap={false}>
+          <HiCheck aria-hidden="true" {...stylex.props(styles.check)} />
+          <span>{item}</span>
+        </Group>
+      </li>
+    ))}
+  </Stack>
 );

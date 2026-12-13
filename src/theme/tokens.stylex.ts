@@ -17,6 +17,7 @@ const palette = {
   gray600: "#55556a",
   gray900: "#13131a",
   darkPage: "#0b0b10",
+  darkSurface1: "#13131a",
   darkSurface2: "#1c1c27",
   darkSurface3: "#252532",
   darkBorder: "#2c2c3e",
@@ -63,6 +64,13 @@ export const colors = stylex.defineVars({
   accent: "light-dark(rgb(19 19 26 / 8%), rgb(255 255 255 / 10%))",
   border: `light-dark(${palette.gray200}, ${palette.darkBorder})`,
   borderHover: `light-dark(${palette.gray300}, ${palette.darkBorderStrong})`,
+  card: `light-dark(${palette.white}, ${palette.darkSurface1})`,
+  link: `light-dark(${brand.richBlue}, ${brand.skyBlue})`,
+
+  /** The one loud control. */
+  primary: brand.richBlue,
+  primaryHover: brand.oceanBlue,
+  primaryForeground: palette.white,
 
   // Status text, 4.5:1 or better on its scheme's surfaces.
   info: "light-dark(#0a5cad, #70b8ff)",
@@ -71,8 +79,56 @@ export const colors = stylex.defineVars({
   warning: "light-dark(#834d00, #ffca16)",
   danger: "light-dark(#b0242a, #ff9592)",
 
+  // The same, solid, under white text: 6.5:1 or better.
+  infoSolid: "#0a5cad",
+  successSolid: "#11663f",
+  highlightSolid: "#5b45ab",
+  warningSolid: "#834d00",
+  dangerSolid: "#b0242a",
+
+  // Brand tones as text, darkened or lightened to 4.5:1 on the surfaces.
+  red: "light-dark(#c9254d, #ee4770)",
+  yellow: `light-dark(#91600f, ${brand.yellow})`,
+  orange: `light-dark(#a85416, ${brand.orange})`,
+  magenta: "light-dark(#c31c81, #da56a6)",
+  violet: `light-dark(${brand.violet}, #af6dd3)`,
+  skyBlue: `light-dark(#16729c, ${brand.skyBlue})`,
+  oceanBlue: `light-dark(${brand.oceanBlue}, #438fc7)`,
+
+  // And solid. Yellow, orange, and sky blue are too light for white text.
+  redSolid: "#de2956",
+  yellowSolid: brand.yellow,
+  orangeSolid: brand.orange,
+  magentaSolid: brand.magenta,
+  violetSolid: brand.violet,
+  skyBlueSolid: brand.skyBlue,
+  oceanBlueSolid: brand.oceanBlue,
+  onBright: palette.gray900,
+
+  /** A terminal window's controls. */
+  windowClose: "#ff5f57",
+  windowMinimize: "#febc2e",
+  windowZoom: "#28c840",
+
   /** The focus outline. */
   ring: brand.oceanBlue,
+});
+
+/** Code's colors, 4.5:1 or better on the code well (`colors.muted`). */
+export const syntax = stylex.defineVars({
+  plain: `light-dark(${palette.gray900}, ${palette.white})`,
+  comment: `light-dark(${palette.gray600}, ${palette.grayLight})`,
+  /** A shell command's bare arguments. */
+  argument: "light-dark(#3d3d50, #d4d4de)",
+  keyword: "light-dark(#cd1e88, #f06bb8)",
+  function: "light-dark(#086bb5, #1e9fd9)",
+  string: "light-dark(#b4530f, #f39a4d)",
+  /** Numbers, constants, and a command's flags. */
+  constant: "light-dark(#8b2cbf, #b57ae0)",
+  /** Variables, attributes, and keys. */
+  variable: "light-dark(#0d4d9c, #6fa8ee)",
+  inserted: "light-dark(#11663f, #3dd68c)",
+  deleted: "light-dark(#b0242a, #ff9592)",
 });
 
 /** Named, not shipped: the page loads the fonts (see the README). */
@@ -129,10 +185,17 @@ export const space = stylex.defineVars({
 
 export const sizes = stylex.defineVars({
   control: step(9),
+  cardIcon: step(12),
+  /** A terminal window's control dots. */
+  dot: step(2.5),
   controlSm: step(8),
+  /** A badge's height, beside text and beside a heading. */
+  badgeSm: step(5),
+  badge: step(6),
   iconXs: step(3.5),
   iconSm: step(4),
   iconMd: step(4.5),
+  iconLg: step(6),
   busySm: step(4),
   busyMd: step(8),
   busyLg: step(12),
@@ -142,6 +205,7 @@ export const sizes = stylex.defineVars({
   containerLg: "64rem",
   containerXl: "80rem",
   container2xl: "90rem",
+  cardMax: "48rem",
 });
 
 export const radii = stylex.defineVars({

@@ -15,10 +15,45 @@ export type {
 } from "./theme/layout";
 
 // Components
+export { type BadgeProps, default as Badge } from "./Badge";
 export { type BusyIconProps, default as BusyIcon } from "./BusyIcon";
+export { type ButtonProps, default as Button } from "./Button";
+export {
+  type CardColumnProps,
+  type CardColumnsProps,
+  type CardCornersProps,
+  type CardFooterProps,
+  type CardIconProps,
+  type CardProps,
+  type CardTitleProps,
+  default as Card,
+} from "./Card";
+export {
+  type CodeBlockProps,
+  default as CodeBlock,
+  type LineRange,
+} from "./CodeBlock";
 export { type CodeInlineProps, default as CodeInline } from "./CodeInline";
 export { default as ColorSchemeToggle } from "./ColorSchemeToggle";
 export { type CopyButtonProps, default as CopyButton } from "./CopyButton";
+export {
+  type HighlightLanguage,
+  type HighlightProps,
+  default as Highlight,
+} from "./Highlight";
+export {
+  type InstallCTAProps,
+  INSTALL_COMMAND,
+  InstallTarget,
+  default as InstallCTA,
+  detectInstallTarget,
+} from "./InstallCTA";
+export {
+  INSTALL_TARGET_SLUGS,
+  type InstallTargetScriptOptions,
+  type InstallTargetSlug,
+  installTargetScript,
+} from "./InstallCTA/script";
 export {
   type LabeledRadioInputProps,
   type RadioInputEvent,
@@ -34,3 +69,11 @@ export {
   type PageLayoutWidth,
   default as PageLayout,
 } from "./PageLayout";
+export {
+  type TabsLinkProps,
+  type TabsListProps,
+  type TabsPanelProps,
+  type TabsProps,
+  type TabsTabProps,
+  default as Tabs,
+} from "./Tabs";
