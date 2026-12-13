@@ -5,7 +5,7 @@ import { HiCheck, HiOutlineSquare2Stack } from "react-icons/hi2";
 
 import useCopy from "../hooks/useCopy";
 import { a11y, control, focusRing, transition } from "../theme/styles";
-import { colors, fontSizes, radii, space } from "../theme/tokens.stylex";
+import { colors, fontSizes, radii } from "../theme/tokens.stylex";
 
 const styles = stylex.create({
   chip: {
@@ -44,9 +44,6 @@ const styles = stylex.create({
   copied: {
     color: colors.success,
   },
-  wrapper: {
-    marginInline: space.xxs,
-  },
 });
 
 export interface CodeInlineProps {
@@ -59,7 +56,7 @@ const CodeInline: FC<CodeInlineProps> = ({ code }) => {
   const Icon = copied ? HiCheck : HiOutlineSquare2Stack;
 
   return (
-    <span {...stylex.props(styles.wrapper)}>
+    <span>
       <BaseButton
         type="button"
         onClick={handleCopy}
