@@ -43,6 +43,8 @@ const styles = stylex.create({
     borderColor: colors.borderHover,
     borderRadius: radii.md,
     backgroundColor: colors.muted,
+    // A long name, like `owner/repo`, breaks rather than overflow.
+    overflowWrap: "anywhere",
     fontSize: fontSizes.sm,
   },
 });
