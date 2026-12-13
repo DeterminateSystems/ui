@@ -65,9 +65,9 @@ export const Wide: Story = {
   },
 };
 
-/** The content narrower than the navbar. */
+/** The content narrower than the navbar, on a screen wide enough to show it. */
 export const Narrow: Story = {
-  globals: { viewport: { value: "desktop" } },
+  globals: { viewport: { value: "wideDesktop" } },
   parameters: { chromatic: { modes: desktopModes } },
   render: () => (
     <PageLayout

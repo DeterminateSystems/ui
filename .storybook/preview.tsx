@@ -43,6 +43,12 @@ const styles = stylex.create({
 const viewports = structuredClone(MINIMAL_VIEWPORTS);
 // Under 360px wide is rare: 400 pageviews in the 180 days before 2025-08-14.
 viewports.mobile1.styles.width = "360px";
+// Wider than the narrow page width, 80rem, so it shows narrower than a navbar.
+viewports.wideDesktop = {
+  name: "Wide desktop",
+  styles: { width: "1440px", height: "900px" },
+  type: "desktop",
+};
 
 function ThemedDocs(props: React.PropsWithChildren<DocsContainerProps>) {
   const scheme = useToolbarScheme();
