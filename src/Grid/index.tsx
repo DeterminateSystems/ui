@@ -67,7 +67,6 @@ export interface GridProps extends LayoutProps {
 /** Equal columns, as many as fit, or as many as `columns` says. */
 const Grid: FC<GridProps> = ({
   as: Element = "div",
-  xstyle,
   gap = "md",
   rowGap,
   columnGap,
@@ -91,7 +90,6 @@ const Grid: FC<GridProps> = ({
         columns === undefined
           ? styles.fit(minChildWidth)
           : styles.fixed(base!, sm!, md!, lg!, xl!),
-        xstyle,
       )}
     />
   );

@@ -45,8 +45,6 @@ const styles = stylex.create({
     fontWeight: fontWeights.semibold,
     lineHeight: lineHeights.tight,
   },
-  headingSm: { fontSize: fontSizes.sm },
-  headingLg: { fontSize: fontSizes.xxl },
 
   box: {
     paddingBlock: space.sm,
@@ -109,20 +107,34 @@ interface HeadingProps {
   children: ReactNode;
 }
 
+const headingSizes = stylex.create({
+  sm: { fontSize: fontSizes.sm },
+  md: {},
+  lg: { fontSize: fontSizes.xxl },
+});
+
 export const Heading: FC<HeadingProps> = ({
   as: Element = "h2",
   size = "md",
   children,
 }) => (
-  <Element
-    {...stylex.props(
-      styles.heading,
-      size === "sm" && styles.headingSm,
-      size === "lg" && styles.headingLg,
-    )}
-  >
+  <Element {...stylex.props(styles.heading, headingSizes[size])}>
     {children}
   </Element>
+);
+
+const paddings = stylex.create({
+  sm: { paddingBlock: space.sm },
+  lg: { paddingBlock: space.lg },
+  xl: { paddingBlock: space.xl },
+});
+
+/** Space above and below, as a page puts around its header, content, and footer. */
+export const Padding: FC<{
+  block: "sm" | "lg" | "xl";
+  children: ReactNode;
+}> = ({ block, children }) => (
+  <div {...stylex.props(paddings[block])}>{children}</div>
 );
 
 export const Placeholder: FC<{ children: ReactNode }> = ({ children }) => (

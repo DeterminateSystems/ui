@@ -3,28 +3,22 @@ import type { FC, ReactNode } from "react";
 
 import Container, { type ContainerProps } from "../Container";
 import Stack from "../Stack";
-import { colors, space } from "../theme/tokens.stylex";
+import { colors } from "../theme/tokens.stylex";
 
 const styles = stylex.create({
-  // Full height keeps the footer at the bottom. Components inherit these colors.
+  // Full height, with the main part growing, keeps the footer at the bottom.
+  // Components inherit these colors.
   page: {
+    display: "flex",
+    flexDirection: "column",
     minHeight: "100dvh",
     backgroundColor: colors.background,
     color: colors.foreground,
   },
+  // A container, so the narrow width steps by the space it has.
   main: {
+    containerType: "inline-size",
     flexGrow: 1,
-    paddingBlock: space.xl,
-  },
-  // Slim gutters, so the narrow content keeps more of its width.
-  narrowMain: {
-    paddingInline: space.sm,
-  },
-  footer: {
-    paddingBlock: space.lg,
-    borderTopWidth: 1,
-    borderTopStyle: "solid",
-    borderTopColor: colors.border,
   },
 });
 
@@ -36,37 +30,35 @@ export interface PageLayoutProps {
 
   footer?: ReactNode;
 
-  /** `wide` (90rem, the default), or `narrow` (64rem, with slim gutters), so the content is narrower than the navbar. */
+  /** `wide` (90rem, the default), or `narrow` (80rem, stepped), so the content is narrower than the navbar. */
   width?: PageLayoutWidth;
 }
 
 export type PageLayoutWidth = "wide" | "narrow";
 
-const containerSizes = {
-  wide: "2xl",
-  narrow: "lg",
-} as const satisfies Record<PageLayoutWidth, ContainerProps["size"]>;
+// Both have the same gutters, so where the narrow width fills the page, its
+// content lines up with a navbar's rather than starting outside it.
+const containers = {
+  wide: { size: "2xl", gutters: "base" },
+  narrow: { size: "xl", gutters: "base", stepped: true },
+} as const satisfies Record<PageLayoutWidth, ContainerProps>;
 
-/** A page: header, content, and footer. Sets the page's colors. */
+/** A page: header, content, and footer. Sets the page's colors, and leaves the spacing to the page. */
 const PageLayout: FC<PageLayoutProps> = ({
   header,
   content,
   footer,
   width = "wide",
 }) => (
-  <Stack gap="none" xstyle={styles.page}>
+  <div {...stylex.props(styles.page)}>
     {header}
-    <Container
-      as="main"
-      size={containerSizes[width]}
-      xstyle={[styles.main, width === "narrow" && styles.narrowMain]}
-    >
-      <Stack gap="lg">{content}</Stack>
-    </Container>
-    {footer != null && typeof footer !== "boolean" && (
-      <footer {...stylex.props(styles.footer)}>{footer}</footer>
-    )}
-  </Stack>
+    <main {...stylex.props(styles.main)}>
+      <Container {...containers[width]}>
+        <Stack gap="lg">{content}</Stack>
+      </Container>
+    </main>
+    {footer ? <footer>{footer}</footer> : null}
+  </div>
 );
 
 export default PageLayout;
