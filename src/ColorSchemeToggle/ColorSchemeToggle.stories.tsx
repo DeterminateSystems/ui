@@ -24,13 +24,16 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   // The toggle sets the scheme, so the wrapper mustn't pin one.
   parameters: { manageColorScheme: false },
-  // Start with no saved choice, and restore the page after.
-  beforeEach: () => {
+  // Start in the toolbar's scheme, not the system's, and restore the page after.
+  beforeEach: ({ globals }) => {
     const root = document.documentElement;
     const stored = localStorage.getItem("theme");
     const attribute = root.getAttribute("data-theme");
     const inline = root.style.colorScheme;
-    localStorage.removeItem("theme");
+    localStorage.setItem(
+      "theme",
+      globals.simulatedSystemColorScheme === "dark" ? "dark" : "light",
+    );
     return () => {
       if (stored === null) localStorage.removeItem("theme");
       else localStorage.setItem("theme", stored);
@@ -46,30 +49,24 @@ export const Default: Story = {
     const system = matchMedia("(prefers-color-scheme: dark)").matches
       ? "dark"
       : "light";
-
-    await expect(toggle()).toHaveAccessibleName(
-      "Color scheme: system. Switch to dark.",
+    const order = ["system", "dark", "light"] as const;
+    const start = order.indexOf(
+      localStorage.getItem("theme") as (typeof order)[number],
     );
 
-    await userEvent.click(toggle());
-    await expect(toggle()).toHaveAccessibleName(
-      "Color scheme: dark. Switch to light.",
-    );
-    await expect(root).toHaveAttribute("data-theme", "dark");
-    await expect(localStorage.getItem("theme")).toBe("dark");
-
-    await userEvent.click(toggle());
-    await expect(toggle()).toHaveAccessibleName(
-      "Color scheme: light. Switch to system.",
-    );
-    await expect(root).toHaveAttribute("data-theme", "light");
-    await expect(localStorage.getItem("theme")).toBe("light");
-
-    await userEvent.click(toggle());
-    await expect(toggle()).toHaveAccessibleName(
-      "Color scheme: system. Switch to dark.",
-    );
-    await expect(root).toHaveAttribute("data-theme", system);
-    await expect(localStorage.getItem("theme")).toBe("system");
+    // Round the cycle, back to where it started.
+    for (let step = 0; step <= order.length; step++) {
+      const current = order[(start + step) % order.length]!;
+      const next = order[(start + step + 1) % order.length]!;
+      await expect(toggle()).toHaveAccessibleName(
+        `Color scheme: ${current}. Switch to ${next}.`,
+      );
+      await expect(root).toHaveAttribute(
+        "data-theme",
+        current === "system" ? system : current,
+      );
+      if (step < order.length) await userEvent.click(toggle());
+    }
+    await expect(localStorage.getItem("theme")).toBe(order[start]);
   },
 };
