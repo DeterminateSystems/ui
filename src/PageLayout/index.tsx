@@ -21,9 +21,6 @@ const styles = stylex.create({
   },
   footer: {
     paddingBlock: space.lg,
-    borderTopWidth: 1,
-    borderTopStyle: "solid",
-    borderTopColor: colors.border,
   },
 });
 
