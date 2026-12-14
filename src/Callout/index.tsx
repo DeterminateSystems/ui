@@ -11,14 +11,14 @@ import {
 } from "react";
 import type { IconType } from "react-icons";
 import {
-  HiCheckCircle,
-  HiExclamationTriangle,
-  HiInformationCircle,
-  HiPencilSquare,
-  HiSparkles,
-  HiXCircle,
-  HiXMark,
-} from "react-icons/hi2";
+  LuInfo,
+  LuLightbulb,
+  LuOctagonAlert,
+  LuPencilLine,
+  LuSparkles,
+  LuTriangleAlert,
+  LuX,
+} from "react-icons/lu";
 
 import Group from "../Group";
 import useDismissed from "../hooks/useDismissed";
@@ -37,15 +37,15 @@ const styles = stylex.create({
   callout: {
     paddingBlock: space.sm,
     paddingInline: space.md,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderStyle: "solid",
-    borderColor: "color-mix(in srgb, currentColor 30%, transparent)",
+    borderColor: "color-mix(in srgb, currentColor 40%, transparent)",
     borderRadius: radii.lg,
-    backgroundColor: "color-mix(in srgb, currentColor 8%, transparent)",
+    backgroundColor: "color-mix(in srgb, currentColor 4%, transparent)",
     lineHeight: lineHeights.relaxed,
   },
 
-  neutral: { color: colors.mutedForeground },
+  neutral: { color: colors.mutedForeground, borderColor: colors.border },
   info: { color: colors.info },
   success: { color: colors.success },
   highlight: { color: colors.highlight },
@@ -83,7 +83,10 @@ const styles = stylex.create({
       default: colors.mutedForeground,
       ":hover": colors.foreground,
     },
-    cursor: "pointer",
+    backgroundColor: {
+      default: "transparent",
+      ":hover": colors.accent,
+    },
   },
   title: {
     margin: 0,
@@ -91,32 +94,16 @@ const styles = stylex.create({
   },
 });
 
-const hover = (color: string) => ({
-  backgroundColor: {
-    default: "transparent",
-    ":hover": `color-mix(in srgb, ${color} 16%, transparent)`,
-  },
-});
-
-const closeHovers = stylex.create({
-  neutral: hover(colors.mutedForeground),
-  info: hover(colors.info),
-  success: hover(colors.success),
-  highlight: hover(colors.highlight),
-  warning: hover(colors.warning),
-  danger: hover(colors.danger),
-});
-
 export type CalloutTone =
   "neutral" | "info" | "success" | "highlight" | "warning" | "danger";
 
 const tones: Record<CalloutTone, { icon: IconType; name: string }> = {
-  neutral: { icon: HiPencilSquare, name: "Note" },
-  info: { icon: HiInformationCircle, name: "Info" },
-  success: { icon: HiCheckCircle, name: "Tip" },
-  highlight: { icon: HiSparkles, name: "Important" },
-  warning: { icon: HiExclamationTriangle, name: "Warning" },
-  danger: { icon: HiXCircle, name: "Danger" },
+  neutral: { icon: LuPencilLine, name: "Note" },
+  info: { icon: LuInfo, name: "Info" },
+  success: { icon: LuLightbulb, name: "Tip" },
+  highlight: { icon: LuSparkles, name: "Important" },
+  warning: { icon: LuTriangleAlert, name: "Warning" },
+  danger: { icon: LuOctagonAlert, name: "Danger" },
 };
 
 export interface CalloutProps extends Omit<
@@ -178,10 +165,9 @@ const Callout = ({
                 transition.colors,
                 focusRing.offset,
                 styles.closeButton,
-                closeHovers[tone],
               )}
             >
-              <HiXMark aria-hidden="true" {...stylex.props(styles.glyph)} />
+              <LuX aria-hidden="true" {...stylex.props(styles.glyph)} />
             </BaseButton>
           </span>
         ) : null}

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
-import { HiLockClosed } from "react-icons/hi2";
+import { LuLock } from "react-icons/lu";
 
 import CodeInline from "../CodeInline";
 import Stack from "../Stack";
@@ -121,7 +121,7 @@ export const WithCode: Story = {
 export const Icons: Story = {
   render: () => (
     <Stack>
-      <Callout tone="neutral" icon={HiLockClosed}>
+      <Callout tone="neutral" icon={LuLock}>
         <Callout.Title>Private flake</Callout.Title>
         <Text>Only members of your organization can see it.</Text>
       </Callout>
