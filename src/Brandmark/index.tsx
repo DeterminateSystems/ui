@@ -35,7 +35,8 @@ const hexagons = {
 export interface BrandmarkProps {
   /**
    * Its accessible name, such as "Determinate Systems", where it stands alone.
-   * Leave it out beside the name or inside a named link: then it's decoration.
+   * Leave it out, or blank, beside the name or inside a named link: then it's
+   * decoration.
    */
   label?: string;
 
@@ -69,9 +70,9 @@ const Brandmark: FC<BrandmarkProps> = ({
   return (
     <svg
       viewBox="0 0 5000 4330.17"
-      {...(label === undefined
-        ? { "aria-hidden": true }
-        : { role: "img", "aria-label": label })}
+      {...(label?.trim()
+        ? { role: "img", "aria-label": label }
+        : { "aria-hidden": true })}
       {...stylex.props(
         styles.mark,
         styles[size],

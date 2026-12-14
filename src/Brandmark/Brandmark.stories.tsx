@@ -39,7 +39,10 @@ export const Sizes: Story = {
   ),
 };
 
-/** In the page's text color, each hexagon at its own opacity so the overlaps show. */
+/**
+ * In the page's text color, each hexagon at its own opacity so the overlaps
+ * show.
+ */
 export const Mono: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
@@ -71,6 +74,16 @@ export const Decorative: Story = {
   ),
   play: async ({ canvas }) => {
     await expect(canvas.queryByRole("img")).toBeNull();
+  },
+};
+
+/** A blank label is no name, so the mark is decoration too. */
+export const BlankLabel: Story = {
+  args: { label: " " },
+  play: async ({ canvasElement }) => {
+    const mark = canvasElement.querySelector("svg");
+    await expect(mark).toHaveAttribute("aria-hidden", "true");
+    await expect(mark).not.toHaveAttribute("role");
   },
 };
 
