@@ -198,6 +198,22 @@ const InstallCard: FC<InstallCardProps> = ({
   );
 };
 
+/*
+  Until it has mounted, InstallCTA renders a card for each system and shows
+  the one for `data-install-target`, which installTargetScript sets before
+  the first paint. Without the attribute, it shows macOS. Plain CSS, as
+  StyleX can't select `:root[…]`; React hoists it into <head> once.
+*/
+const targetRule = `
+:root:not([data-install-target="wsl"], [data-install-target="linux"])
+  [data-install-cta-target]:not([data-install-cta-target="macos"]),
+:root[data-install-target="wsl"]
+  [data-install-cta-target]:not([data-install-cta-target="wsl"]),
+:root[data-install-target="linux"]
+  [data-install-cta-target]:not([data-install-cta-target="linux"]) {
+  display: none;
+}`;
+
 /** The target the head script put on `<html>`, if it's one with a panel. */
 function headTarget(): PanelTarget | undefined {
   const slug = document.documentElement.getAttribute("data-install-target");
@@ -211,7 +227,7 @@ function headTarget(): PanelTarget | undefined {
  * guide.
  *
  * Without `initialTarget`, the server renders a card for each system and
- * the global stylesheet shows the one `installTargetScript` picked, so the
+ * its own stylesheet shows the one `installTargetScript` picked, so the
  * right one shows from the first paint. Once mounted, the others go. Without
  * the script, macOS shows until the card has mounted and guessed.
  */
@@ -228,6 +244,9 @@ const InstallCTA: FC<InstallCTAProps> = ({ initialTarget, ...props }) => {
 
   return (
     <div {...stylex.props(styles.root)}>
+      <style href="install-cta-target" precedence="default">
+        {targetRule}
+      </style>
       {targets
         .filter((target) => shown === undefined || target === shown)
         .map((target) => (

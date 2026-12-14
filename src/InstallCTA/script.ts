@@ -24,17 +24,15 @@ export interface InstallTargetScriptOptions {
    * pass the card's `storageKey`. Without one, only the user agent counts.
    */
   storageKey?: string;
-
-  /** The attribute on `<html>` to set. Defaults to `data-install-target`. */
-  attribute?: string;
 }
 
 /**
  * A script for the page's `<head>` that works out, before first paint, the
- * install target `InstallCTA` will open on once hydrated, and puts its slug
- * on `<html>` for a stylesheet to key off. It decides as the card does: the
- * reader's stored choice, if it's a system with a panel, or else
- * `detectInstallTarget`'s guess from the user agent, which isn't stored.
+ * install target `InstallCTA` should open on, and puts its slug on `<html>`
+ * as `data-install-target`, which the card shows from first paint. It decides
+ * as the card does: the reader's stored choice, if it's a system with a
+ * panel, or else `detectInstallTarget`'s guess from the user agent, which
+ * isn't stored.
  *
  * Plain ES5, as it runs before any bundle: the guess repeats
  * `detectInstallTarget`'s rules, so change the two together.
@@ -43,7 +41,6 @@ export interface InstallTargetScriptOptions {
  */
 export function installTargetScript({
   storageKey,
-  attribute = "data-install-target",
 }: InstallTargetScriptOptions = {}): string {
   const stored = Object.fromEntries(
     PANEL_TARGETS.map((target) => [target, INSTALL_TARGET_SLUGS[target]]),
@@ -58,6 +55,6 @@ var u=navigator.userAgent,v=Object.prototype.hasOwnProperty.call(s,t)?s[t]
 :u.indexOf("Windows")>=0?${slug(InstallTarget.WSL)}
 :u.indexOf("Linux")>=0&&u.indexOf("Android")<0?${slug(InstallTarget.Linux)}
 :${slug(InstallTarget.MacOS)};
-document.documentElement.setAttribute(${JSON.stringify(attribute)},v);
+document.documentElement.setAttribute("data-install-target",v);
 }catch(e){}})()`;
 }
