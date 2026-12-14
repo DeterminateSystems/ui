@@ -132,7 +132,7 @@ const styles = stylex.create({
     width: sizes.iconSm,
     height: sizes.iconSm,
   },
-  // A link's arrow: it leaves the tabs.
+  // A link's arrow: it leaves the site.
   arrow: {
     flexShrink: 0,
     width: sizes.iconXs,
@@ -308,7 +308,8 @@ export interface TabsLinkProps {
 
 /**
  * Looks like a tab, but goes somewhere: for `trailing` on a `Tabs.List`. An
- * arrow after the label says it leaves.
+ * arrow after the label says it leaves the site; a path on the same site
+ * gets none.
  */
 const Link: FC<PropsWithChildren<TabsLinkProps>> = ({
   href,
@@ -318,9 +319,16 @@ const Link: FC<PropsWithChildren<TabsLinkProps>> = ({
   <a href={href} {...tabStyles()}>
     {Icon ? <Icon aria-hidden="true" {...stylex.props(styles.icon)} /> : null}
     {children}
-    <HiArrowUpRight aria-hidden="true" {...stylex.props(styles.arrow)} />
+    {isExternal(href) ? (
+      <HiArrowUpRight aria-hidden="true" {...stylex.props(styles.arrow)} />
+    ) : null}
   </a>
 );
+
+/** A URL with a scheme (`https:`, `mailto:`) or a protocol-relative one. */
+function isExternal(href: string): boolean {
+  return /^([a-z][a-z\d+.-]*:|\/\/)/i.test(href);
+}
 
 /**
  * Lets the arrow keys reach `trailing`'s links, which look like tabs: right
