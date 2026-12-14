@@ -12,7 +12,7 @@ import Card from "../Card";
 import CodeBlock from "../CodeBlock";
 import Stack from "../Stack";
 import Tabs from "../Tabs";
-import { sizes } from "../theme/tokens.stylex";
+import { media, sizes } from "../theme/tokens.stylex";
 import pkgIcon from "./pkgIcon";
 import { INSTALL_TARGET_SLUGS } from "./script";
 import {
@@ -74,6 +74,13 @@ const styles = stylex.create({
   },
   command: {
     alignSelf: "stretch",
+  },
+  // Across the panel on a phone, so the label can wrap rather than overflow.
+  download: {
+    alignSelf: {
+      default: "stretch",
+      [media.sm]: "start",
+    },
   },
   // The package itself, before the label: what the reader is about to get.
   downloadArrow: {
@@ -150,23 +157,26 @@ const InstallCard: FC<InstallCardProps> = ({
             </Card.Header>
 
             {target === InstallTarget.MacOS ? (
-              <Button
-                href={MACOS_PACKAGE_URL}
-                download
-                size="lg"
-                icon={
-                  <img
-                    src={pkgIcon}
-                    alt=""
-                    {...stylex.props(styles.downloadIcon)}
-                  />
-                }
-                endIcon={
-                  <HiArrowDownTray {...stylex.props(styles.downloadArrow)} />
-                }
-              >
-                Download Determinate Nix
-              </Button>
+              <div {...stylex.props(styles.download)}>
+                <Button
+                  href={MACOS_PACKAGE_URL}
+                  download
+                  size="lg"
+                  fullWidth
+                  icon={
+                    <img
+                      src={pkgIcon}
+                      alt=""
+                      {...stylex.props(styles.downloadIcon)}
+                    />
+                  }
+                  endIcon={
+                    <HiArrowDownTray {...stylex.props(styles.downloadArrow)} />
+                  }
+                >
+                  Download Determinate Nix
+                </Button>
+              </div>
             ) : (
               <div {...stylex.props(styles.command)}>
                 {command ?? (

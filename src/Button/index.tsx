@@ -12,6 +12,7 @@ import {
   colors,
   fontSizes,
   fontWeights,
+  media,
   radii,
   scale,
   sizes,
@@ -86,8 +87,8 @@ const styles = stylex.create({
   // The size for a page's main action: the install card's download.
   lg: {
     paddingBlock: space.sm,
-    paddingInline: space.xl,
-    fontSize: fontSizes.lg,
+    paddingInline: { default: space.lg, [media.sm]: space.xl },
+    fontSize: { default: fontSizes.base, [media.sm]: fontSizes.lg },
   },
   // `rounded`: a radius that grows with the size.
   smRounded: { borderRadius: radii.xs },
@@ -99,11 +100,29 @@ const styles = stylex.create({
   // own, which a label's edge doesn't. A whole step put it against the edge.
   smIcon: { paddingInlineStart: `calc(${space.sm} - ${scale.unit} / 2)` },
   mdIcon: { paddingInlineStart: `calc(${space.md} - ${scale.unit} / 2)` },
-  lgIcon: { paddingInlineStart: `calc(${space.xl} - ${scale.unit} / 2)` },
+  lgIcon: {
+    paddingInlineStart: {
+      default: `calc(${space.lg} - ${scale.unit} / 2)`,
+      [media.sm]: `calc(${space.xl} - ${scale.unit} / 2)`,
+    },
+  },
   // The same, at the end, for an icon after the label.
   smEndIcon: { paddingInlineEnd: `calc(${space.sm} - ${scale.unit} / 2)` },
   mdEndIcon: { paddingInlineEnd: `calc(${space.md} - ${scale.unit} / 2)` },
-  lgEndIcon: { paddingInlineEnd: `calc(${space.xl} - ${scale.unit} / 2)` },
+  lgEndIcon: {
+    paddingInlineEnd: {
+      default: `calc(${space.lg} - ${scale.unit} / 2)`,
+      [media.sm]: `calc(${space.xl} - ${scale.unit} / 2)`,
+    },
+  },
+
+  // As wide as what it's in; the label wraps rather than overflowing.
+  fullWidth: {
+    width: "100%",
+    whiteSpace: "normal",
+    textAlign: "center",
+    textWrap: "balance",
+  },
 
   icon: {
     display: "inline-flex",
@@ -259,6 +278,8 @@ interface CommonProps {
   icon?: ReactNode;
   /** After the label: an icon for where it goes, like a download's arrow. */
   endIcon?: ReactNode;
+  /** Fill the width of what it's in, wrapping the label if it must. */
+  fullWidth?: boolean;
   children: ReactNode;
 }
 
@@ -313,6 +334,7 @@ const Button: FC<ButtonProps> = ({
   shape = "pill",
   icon,
   endIcon,
+  fullWidth = false,
   children,
   ...rest
 }) => {
@@ -329,6 +351,7 @@ const Button: FC<ButtonProps> = ({
     corners[shape][size],
     icon ? iconPaddings[size] : null,
     endIcon ? endIconPaddings[size] : null,
+    fullWidth ? styles.fullWidth : null,
   );
   const content = (
     <>
