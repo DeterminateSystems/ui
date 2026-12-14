@@ -19,7 +19,6 @@ const styles = stylex.create({
     width: sizes.control,
     height: sizes.control,
     borderRadius: radii.md,
-    cursor: "pointer",
     color: {
       default: colors.mutedForeground,
       ":hover": colors.foreground,
