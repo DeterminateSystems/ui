@@ -49,13 +49,29 @@ export const WithText: Story = {
 };
 
 /**
- * Click Copy where the browser refuses the clipboard, and it says so over
+ * The browser refuses the clipboard here: click Copy, and it says so over
  * the button, so nothing moves. Clicking it again tries again.
  */
 export const CouldntCopy: Story = {
   name: "Couldn't copy",
   args: { showText: true, what: "the command" },
   tags: ["!autodocs"],
+  beforeEach: () => {
+    const writeText = spyOn(navigator.clipboard, "writeText").mockRejectedValue(
+      new DOMException("Denied", "NotAllowedError"),
+    );
+    const error = spyOn(console, "error").mockImplementation(() => {});
+    return () => {
+      writeText.mockRestore();
+      error.mockRestore();
+    };
+  },
+};
+
+/** "Couldn't copy" clicked, for the tests and Chromatic. */
+export const CouldntCopyClicked: Story = {
+  args: { showText: true, what: "the command" },
+  tags: ["!dev", "!autodocs"],
   beforeEach: () => {
     const writeText = spyOn(navigator.clipboard, "writeText").mockRejectedValue(
       new DOMException("Denied", "NotAllowedError"),
