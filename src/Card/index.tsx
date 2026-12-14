@@ -342,23 +342,30 @@ const Card = ({
 };
 
 export interface CardHeaderProps extends PartProps {
-  /** Beside the title, in the upper right: a `Badge`, say. */
+  /** Beside the title, its first child, in the upper right: a `Badge`, say. */
   end?: ReactNode;
 }
 
 /** The title and description, at the top. */
-const Header: FC<CardHeaderProps> = ({ end, children, ...rest }) => (
-  <div {...rest} {...stylex.props(usePart())}>
-    {end != null ? (
-      <Group gap="sm" align="start" justify="between" wrap={false}>
-        <Stack gap="xs">{children}</Stack>
-        <div {...stylex.props(styles.headerEnd)}>{end}</div>
-      </Group>
-    ) : (
-      <Stack gap="xs">{children}</Stack>
-    )}
-  </div>
-);
+const Header: FC<CardHeaderProps> = ({ end, children, ...rest }) => {
+  const [title, ...below] = Children.toArray(children);
+
+  return (
+    <div {...rest} {...stylex.props(usePart())}>
+      <Stack gap="xs">
+        {end != null ? (
+          <Group gap="sm" align="start" justify="between" wrap={false}>
+            {title}
+            <div {...stylex.props(styles.headerEnd)}>{end}</div>
+          </Group>
+        ) : (
+          title
+        )}
+        {below}
+      </Stack>
+    </div>
+  );
+};
 
 export interface CardTitleProps extends PartProps<HTMLHeadingElement> {
   /**
