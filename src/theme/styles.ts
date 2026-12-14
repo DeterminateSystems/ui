@@ -1,6 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { colors, motion } from "./tokens.stylex";
+import { colors, motion, radii, sizes } from "./tokens.stylex";
 
 /* Shared styles: put them first in `stylex.props(...)`, as later ones win. */
 
@@ -46,6 +46,31 @@ export const control = stylex.create({
     fontWeight: "inherit",
     lineHeight: "inherit",
     letterSpacing: "inherit",
+  },
+});
+
+/** A quiet, icon-only button in a header, such as `ColorSchemeToggle`, and its icon. */
+export const iconButton = stylex.create({
+  button: {
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    flexShrink: 0,
+    width: sizes.control,
+    height: sizes.control,
+    borderRadius: radii.md,
+    color: {
+      default: colors.mutedForeground,
+      ":hover": colors.foreground,
+    },
+    backgroundColor: {
+      default: "transparent",
+      ":hover": colors.accent,
+    },
+  },
+  icon: {
+    width: sizes.iconMd,
+    height: sizes.iconMd,
   },
 });
 

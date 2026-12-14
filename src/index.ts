@@ -34,3 +34,7 @@ export {
   type PageLayoutWidth,
   default as PageLayout,
 } from "./PageLayout";
+export {
+  type SearchButtonProps,
+  default as SearchButton,
+} from "./SearchButton";

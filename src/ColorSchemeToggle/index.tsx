@@ -7,33 +7,7 @@ import { useEffect, useState, type FC } from "react";
 import { LuMonitor, LuMoon, LuSun } from "react-icons/lu";
 
 import type { ColorSchemePreference } from "../color-scheme";
-import { control, focusRing, transition } from "../theme/styles";
-import { colors, radii, sizes } from "../theme/tokens.stylex";
-
-const styles = stylex.create({
-  toggle: {
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-    flexShrink: 0,
-    width: sizes.control,
-    height: sizes.control,
-    borderRadius: radii.md,
-    cursor: "pointer",
-    color: {
-      default: colors.mutedForeground,
-      ":hover": colors.foreground,
-    },
-    backgroundColor: {
-      default: "transparent",
-      ":hover": colors.accent,
-    },
-  },
-  icon: {
-    width: sizes.iconMd,
-    height: sizes.iconMd,
-  },
-});
+import { control, focusRing, iconButton, transition } from "../theme/styles";
 
 const CYCLE: readonly ColorSchemePreference[] = ["system", "dark", "light"];
 
@@ -75,7 +49,7 @@ const ColorSchemeToggle: FC = () => {
         control.reset,
         transition.colors,
         focusRing.offset,
-        styles.toggle,
+        iconButton.button,
       )}
     >
       {CYCLE.map((choice) => {
@@ -85,7 +59,7 @@ const ColorSchemeToggle: FC = () => {
             key={choice}
             aria-hidden="true"
             data-color-scheme-icon={choice}
-            {...stylex.props(styles.icon)}
+            {...stylex.props(iconButton.icon)}
           />
         );
       })}
