@@ -1,5 +1,9 @@
 "use client";
 
+import {
+  type TextDirection,
+  useDirection,
+} from "@base-ui/react/direction-provider";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import * as stylex from "@stylexjs/stylex";
 import {
@@ -209,7 +213,10 @@ const Tabs = ({
     <BaseTabs.Root
       value={value}
       defaultValue={defaultValue}
-      onValueChange={(next: string) => onValueChange?.(next)}
+      // Base UI reports `null` when the open tab goes away.
+      onValueChange={(next: unknown) => {
+        if (typeof next === "string") onValueChange?.(next);
+      }}
       {...stylex.props(roots[variant])}
     >
       {children}
@@ -241,10 +248,13 @@ const List: FC<PropsWithChildren<TabsListProps>> = ({
   children,
 }) => {
   const { variant } = useTabsContext("List");
+  const direction = useDirection();
 
   return (
     <div
-      onKeyDown={trailing ? arrowOntoTrailing : undefined}
+      onKeyDown={
+        trailing ? (event) => arrowOntoTrailing(event, direction) : undefined
+      }
       {...stylex.props(lists[variant][placement])}
     >
       {/* The row: the tablist, then anything after it that isn't a tab. */}
@@ -318,8 +328,15 @@ const Link: FC<PropsWithChildren<TabsLinkProps>> = ({
  * back to the last tab. The links stay outside the tablist, since they
  * aren't tabs, and Tab reaches them too. Base UI moves between the tabs.
  */
-function arrowOntoTrailing(event: KeyboardEvent<HTMLElement>) {
-  if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+function arrowOntoTrailing(
+  event: KeyboardEvent<HTMLElement>,
+  direction: TextDirection,
+) {
+  const [forward, back] =
+    direction === "rtl"
+      ? ["ArrowLeft", "ArrowRight"]
+      : ["ArrowRight", "ArrowLeft"];
+  if (event.key !== forward && event.key !== back) return;
 
   const row = event.currentTarget;
   const tabs = Array.from(
@@ -334,8 +351,8 @@ function arrowOntoTrailing(event: KeyboardEvent<HTMLElement>) {
   const onLastTab = at === tabs.length - 1;
   if (at < 0 || (!onLink && !onLastTab)) return;
 
-  const next = items[at + (event.key === "ArrowRight" ? 1 : -1)];
-  if (!next || (onLastTab && event.key === "ArrowLeft")) return;
+  const next = items[at + (event.key === forward ? 1 : -1)];
+  if (!next || (onLastTab && event.key === back)) return;
 
   event.preventDefault();
   next.focus();

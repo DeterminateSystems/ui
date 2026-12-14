@@ -1,3 +1,4 @@
+import { DirectionProvider } from "@base-ui/react/direction-provider";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { FaApple, FaLinux, FaWindows } from "react-icons/fa6";
 import { SiNixos } from "react-icons/si";
@@ -127,6 +128,31 @@ export const KeyboardToLink: Story = {
     await expect(linux).toHaveAttribute("aria-selected", "true");
 
     await userEvent.keyboard("{ArrowLeft}");
+    await expect(linux).toHaveFocus();
+  },
+};
+
+/** Right to left, the arrow keys swap: the left arrow runs on to the link. */
+export const KeyboardToLinkRightToLeft: Story = {
+  ...BottomWithLink,
+  tags: ["!autodocs"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: (args, context) => (
+    <DirectionProvider direction="rtl">
+      <div dir="rtl">{BottomWithLink.render!(args, context)}</div>
+    </DirectionProvider>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const linux = canvas.getByRole("tab", { name: "Linux" });
+    const nixos = canvas.getByRole("link", { name: "NixOS" });
+
+    await userEvent.click(linux);
+    await userEvent.keyboard("{ArrowLeft}");
+    await expect(nixos).toHaveFocus();
+    await expect(linux).toHaveAttribute("aria-selected", "true");
+
+    await userEvent.keyboard("{ArrowRight}");
     await expect(linux).toHaveFocus();
   },
 };
