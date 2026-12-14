@@ -8,46 +8,49 @@ import {
 
 const delay = 1_000;
 
-/** A copy handler, and whether `data` was copied in the last second. */
+export type CopyStatus = "idle" | "copied" | "failed";
+
+/**
+ * A copy handler, how the last copy went, and a way to clear it. "copied"
+ * clears after a second; "failed" stays until cleared or tried again.
+ */
 function useCopy(
   data: string,
-): [(event?: SyntheticEvent<Element>) => void, boolean] {
-  const [copied, setCopied] = useState(false);
+): [(event?: SyntheticEvent<Element>) => void, CopyStatus, () => void] {
+  const [status, setStatus] = useState<CopyStatus>("idle");
   const timeoutId = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const handleCopy = useCallback(
-    (event?: SyntheticEvent<Element>) => {
-      event?.preventDefault();
-
-      navigator.clipboard
-        .writeText(data)
-        .then(() => {
-          setCopied(true);
-
-          if (timeoutId.current !== null) {
-            clearTimeout(timeoutId.current);
-          }
-
-          timeoutId.current = setTimeout(() => {
-            setCopied(false);
-            timeoutId.current = null;
-          }, delay);
-        })
-        .catch((error) => {
-          console.error("Couldn't write to clipboard", error);
-        });
-    },
-    [data],
-  );
-
-  // New data hasn't been copied yet.
-  useEffect(() => {
-    setCopied(false);
+  const reset = useCallback(() => {
     if (timeoutId.current !== null) {
       clearTimeout(timeoutId.current);
       timeoutId.current = null;
     }
-  }, [data]);
+    setStatus("idle");
+  }, []);
+
+  const handleCopy = useCallback(
+    (event?: SyntheticEvent<Element>) => {
+      event?.preventDefault();
+      reset();
+
+      Promise.resolve()
+        .then(() => navigator.clipboard.writeText(data))
+        .then(
+          () => {
+            setStatus("copied");
+            timeoutId.current = setTimeout(reset, delay);
+          },
+          (error) => {
+            console.error("Couldn't write to clipboard", error);
+            setStatus("failed");
+          },
+        );
+    },
+    [data, reset],
+  );
+
+  // New data hasn't been copied yet.
+  useEffect(reset, [data, reset]);
 
   useEffect(() => {
     return () => {
@@ -58,7 +61,7 @@ function useCopy(
     };
   }, []);
 
-  return [handleCopy, copied] as const;
+  return [handleCopy, status, reset];
 }
 
 export default useCopy;
