@@ -70,7 +70,7 @@ gaps satisfies Record<Gap, unknown>;
 rowGaps satisfies Record<Gap, unknown>;
 columnGaps satisfies Record<Gap, unknown>;
 
-/** The breakpoints a responsive value can change at, from `media`. */
+/** The breakpoints a responsive value can change at, from `mediaSteps`. */
 export type Breakpoint = "sm" | "md" | "lg" | "xl";
 
 /** A value for every width, or one from each breakpoint up. */

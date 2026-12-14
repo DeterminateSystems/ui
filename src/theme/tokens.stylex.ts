@@ -42,11 +42,23 @@ export const brand = stylex.defineConsts({
   white: "#ffffff",
 });
 
+/**
+ * Each breakpoint and up. For a value that changes at more than one, use
+ * `mediaSteps`: StyleX doesn't keep overlapping queries in order.
+ */
 export const media = stylex.defineConsts({
   sm: "@media (min-width: 40rem)",
   md: "@media (min-width: 48rem)",
   lg: "@media (min-width: 64rem)",
   xl: "@media (min-width: 80rem)",
+});
+
+/** The breakpoints as ranges of the viewport's width, which don't overlap. */
+export const mediaSteps = stylex.defineConsts({
+  sm: "@media (40rem <= width < 48rem)",
+  md: "@media (48rem <= width < 64rem)",
+  lg: "@media (64rem <= width < 80rem)",
+  xl: "@media (width >= 80rem)",
 });
 
 /**

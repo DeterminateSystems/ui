@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 import type { FC } from "react";
 
 import type { LayoutProps } from "../theme/layout";
-import { media, sizes, space, steps } from "../theme/tokens.stylex";
+import { mediaSteps, sizes, space, steps } from "../theme/tokens.stylex";
 
 const styles = stylex.create({
   container: {
@@ -29,8 +29,10 @@ const styles = stylex.create({
   base: {
     paddingInline: {
       default: space.md,
-      [media.sm]: space.lg,
-      [media.md]: space.xl,
+      [mediaSteps.sm]: space.lg,
+      [mediaSteps.md]: space.xl,
+      [mediaSteps.lg]: space.xl,
+      [mediaSteps.xl]: space.xl,
     },
   },
   slim: { paddingInline: space.sm },

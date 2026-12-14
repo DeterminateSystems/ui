@@ -11,7 +11,7 @@ import {
   type Responsive,
   rowGaps,
 } from "../theme/layout";
-import { media } from "../theme/tokens.stylex";
+import { mediaSteps } from "../theme/tokens.stylex";
 
 const repeat = (columns: number) => `repeat(${columns}, minmax(0, 1fr))`;
 
@@ -25,10 +25,10 @@ const styles = stylex.create({
   fixed: (base: string, sm: string, md: string, lg: string, xl: string) => ({
     gridTemplateColumns: {
       default: base,
-      [media.sm]: sm,
-      [media.md]: md,
-      [media.lg]: lg,
-      [media.xl]: xl,
+      [mediaSteps.sm]: sm,
+      [mediaSteps.md]: md,
+      [mediaSteps.lg]: lg,
+      [mediaSteps.xl]: xl,
     },
   }),
 });
