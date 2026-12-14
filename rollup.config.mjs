@@ -81,6 +81,8 @@ export default defineConfig({
     // The head script, and `ThemeProvider` without every component.
     "color-scheme": "src/color-scheme.ts",
     "theme/tokens.stylex": "src/theme/tokens.stylex.ts",
+    // The install target's head script, free of React too.
+    "install-target": "src/install-target.ts",
   },
   // The site's bundler tree-shakes. Ours would leave StyleX calls unbound.
   treeshake: false,
@@ -104,6 +106,9 @@ export default defineConfig({
       "@stylexjs/stylex",
       "@base-ui/react",
       "next-themes",
+      "@shikijs/core",
+      "@shikijs/engine-javascript",
+      "@shikijs/langs",
     ].some((dep) => id === dep || id.startsWith(`${dep}/`)),
   onwarn(warning, warn) {
     if (warning.code !== "MODULE_LEVEL_DIRECTIVE") warn(warning);
