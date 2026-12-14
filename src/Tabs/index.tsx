@@ -13,6 +13,7 @@ import {
   type KeyboardEvent,
   type PropsWithChildren,
   type ReactNode,
+  useSyncExternalStore,
 } from "react";
 import type { IconType } from "react-icons";
 import { HiArrowUpRight } from "react-icons/hi2";
@@ -315,19 +316,38 @@ const Link: FC<PropsWithChildren<TabsLinkProps>> = ({
   href,
   icon: Icon,
   children,
-}) => (
-  <a href={href} {...tabStyles()}>
-    {Icon ? <Icon aria-hidden="true" {...stylex.props(styles.icon)} /> : null}
-    {children}
-    {isExternal(href) ? (
-      <HiArrowUpRight aria-hidden="true" {...stylex.props(styles.arrow)} />
-    ) : null}
-  </a>
-);
+}) => {
+  const origin = useSyncExternalStore(noChange, pageOrigin, noOrigin);
 
-/** A URL with a scheme (`https:`, `mailto:`) or a protocol-relative one. */
-function isExternal(href: string): boolean {
-  return /^([a-z][a-z\d+.-]*:|\/\/)/i.test(href);
+  return (
+    <a href={href} {...tabStyles()}>
+      {Icon ? <Icon aria-hidden="true" {...stylex.props(styles.icon)} /> : null}
+      {children}
+      {isExternal(href, origin) ? (
+        <HiArrowUpRight aria-hidden="true" {...stylex.props(styles.arrow)} />
+      ) : null}
+    </a>
+  );
+};
+
+const noChange = () => () => {};
+const pageOrigin = () => window.location.origin;
+const noOrigin = () => null;
+
+/**
+ * A URL with a scheme (`https:`, `mailto:`) or a protocol-relative one, read
+ * as a browser reads it, unless it's on this page's origin. Before hydration
+ * there's no page to compare with, so every such URL counts.
+ */
+function isExternal(href: string, origin: string | null): boolean {
+  const url = href.replace(/^[\u0000-\u0020]+|[\t\n\r]/g, "");
+  if (!/^([a-z][a-z\d+.-]*:|\/\/)/i.test(url)) return false;
+  if (origin === null) return true;
+  try {
+    return new URL(url, origin).origin !== origin;
+  } catch {
+    return true;
+  }
 }
 
 /**
