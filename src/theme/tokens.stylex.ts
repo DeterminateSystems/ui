@@ -95,6 +95,7 @@ export const colors = stylex.defineVars({
   card: `light-dark(${palette.white}, ${palette.darkSurface1})`,
   /** An outline button's fill: a step off the page in light, a card's in dark. */
   control: `light-dark(${palette.gray50}, ${palette.darkSurface1})`,
+  link: `light-dark(${brand.richBlue}, ${brand.skyBlue})`,
 
   /** The one loud control. */
   primary: brand.richBlue,
@@ -137,8 +138,30 @@ export const colors = stylex.defineVars({
   /** Dims the page behind a modal. */
   overlay: "light-dark(rgb(19 19 26 / 40%), rgb(0 0 0 / 60%))",
 
+  /** A terminal window's controls. */
+  windowClose: "#ff5f57",
+  windowMinimize: "#febc2e",
+  windowZoom: "#28c840",
+
   /** The focus outline. */
   ring: brand.oceanBlue,
+});
+
+/** Code's colors, 4.5:1 or better on the code well (`colors.muted`). */
+export const syntax = stylex.defineVars({
+  plain: `light-dark(${palette.gray900}, ${palette.white})`,
+  comment: `light-dark(${palette.gray600}, ${palette.grayLight})`,
+  /** A shell command's bare arguments. */
+  argument: "light-dark(#3d3d50, #d4d4de)",
+  keyword: "light-dark(#cd1e88, #f06bb8)",
+  function: "light-dark(#086bb5, #1e9fd9)",
+  string: "light-dark(#b4530f, #f39a4d)",
+  /** Numbers, constants, and a command's flags. */
+  constant: "light-dark(#8b2cbf, #b57ae0)",
+  /** Variables, attributes, and keys. */
+  variable: "light-dark(#0d4d9c, #6fa8ee)",
+  inserted: "light-dark(#11663f, #3dd68c)",
+  deleted: "light-dark(#b0242a, #ff9592)",
 });
 
 /** Named, not shipped: the page loads the fonts (see the README). */
@@ -195,10 +218,17 @@ export const space = stylex.defineVars({
 
 export const sizes = stylex.defineVars({
   control: step(9),
+  cardIcon: step(12),
+  /** A terminal window's control dots. */
+  dot: step(2.5),
   controlSm: step(8),
+  /** A badge's height, beside text and beside a heading. */
+  badgeSm: step(5),
+  badge: step(6),
   iconXs: step(3.5),
   iconSm: step(4),
   iconMd: step(4.5),
+  iconLg: step(6),
   busySm: step(4),
   busyMd: step(8),
   busyLg: step(12),
@@ -211,6 +241,7 @@ export const sizes = stylex.defineVars({
   modalSm: "26rem",
   modalMd: "32rem",
   modalLg: "40rem",
+  cardMax: "48rem",
 });
 
 export const radii = stylex.defineVars({
