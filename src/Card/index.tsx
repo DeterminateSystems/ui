@@ -34,8 +34,8 @@ import {
   In parts, as shadcn's are:
 
     <Card>
-      <Card.Corners start={<Card.Icon icon={HiShieldCheck} />} end={<Badge>New</Badge>} />
-      <Card.Header>
+      <Card.Corners start={<Card.Icon icon={HiShieldCheck} />} />
+      <Card.Header end={<Badge>New</Badge>}>
         <Card.Title>Title</Card.Title>
         <Card.Description>A line under it.</Card.Description>
       </Card.Header>
@@ -130,6 +130,10 @@ const styles = stylex.create({
     fontSize: fontSizes.base,
     lineHeight: lineHeights.normal,
     color: colors.mutedForeground,
+  },
+
+  headerEnd: {
+    flexShrink: 0,
   },
 
   // Alone, the end corner keeps to its side.
@@ -337,10 +341,22 @@ const Card = ({
   );
 };
 
+export interface CardHeaderProps extends PartProps {
+  /** Beside the title, in the upper right: a `Badge`, say. */
+  end?: ReactNode;
+}
+
 /** The title and description, at the top. */
-const Header: FC<PartProps> = ({ children, ...rest }) => (
+const Header: FC<CardHeaderProps> = ({ end, children, ...rest }) => (
   <div {...rest} {...stylex.props(usePart())}>
-    <Stack gap="xs">{children}</Stack>
+    {end != null ? (
+      <Group gap="sm" align="start" justify="between" wrap={false}>
+        <Stack gap="xs">{children}</Stack>
+        <div {...stylex.props(styles.headerEnd)}>{end}</div>
+      </Group>
+    ) : (
+      <Stack gap="xs">{children}</Stack>
+    )}
   </div>
 );
 
@@ -419,7 +435,8 @@ export interface CardCornersProps extends PartProps {
 /**
  * A row along the top, above the title, with something in either corner:
  * a `Card.Icon` in the start, a `Badge` in the end. On an `external` card
- * the end shows an arrow out of the box, unless `end` is given.
+ * the end shows an arrow out of the box, unless `end` is given. For a badge
+ * alone, give it to `Card.Header`'s `end`, beside the title.
  */
 const Corners: FC<CardCornersProps> = ({ start, end, ...rest }) => {
   const { href, external } = useContext(CardContext);

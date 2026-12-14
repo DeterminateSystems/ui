@@ -98,12 +98,11 @@ export const Link: Story = {
   ),
 };
 
-/** A badge in the upper right corner, above the title. */
+/** A badge in the upper right corner, beside the title. */
 export const BadgeEnd: Story = {
   render: (args) => (
     <Card {...args}>
-      <Card.Corners end={<Badge tone="highlight">New</Badge>} />
-      <Card.Header>
+      <Card.Header end={<Badge tone="highlight">New</Badge>}>
         <Card.Title>Parallel evaluation</Card.Title>
         <Card.Description>
           Evaluate a flake's outputs on every core.

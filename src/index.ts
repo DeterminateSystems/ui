@@ -23,6 +23,7 @@ export {
   type CardColumnsProps,
   type CardCornersProps,
   type CardFooterProps,
+  type CardHeaderProps,
   type CardIconProps,
   type CardProps,
   type CardTitleProps,
