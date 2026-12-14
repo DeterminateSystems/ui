@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, spyOn, waitFor } from "storybook/test";
+import { expect, screen, spyOn, waitFor } from "storybook/test";
 
 import CopyButton from "./";
 
@@ -18,6 +18,8 @@ export const Default: Story = {
 
 export const Copied: Story = {
   args: { what: "the FlakeHub resource name" },
+  tags: ["!dev", "!autodocs"],
+  parameters: { chromatic: { disableSnapshot: true } },
   // The test browser has no clipboard access.
   beforeEach: () => {
     const writeText = spyOn(
@@ -42,8 +44,18 @@ export const Copied: Story = {
   },
 };
 
-export const Failed: Story = {
-  args: { what: "the FlakeHub resource name", showText: true },
+export const WithText: Story = {
+  args: { showText: true, what: "the command" },
+};
+
+/**
+ * Click Copy where the browser refuses the clipboard, and it says so over
+ * the button, so nothing moves. Clicking it again tries again.
+ */
+export const CouldntCopy: Story = {
+  name: "Couldn't copy",
+  args: { showText: true, what: "the command" },
+  tags: ["!autodocs"],
   beforeEach: () => {
     const writeText = spyOn(navigator.clipboard, "writeText").mockRejectedValue(
       new DOMException("Denied", "NotAllowedError"),
@@ -56,17 +68,19 @@ export const Failed: Story = {
   },
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(
-      canvas.getByRole("button", { name: "Copy the FlakeHub resource name" }),
+      canvas.getByRole("button", { name: "Copy the command" }),
     );
     await waitFor(() =>
       expect(canvas.getByRole("status")).toHaveTextContent(
         "Couldn't copy to the clipboard.",
       ),
     );
-    await expect(canvas.getByText("Couldn't copy")).toBeVisible();
-  },
-};
+    await expect(await screen.findByText("Couldn't copy")).toBeVisible();
 
-export const WithText: Story = {
-  args: { showText: true, what: "the command" },
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Copy the command" }),
+    );
+    await expect(navigator.clipboard.writeText).toHaveBeenCalledTimes(2);
+    await expect(await screen.findByText("Couldn't copy")).toBeVisible();
+  },
 };

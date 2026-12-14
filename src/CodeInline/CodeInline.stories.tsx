@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, spyOn, waitFor, within } from "storybook/test";
+import { expect, screen, spyOn, waitFor, within } from "storybook/test";
 
 import { phoneModes } from "../../.storybook/modes";
 import { Text, Width } from "../stories";
@@ -42,7 +42,10 @@ export const AccessibleName: Story = {
   },
 };
 
+/** Says so over the code until dismissed. */
 export const Failed: Story = {
+  tags: ["!dev", "!autodocs"],
+  parameters: { chromatic: { disableSnapshot: true } },
   beforeEach: () => {
     const writeText = spyOn(navigator.clipboard, "writeText").mockRejectedValue(
       new DOMException("Denied", "NotAllowedError"),
@@ -64,6 +67,15 @@ export const Failed: Story = {
     );
     await expect(
       canvas.getByRole("button", { name: "FlakeHub, couldn't copy" }),
+    ).toBeVisible();
+    await expect(await screen.findByText("Couldn't copy")).toBeVisible();
+
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() =>
+      expect(screen.queryByText("Couldn't copy")).not.toBeInTheDocument(),
+    );
+    await expect(
+      canvas.getByRole("button", { name: "FlakeHub, copy" }),
     ).toBeVisible();
   },
 };
