@@ -101,7 +101,7 @@ const tones: Record<CalloutTone, { icon: IconType; name: string }> = {
   neutral: { icon: LuPencilLine, name: "Note" },
   info: { icon: LuInfo, name: "Info" },
   success: { icon: LuLightbulb, name: "Tip" },
-  highlight: { icon: LuSparkles, name: "Important" },
+  highlight: { icon: LuSparkles, name: "Featured" },
   warning: { icon: LuTriangleAlert, name: "Warning" },
   danger: { icon: LuOctagonAlert, name: "Danger" },
 };
@@ -110,7 +110,7 @@ export interface CalloutProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
   "className" | "style"
 > {
-  /** Defaults to `info`. */
+  /** Defaults to `info`. `highlight`, in violet, features something: a new release, a webinar. */
   tone?: CalloutTone;
 
   /** Replaces the tone's icon, or `false` for none. */

@@ -103,6 +103,36 @@ export const WithoutTitle: Story = {
   ),
 };
 
+/** `highlight` features something, like a webinar, without a title. */
+export const Featured: Story = {
+  render: () => (
+    <Callout tone="highlight">
+      <Text>
+        For more on provenance in Determinate Nix, watch our Provenance and
+        SBOMs with Nix webinar.
+      </Text>
+    </Callout>
+  ),
+};
+
+/** Longer: a title and two paragraphs. */
+export const Paragraphs: Story = {
+  render: () => (
+    <Callout tone="info">
+      <Callout.Title>The reference manual</Callout.Title>
+      <Text>
+        It follows the Nix version Determinate Nix is based on, so it may still
+        mention channels and <code>nix-*</code> commands that don&apos;t apply
+        to Determinate Nix.
+      </Text>
+      <Text>
+        For our recommended practices, see the Determinate documentation
+        instead.
+      </Text>
+    </Callout>
+  ),
+};
+
 /** Code in the callout's text. */
 export const WithCode: Story = {
   render: () => (
