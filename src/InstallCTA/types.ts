@@ -16,9 +16,8 @@ export const INSTALL_COMMAND =
 export const MACOS_PACKAGE_URL =
   "https://install.determinate.systems/determinate-pkg/stable/Universal";
 
-/** NixOS already has Nix, so its tab leads to this guide instead. */
-export const NIXOS_GUIDE_URL =
-  "https://docs.determinate.systems/guides/nixos-installation";
+/** NixOS already has Nix, so its tab leads to this guide on the same site instead. */
+export const NIXOS_GUIDE_PATH = "/guides/nixos-installation";
 
 export function parseInstallTarget(
   value: string | null | undefined,

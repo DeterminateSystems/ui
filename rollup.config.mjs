@@ -128,9 +128,13 @@ export default defineConfig({
       noEmitOnError: true,
     }),
     // What every page needs, whatever components it uses. The color scheme
-    // rules are here, as StyleX can't select `:root[data-theme]`.
+    // and install target rules are here, as StyleX can't select `:root[…]`.
     stylesheet(
-      ["src/styles/reset.css", "src/styles/color-scheme.css"],
+      [
+        "src/styles/reset.css",
+        "src/styles/color-scheme.css",
+        "src/styles/install-target.css",
+      ],
       "global.min.css",
     ),
   ],

@@ -17,6 +17,22 @@ function readStored<T extends InstallTarget>(
   }
 }
 
+/**
+ * The reader's remembered choice under `storageKey`, or else the guess from
+ * their user agent, or else `allowed[0]`.
+ */
+export function rememberedTarget<T extends InstallTarget>(
+  allowed: readonly T[],
+  storageKey: string | undefined,
+): T {
+  const detected = detectInstallTarget();
+  return (
+    readStored(storageKey, allowed) ??
+    allowed.find((candidate) => candidate === detected) ??
+    allowed[0]
+  );
+}
+
 function store(key: string | undefined, target: InstallTarget) {
   if (key === undefined) return;
   try {
@@ -51,11 +67,7 @@ function useInstallTarget<T extends InstallTarget>(
   useEffect(() => {
     if (isAllowed(initial)) return;
 
-    const detected = detectInstallTarget();
-    setTarget(
-      readStored(storageKey, allowed) ??
-        (isAllowed(detected) ? detected : allowed[0]),
-    );
+    setTarget(rememberedTarget(allowed, storageKey));
     // `allowed` is a constant in practice; a new array each render
     // shouldn't re-run the guess.
   }, [initial, storageKey]);

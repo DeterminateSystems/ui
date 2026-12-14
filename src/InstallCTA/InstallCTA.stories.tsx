@@ -9,7 +9,6 @@ import { InstallTarget } from "./types";
 const meta = {
   title: "Composite/InstallCTA",
   component: InstallCTA,
-  // NixOS is a link off to the docs site.
   decorators: [withInertLinks, withWidth("48rem")],
   argTypes: {
     initialTarget: {

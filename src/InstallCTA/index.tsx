@@ -1,7 +1,7 @@
 "use client";
 
 import * as stylex from "@stylexjs/stylex";
-import type { FC, ReactNode } from "react";
+import { type FC, type ReactNode, useEffect, useState } from "react";
 import type { IconType } from "react-icons";
 import { FaApple, FaLinux, FaWindows } from "react-icons/fa6";
 import { HiArrowDownTray } from "react-icons/hi2";
@@ -14,14 +14,15 @@ import Stack from "../Stack";
 import Tabs from "../Tabs";
 import { sizes } from "../theme/tokens.stylex";
 import pkgIcon from "./pkgIcon";
+import { INSTALL_TARGET_SLUGS } from "./script";
 import {
   INSTALL_COMMAND,
   InstallTarget,
   MACOS_PACKAGE_URL,
-  NIXOS_GUIDE_URL,
+  NIXOS_GUIDE_PATH,
   parseInstallTarget,
 } from "./types";
-import useInstallTarget from "./useInstallTarget";
+import useInstallTarget, { rememberedTarget } from "./useInstallTarget";
 
 export { InstallTarget, INSTALL_COMMAND, detectInstallTarget } from "./types";
 
@@ -97,7 +98,11 @@ export interface InstallCTAProps {
    */
   storageKey?: string;
 
-  /** Where the NixOS tab leads. Defaults to the docs site's NixOS guide. */
+  /**
+   * Where the NixOS tab leads: a path on the same site, or a full URL such as
+   * `https://docs.determinate.systems/guides/nixos-installation`. Defaults to
+   * `/guides/nixos-installation`.
+   */
   nixosHref?: string;
 
   /**
@@ -108,19 +113,15 @@ export interface InstallCTAProps {
   command?: ReactNode;
 }
 
-/**
- * A call to action for installing Determinate Nix: a `Tabs` card with a
- * panel for each system and the tabs along its foot. macOS gets the package
- * download; WSL and Linux get the installer command; NixOS leads to its own
- * guide.
- *
- * The first render is macOS, so the server and client agree; the guess from
- * the user agent follows once it's mounted.
- */
-const InstallCTA: FC<InstallCTAProps> = ({
+type InstallCardProps = Omit<InstallCTAProps, "initialTarget"> & {
+  initialTarget: PanelTarget;
+};
+
+/** The card itself, open on `initialTarget`. */
+const InstallCard: FC<InstallCardProps> = ({
   initialTarget,
   storageKey,
-  nixosHref = NIXOS_GUIDE_URL,
+  nixosHref = NIXOS_GUIDE_PATH,
   command,
 }) => {
   const [active, choose] = useInstallTarget(targets, {
@@ -129,72 +130,117 @@ const InstallCTA: FC<InstallCTAProps> = ({
   });
 
   return (
-    <div {...stylex.props(styles.root)}>
-      <Tabs
-        variant="outline"
-        value={active}
-        onValueChange={(value) => {
-          const target = parseInstallTarget(value);
-          if (isPanelTarget(target)) choose(target);
-        }}
+    <Tabs
+      variant="outline"
+      value={active}
+      onValueChange={(value) => {
+        const target = parseInstallTarget(value);
+        if (isPanelTarget(target)) choose(target);
+      }}
+    >
+      {targets.map((target) => (
+        <Tabs.Panel key={target} value={target}>
+          <Stack gap="lg" align="start">
+            <Card.Header>
+              <Card.Title as="p">Get Determinate for {target}</Card.Title>
+              <Card.Description>{panels[target].lead}</Card.Description>
+            </Card.Header>
+
+            {target === InstallTarget.MacOS ? (
+              <Button
+                href={MACOS_PACKAGE_URL}
+                download
+                size="lg"
+                icon={
+                  <img
+                    src={pkgIcon}
+                    alt=""
+                    {...stylex.props(styles.downloadIcon)}
+                  />
+                }
+                endIcon={
+                  <HiArrowDownTray {...stylex.props(styles.downloadArrow)} />
+                }
+              >
+                Download Determinate Nix
+              </Button>
+            ) : (
+              <div {...stylex.props(styles.command)}>
+                {command ?? (
+                  <CodeBlock
+                    code={INSTALL_COMMAND}
+                    lang="shellscript"
+                    label="Install command"
+                  />
+                )}
+              </div>
+            )}
+          </Stack>
+        </Tabs.Panel>
+      ))}
+
+      <Tabs.List
+        label="Operating system"
+        placement="bottom"
+        trailing={
+          <Tabs.Link href={nixosHref} icon={SiNixos}>
+            NixOS
+          </Tabs.Link>
+        }
       >
         {targets.map((target) => (
-          <Tabs.Panel key={target} value={target}>
-            <Stack gap="lg" align="start">
-              <Card.Header>
-                <Card.Title as="p">Get Determinate for {target}</Card.Title>
-                <Card.Description>{panels[target].lead}</Card.Description>
-              </Card.Header>
-
-              {target === InstallTarget.MacOS ? (
-                <Button
-                  href={MACOS_PACKAGE_URL}
-                  download
-                  size="lg"
-                  icon={
-                    <img
-                      src={pkgIcon}
-                      alt=""
-                      {...stylex.props(styles.downloadIcon)}
-                    />
-                  }
-                  endIcon={
-                    <HiArrowDownTray {...stylex.props(styles.downloadArrow)} />
-                  }
-                >
-                  Download Determinate Nix
-                </Button>
-              ) : (
-                <div {...stylex.props(styles.command)}>
-                  {command ?? (
-                    <CodeBlock
-                      code={INSTALL_COMMAND}
-                      lang="shellscript"
-                      label="Install command"
-                    />
-                  )}
-                </div>
-              )}
-            </Stack>
-          </Tabs.Panel>
+          <Tabs.Tab key={target} value={target} icon={panels[target].icon}>
+            {panels[target].label}
+          </Tabs.Tab>
         ))}
+      </Tabs.List>
+    </Tabs>
+  );
+};
 
-        <Tabs.List
-          label="Operating system"
-          placement="bottom"
-          trailing={
-            <Tabs.Link href={nixosHref} icon={SiNixos}>
-              NixOS
-            </Tabs.Link>
-          }
-        >
-          {targets.map((target) => (
-            <Tabs.Tab key={target} value={target} icon={panels[target].icon}>
-              {panels[target].label}
-            </Tabs.Tab>
-          ))}
-        </Tabs.List>
-      </Tabs>
+/** The target the head script put on `<html>`, if it's one with a panel. */
+function headTarget(): PanelTarget | undefined {
+  const slug = document.documentElement.getAttribute("data-install-target");
+  return targets.find((target) => INSTALL_TARGET_SLUGS[target] === slug);
+}
+
+/**
+ * A call to action for installing Determinate Nix: a `Tabs` card with a
+ * panel for each system and the tabs along its foot. macOS gets the package
+ * download; WSL and Linux get the installer command; NixOS leads to its own
+ * guide.
+ *
+ * Without `initialTarget`, the server renders a card for each system and
+ * the global stylesheet shows the one `installTargetScript` picked, so the
+ * right one shows from the first paint. Once mounted, the others go. Without
+ * the script, macOS shows until the card has mounted and guessed.
+ */
+const InstallCTA: FC<InstallCTAProps> = ({ initialTarget, ...props }) => {
+  const [shown, setShown] = useState<PanelTarget | undefined>(() =>
+    isPanelTarget(initialTarget) ? initialTarget : undefined,
+  );
+
+  useEffect(() => {
+    if (shown !== undefined) return;
+    setShown(headTarget() ?? rememberedTarget(targets, props.storageKey));
+    // Decided once, on mount.
+  }, []);
+
+  return (
+    <div {...stylex.props(styles.root)}>
+      {targets
+        .filter((target) => shown === undefined || target === shown)
+        .map((target) => (
+          // Keyed by target, so the card that stays isn't mounted again.
+          <div
+            key={target}
+            data-install-cta-target={
+              shown === undefined ? INSTALL_TARGET_SLUGS[target] : undefined
+            }
+          >
+            <InstallCard initialTarget={target} {...props} />
+          </div>
+        ))}
     </div>
   );
 };
