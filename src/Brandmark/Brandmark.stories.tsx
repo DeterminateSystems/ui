@@ -39,7 +39,7 @@ export const Sizes: Story = {
   ),
 };
 
-/** In the text color, each hexagon at its own opacity so the overlaps show. */
+/** In the page's text color, each hexagon at its own opacity so the overlaps show. */
 export const Mono: Story = {
   parameters: { controls: { disable: true } },
   render: () => (

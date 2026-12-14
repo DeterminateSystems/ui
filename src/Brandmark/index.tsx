@@ -42,7 +42,11 @@ export interface BrandmarkProps {
   /** Its height: `sm` 20px, `md` 24px, `lg` 32px, `xl` 48px. */
   size?: "sm" | "md" | "lg" | "xl";
 
-  /** In the text color, for where the gradients would be one color too many. */
+  /**
+   * In one color, for where the gradients would be one color too many: the
+   * page's text color, not the color around it, so a link that recolors its
+   * text on hover leaves the mark be.
+   */
   mono?: boolean;
 
   /**
