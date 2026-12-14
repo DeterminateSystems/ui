@@ -3,7 +3,11 @@
 import { Button as BaseButton } from "@base-ui/react/button";
 import * as stylex from "@stylexjs/stylex";
 import type { FC } from "react";
-import { HiCheck, HiOutlineSquare2Stack } from "react-icons/hi2";
+import {
+  HiCheck,
+  HiOutlineExclamationTriangle,
+  HiOutlineSquare2Stack,
+} from "react-icons/hi2";
 
 import useCopy from "../hooks/useCopy";
 import { a11y, control, focusRing, transition } from "../theme/styles";
@@ -46,6 +50,9 @@ const styles = stylex.create({
   copied: {
     color: colors.success,
   },
+  failed: {
+    color: colors.danger,
+  },
 });
 
 export interface CodeInlineProps {
@@ -54,15 +61,19 @@ export interface CodeInlineProps {
 
 /** Inline code that copies itself on click. */
 const CodeInline: FC<CodeInlineProps> = ({ code }) => {
-  const [handleCopy, copied] = useCopy(code);
-  const Icon = copied ? HiCheck : HiOutlineSquare2Stack;
+  const [handleCopy, copied, failed] = useCopy(code);
+  const Icon = copied
+    ? HiCheck
+    : failed
+      ? HiOutlineExclamationTriangle
+      : HiOutlineSquare2Stack;
 
   return (
     <span>
       <BaseButton
         type="button"
         onClick={handleCopy}
-        aria-label={`${code}, ${copied ? "copied" : "copy"}`}
+        aria-label={`${code}, ${copied ? "copied" : failed ? "couldn't copy" : "copy"}`}
         {...stylex.props(
           control.reset,
           transition.colors,
@@ -73,11 +84,15 @@ const CodeInline: FC<CodeInlineProps> = ({ code }) => {
         <code {...stylex.props(styles.code)}>{code}</code>
         <Icon
           aria-hidden="true"
-          {...stylex.props(styles.icon, copied && styles.copied)}
+          {...stylex.props(
+            styles.icon,
+            copied && styles.copied,
+            failed && styles.failed,
+          )}
         />
       </BaseButton>
       <span role="status" {...stylex.props(a11y.visuallyHidden)}>
-        {copied ? `Copied ${code}` : ""}
+        {copied ? `Copied ${code}` : failed ? `Couldn't copy ${code}` : ""}
       </span>
     </span>
   );

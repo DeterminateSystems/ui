@@ -42,6 +42,31 @@ export const Copied: Story = {
   },
 };
 
+export const Failed: Story = {
+  args: { what: "the FlakeHub resource name", showText: true },
+  beforeEach: () => {
+    const writeText = spyOn(navigator.clipboard, "writeText").mockRejectedValue(
+      new DOMException("Denied", "NotAllowedError"),
+    );
+    const error = spyOn(console, "error").mockImplementation(() => {});
+    return () => {
+      writeText.mockRestore();
+      error.mockRestore();
+    };
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Copy the FlakeHub resource name" }),
+    );
+    await waitFor(() =>
+      expect(canvas.getByRole("status")).toHaveTextContent(
+        "Couldn't copy to the clipboard.",
+      ),
+    );
+    await expect(canvas.getByText("Couldn't copy")).toBeVisible();
+  },
+};
+
 export const WithText: Story = {
   args: { showText: true, what: "the command" },
 };

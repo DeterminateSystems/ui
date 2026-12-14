@@ -8,41 +8,50 @@ import {
 
 const delay = 1_000;
 
-/** A copy handler, and whether `data` was copied in the last second. */
+type Status = "idle" | "copied" | "failed";
+
+/**
+ * A copy handler, and whether `data` was copied, or couldn't be, in the last
+ * second.
+ */
 function useCopy(
   data: string,
-): [(event?: SyntheticEvent<Element>) => void, boolean] {
-  const [copied, setCopied] = useState(false);
+): [(event?: SyntheticEvent<Element>) => void, boolean, boolean] {
+  const [status, setStatus] = useState<Status>("idle");
   const timeoutId = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const show = useCallback((next: Status) => {
+    setStatus(next);
+    if (timeoutId.current !== null) {
+      clearTimeout(timeoutId.current);
+    }
+    timeoutId.current = setTimeout(() => {
+      setStatus("idle");
+      timeoutId.current = null;
+    }, delay);
+  }, []);
 
   const handleCopy = useCallback(
     (event?: SyntheticEvent<Element>) => {
       event?.preventDefault();
 
-      navigator.clipboard
-        .writeText(data)
-        .then(() => {
-          setCopied(true);
-
-          if (timeoutId.current !== null) {
-            clearTimeout(timeoutId.current);
-          }
-
-          timeoutId.current = setTimeout(() => {
-            setCopied(false);
-            timeoutId.current = null;
-          }, delay);
-        })
-        .catch((error) => {
-          console.error("Couldn't write to clipboard", error);
-        });
+      // There's no clipboard outside a secure context.
+      Promise.resolve()
+        .then(() => navigator.clipboard.writeText(data))
+        .then(
+          () => show("copied"),
+          (error) => {
+            console.error("Couldn't write to clipboard", error);
+            show("failed");
+          },
+        );
     },
-    [data],
+    [data, show],
   );
 
   // New data hasn't been copied yet.
   useEffect(() => {
-    setCopied(false);
+    setStatus("idle");
     if (timeoutId.current !== null) {
       clearTimeout(timeoutId.current);
       timeoutId.current = null;
@@ -58,7 +67,7 @@ function useCopy(
     };
   }, []);
 
-  return [handleCopy, copied] as const;
+  return [handleCopy, status === "copied", status === "failed"] as const;
 }
 
 export default useCopy;

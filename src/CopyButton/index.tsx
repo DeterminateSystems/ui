@@ -3,7 +3,11 @@
 import { Button as BaseButton } from "@base-ui/react/button";
 import * as stylex from "@stylexjs/stylex";
 import type { FC } from "react";
-import { HiCheck, HiOutlineSquare2Stack } from "react-icons/hi2";
+import {
+  HiCheck,
+  HiOutlineExclamationTriangle,
+  HiOutlineSquare2Stack,
+} from "react-icons/hi2";
 
 import useCopy from "../hooks/useCopy";
 import { gaps } from "../theme/layout";
@@ -46,6 +50,7 @@ const styles = stylex.create({
     },
   },
   check: { color: colors.success },
+  failed: { color: colors.danger },
   icon: {
     flexShrink: 0,
     width: sizes.iconXs,
@@ -62,14 +67,18 @@ export interface CopyButtonProps {
   showText?: boolean;
 }
 
-/** Copies `data`, and announces it without moving focus. */
+/** Copies `data`, and announces it, or that it couldn't, without moving focus. */
 const CopyButton: FC<CopyButtonProps> = ({
   data,
   what = "the text",
   showText = false,
 }) => {
-  const [handleCopy, copied] = useCopy(data);
-  const Icon = copied ? HiCheck : HiOutlineSquare2Stack;
+  const [handleCopy, copied, failed] = useCopy(data);
+  const Icon = copied
+    ? HiCheck
+    : failed
+      ? HiOutlineExclamationTriangle
+      : HiOutlineSquare2Stack;
 
   return (
     <>
@@ -89,16 +98,26 @@ const CopyButton: FC<CopyButtonProps> = ({
       >
         <Icon
           aria-hidden="true"
-          {...stylex.props(styles.icon, copied && styles.check)}
+          {...stylex.props(
+            styles.icon,
+            copied && styles.check,
+            failed && styles.failed,
+          )}
         />
         {/* The name stays "Copy …"; the status announces the copy. */}
         {showText ? (
-          <span aria-hidden="true">{copied ? "Copied" : "Copy"}</span>
+          <span aria-hidden="true">
+            {copied ? "Copied" : failed ? "Couldn't copy" : "Copy"}
+          </span>
         ) : null}
         <span {...stylex.props(a11y.visuallyHidden)}>Copy {what}</span>
       </BaseButton>
       <span role="status" {...stylex.props(a11y.visuallyHidden)}>
-        {copied ? "Copied to the clipboard." : ""}
+        {copied
+          ? "Copied to the clipboard."
+          : failed
+            ? "Couldn't copy to the clipboard."
+            : ""}
       </span>
     </>
   );
