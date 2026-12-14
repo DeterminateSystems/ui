@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+import { INSTALL_TARGET_SLUGS } from "./script";
 import { detectInstallTarget, parseInstallTarget } from "./types";
 import type { InstallTarget } from "./types";
 
@@ -50,7 +51,8 @@ function store(key: string | undefined, target: InstallTarget) {
  * allowed, so the server and the client agree. Without `initial`, once
  * mounted it switches to the reader's remembered choice (with a
  * `storageKey`), or else to the guess from their user agent. Choosing a
- * target remembers it under `storageKey`.
+ * target remembers it under `storageKey`, and sets `data-install-target`
+ * on `<html>`, as the head script does.
  *
  * @param allowed The targets that can be shown, the default first.
  */
@@ -76,6 +78,10 @@ function useInstallTarget<T extends InstallTarget>(
   function choose(next: T) {
     setTarget(next);
     store(storageKey, next);
+    document.documentElement.setAttribute(
+      "data-install-target",
+      INSTALL_TARGET_SLUGS[next],
+    );
   }
 
   return [target, choose];

@@ -10,6 +10,8 @@ const meta = {
   title: "Composite/InstallCTA",
   component: InstallCTA,
   decorators: [withInertLinks, withWidth("48rem")],
+  beforeEach: () => () =>
+    document.documentElement.removeAttribute("data-install-target"),
   argTypes: {
     initialTarget: {
       control: "select",
@@ -114,5 +116,29 @@ export const StoredOverHead: Story = {
     await expect(
       await canvas.findByRole("tab", { name: "WSL", selected: true }),
     ).toBeVisible();
+  },
+};
+
+/** Choosing a tab stores it and sets the head script's attribute. */
+export const ChoosingSetsBoth: Story = {
+  args: { initialTarget: InstallTarget.MacOS, storageKey: "install-cta-story" },
+  tags: ["!dev", "!autodocs"],
+  beforeEach: () => {
+    localStorage.removeItem("install-cta-story");
+    return () => {
+      document.documentElement.removeAttribute("data-install-target");
+      localStorage.removeItem("install-cta-story");
+    };
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("tab", { name: "WSL" }));
+
+    await expect(localStorage.getItem("install-cta-story")).toBe(
+      InstallTarget.WSL,
+    );
+    await expect(document.documentElement).toHaveAttribute(
+      "data-install-target",
+      "wsl",
+    );
   },
 };
