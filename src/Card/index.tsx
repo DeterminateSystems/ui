@@ -19,12 +19,14 @@ const styles = stylex.create({
 });
 
 const paddings = stylex.create({
-  base: { padding: space.lg },
   none: {},
+  sm: { padding: space.md },
+  base: { padding: space.lg },
+  lg: { padding: space.xl },
 });
 
 export interface CardProps {
-  /** `none` for contents that pad themselves, or run to the card's edges. */
+  /** The space inside the card. `none` for contents that pad themselves, or run to its edges. */
   padding?: keyof typeof paddings;
 }
 

@@ -22,6 +22,16 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
+/** Small padding, for a compact card. */
+export const Small: Story = {
+  args: { padding: "sm" },
+};
+
+/** Large padding, for a card with room to breathe. */
+export const Large: Story = {
+  args: { padding: "lg" },
+};
+
 /** No padding, for contents that pad themselves. */
 export const NoPadding: Story = {
   args: { padding: "none" },
