@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { detectInstallTarget, parseInstallTarget } from "./types";
 import type { InstallTarget } from "./types";
 
-function readStored<T extends InstallTarget>(
+/** The reader's choice stored under `key`, if it's one of `allowed`. */
+export function readStored<T extends InstallTarget>(
   key: string | undefined,
   allowed: readonly T[],
 ): T | undefined {

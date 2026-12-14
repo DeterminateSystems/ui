@@ -80,3 +80,39 @@ export const KeyboardNavigation: Story = {
     );
   },
 };
+
+/** The head script's target shows when no choice is stored. */
+export const HeadTarget: Story = {
+  args: { storageKey: "install-cta-story" },
+  tags: ["!dev", "!autodocs"],
+  beforeEach: () => {
+    document.documentElement.setAttribute("data-install-target", "linux");
+    localStorage.removeItem("install-cta-story");
+    return () =>
+      document.documentElement.removeAttribute("data-install-target");
+  },
+  play: async ({ canvas }) => {
+    await expect(
+      await canvas.findByRole("tab", { name: "Linux", selected: true }),
+    ).toBeVisible();
+  },
+};
+
+/** A choice stored since the head script ran wins over its target. */
+export const StoredOverHead: Story = {
+  args: { storageKey: "install-cta-story" },
+  tags: ["!dev", "!autodocs"],
+  beforeEach: () => {
+    document.documentElement.setAttribute("data-install-target", "linux");
+    localStorage.setItem("install-cta-story", InstallTarget.WSL);
+    return () => {
+      document.documentElement.removeAttribute("data-install-target");
+      localStorage.removeItem("install-cta-story");
+    };
+  },
+  play: async ({ canvas }) => {
+    await expect(
+      await canvas.findByRole("tab", { name: "WSL", selected: true }),
+    ).toBeVisible();
+  },
+};

@@ -22,7 +22,10 @@ import {
   NIXOS_GUIDE_PATH,
   parseInstallTarget,
 } from "./types";
-import useInstallTarget, { rememberedTarget } from "./useInstallTarget";
+import useInstallTarget, {
+  readStored,
+  rememberedTarget,
+} from "./useInstallTarget";
 
 export { InstallTarget, INSTALL_COMMAND, detectInstallTarget } from "./types";
 
@@ -238,7 +241,11 @@ const InstallCTA: FC<InstallCTAProps> = ({ initialTarget, ...props }) => {
 
   useEffect(() => {
     if (shown !== undefined) return;
-    setShown(headTarget() ?? rememberedTarget(targets, props.storageKey));
+    setShown(
+      readStored(props.storageKey, targets) ??
+        headTarget() ??
+        rememberedTarget(targets, props.storageKey),
+    );
     // Decided once, on mount.
   }, []);
 
