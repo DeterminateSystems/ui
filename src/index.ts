@@ -15,6 +15,8 @@ export type {
 } from "./theme/layout";
 
 // Components
+export { type ButtonProps, default as Button } from "./Button";
+export { type CardProps, default as Card } from "./Card";
 export { type BusyIconProps, default as BusyIcon } from "./BusyIcon";
 export { type CodeInlineProps, default as CodeInline } from "./CodeInline";
 export { default as ColorSchemeToggle } from "./ColorSchemeToggle";
@@ -29,6 +31,14 @@ export {
   type LabeledTextInputProps,
   default as LabeledTextInput,
 } from "./LabeledTextInput";
+export {
+  type ModalCloseProps,
+  type ModalContentProps,
+  type ModalProps,
+  type ModalSize,
+  type ModalTriggerProps,
+  default as Modal,
+} from "./Modal";
 export {
   type PageLayoutProps,
   type PageLayoutWidth,

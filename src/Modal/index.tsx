@@ -1,0 +1,248 @@
+"use client";
+
+import { Dialog } from "@base-ui/react/dialog";
+import * as stylex from "@stylexjs/stylex";
+import {
+  useRef,
+  type ComponentProps,
+  type FC,
+  type PropsWithChildren,
+} from "react";
+import { HiXMark } from "react-icons/hi2";
+
+import Card from "../Card";
+import Group from "../Group";
+import Stack from "../Stack";
+import { control, focusRing, transition } from "../theme/styles";
+import {
+  colors,
+  fontSizes,
+  fontWeights,
+  layers,
+  lineHeights,
+  media,
+  motion,
+  radii,
+  sizes,
+  space,
+} from "../theme/tokens.stylex";
+
+const OUT = ":is([data-starting-style], [data-ending-style])";
+
+const styles = stylex.create({
+  backdrop: {
+    position: "fixed",
+    inset: 0,
+    zIndex: layers.modal,
+    backgroundColor: colors.overlay,
+    opacity: { default: 1, [OUT]: 0 },
+    transitionProperty: "opacity",
+    transitionDuration: motion.duration,
+    transitionTimingFunction: motion.easing,
+  },
+  viewport: {
+    position: "fixed",
+    inset: 0,
+    zIndex: layers.modal,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: { default: space.md, [media.sm]: space.xl },
+  },
+  popup: {
+    position: "relative",
+    display: "flex",
+    flexDirection: "column",
+    width: "100%",
+    maxHeight: "100%",
+    borderRadius: radii.xl,
+    outline: "none",
+    opacity: { default: 1, [OUT]: 0 },
+    transform: { default: "none", [OUT]: "scale(0.96)" },
+    transitionProperty: "opacity, transform",
+    transitionDuration: motion.duration,
+    transitionTimingFunction: motion.easing,
+  },
+  close: {
+    position: "absolute",
+    top: { default: space.md, [media.sm]: space.lg },
+    insetInlineEnd: { default: space.md, [media.sm]: space.lg },
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    width: sizes.controlSm,
+    height: sizes.controlSm,
+    borderRadius: radii.md,
+    color: {
+      default: colors.mutedForeground,
+      ":hover": colors.foreground,
+    },
+    backgroundColor: {
+      default: "transparent",
+      ":hover": colors.accent,
+    },
+  },
+  closeIcon: {
+    width: sizes.iconMd,
+    height: sizes.iconMd,
+  },
+  header: {
+    flexShrink: 0,
+    paddingBlockStart: { default: space.lg, [media.sm]: space.xl },
+    paddingInlineStart: { default: space.lg, [media.sm]: space.xl },
+    paddingInlineEnd: { default: space["3xl"], [media.sm]: space["4xl"] },
+    paddingBlockEnd: space.lg,
+  },
+  title: {
+    margin: 0,
+    fontSize: fontSizes.xl,
+    fontWeight: fontWeights.semibold,
+    lineHeight: lineHeights.tight,
+  },
+  description: {
+    margin: 0,
+    color: colors.mutedForeground,
+    fontSize: fontSizes.sm,
+    lineHeight: lineHeights.normal,
+  },
+  body: {
+    flexGrow: 1,
+    minHeight: 0,
+    overflowY: "auto",
+    paddingInline: { default: space.lg, [media.sm]: space.xl },
+    paddingBlockEnd: space.md,
+    fontSize: fontSizes.sm,
+    lineHeight: lineHeights.relaxed,
+  },
+  footer: {
+    flexShrink: 0,
+    paddingInline: { default: space.lg, [media.sm]: space.xl },
+    paddingBlockStart: space.md,
+    paddingBlockEnd: { default: space.lg, [media.sm]: space.xl },
+  },
+});
+
+const widths = stylex.create({
+  sm: { maxWidth: sizes.modalSm },
+  md: { maxWidth: sizes.modalMd },
+  lg: { maxWidth: sizes.modalLg },
+});
+
+export type ModalSize = keyof typeof widths;
+
+export type ModalProps = PropsWithChildren<
+  Pick<
+    ComponentProps<typeof Dialog.Root>,
+    "open" | "defaultOpen" | "onOpenChange" | "disablePointerDismissal"
+  >
+>;
+
+/**
+ * A dialog over the page, which holds focus until it closes. Put a
+ * `Modal.Trigger` and a `Modal.Content` inside. Opened from the keyboard,
+ * focus goes to the first control, so put the safe choice first.
+ */
+const Modal: FC<ModalProps> = (props) => <Dialog.Root {...props} />;
+
+export type ModalTriggerProps = Pick<
+  ComponentProps<typeof Dialog.Trigger>,
+  "render" | "children"
+>;
+
+/** Opens the modal. Pass your button as `render`: `render={<Button>…</Button>}`. */
+const Trigger: FC<ModalTriggerProps> = (props) => <Dialog.Trigger {...props} />;
+
+export interface ModalContentProps {
+  /** How wide it gets. Defaults to `md`. */
+  size?: ModalSize;
+}
+
+/** The modal itself, over a dimmed page, with a close button in its corner. */
+const Content: FC<PropsWithChildren<ModalContentProps>> = ({
+  size = "md",
+  children,
+}) => {
+  const popup = useRef<HTMLDivElement>(null);
+
+  return (
+    <Dialog.Portal>
+      <Dialog.Backdrop {...stylex.props(styles.backdrop)} />
+      <Dialog.Viewport {...stylex.props(styles.viewport)}>
+        <Dialog.Popup
+          ref={popup}
+          initialFocus={(openType) =>
+            openType === "keyboard" ? true : popup.current
+          }
+          {...stylex.props(styles.popup, widths[size])}
+        >
+          <Card padding="none">{children}</Card>
+          <Dialog.Close
+            aria-label="Close"
+            {...stylex.props(
+              control.reset,
+              transition.colors,
+              focusRing.offset,
+              styles.close,
+            )}
+          >
+            <HiXMark aria-hidden="true" {...stylex.props(styles.closeIcon)} />
+          </Dialog.Close>
+        </Dialog.Popup>
+      </Dialog.Viewport>
+    </Dialog.Portal>
+  );
+};
+
+/** The title and description, clear of the close button. */
+const Header: FC<PropsWithChildren> = ({ children }) => (
+  <div {...stylex.props(styles.header)}>
+    <Stack gap="xs">{children}</Stack>
+  </div>
+);
+
+/** Names the modal, for screen readers too. */
+const Title: FC<PropsWithChildren> = ({ children }) => (
+  <Dialog.Title {...stylex.props(styles.title)}>{children}</Dialog.Title>
+);
+
+/** A line under the title, which screen readers read with it. */
+const Description: FC<PropsWithChildren> = ({ children }) => (
+  <Dialog.Description {...stylex.props(styles.description)}>
+    {children}
+  </Dialog.Description>
+);
+
+/** What the modal holds, spaced as paragraphs. It scrolls when it's taller than the screen. */
+const Body: FC<PropsWithChildren> = ({ children }) => (
+  <div {...stylex.props(styles.body)}>
+    <Stack gap="lg">{children}</Stack>
+  </div>
+);
+
+/** The actions, at the end: the one to take last. */
+const Footer: FC<PropsWithChildren> = ({ children }) => (
+  <div {...stylex.props(styles.footer)}>
+    <Group gap="sm" justify="end" wrap>
+      {children}
+    </Group>
+  </div>
+);
+
+export type ModalCloseProps = Pick<
+  ComponentProps<typeof Dialog.Close>,
+  "render" | "children"
+>;
+
+/** Closes the modal: a footer's Cancel, say. Pass your button as `render`. */
+const Close: FC<ModalCloseProps> = (props) => <Dialog.Close {...props} />;
+
+export default Object.assign(Modal, {
+  Trigger,
+  Content,
+  Header,
+  Title,
+  Description,
+  Body,
+  Footer,
+  Close,
+});

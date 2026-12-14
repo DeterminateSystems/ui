@@ -17,6 +17,7 @@ const palette = {
   gray600: "#55556a",
   gray900: "#13131a",
   darkPage: "#0b0b10",
+  darkSurface1: "#13131a",
   darkSurface2: "#1c1c27",
   darkSurface3: "#252532",
   darkBorder: "#2c2c3e",
@@ -54,6 +55,11 @@ export const media = stylex.defineConsts({
 });
 
 /** The breakpoints as ranges of the viewport's width, which don't overlap. */
+/** What sits over the page, in order. */
+export const layers = stylex.defineConsts({
+  modal: "50",
+});
+
 export const mediaSteps = stylex.defineConsts({
   sm: "@media (40rem <= width < 48rem)",
   md: "@media (48rem <= width < 64rem)",
@@ -86,6 +92,14 @@ export const colors = stylex.defineVars({
   accent: "light-dark(rgb(19 19 26 / 8%), rgb(255 255 255 / 10%))",
   border: `light-dark(${palette.gray200}, ${palette.darkBorder})`,
   borderHover: `light-dark(${palette.gray300}, ${palette.darkBorderStrong})`,
+  card: `light-dark(${palette.white}, ${palette.darkSurface1})`,
+  /** An outline button's fill: a step off the page in light, a card's in dark. */
+  control: `light-dark(${palette.gray50}, ${palette.darkSurface1})`,
+
+  /** The one loud control. */
+  primary: brand.richBlue,
+  primaryHover: brand.oceanBlue,
+  primaryForeground: palette.white,
 
   // Status text, 4.5:1 or better on its scheme's surfaces.
   info: "light-dark(#0a5cad, #70b8ff)",
@@ -93,6 +107,35 @@ export const colors = stylex.defineVars({
   highlight: "light-dark(#5b45ab, #baa7ff)",
   warning: "light-dark(#834d00, #ffca16)",
   danger: "light-dark(#b0242a, #ff9592)",
+
+  // The same, solid, under white text: 6.5:1 or better.
+  infoSolid: "#0a5cad",
+  successSolid: "#11663f",
+  highlightSolid: "#5b45ab",
+  warningSolid: "#834d00",
+  dangerSolid: "#b0242a",
+
+  // Brand tones as text, darkened or lightened to 4.5:1 on the surfaces.
+  red: "light-dark(#c9254d, #ee4770)",
+  yellow: `light-dark(#91600f, ${brand.yellow})`,
+  orange: `light-dark(#a85416, ${brand.orange})`,
+  magenta: "light-dark(#c31c81, #da56a6)",
+  violet: `light-dark(${brand.violet}, #af6dd3)`,
+  skyBlue: `light-dark(#16729c, ${brand.skyBlue})`,
+  oceanBlue: `light-dark(${brand.oceanBlue}, #438fc7)`,
+
+  // And solid. Yellow, orange, and sky blue are too light for white text.
+  redSolid: "#de2956",
+  yellowSolid: brand.yellow,
+  orangeSolid: brand.orange,
+  magentaSolid: brand.magenta,
+  violetSolid: brand.violet,
+  skyBlueSolid: brand.skyBlue,
+  oceanBlueSolid: brand.oceanBlue,
+  onBright: palette.gray900,
+
+  /** Dims the page behind a modal. */
+  overlay: "light-dark(rgb(19 19 26 / 40%), rgb(0 0 0 / 60%))",
 
   /** The focus outline. */
   ring: brand.oceanBlue,
@@ -165,6 +208,9 @@ export const sizes = stylex.defineVars({
   containerLg: "64rem",
   containerXl: "80rem",
   container2xl: "90rem",
+  modalSm: "26rem",
+  modalMd: "32rem",
+  modalLg: "40rem",
 });
 
 export const radii = stylex.defineVars({
