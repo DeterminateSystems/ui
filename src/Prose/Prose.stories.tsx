@@ -3,7 +3,7 @@ import { expect } from "storybook/test";
 
 import InstallCTA from "../InstallCTA";
 import { InstallTarget } from "../install-target";
-import { withWidth } from "../stories";
+import { withInertLinks, withWidth } from "../stories";
 import Prose from "./";
 
 const meta = {
@@ -17,21 +17,35 @@ type Story = StoryObj<typeof meta>;
 
 /** A docs page, at `md`: headings that link to themselves, lists, a table. */
 export const DocsPage: Story = {
-  decorators: [withWidth("44rem")],
+  decorators: [withWidth("44rem"), withInertLinks],
   args: { size: "md" },
   render: (args) => (
     <Prose {...args}>
       <Prose.P>
         Determinate Nix is Determinate Systems' validated and secure downstream
-        distribution of <Prose.Link href="#">Nix</Prose.Link>. It comes with{" "}
-        <Prose.Strong>Determinate Nixd</Prose.Strong>, a daemon that manages
-        your installation, and with <Prose.Code>flake-schemas</Prose.Code>{" "}
-        enabled.
+        distribution of{" "}
+        <Prose.Link href="https://nixos.org" target="_blank">
+          Nix
+        </Prose.Link>
+        . It comes with{" "}
+        <Prose.Link href="https://docs.determinate.systems/determinate-nix/determinate-nixd">
+          <Prose.Strong>Determinate Nixd</Prose.Strong>
+        </Prose.Link>
+        , a daemon that manages your installation, and with{" "}
+        <Prose.Code>flake-schemas</Prose.Code> enabled.
       </Prose.P>
       <Prose.H2 id="install">Install Determinate Nix</Prose.H2>
       <Prose.P>
-        Run the installer, then open a new terminal so that{" "}
-        <Prose.Code>nix</Prose.Code> is on your path:
+        Run the{" "}
+        <Prose.Link href="https://docs.determinate.systems/getting-started/individuals">
+          installer
+        </Prose.Link>
+        , then open a new terminal so that <Prose.Code>nix</Prose.Code> is on
+        your path. On NixOS, follow the{" "}
+        <Prose.Link href="https://docs.determinate.systems/guides/nixos-installation">
+          NixOS installation guide
+        </Prose.Link>{" "}
+        instead.
       </Prose.P>
       <Prose.Pre>
         <code>
@@ -51,7 +65,10 @@ export const DocsPage: Story = {
           running.
         </Prose.Item>
         <Prose.Item>
-          Flakes work without any extra settings:
+          <Prose.Link href="https://zero-to-nix.com/concepts/flakes">
+            Flakes
+          </Prose.Link>{" "}
+          work without any extra settings:
           <Prose.List>
             <Prose.Item>
               <Prose.Code>nix flake show</Prose.Code> lists a flake's outputs.
@@ -99,15 +116,16 @@ export const DocsPage: Story = {
     </Prose>
   ),
   play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole("link", { name: "Install Determinate Nix" }),
-    ).toHaveAttribute("href", "#install");
-    await expect(
-      canvas.getByRole("heading", {
-        level: 2,
-        name: "Install Determinate Nix",
-      }),
-    ).toHaveAttribute("id", "install");
+    const heading = canvas.getByRole("heading", {
+      level: 2,
+      name: "Install Determinate Nix",
+    });
+    await expect(heading).toHaveAttribute("id", "install");
+    // The "#" links to it, out of the way of screen readers and the keyboard.
+    const anchor = heading.querySelector("a");
+    await expect(anchor).toHaveAttribute("href", "#install");
+    await expect(anchor).toHaveAttribute("aria-hidden", "true");
+    await expect(anchor).toHaveAttribute("tabindex", "-1");
   },
 };
 
