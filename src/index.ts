@@ -85,6 +85,7 @@ export {
   type ToastDuration,
   type ToasterProps,
   type ToastOptions,
+  type ToastPosition,
   type ToastPromiseMessages,
   type ToastTone,
   default as Toaster,
