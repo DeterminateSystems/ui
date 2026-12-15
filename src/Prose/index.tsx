@@ -8,12 +8,11 @@ import {
   type ReactNode,
 } from "react";
 
-import { RiDoubleQuotesL } from "react-icons/ri";
 import { HiArrowUpRight, HiArrowUturnLeft } from "react-icons/hi2";
 
 import Kbd from "../Kbd";
 import type { Breakpoint, Responsive } from "../theme/layout";
-import { a11y, focusRing, surface, transition } from "../theme/styles";
+import { a11y, focusRing, transition } from "../theme/styles";
 import {
   colors,
   fontSizes,
@@ -121,25 +120,24 @@ const styles = stylex.create({
     paddingInlineStart: "0.25em",
     "::marker": { color: colors.mutedForeground },
   },
-  // A quote is a card, as `Card` is, marked by a quote mark.
+  // A thick rule down its left and a tint behind it.
   quote: {
     marginInline: 0,
-    paddingBlock: "1.25em",
-    paddingInline: "1.5em",
-  },
-  mark: {
-    display: "block",
-    width: "1.25em",
-    height: "1.25em",
-    marginBlockEnd: "0.5em",
-    color: colors.mutedForeground,
+    paddingBlock: "0.75em",
+    paddingInline: "1.25em",
+    borderInlineStartWidth: 4,
+    borderInlineStartStyle: "solid",
+    borderInlineStartColor: colors.borderHover,
+    borderStartEndRadius: radii.md,
+    borderEndEndRadius: radii.md,
+    backgroundColor: colors.muted,
   },
   // The quote inside a captioned card: the card is the figure.
   quoted: {
     marginInline: 0,
   },
   attribution: {
-    marginBlockStart: "1em",
+    marginBlockStart: "0.5em",
     color: colors.mutedForeground,
     fontSize: prose.small,
   },
@@ -513,12 +511,8 @@ export interface ProseBlockquoteProps extends ProsePartProps {
 
 const Blockquote: FC<ProseBlockquoteProps> = ({ attribution, ...props }) => {
   const [attributes, hidden] = own(props);
-  const mark = (
-    <RiDoubleQuotesL aria-hidden="true" {...stylex.props(styles.mark)} />
-  );
   return attribution ? (
-    <figure {...stylex.props(styles.flow, surface.card, styles.quote, hidden)}>
-      {mark}
+    <figure {...stylex.props(styles.flow, styles.quote, hidden)}>
       <blockquote {...attributes} {...stylex.props(styles.quoted)}>
         {props.children}
       </blockquote>
@@ -529,9 +523,8 @@ const Blockquote: FC<ProseBlockquoteProps> = ({ attribution, ...props }) => {
   ) : (
     <blockquote
       {...attributes}
-      {...stylex.props(styles.flow, surface.card, styles.quote, hidden)}
+      {...stylex.props(styles.flow, styles.quote, hidden)}
     >
-      {mark}
       {props.children}
     </blockquote>
   );
