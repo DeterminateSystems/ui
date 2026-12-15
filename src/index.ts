@@ -79,6 +79,7 @@ export {
   type ProseImageProps,
   type ProseLinkProps,
   type ProseListProps,
+  type ProsePartProps,
   type ProsePProps,
   type ProseProps,
   type ProseSize,

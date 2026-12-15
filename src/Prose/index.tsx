@@ -2,12 +2,15 @@ import * as stylex from "@stylexjs/stylex";
 import {
   Children,
   isValidElement,
+  type AriaAttributes,
   type ComponentProps,
   type FC,
   type ReactNode,
 } from "react";
 
-import { focusRing, transition } from "../theme/styles";
+import { HiArrowUpRight, HiArrowUturnLeft } from "react-icons/hi2";
+
+import { a11y, focusRing, transition } from "../theme/styles";
 import {
   colors,
   fontSizes,
@@ -74,15 +77,27 @@ const styles = stylex.create({
       ":hover": colors.borderHover,
     },
   },
+  // Underlined in the text's color, as the docs' are; the underline fades
+  // when pointed at.
   link: {
+    scrollMarginTop: "6rem",
     color: colors.foreground,
     textDecorationLine: "underline",
     textDecorationThickness: "from-font",
-    textUnderlineOffset: "0.2em",
+    textUnderlineOffset: "0.125em",
     textDecorationColor: {
-      default: colors.borderHover,
-      ":hover": colors.foreground,
+      default: "currentColor",
+      ":hover": "transparent",
     },
+  },
+  // An address has no page to go to, so its underline stays, lest the link
+  // read as dead; the color steps instead.
+  mail: {
+    color: {
+      default: colors.foreground,
+      ":hover": colors.mutedForeground,
+    },
+    textDecorationColor: "currentColor",
   },
   list: {
     // A list in an item is that item's first element: it keeps a step
@@ -94,6 +109,7 @@ const styles = stylex.create({
   bullets: { listStyleType: "disc" },
   numbers: { listStyleType: "decimal" },
   item: {
+    scrollMarginTop: "6rem",
     marginBlockStart: { default: prose.item, ":first-child": 0 },
     paddingInlineStart: "0.25em",
     "::marker": { color: colors.mutedForeground },
@@ -146,6 +162,44 @@ const styles = stylex.create({
     borderRadius: radii.sm,
     fontFamily: fonts.mono,
     fontSize: fontSizes.inlineCode,
+  },
+  quiet: {
+    textDecorationColor: {
+      default: "transparent",
+      ":hover": colors.foreground,
+    },
+  },
+  back: {
+    display: "inline-block",
+    width: "0.875em",
+    height: "0.875em",
+    verticalAlign: "-0.125em",
+  },
+  external: {
+    display: "inline-block",
+    width: "0.75em",
+    height: "0.75em",
+    marginInlineStart: "0.125em",
+    color: colors.mutedForeground,
+  },
+  sup: {
+    fontSize: "0.75em",
+    lineHeight: 0,
+    verticalAlign: "super",
+  },
+  sub: {
+    fontSize: "0.75em",
+    lineHeight: 0,
+    verticalAlign: "sub",
+  },
+  footnotes: {
+    marginBlockStart: "3em",
+    paddingBlockStart: "1.5em",
+    borderBlockStartWidth: 1,
+    borderBlockStartStyle: "solid",
+    borderBlockStartColor: colors.border,
+    color: colors.mutedForeground,
+    fontSize: prose.small,
   },
   strong: {
     color: colors.foreground,
@@ -216,28 +270,55 @@ const Root: FC<ProseProps> = ({ size = "md", children }) => (
   <div {...stylex.props(styles.root, sizes[size])}>{children}</div>
 );
 
-export interface ProseHeadingProps {
-  /** Makes the heading a link to itself, for sharing a section. */
+/**
+ * What a part keeps of the attributes Markdown's plugins give it: its `id`
+ * and `data-` and `aria-` attributes, which footnotes and heading links
+ * rely on. Of classes, only `sr-only` counts, as remark-gfm gives the
+ * footnotes' heading: it's hidden but for screen readers.
+ */
+export interface ProsePartProps extends AriaAttributes {
   id?: string;
+  className?: string;
   children?: ReactNode;
+  [data: `data-${string}`]: unknown;
 }
+
+const own = ({ id, className, children: _, ...rest }: ProsePartProps) => {
+  const attributes: Record<string, unknown> = { id };
+  for (const [key, value] of Object.entries(rest))
+    if (key.startsWith("data-") || key.startsWith("aria-"))
+      attributes[key] = value;
+  const hidden = className?.split(/\s+/).includes("sr-only") ?? false;
+  return [attributes, hidden ? a11y.visuallyHidden : null] as const;
+};
+
+export type ProseHeadingProps = ProsePartProps;
 
 const heading =
   (Tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6", level: stylex.StyleXStyles) =>
-  ({ id, children }: ProseHeadingProps) => (
-    <Tag id={id} {...stylex.props(styles.flow, styles.heading, level)}>
-      {id !== undefined ? (
-        <a
-          href={`#${id}`}
-          {...stylex.props(transition.colors, focusRing.offset, styles.self)}
-        >
-          {children}
-        </a>
-      ) : (
-        children
-      )}
-    </Tag>
-  );
+  (props: ProseHeadingProps) => {
+    const [attributes, hidden] = own(props);
+    // A heading with an `id` links to itself, unless only screen readers
+    // see it, where a link would be a stop for the keyboard with nothing
+    // to show.
+    return (
+      <Tag
+        {...attributes}
+        {...stylex.props(styles.flow, styles.heading, level, hidden)}
+      >
+        {props.id !== undefined && hidden === null ? (
+          <a
+            href={`#${props.id}`}
+            {...stylex.props(transition.colors, focusRing.offset, styles.self)}
+          >
+            {props.children}
+          </a>
+        ) : (
+          props.children
+        )}
+      </Tag>
+    );
+  };
 
 const H1 = heading("h1", styles.h1);
 const H2 = heading("h2", styles.h2);
@@ -247,91 +328,216 @@ const H4 = heading("h4", styles.h4);
 const H5 = heading("h5", styles.h4);
 const H6 = heading("h6", styles.h4);
 
-export type ProsePProps = { children?: ReactNode };
+export type ProsePProps = ProsePartProps;
 
-const P: FC<ProsePProps> = ({ children }) => (
-  <p {...stylex.props(styles.flow)}>{children}</p>
-);
+const P: FC<ProsePProps> = (props) => {
+  const [attributes, hidden] = own(props);
+  return (
+    <p {...attributes} {...stylex.props(styles.flow, hidden)}>
+      {props.children}
+    </p>
+  );
+};
 
-export type ProseLinkProps = Omit<ComponentProps<"a">, "className" | "style">;
+export type ProseLinkProps = Omit<ComponentProps<"a">, "style">;
 
-const Link: FC<ProseLinkProps> = (props) => (
-  <a
-    {...props}
-    {...stylex.props(transition.colors, focusRing.offset, styles.link)}
-  />
-);
+/**
+ * A link. One that opens a new tab (`target="_blank"`, as
+ * rehype-external-links sets) shows an arrow and says so to screen
+ * readers, and gets `rel="noopener noreferrer"` unless it has a `rel`.
+ * remark-gfm's footnote links are quieter: a reference is underlined only
+ * when pointed at, and a link back is an arrow, named by its `aria-label`.
+ */
+const Link: FC<ProseLinkProps> = ({
+  className: _,
+  children,
+  rel,
+  ...props
+}) => {
+  const external = props.target === "_blank";
+  const data = props as Record<string, unknown>;
+  const reference = data["data-footnote-ref"] !== undefined;
+  const back = data["data-footnote-backref"] !== undefined;
+  return (
+    <a
+      {...props}
+      rel={rel ?? (external ? "noopener noreferrer" : undefined)}
+      {...stylex.props(
+        transition.colors,
+        focusRing.offset,
+        styles.link,
+        props.href?.startsWith("mailto:") ? styles.mail : null,
+        reference || back ? styles.quiet : null,
+      )}
+    >
+      {back ? (
+        <HiArrowUturnLeft aria-hidden="true" {...stylex.props(styles.back)} />
+      ) : (
+        children
+      )}
+      {external ? (
+        <>
+          <HiArrowUpRight
+            aria-hidden="true"
+            {...stylex.props(styles.external)}
+          />
+          <span {...stylex.props(a11y.visuallyHidden)}>
+            {" "}
+            (opens in a new tab)
+          </span>
+        </>
+      ) : null}
+    </a>
+  );
+};
 
-export interface ProseListProps {
+export interface ProseListProps extends ProsePartProps {
   /** Numbered, as an `<ol>`. */
   ordered?: boolean;
   /** Where an ordered list starts counting. */
   start?: number;
-  children?: ReactNode;
 }
 
-const List: FC<ProseListProps> = ({ ordered = false, start, children }) =>
-  ordered ? (
+const List: FC<ProseListProps> = ({ ordered = false, start, ...props }) => {
+  const [attributes, hidden] = own(props);
+  return ordered ? (
     <ol
       start={start}
-      {...stylex.props(styles.flow, styles.list, styles.numbers)}
+      {...attributes}
+      {...stylex.props(styles.flow, styles.list, styles.numbers, hidden)}
     >
-      {children}
+      {props.children}
     </ol>
   ) : (
-    <ul {...stylex.props(styles.flow, styles.list, styles.bullets)}>
-      {children}
+    <ul
+      {...attributes}
+      {...stylex.props(styles.flow, styles.list, styles.bullets, hidden)}
+    >
+      {props.children}
     </ul>
   );
+};
 
-const Item: FC<{ children?: ReactNode }> = ({ children }) => (
-  <li {...stylex.props(styles.item)}>{children}</li>
-);
+const Item: FC<ProsePartProps> = (props) => {
+  const [attributes, hidden] = own(props);
+  return (
+    <li {...attributes} {...stylex.props(styles.item, hidden)}>
+      {props.children}
+    </li>
+  );
+};
 
-const Blockquote: FC<{ children?: ReactNode }> = ({ children }) => (
-  <blockquote {...stylex.props(styles.flow, styles.blockquote)}>
-    {children}
-  </blockquote>
-);
+const Blockquote: FC<ProsePartProps> = (props) => {
+  const [attributes, hidden] = own(props);
+  return (
+    <blockquote
+      {...attributes}
+      {...stylex.props(styles.flow, styles.blockquote, hidden)}
+    >
+      {props.children}
+    </blockquote>
+  );
+};
 
 const Rule: FC = () => <hr {...stylex.props(styles.hr)} />;
 
 /** Code in a sentence. */
-const Code: FC<{ children?: ReactNode }> = ({ children }) => (
-  <code {...stylex.props(styles.code)}>{children}</code>
-);
+const Code: FC<ProsePartProps> = (props) => {
+  const [attributes, hidden] = own(props);
+  return (
+    <code {...attributes} {...stylex.props(styles.code, hidden)}>
+      {props.children}
+    </code>
+  );
+};
 
 /**
  * A plain code block. A fence's `<code>` comes inside it, and only its text
  * is kept, so it isn't drawn as code in a sentence too.
  */
-const Pre: FC<{ children?: ReactNode }> = ({ children }) => {
-  const child = Children.only(children);
+const Pre: FC<ProsePartProps> = (props) => {
+  const [attributes] = own(props);
+  const child = Children.only(props.children);
   const text =
     isValidElement<{ children?: ReactNode }>(child) &&
     typeof child.props.children === "string"
       ? child.props.children.replace(/\n$/, "")
-      : children;
+      : props.children;
   return (
-    <pre {...stylex.props(styles.flow, styles.pre)}>
+    <pre {...attributes} {...stylex.props(styles.flow, styles.pre)}>
       <code>{text}</code>
     </pre>
   );
 };
 
-const Kbd: FC<{ children?: ReactNode }> = ({ children }) => (
-  <kbd {...stylex.props(styles.kbd)}>{children}</kbd>
-);
+const Kbd: FC<ProsePartProps> = (props) => {
+  const [attributes] = own(props);
+  return (
+    <kbd {...attributes} {...stylex.props(styles.kbd)}>
+      {props.children}
+    </kbd>
+  );
+};
 
-const Strong: FC<{ children?: ReactNode }> = ({ children }) => (
-  <strong {...stylex.props(styles.strong)}>{children}</strong>
-);
+const Strong: FC<ProsePartProps> = (props) => {
+  const [attributes] = own(props);
+  return (
+    <strong {...attributes} {...stylex.props(styles.strong)}>
+      {props.children}
+    </strong>
+  );
+};
 
-const Table: FC<{ children?: ReactNode }> = ({ children }) => (
-  <div {...stylex.props(styles.flow, styles.scroller)}>
-    <table {...stylex.props(styles.table)}>{children}</table>
-  </div>
-);
+/** Raised, as a footnote's number is, without opening up its line. */
+const Sup: FC<ProsePartProps> = (props) => {
+  const [attributes] = own(props);
+  return (
+    <sup {...attributes} {...stylex.props(styles.sup)}>
+      {props.children}
+    </sup>
+  );
+};
+
+const Sub: FC<ProsePartProps> = (props) => {
+  const [attributes] = own(props);
+  return (
+    <sub {...attributes} {...stylex.props(styles.sub)}>
+      {props.children}
+    </sub>
+  );
+};
+
+/**
+ * A section. remark-gfm's footnotes (`data-footnotes`) are set apart under
+ * a rule, a step down in size.
+ */
+const Section: FC<ProsePartProps> = (props) => {
+  const [attributes, hidden] = own(props);
+  const footnotes = props["data-footnotes"] !== undefined;
+  return (
+    <section
+      {...attributes}
+      {...stylex.props(
+        styles.flow,
+        footnotes ? styles.footnotes : null,
+        hidden,
+      )}
+    >
+      {props.children}
+    </section>
+  );
+};
+
+const Table: FC<ProsePartProps> = (props) => {
+  const [attributes] = own(props);
+  return (
+    <div {...stylex.props(styles.flow, styles.scroller)}>
+      <table {...attributes} {...stylex.props(styles.table)}>
+        {props.children}
+      </table>
+    </div>
+  );
+};
 
 const aligns = stylex.create({
   left: { textAlign: "left" },
@@ -341,13 +547,12 @@ const aligns = stylex.create({
 
 type Align = keyof typeof aligns;
 
-export interface ProseCellProps {
+export interface ProseCellProps extends ProsePartProps {
   /** A column's alignment. MDX gives it as `style.textAlign`, also read. */
   align?: Align;
   style?: { textAlign?: string };
   colSpan?: number;
   rowSpan?: number;
-  children?: ReactNode;
 }
 
 const alignOf = ({ align, style }: ProseCellProps) => {
@@ -355,25 +560,45 @@ const alignOf = ({ align, style }: ProseCellProps) => {
   return value !== undefined && value in aligns ? aligns[value as Align] : null;
 };
 
-const Th: FC<ProseCellProps> = (props) => (
-  <th
-    colSpan={props.colSpan}
-    rowSpan={props.rowSpan}
-    {...stylex.props(styles.th, alignOf(props))}
-  >
-    {props.children}
-  </th>
-);
+const Th: FC<ProseCellProps> = ({
+  align,
+  style,
+  colSpan,
+  rowSpan,
+  ...props
+}) => {
+  const [attributes] = own(props);
+  return (
+    <th
+      colSpan={colSpan}
+      rowSpan={rowSpan}
+      {...attributes}
+      {...stylex.props(styles.th, alignOf({ align, style }))}
+    >
+      {props.children}
+    </th>
+  );
+};
 
-const Td: FC<ProseCellProps> = (props) => (
-  <td
-    colSpan={props.colSpan}
-    rowSpan={props.rowSpan}
-    {...stylex.props(styles.td, alignOf(props))}
-  >
-    {props.children}
-  </td>
-);
+const Td: FC<ProseCellProps> = ({
+  align,
+  style,
+  colSpan,
+  rowSpan,
+  ...props
+}) => {
+  const [attributes] = own(props);
+  return (
+    <td
+      colSpan={colSpan}
+      rowSpan={rowSpan}
+      {...attributes}
+      {...stylex.props(styles.td, alignOf({ align, style }))}
+    >
+      {props.children}
+    </td>
+  );
+};
 
 export type ProseImageProps = Omit<
   ComponentProps<"img">,
@@ -416,11 +641,9 @@ export const proseComponents = {
   h6: H6,
   p: P,
   a: Link,
-  ul: (props: { children?: ReactNode }) => <List {...props} />,
-  ol: ({ start, children }: { start?: number; children?: ReactNode }) => (
-    <List ordered start={start}>
-      {children}
-    </List>
+  ul: (props: ProsePartProps) => <List {...props} />,
+  ol: (props: ProsePartProps & { start?: number }) => (
+    <List ordered {...props} />
   ),
   li: Item,
   blockquote: Blockquote,
@@ -429,6 +652,9 @@ export const proseComponents = {
   pre: Pre,
   kbd: Kbd,
   strong: Strong,
+  sup: Sup,
+  sub: Sub,
+  section: Section,
   table: Table,
   th: Th,
   td: Td,
@@ -450,6 +676,9 @@ const Prose = Object.assign(Root, {
   Pre,
   Kbd,
   Strong,
+  Sup,
+  Sub,
+  Section,
   Table,
   Th,
   Td,

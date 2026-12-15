@@ -136,6 +136,122 @@ export const WithInstallCTA: Story = {
   },
 };
 
+/**
+ * Footnotes, as remark-gfm writes them: numbered references, and the notes
+ * under a rule at the end, with links back.
+ */
+export const Footnotes: Story = {
+  decorators: [withWidth("44rem")],
+  args: { size: "md" },
+  render: (args) => (
+    <Prose {...args}>
+      <Prose.P>
+        Flakes were introduced as an experimental feature
+        <Prose.Sup>
+          <Prose.Link
+            href="#user-content-fn-1"
+            id="user-content-fnref-1"
+            data-footnote-ref=""
+            aria-describedby="footnote-label"
+          >
+            1
+          </Prose.Link>
+        </Prose.Sup>{" "}
+        and have been widely adopted since
+        <Prose.Sup>
+          <Prose.Link
+            href="#user-content-fn-2"
+            id="user-content-fnref-2"
+            data-footnote-ref=""
+            aria-describedby="footnote-label"
+          >
+            2
+          </Prose.Link>
+        </Prose.Sup>
+        .
+      </Prose.P>
+      <Prose.Section data-footnotes="" className="footnotes">
+        <Prose.H2 className="sr-only" id="footnote-label">
+          Footnotes
+        </Prose.H2>
+        <Prose.List ordered>
+          <Prose.Item id="user-content-fn-1">
+            <Prose.P>
+              In Nix 2.4.{" "}
+              <Prose.Link
+                href="#user-content-fnref-1"
+                data-footnote-backref=""
+                aria-label="Back to reference 1"
+              >
+                ↩
+              </Prose.Link>
+            </Prose.P>
+          </Prose.Item>
+          <Prose.Item id="user-content-fn-2">
+            <Prose.P>
+              Determinate Nix enables them by default.{" "}
+              <Prose.Link
+                href="#user-content-fnref-2"
+                data-footnote-backref=""
+                aria-label="Back to reference 2"
+              >
+                ↩
+              </Prose.Link>
+            </Prose.P>
+          </Prose.Item>
+        </Prose.List>
+      </Prose.Section>
+    </Prose>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    const reference = canvas.getByRole("link", { name: "1" });
+    await expect(reference).toHaveAttribute("href", "#user-content-fn-1");
+    await expect(reference).toHaveAttribute("id", "user-content-fnref-1");
+    await expect(reference).toHaveAccessibleDescription("Footnotes");
+    // The heading is for screen readers, and isn't a link to itself.
+    const label = canvas.getByRole("heading", { name: "Footnotes" });
+    await expect(label.querySelector("a")).toBeNull();
+    await expect(label.getBoundingClientRect().height).toBeLessThanOrEqual(1);
+    await expect(
+      canvasElement.querySelector("#user-content-fn-1"),
+    ).toHaveTextContent("In Nix 2.4.");
+    await expect(
+      canvas.getByRole("link", { name: "Back to reference 2" }),
+    ).toHaveAttribute("href", "#user-content-fnref-2");
+  },
+};
+
+/**
+ * A link that opens a new tab, as rehype-external-links marks one: an
+ * arrow, and a word to screen readers.
+ */
+export const ExternalLinks: Story = {
+  decorators: [withWidth("44rem")],
+  args: { size: "md" },
+  render: (args) => (
+    <Prose {...args}>
+      <Prose.P>
+        Read the{" "}
+        <Prose.Link href="https://nix.dev" target="_blank">
+          Nix documentation
+        </Prose.Link>{" "}
+        for the language, or <Prose.Link href="#">our guides</Prose.Link> for
+        Determinate Nix.
+      </Prose.P>
+    </Prose>
+  ),
+  play: async ({ canvas }) => {
+    const external = canvas.getByRole("link", {
+      name: "Nix documentation (opens in a new tab)",
+    });
+    await expect(external).toHaveAttribute("rel", "noopener noreferrer");
+    await expect(external.querySelector("svg")).not.toBeNull();
+    await expect(
+      canvas.getByRole("link", { name: "our guides" }).querySelector("svg"),
+    ).toBeNull();
+  },
+};
+
 /** A blog post, at `lg`. */
 export const BlogPost: Story = {
   decorators: [withWidth("56rem")],
@@ -173,7 +289,10 @@ export const BlogPost: Story = {
       <Prose.Rule />
       <Prose.P>
         Questions? Reach us at{" "}
-        <Prose.Link href="#">hello@determinate.systems</Prose.Link>.
+        <Prose.Link href="mailto:hello@determinate.systems">
+          hello@determinate.systems
+        </Prose.Link>
+        .
       </Prose.P>
     </Prose>
   ),
