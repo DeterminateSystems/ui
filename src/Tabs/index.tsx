@@ -13,6 +13,7 @@ import {
   type KeyboardEvent,
   type PropsWithChildren,
   type ReactNode,
+  useSyncExternalStore,
 } from "react";
 import type { IconType } from "react-icons";
 import { HiArrowUpRight } from "react-icons/hi2";
@@ -132,7 +133,7 @@ const styles = stylex.create({
     width: sizes.iconSm,
     height: sizes.iconSm,
   },
-  // A link's arrow: it leaves the tabs.
+  // A link's arrow: it leaves the site.
   arrow: {
     flexShrink: 0,
     width: sizes.iconXs,
@@ -308,19 +309,46 @@ export interface TabsLinkProps {
 
 /**
  * Looks like a tab, but goes somewhere: for `trailing` on a `Tabs.List`. An
- * arrow after the label says it leaves.
+ * arrow after the label says it leaves the site; a path on the same site
+ * gets none.
  */
 const Link: FC<PropsWithChildren<TabsLinkProps>> = ({
   href,
   icon: Icon,
   children,
-}) => (
-  <a href={href} {...tabStyles()}>
-    {Icon ? <Icon aria-hidden="true" {...stylex.props(styles.icon)} /> : null}
-    {children}
-    <HiArrowUpRight aria-hidden="true" {...stylex.props(styles.arrow)} />
-  </a>
-);
+}) => {
+  const origin = useSyncExternalStore(noChange, pageOrigin, noOrigin);
+
+  return (
+    <a href={href} {...tabStyles()}>
+      {Icon ? <Icon aria-hidden="true" {...stylex.props(styles.icon)} /> : null}
+      {children}
+      {isExternal(href, origin) ? (
+        <HiArrowUpRight aria-hidden="true" {...stylex.props(styles.arrow)} />
+      ) : null}
+    </a>
+  );
+};
+
+const noChange = () => () => {};
+const pageOrigin = () => window.location.origin;
+const noOrigin = () => null;
+
+/**
+ * A URL with a scheme (`https:`, `mailto:`) or a protocol-relative one, read
+ * as a browser reads it, unless it's on this page's origin. Before hydration
+ * there's no page to compare with, so every such URL counts.
+ */
+function isExternal(href: string, origin: string | null): boolean {
+  const url = href.replace(/^[\u0000-\u0020]+|[\t\n\r]/g, "");
+  if (!/^([a-z][a-z\d+.-]*:|\/\/)/i.test(url)) return false;
+  if (origin === null) return true;
+  try {
+    return new URL(url, origin).origin !== origin;
+  } catch {
+    return true;
+  }
+}
 
 /**
  * Lets the arrow keys reach `trailing`'s links, which look like tabs: right

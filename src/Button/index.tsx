@@ -12,6 +12,7 @@ import {
   colors,
   fontSizes,
   fontWeights,
+  lineHeights,
   media,
   radii,
   scale,
@@ -35,6 +36,8 @@ const styles = stylex.create({
     borderStyle: "solid",
     borderRadius: radii.full,
     fontWeight: fontWeights.semibold,
+    // Its own, not the page's: prose's looser leading makes the pill taller.
+    lineHeight: lineHeights.normal,
     whiteSpace: "nowrap",
     textDecoration: "none",
     // Base UI marks a disabled button that stays focusable with
