@@ -20,20 +20,20 @@ const netrc = {
         1: { name: "punctuation.definition.comment.netrc" },
       },
     },
+    // A keyword's value may be on a later line, so each pair runs from the
+    // keyword to the next token.
     {
       // The host a set of credentials is for.
-      match: "\\b(machine)\\s+(\\S+)",
-      captures: {
-        1: { name: "keyword.other.netrc" },
-        2: { name: "entity.name.function.host.netrc" },
-      },
+      begin: "\\b(machine)\\b",
+      beginCaptures: { 1: { name: "keyword.other.netrc" } },
+      end: "\\S+",
+      endCaptures: { 0: { name: "entity.name.function.host.netrc" } },
     },
     {
-      match: "\\b(login|password|account)\\s+(\\S+)",
-      captures: {
-        1: { name: "keyword.other.netrc" },
-        2: { name: "string.unquoted.netrc" },
-      },
+      begin: "\\b(login|password|account)\\b",
+      beginCaptures: { 1: { name: "keyword.other.netrc" } },
+      end: "\\S+",
+      endCaptures: { 0: { name: "string.unquoted.netrc" } },
     },
     {
       // Credentials for any machine not named.
