@@ -73,6 +73,12 @@ export const steps = stylex.defineConsts({
   xl: "@container (width >= 80rem)",
 });
 
+/** What sits over the page, in order. */
+export const layers = stylex.defineConsts({
+  modal: "50",
+  toast: "60",
+});
+
 export const colors = stylex.defineVars({
   background: `light-dark(${palette.white}, ${palette.darkPage})`,
   foreground: `light-dark(${palette.gray900}, ${palette.white})`,
@@ -216,6 +222,7 @@ export const sizes = stylex.defineVars({
   /** A terminal window's control dots. */
   dot: step(2.5),
   controlSm: step(8),
+  controlXs: step(6),
   /** A badge's height, beside text and beside a heading. */
   badgeSm: step(5),
   badge: step(6),
@@ -243,6 +250,7 @@ export const sizes = stylex.defineVars({
   containerXl: "80rem",
   container2xl: "90rem",
   cardMax: "48rem",
+  toast: "22.5rem",
 });
 
 export const radii = stylex.defineVars({
