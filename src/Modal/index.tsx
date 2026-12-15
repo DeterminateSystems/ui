@@ -7,7 +7,9 @@ import {
   useContext,
   useRef,
   type ComponentProps,
+  type ComponentPropsWithRef,
   type FC,
+  type KeyboardEvent,
   type PropsWithChildren,
   type RefObject,
 } from "react";
@@ -152,6 +154,14 @@ const styles = stylex.create({
     paddingInline: space.lg,
     paddingBlockStart: space.md,
     paddingBlockEnd: space.lg,
+  },
+  // The form wraps the body and the footer without boxing them.
+  form: { display: "contents" },
+  note: {
+    margin: 0,
+    color: colors.mutedForeground,
+    fontSize: fontSizes.xs,
+    lineHeight: lineHeights.normal,
   },
 });
 
@@ -311,6 +321,11 @@ const Body: FC<PropsWithChildren> = ({ children }) => (
   </div>
 );
 
+/** Small print, such as privacy terms, in the body. */
+const Note: FC<PropsWithChildren> = ({ children }) => (
+  <p {...stylex.props(styles.note)}>{children}</p>
+);
+
 /** The actions, at the end: the one to take last. */
 const Footer: FC<PropsWithChildren> = ({ children }) => (
   <div {...stylex.props(styles.footer)}>
@@ -319,6 +334,31 @@ const Footer: FC<PropsWithChildren> = ({ children }) => (
     </Group>
   </div>
 );
+
+export type ModalFormProps = Omit<
+  ComponentPropsWithRef<"form">,
+  "className" | "style"
+>;
+
+/** A form around the body and footer, so a footer button submits it. ⌘↵ or Ctrl+↵ submits from any field. */
+const Form: FC<ModalFormProps> = ({ onKeyDown, ...props }) => {
+  const submitShortcut = (event: KeyboardEvent<HTMLFormElement>) => {
+    onKeyDown?.(event);
+    if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+      event.preventDefault();
+      event.currentTarget.requestSubmit();
+    }
+  };
+
+  return (
+    <form
+      noValidate
+      {...props}
+      onKeyDown={submitShortcut}
+      {...stylex.props(styles.form)}
+    />
+  );
+};
 
 export type ModalCloseProps = Pick<
   ComponentProps<typeof Dialog.Close>,
@@ -335,6 +375,8 @@ export default Object.assign(Modal, {
   Title,
   Description,
   Body,
+  Note,
+  Form,
   Footer,
   Close,
 });
