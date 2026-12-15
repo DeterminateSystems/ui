@@ -85,24 +85,16 @@ const styles = stylex.create({
   },
   // Underlined in the text's color, as the docs' are; the underline fades
   // when pointed at.
+  // The underline stays on hover; the text steps to gray.
   link: {
     scrollMarginTop: "6rem",
-    color: colors.foreground,
-    textDecorationLine: "underline",
-    textDecorationThickness: "from-font",
-    textUnderlineOffset: "0.125em",
-    textDecorationColor: {
-      default: "currentColor",
-      ":hover": "transparent",
-    },
-  },
-  // An address has no page to go to, so its underline stays, lest the link
-  // read as dead; the color steps instead.
-  mail: {
     color: {
       default: colors.foreground,
       ":hover": colors.mutedForeground,
     },
+    textDecorationLine: "underline",
+    textDecorationThickness: "from-font",
+    textUnderlineOffset: "0.125em",
     textDecorationColor: "currentColor",
   },
   list: {
@@ -175,7 +167,7 @@ const styles = stylex.create({
   quiet: {
     textDecorationColor: {
       default: "transparent",
-      ":hover": colors.foreground,
+      ":hover": "currentColor",
     },
   },
   back: {
@@ -441,7 +433,6 @@ const Link: FC<ProseLinkProps> = ({
         transition.colors,
         focusRing.offset,
         styles.link,
-        props.href?.startsWith("mailto:") ? styles.mail : null,
         reference || back ? styles.quiet : null,
       )}
     >
