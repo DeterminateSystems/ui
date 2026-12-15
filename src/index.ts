@@ -16,6 +16,7 @@ export type {
 
 // Components
 export { type BadgeProps, default as Badge } from "./Badge";
+export { type BrandmarkProps, default as Brandmark } from "./Brandmark";
 export { type BusyIconProps, default as BusyIcon } from "./BusyIcon";
 export { type ButtonProps, default as Button } from "./Button";
 export {
