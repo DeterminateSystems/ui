@@ -10,6 +10,7 @@ import * as stylex from "@stylexjs/stylex";
 const palette = {
   white: "#ffffff",
   // Tinted to match the dark surfaces.
+  gray25: "#fcfcfd",
   gray50: "#f8f8fa",
   gray100: "#f1f1f4",
   gray200: "#e4e4ea",
@@ -91,6 +92,8 @@ export const colors = stylex.defineVars({
   foreground: `light-dark(${palette.gray900}, ${palette.white})`,
   /** A well, like inline code. */
   muted: `light-dark(${palette.gray50}, ${palette.darkSurface2})`,
+  /** A code block's well: a touch off the page, either way. */
+  codeWell: `light-dark(${palette.gray25}, ${palette.darkSurface1})`,
   mutedForeground: `light-dark(${palette.gray600}, ${palette.grayLight})`,
   /**
    * A hovered quiet control. Translucent, so it shows on whatever is behind
@@ -154,15 +157,15 @@ export const colors = stylex.defineVars({
   ring: brand.oceanBlue,
 });
 
-/** Code's colors, 4.5:1 or better on the code well (`colors.muted`). */
+/** Code's colors, 4.5:1 or better on the code well (`colors.codeWell`) and on a highlighted line. */
 export const syntax = stylex.defineVars({
   plain: `light-dark(${palette.gray900}, ${palette.white})`,
   comment: `light-dark(${palette.gray600}, ${palette.grayLight})`,
   /** A shell command's bare arguments. */
   argument: "light-dark(#3d3d50, #d4d4de)",
-  keyword: "light-dark(#cd1e88, #f06bb8)",
-  function: "light-dark(#086bb5, #1e9fd9)",
-  string: "light-dark(#b4530f, #f39a4d)",
+  keyword: "light-dark(#b41a78, #f06bb8)",
+  function: "light-dark(#0866ac, #1e9fd9)",
+  string: "light-dark(#a3490b, #f39a4d)",
   /** Numbers, constants, and a command's flags. */
   constant: "light-dark(#8b2cbf, #b57ae0)",
   /** Variables, attributes, and keys. */

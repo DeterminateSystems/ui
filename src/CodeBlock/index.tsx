@@ -41,7 +41,7 @@ const styles = stylex.create({
     borderStyle: "solid",
     borderColor: colors.border,
     borderRadius: radii.lg,
-    backgroundColor: colors.muted,
+    backgroundColor: colors.codeWell,
   },
   header: {
     paddingBlock: space.xxs,
