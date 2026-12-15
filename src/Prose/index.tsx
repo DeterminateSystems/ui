@@ -191,10 +191,11 @@ const styles = stylex.create({
     marginInlineStart: "0.125em",
     color: colors.mutedForeground,
   },
+  // Lower than `super`, which sets a footnote's number too high.
   sup: {
     fontSize: "0.75em",
     lineHeight: 0,
-    verticalAlign: "super",
+    verticalAlign: "0.3em",
   },
   sub: {
     fontSize: "0.75em",
