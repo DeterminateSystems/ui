@@ -39,10 +39,7 @@ export const Sizes: Story = {
   ),
 };
 
-/**
- * In the page's text color, each hexagon at its own opacity so the overlaps
- * show.
- */
+/** The brand's one-color mark, in the page's text color. */
 export const Mono: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
