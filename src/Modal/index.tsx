@@ -9,6 +9,7 @@ import {
   type ComponentProps,
   type FC,
   type PropsWithChildren,
+  type RefObject,
 } from "react";
 import type { IconType } from "react-icons";
 import { HiXMark } from "react-icons/hi2";
@@ -194,11 +195,14 @@ const Trigger: FC<ModalTriggerProps> = (props) => <Dialog.Trigger {...props} />;
 export interface ModalContentProps {
   /** How wide it gets. Defaults to `md`. */
   size?: ModalSize;
+  /** Takes focus as it opens, however it was opened: a form's first field. */
+  initialFocus?: RefObject<HTMLElement | null>;
 }
 
 /** The modal itself, over a dimmed page, with a close button in its corner. */
 const Content: FC<PropsWithChildren<ModalContentProps>> = ({
   size = "md",
+  initialFocus,
   children,
 }) => {
   const popup = useRef<HTMLDivElement>(null);
@@ -209,8 +213,9 @@ const Content: FC<PropsWithChildren<ModalContentProps>> = ({
       <Dialog.Viewport {...stylex.props(styles.viewport)}>
         <Dialog.Popup
           ref={popup}
-          initialFocus={(openType) =>
-            openType === "keyboard" ? true : popup.current
+          initialFocus={
+            initialFocus ??
+            ((openType) => (openType === "keyboard" ? true : popup.current))
           }
           {...stylex.props(styles.popup, widths[size])}
         >
