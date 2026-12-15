@@ -37,9 +37,9 @@ const styles = stylex.create({
   callout: {
     paddingBlock: space.sm,
     paddingInline: space.md,
-    borderWidth: 1.5,
+    borderWidth: 1,
     borderStyle: "solid",
-    borderColor: "color-mix(in srgb, currentColor 40%, transparent)",
+    borderColor: "color-mix(in srgb, currentColor 50%, transparent)",
     borderRadius: radii.lg,
     backgroundColor: "color-mix(in srgb, currentColor 4%, transparent)",
     lineHeight: lineHeights.relaxed,
