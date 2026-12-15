@@ -30,6 +30,13 @@ const CONFIG_FILES = [
 export interface WithDeterminateUIOptions {
   /** The config file, if not `determinate-ui.config.ts` at the root. */
   configFile?: string;
+
+  /**
+   * The site's directory, where `next.config.ts` is. Defaults to the one
+   * Next runs in; give `import.meta.dirname` when that's another, as with
+   * `next build apps/site`.
+   */
+  root?: string;
 }
 
 type WebpackConfig = { plugins?: unknown[] };
@@ -63,7 +70,7 @@ export function withDeterminateUI<Config extends object>(
 ): Config {
   // Read as far as this needs; the site's own type passes through.
   const next = nextConfig as NextConfig;
-  const root = process.cwd();
+  const root = options.root ? path.resolve(options.root) : process.cwd();
   const file = options.configFile
     ? path.resolve(root, options.configFile)
     : CONFIG_FILES.map((name) => path.join(root, name)).find((candidate) =>

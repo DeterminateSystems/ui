@@ -161,6 +161,9 @@ import { withDeterminateUI } from "@determinate-systems/ui/next";
 export default withDeterminateUI({/* your Next.js config */});
 ```
 
+Next looks for `determinate-ui.config.ts` where Next runs.
+If you build from another directory, as with `next build apps/site`, pass your site's own: `withDeterminateUI(config, { root: import.meta.dirname })`.
+
 The plugin is needed even without a config file, which leaves the built-in languages.
 
 ## Development
