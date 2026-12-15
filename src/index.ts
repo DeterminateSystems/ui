@@ -34,6 +34,11 @@ export {
   default as CodeBlock,
   type LineRange,
 } from "./CodeBlock";
+export {
+  type ContactModalProps,
+  type ContactValues,
+  default as ContactModal,
+} from "./ContactModal";
 export { type CodeInlineProps, default as CodeInline } from "./CodeInline";
 export { default as ColorSchemeToggle } from "./ColorSchemeToggle";
 export { type CopyButtonProps, default as CopyButton } from "./CopyButton";
@@ -65,6 +70,10 @@ export {
   type LabeledTextInputProps,
   default as LabeledTextInput,
 } from "./LabeledTextInput";
+export {
+  type LabeledTextAreaProps,
+  default as LabeledTextArea,
+} from "./LabeledTextArea";
 export {
   type ModalCloseProps,
   type ModalContentProps,
