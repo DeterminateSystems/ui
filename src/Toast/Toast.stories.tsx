@@ -153,3 +153,28 @@ export const Stack: Story = {
     </Button>
   ),
 };
+
+/** How long a toast stays: `short`, `normal`, `long`, or `persistent` until it's closed. */
+export const Durations: Story = {
+  render: () => (
+    <Group gap="sm">
+      <Button onClick={() => toast("Copied", { duration: "short" })}>
+        Short
+      </Button>
+      <Button onClick={() => toast("Settings saved")}>Normal</Button>
+      <Button onClick={() => toast("Build started", { duration: "long" })}>
+        Long
+      </Button>
+      <Button
+        onClick={() =>
+          toast.warning("Your token expires in 3 days", {
+            duration: "persistent",
+            description: "Create a new one before it does.",
+          })
+        }
+      >
+        Persistent
+      </Button>
+    </Group>
+  ),
+};

@@ -172,13 +172,24 @@ export interface ToastAction {
   onClick: () => void;
 }
 
+/** How long a toast stays before it closes itself. */
+export type ToastDuration = keyof typeof durations;
+
+// In milliseconds; 0 keeps a toast until it's closed.
+const durations = {
+  short: 3000,
+  normal: 5000,
+  long: 10000,
+  persistent: 0,
+} as const;
+
 export interface ToastOptions {
   /** A line under the title. */
   description?: ReactNode;
   /** A button next to the text. */
   action?: ToastAction;
-  /** How long it stays, in milliseconds; `0` keeps it until it's closed. Defaults to 5000. */
-  timeout?: number;
+  /** How long it stays: `short`, `normal` (the default), `long`, or `persistent` until it's closed. */
+  duration?: ToastDuration;
   /** An ID, to update or close this toast later. */
   id?: string;
 }
@@ -194,12 +205,12 @@ function add(
   title: ReactNode,
   options: ToastOptions = {},
 ): string {
-  const { description, action, timeout, id } = options;
+  const { description, action, duration = "normal", id } = options;
   const toast = {
     title,
     description,
     type: tone,
-    timeout,
+    timeout: durations[duration],
     priority: tone === "danger" ? ("high" as const) : ("low" as const),
     data: { action },
   };
@@ -237,7 +248,7 @@ export const toast = Object.assign(
       add("danger", title, options),
     /** A toast that stays until it's updated or closed. */
     loading: (title: ReactNode, options?: ToastOptions): string =>
-      add("loading", title, { timeout: 0, ...options }),
+      add("loading", title, { duration: "persistent", ...options }),
     /** A loading toast that becomes a success or a danger one when `promise` settles. */
     promise: <Value,>(
       promise: Promise<Value>,

@@ -82,6 +82,7 @@ export {
 } from "./Tabs";
 export {
   type ToastAction,
+  type ToastDuration,
   type ToasterProps,
   type ToastOptions,
   type ToastPromiseMessages,
