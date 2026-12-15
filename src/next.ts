@@ -57,10 +57,12 @@ interface NextConfig {
 }
 
 /** The site's Next.js config, with the library's config wired in. */
-export function withDeterminateUI<Config extends NextConfig>(
+export function withDeterminateUI<Config extends object>(
   nextConfig: Config = {} as Config,
   options: WithDeterminateUIOptions = {},
 ): Config {
+  // Read as far as this needs; the site's own type passes through.
+  const next = nextConfig as NextConfig;
   const root = process.cwd();
   const file = options.configFile
     ? path.resolve(root, options.configFile)
@@ -71,19 +73,19 @@ export function withDeterminateUI<Config extends NextConfig>(
   // Turbopack takes a path from the project's root, or a package; webpack
   // an absolute path.
   const relative = file && `./${path.relative(root, file)}`;
-  const { webpack } = nextConfig;
+  const { webpack } = next;
 
   return {
     ...nextConfig,
 
     // Next compiles the library, rather than leaving it to Node on the
     // server, where its config import would go unresolved.
-    transpilePackages: [...(nextConfig.transpilePackages ?? []), PACKAGE],
+    transpilePackages: [...(next.transpilePackages ?? []), PACKAGE],
 
     turbopack: {
-      ...nextConfig.turbopack,
+      ...next.turbopack,
       resolveAlias: {
-        ...nextConfig.turbopack?.resolveAlias,
+        ...next.turbopack?.resolveAlias,
         [MODULE]: relative ?? EMPTY,
       },
     },
@@ -99,7 +101,7 @@ export function withDeterminateUI<Config extends NextConfig>(
       ];
       return resolved;
     },
-  };
+  } as Config;
 }
 
 export default withDeterminateUI;
