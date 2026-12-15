@@ -87,7 +87,9 @@ const styles = stylex.create({
     width: sizes.iconMd,
     height: sizes.iconMd,
   },
+  // No margin, whatever a site's prose or reset gives an <img>.
   downloadIcon: {
+    margin: 0,
     flexShrink: 0,
     width: sizes.iconLg,
     height: "auto",
