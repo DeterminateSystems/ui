@@ -124,7 +124,8 @@ It's exported as a string, `colorSchemeScript`, from the same place, if your bui
 
 ### Syntax highlighting
 
-`CodeBlock` and `Highlight` color code at build time, with no flash of plain text.
+`CodeBlock` and `Highlight` color code as they render, with [Shiki](https://shiki.style)'s JavaScript engine, so there's no flash of plain text.
+The languages are settled at build time: your bundle carries only the grammars your site lists, and none loads on demand.
 Shell (`shell`, `bash`, `sh`, `zsh`), `console`, `nix`, `json`, `jsonc`, `yaml`, `toml`, and `diff` are built in.
 Any other language shows as plain text until your site lists it in `determinate-ui.config.ts`, at its root:
 
