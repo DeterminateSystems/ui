@@ -81,6 +81,38 @@ export const BottomWithLink: Story = {
   ),
 };
 
+/**
+ * An arrow after a link that leaves the site, however its URL is written,
+ * and none after one on the same site.
+ */
+export const LinkArrows: Story = {
+  args: { defaultValue: "macos" },
+  render: (args) => (
+    <Tabs {...args}>
+      <Tabs.Panel value="macos">Instructions for macOS.</Tabs.Panel>
+      <Tabs.List
+        label="Operating system"
+        trailing={
+          <>
+            <Tabs.Link href={`${window.location.origin}/guide`}>
+              Guide
+            </Tabs.Link>
+            <Tabs.Link href=" https://example.com/">Elsewhere</Tabs.Link>
+          </>
+        }
+      >
+        <Tabs.Tab value="macos">macOS</Tabs.Tab>
+      </Tabs.List>
+    </Tabs>
+  ),
+  play: async ({ canvas }) => {
+    const guide = canvas.getByRole("link", { name: "Guide" });
+    const elsewhere = canvas.getByRole("link", { name: "Elsewhere" });
+    await expect(guide.querySelector("svg")).toBeNull();
+    await expect(elsewhere.querySelector("svg")).not.toBeNull();
+  },
+};
+
 /** The arrow keys, Home and End move between the tabs and open them. */
 export const KeyboardNavigation: Story = {
   parameters: { chromatic: { disableSnapshot: true } },
