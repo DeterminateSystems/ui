@@ -14,10 +14,9 @@ import {
 import type { IconType } from "react-icons";
 import { HiXMark } from "react-icons/hi2";
 
-import Card from "../Card";
 import Group from "../Group";
 import Stack from "../Stack";
-import { control, focusRing, transition } from "../theme/styles";
+import { control, focusRing, surface, transition } from "../theme/styles";
 import {
   colors,
   fontSizes,
@@ -53,6 +52,19 @@ const styles = stylex.create({
     alignItems: "center",
     justifyContent: "center",
     padding: { default: space.md, [media.sm]: space.xl },
+  },
+  // In the upper part of the window, where it stays as its content grows.
+  top: {
+    alignItems: "flex-start",
+    paddingBlockStart: { default: space.md, [media.sm]: "12vh" },
+  },
+  // The page's own background, framed as a card is.
+  panel: {
+    display: "grid",
+    gridTemplateRows: "minmax(0, 1fr)",
+    minHeight: 0,
+    backgroundColor: colors.background,
+    color: colors.foreground,
   },
   popup: {
     position: "relative",
@@ -197,12 +209,15 @@ export interface ModalContentProps {
   size?: ModalSize;
   /** Takes focus as it opens, however it was opened: a form's first field. */
   initialFocus?: RefObject<HTMLElement | null>;
+  /** `center` (the default), or `top` for the upper part of the window. */
+  placement?: "center" | "top";
 }
 
 /** The modal itself, over a dimmed page, with a close button in its corner. */
 const Content: FC<PropsWithChildren<ModalContentProps>> = ({
   size = "md",
   initialFocus,
+  placement = "center",
   children,
 }) => {
   const popup = useRef<HTMLDivElement>(null);
@@ -210,7 +225,12 @@ const Content: FC<PropsWithChildren<ModalContentProps>> = ({
   return (
     <Dialog.Portal>
       <Dialog.Backdrop {...stylex.props(styles.backdrop)} />
-      <Dialog.Viewport {...stylex.props(styles.viewport)}>
+      <Dialog.Viewport
+        {...stylex.props(
+          styles.viewport,
+          placement === "top" ? styles.top : null,
+        )}
+      >
         <Dialog.Popup
           ref={popup}
           initialFocus={
@@ -220,7 +240,9 @@ const Content: FC<PropsWithChildren<ModalContentProps>> = ({
           {...stylex.props(styles.popup, widths[size])}
         >
           <SizeContext value={size}>
-            <Card padding="none">{children}</Card>
+            <div {...stylex.props(surface.outline, styles.panel)}>
+              <Stack gap="none">{children}</Stack>
+            </div>
           </SizeContext>
           <Dialog.Close
             aria-label="Close"

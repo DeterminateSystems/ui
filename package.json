@@ -1,6 +1,6 @@
 {
   "name": "@determinate-systems/ui",
-  "version": "1.0.3",
+  "version": "1.0.0",
   "license": "MIT",
   "sideEffects": false,
   "exports": {
