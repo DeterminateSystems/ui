@@ -31,9 +31,10 @@ const defaults = [
 /**
  * Names that borrow another language's grammar, once a site lists it:
  * TSX and JSX are TypeScript's and JavaScript's, C++ is C's (C++'s own is
- * half a megabyte). `output` is plain text.
+ * half a megabyte). `output` is plain text. A grammar the site lists under
+ * one of these names takes it back.
  */
-const langAlias = {
+const borrowed: Record<string, string> = {
   tsx: "typescript",
   jsx: "javascript",
   cpp: "c",
@@ -81,10 +82,17 @@ let highlighter: HighlighterCore | undefined;
  * WebAssembly one, is what makes that possible.
  */
 export function getHighlighter(): HighlighterCore {
-  highlighter ??= createHighlighterCoreSync({
+  if (highlighter) return highlighter;
+  const langs = [...defaults, ...(config.languages ?? [])].flat();
+  const named = new Set(
+    langs.flatMap((lang) => [lang.name, ...(lang.aliases ?? [])]),
+  );
+  highlighter = createHighlighterCoreSync({
     themes: [theme],
-    langs: [...defaults, ...(config.languages ?? []).flat()],
-    langAlias,
+    langs,
+    langAlias: Object.fromEntries(
+      Object.entries(borrowed).filter(([alias]) => !named.has(alias)),
+    ),
     // Forgiving: a grammar pattern the engine can't take is skipped rather
     // than failing the language.
     engine: createJavaScriptRegexEngine({ forgiving: true }),
