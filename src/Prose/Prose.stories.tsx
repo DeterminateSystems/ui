@@ -175,7 +175,7 @@ export const Footnotes: Story = {
             1
           </Prose.Link>
         </Prose.Sup>{" "}
-        and have been widely adopted since
+        and have been widely adopted since.
         <Prose.Sup>
           <Prose.Link
             href="#user-content-fn-2"
@@ -186,7 +186,6 @@ export const Footnotes: Story = {
             2
           </Prose.Link>
         </Prose.Sup>
-        .
       </Prose.P>
       <Prose.Section data-footnotes="" className="footnotes">
         <Prose.H2 className="sr-only" id="footnote-label">
