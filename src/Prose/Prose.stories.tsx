@@ -169,7 +169,7 @@ export const Footnotes: Story = {
           <Prose.Link
             href="#user-content-fn-1"
             id="user-content-fnref-1"
-            data-footnote-ref=""
+            data-footnote-ref
             aria-describedby="footnote-label"
           >
             1
@@ -180,7 +180,7 @@ export const Footnotes: Story = {
           <Prose.Link
             href="#user-content-fn-2"
             id="user-content-fnref-2"
-            data-footnote-ref=""
+            data-footnote-ref
             aria-describedby="footnote-label"
           >
             2
