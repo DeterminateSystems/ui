@@ -12,6 +12,7 @@ import { RiDoubleQuotesL } from "react-icons/ri";
 import { HiArrowUpRight, HiArrowUturnLeft } from "react-icons/hi2";
 
 import Kbd from "../Kbd";
+import type { Breakpoint, Responsive } from "../theme/layout";
 import { a11y, focusRing, surface, transition } from "../theme/styles";
 import {
   colors,
@@ -21,6 +22,7 @@ import {
   lineHeights,
   prose,
   radii,
+  mediaSteps,
 } from "../theme/tokens.stylex";
 
 /*
@@ -257,26 +259,82 @@ const styles = stylex.create({
   },
 });
 
+/** Each size's font size and line height. */
+const scale = {
+  sm: [fontSizes.sm, "1.7"],
+  md: [fontSizes.base, "1.75"],
+  lg: [fontSizes.xl, "1.8"],
+} as const;
+
 const sizes = stylex.create({
   sm: { fontSize: fontSizes.sm, lineHeight: "1.7" },
   md: { fontSize: fontSizes.base, lineHeight: "1.75" },
   lg: { fontSize: fontSizes.xl, lineHeight: "1.8" },
+  // From each breakpoint up, in `mediaSteps`' ranges, which don't overlap.
+  fontSizeAt: (
+    base: string,
+    sm: string,
+    md: string,
+    lg: string,
+    xl: string,
+  ) => ({
+    fontSize: {
+      default: base,
+      [mediaSteps.sm]: sm,
+      [mediaSteps.md]: md,
+      [mediaSteps.lg]: lg,
+      [mediaSteps.xl]: xl,
+    },
+  }),
+  lineHeightAt: (
+    base: string,
+    sm: string,
+    md: string,
+    lg: string,
+    xl: string,
+  ) => ({
+    lineHeight: {
+      default: base,
+      [mediaSteps.sm]: sm,
+      [mediaSteps.md]: md,
+      [mediaSteps.lg]: lg,
+      [mediaSteps.xl]: xl,
+    },
+  }),
 });
 
-export type ProseSize = keyof typeof sizes;
+export type ProseSize = keyof typeof scale;
+
+const BREAKPOINTS: readonly Breakpoint[] = ["sm", "md", "lg", "xl"];
+
+function sizeStyle(size: Responsive<ProseSize>) {
+  if (typeof size === "string") return sizes[size];
+  let current = size.base;
+  const at = [
+    current,
+    ...BREAKPOINTS.map((breakpoint) => (current = size[breakpoint] ?? current)),
+  ];
+  const [base, sm, md, lg, xl] = at.map((step) => scale[step][0]);
+  const [lBase, lSm, lMd, lLg, lXl] = at.map((step) => scale[step][1]);
+  return [
+    sizes.fontSizeAt(base!, sm!, md!, lg!, xl!),
+    sizes.lineHeightAt(lBase!, lSm!, lMd!, lLg!, lXl!),
+  ];
+}
 
 export interface ProseProps {
   /**
    * The text's size: `sm` for a README or a sidebar's, `md` for a docs
-   * page, `lg` for a blog post. Defaults to `md`.
+   * page, `lg` for a blog post. Defaults to `md`. `{ base: "md", lg: "lg" }`
+   * is a size from each breakpoint up.
    */
-  size?: ProseSize;
+  size?: Responsive<ProseSize>;
   children?: ReactNode;
 }
 
 /** Long-form text, set in our typography. Its content is `Prose`'s parts. */
 const Root: FC<ProseProps> = ({ size = "md", children }) => (
-  <div {...stylex.props(styles.root, sizes[size])}>{children}</div>
+  <div {...stylex.props(styles.root, sizeStyle(size))}>{children}</div>
 );
 
 /**

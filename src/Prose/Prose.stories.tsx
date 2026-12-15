@@ -270,10 +270,15 @@ export const ExternalLinks: Story = {
   },
 };
 
-/** A blog post, at `lg`. */
+/** A blog post: `md` on a narrow screen, `lg` from the `lg` breakpoint up. */
 export const BlogPost: Story = {
   decorators: [withWidth("56rem")],
-  args: { size: "lg" },
+  args: { size: { base: "md", lg: "lg" } },
+  play: async ({ canvas }) => {
+    const text = canvas.getByText(/pins every one of its inputs/);
+    const wide = window.matchMedia("(min-width: 64rem)").matches;
+    await expect(getComputedStyle(text).fontSize).toBe(wide ? "20px" : "16px");
+  },
   render: (args) => (
     <Prose {...args}>
       <Prose.P>
