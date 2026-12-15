@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, screen, waitFor } from "storybook/test";
 
+import { HiOutlineTrash } from "react-icons/hi2";
+
 import Button from "../Button";
 import { Text } from "../stories";
 import Modal from "./";
@@ -19,15 +21,15 @@ export const Default: Story = {
     <Modal {...args}>
       <Modal.Trigger render={<Button tone="danger">Delete cache</Button>} />
       <Modal.Content size="sm">
-        <Modal.Header>
+        <Modal.Header icon={HiOutlineTrash} tone="danger">
           <Modal.Title>Delete this cache?</Modal.Title>
           <Modal.Description>
             Everything in it goes, and builds that used it start from scratch.
           </Modal.Description>
         </Modal.Header>
         <Modal.Footer>
-          <Modal.Close render={<Button>Cancel</Button>} />
-          <Button variant="primary" tone="danger">
+          <Modal.Close render={<Button size="sm">Cancel</Button>} />
+          <Button size="sm" variant="primary" tone="danger">
             Delete
           </Button>
         </Modal.Footer>
@@ -79,8 +81,10 @@ export const LongContent: Story = {
           </Text>
         </Modal.Body>
         <Modal.Footer>
-          <Modal.Close render={<Button>Not now</Button>} />
-          <Button variant="primary">Set up publishing</Button>
+          <Modal.Close render={<Button size="sm">Not now</Button>} />
+          <Button size="sm" variant="primary">
+            Set up publishing
+          </Button>
         </Modal.Footer>
       </Modal.Content>
     </Modal>

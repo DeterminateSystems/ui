@@ -238,9 +238,9 @@ export const sizes = stylex.defineVars({
   containerLg: "64rem",
   containerXl: "80rem",
   container2xl: "90rem",
-  modalSm: "26rem",
-  modalMd: "32rem",
-  modalLg: "40rem",
+  modalSm: "24rem",
+  modalMd: "30rem",
+  modalLg: "36rem",
   cardMax: "48rem",
 });
 

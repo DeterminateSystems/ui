@@ -68,8 +68,10 @@ export {
 export {
   type ModalCloseProps,
   type ModalContentProps,
+  type ModalHeaderProps,
   type ModalProps,
   type ModalSize,
+  type ModalTone,
   type ModalTriggerProps,
   default as Modal,
 } from "./Modal";

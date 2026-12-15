@@ -8,6 +8,7 @@ import {
   type FC,
   type PropsWithChildren,
 } from "react";
+import type { IconType } from "react-icons";
 import { HiXMark } from "react-icons/hi2";
 
 import Card from "../Card";
@@ -35,6 +36,7 @@ const styles = stylex.create({
     inset: 0,
     zIndex: layers.modal,
     backgroundColor: colors.overlay,
+    backdropFilter: "blur(4px)",
     opacity: { default: 1, [OUT]: 0 },
     transitionProperty: "opacity",
     transitionDuration: motion.duration,
@@ -58,15 +60,18 @@ const styles = stylex.create({
     borderRadius: radii.xl,
     outline: "none",
     opacity: { default: 1, [OUT]: 0 },
-    transform: { default: "none", [OUT]: "scale(0.96)" },
+    transform: {
+      default: "none",
+      [OUT]: `translateY(${space.sm}) scale(0.98)`,
+    },
     transitionProperty: "opacity, transform",
     transitionDuration: motion.duration,
     transitionTimingFunction: motion.easing,
   },
   close: {
     position: "absolute",
-    top: { default: space.md, [media.sm]: space.lg },
-    insetInlineEnd: { default: space.md, [media.sm]: space.lg },
+    top: space.sm,
+    insetInlineEnd: space.sm,
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
@@ -88,14 +93,27 @@ const styles = stylex.create({
   },
   header: {
     flexShrink: 0,
-    paddingBlockStart: { default: space.lg, [media.sm]: space.xl },
-    paddingInlineStart: { default: space.lg, [media.sm]: space.xl },
-    paddingInlineEnd: { default: space["3xl"], [media.sm]: space["4xl"] },
-    paddingBlockEnd: space.lg,
+    paddingBlock: space.md,
+    paddingInlineStart: space.md,
+    paddingInlineEnd: space["3xl"],
+  },
+  icon: {
+    display: "flex",
+    flexShrink: 0,
+    alignItems: "center",
+    justifyContent: "center",
+    width: sizes.controlSm,
+    height: sizes.controlSm,
+    borderRadius: radii.md,
+    backgroundColor: "color-mix(in srgb, currentColor 12%, transparent)",
+  },
+  iconGlyph: {
+    width: sizes.iconSm,
+    height: sizes.iconSm,
   },
   title: {
     margin: 0,
-    fontSize: fontSizes.xl,
+    fontSize: fontSizes.base,
     fontWeight: fontWeights.semibold,
     lineHeight: lineHeights.tight,
   },
@@ -109,18 +127,33 @@ const styles = stylex.create({
     flexGrow: 1,
     minHeight: 0,
     overflowY: "auto",
-    paddingInline: { default: space.lg, [media.sm]: space.xl },
-    paddingBlockEnd: space.md,
+    padding: space.md,
+    borderTopWidth: 1,
+    borderTopStyle: "solid",
+    borderTopColor: colors.border,
     fontSize: fontSizes.sm,
-    lineHeight: lineHeights.relaxed,
+    lineHeight: lineHeights.normal,
   },
   footer: {
     flexShrink: 0,
-    paddingInline: { default: space.lg, [media.sm]: space.xl },
-    paddingBlockStart: space.md,
-    paddingBlockEnd: { default: space.lg, [media.sm]: space.xl },
+    paddingInline: space.md,
+    paddingBlock: space.sm,
+    borderTopWidth: 1,
+    borderTopStyle: "solid",
+    borderTopColor: colors.border,
   },
 });
+
+const tones = stylex.create({
+  neutral: { color: colors.mutedForeground },
+  info: { color: colors.info },
+  success: { color: colors.success },
+  highlight: { color: colors.highlight },
+  warning: { color: colors.warning },
+  danger: { color: colors.danger },
+});
+
+export type ModalTone = keyof typeof tones;
 
 const widths = stylex.create({
   sm: { maxWidth: sizes.modalSm },
@@ -193,10 +226,30 @@ const Content: FC<PropsWithChildren<ModalContentProps>> = ({
   );
 };
 
+export interface ModalHeaderProps {
+  /** An icon in a tinted tile before the title. */
+  icon?: IconType;
+  /** The icon's color: `danger` for a destructive action. Defaults to `neutral`. */
+  tone?: ModalTone;
+}
+
 /** The title and description, clear of the close button. */
-const Header: FC<PropsWithChildren> = ({ children }) => (
+const Header: FC<PropsWithChildren<ModalHeaderProps>> = ({
+  icon: Icon,
+  tone = "neutral",
+  children,
+}) => (
   <div {...stylex.props(styles.header)}>
-    <Stack gap="xs">{children}</Stack>
+    {Icon ? (
+      <Group gap="sm" align="start" wrap={false}>
+        <span {...stylex.props(styles.icon, tones[tone])}>
+          <Icon aria-hidden="true" {...stylex.props(styles.iconGlyph)} />
+        </span>
+        <Stack gap="xs">{children}</Stack>
+      </Group>
+    ) : (
+      <Stack gap="xs">{children}</Stack>
+    )}
   </div>
 );
 
@@ -215,7 +268,7 @@ const Description: FC<PropsWithChildren> = ({ children }) => (
 /** What the modal holds, spaced as paragraphs. It scrolls when it's taller than the screen. */
 const Body: FC<PropsWithChildren> = ({ children }) => (
   <div {...stylex.props(styles.body)}>
-    <Stack gap="lg">{children}</Stack>
+    <Stack gap="md">{children}</Stack>
   </div>
 );
 
