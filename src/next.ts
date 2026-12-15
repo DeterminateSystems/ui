@@ -63,10 +63,30 @@ interface NextConfig {
   [key: string]: unknown;
 }
 
-/** The site's Next.js config, with the library's config wired in. */
+/**
+ * The site's Next.js config, with the library's config wired in. A config
+ * function, as Next takes, becomes one that wires in what it returns.
+ */
 export function withDeterminateUI<Config extends object>(
   nextConfig: Config = {} as Config,
   options: WithDeterminateUIOptions = {},
+): Config {
+  if (typeof nextConfig === "function") {
+    return ((...args: unknown[]) => {
+      const returned: unknown = (nextConfig as (...args: unknown[]) => unknown)(
+        ...args,
+      );
+      return returned instanceof Promise
+        ? returned.then((config: object) => wire(config, options))
+        : wire(returned as object, options);
+    }) as Config;
+  }
+  return wire(nextConfig, options);
+}
+
+function wire<Config extends object>(
+  nextConfig: Config,
+  options: WithDeterminateUIOptions,
 ): Config {
   // Read as far as this needs; the site's own type passes through.
   const next = nextConfig as NextConfig;
