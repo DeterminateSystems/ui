@@ -72,10 +72,15 @@ const styles = stylex.create({
   copy: { display: "flex", marginInlineStart: "auto" },
   // Scrolls rather than wraps: a command broken mid-URL reads as two.
   // The lines pad themselves, so a highlighted one is tinted edge to edge.
+  // Its own, whatever a site's prose gives a `<pre>`: the well is the frame.
   pre: {
     margin: 0,
     overflowX: "auto",
     paddingBlock: space.sm,
+    paddingInline: 0,
+    borderRadius: 0,
+    backgroundColor: "transparent",
+    fontWeight: "normal",
     fontSize: fontSizes.sm,
     lineHeight: lineHeights.relaxed,
     color: colors.foreground,
