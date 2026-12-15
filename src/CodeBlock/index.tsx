@@ -113,7 +113,8 @@ const styles = stylex.create({
     borderRadius: 0,
     backgroundColor: "transparent",
     fontWeight: "normal",
-    fontSize: fontSizes.sm,
+    // In step with the text around it, as in `Prose`, but never under 13px.
+    fontSize: `max(0.8125rem, 0.875em)`,
     lineHeight: lineHeights.relaxed,
     color: colors.foreground,
   },
