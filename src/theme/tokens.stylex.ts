@@ -233,6 +233,7 @@ export const sizes = stylex.defineVars({
   busyMd: step(8),
   busyLg: step(12),
   input: step(10),
+  textArea: step(24),
   containerSm: "40rem",
   containerMd: "48rem",
   containerLg: "64rem",
