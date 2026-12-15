@@ -27,16 +27,14 @@ function useCopy(data: string): [(event?: SyntheticEvent) => void, CopyStatus, (
 
       Promise.resolve()
         .then(async () => navigator.clipboard.writeText(data))
-        .then(
-          () => {
-            setStatus("copied");
-            timeoutId.current = setTimeout(reset, delay);
-          },
-          (error) => {
-            console.error("Couldn't write to clipboard", error);
-            setStatus("failed");
-          },
-        );
+        .then(() => {
+          setStatus("copied");
+          timeoutId.current = setTimeout(reset, delay);
+        })
+        .catch((error: unknown) => {
+          console.error("Couldn't write to clipboard", error);
+          setStatus("failed");
+        });
     },
     [data, reset],
   );

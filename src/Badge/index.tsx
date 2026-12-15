@@ -116,14 +116,14 @@ const Badge: FC<BadgeProps> = ({
       styles[variant],
       styles[tone],
       styles[size],
-      icon != null && iconPaddings[size],
+      icon !== undefined && icon !== null && iconPaddings[size],
     )}
   >
-    {icon == null ? null : (
+    {icon !== undefined && icon !== null ? (
       <span aria-hidden="true" {...stylex.props(styles.icon)}>
         {icon}
       </span>
-    )}
+    ) : null}
     {children}
   </span>
 );

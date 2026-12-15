@@ -38,7 +38,7 @@ const BREAKPOINTS: readonly Breakpoint[] = ["sm", "md", "lg", "xl"];
 /** Each breakpoint's column count, carried up from the last one set. */
 function columnsAt(columns: Responsive<number>): string[] {
   if (typeof columns === "number") {
-    return Array(5).fill(repeat(columns));
+    return Array.from({ length: 5 }, () => repeat(columns));
   }
   let current = columns.base;
   return [

@@ -9,6 +9,7 @@ import {
   useContext,
   type FC,
   type HTMLAttributes,
+  type ReactElement,
   type ReactNode,
 } from "react";
 import type { IconType } from "react-icons";
@@ -313,7 +314,13 @@ function hasColumns(children: ReactNode): boolean {
 }
 
 /** A bordered surface that groups related content. */
-const Card = ({ padding = "base", href, external = false, children, ...rest }: CardProps) => {
+const Card = ({
+  padding = "base",
+  href,
+  external = false,
+  children,
+  ...rest
+}: CardProps): ReactElement => {
   // Columns pad themselves, out to the card's edges.
   const columns = hasColumns(children);
 
@@ -348,7 +355,7 @@ const Header: FC<CardHeaderProps> = ({ end, children, ...rest }) => {
   return (
     <div {...rest} {...stylex.props(usePart())}>
       <Stack gap="xs">
-        {end == null ? (
+        {end === undefined || end === null ? (
           title
         ) : (
           <Group gap="sm" align="start" justify="between" wrap={false}>
@@ -439,7 +446,9 @@ const Corners: FC<CardCornersProps> = ({ start, end, ...rest }) => {
     <div {...rest} {...stylex.props(usePart())}>
       <Group gap="sm" align="start" justify="between" wrap={false}>
         {start}
-        {trailing == null ? null : <div {...stylex.props(styles.cornerEnd)}>{trailing}</div>}
+        {trailing === undefined || trailing === null ? null : (
+          <div {...stylex.props(styles.cornerEnd)}>{trailing}</div>
+        )}
       </Group>
     </div>
   );

@@ -21,20 +21,28 @@ export interface InstallTargetScriptOptions {
   storageKey?: string;
 }
 
+function slug(target: InstallTarget): string {
+  return JSON.stringify(INSTALL_TARGET_SLUGS[target]);
+}
+
 /**
  * A script for the page's `<head>` that works out, before first paint, the install target
  * `InstallCTA` should open on, and puts its slug on `<html>` as `data-install-target`, which the
  * card shows from first paint. It decides as the card does: the reader's stored choice, if it's a
  * system with a panel, or else `detectInstallTarget`'s guess from the user agent, which isn't
- * stored. Plain ES5, as it runs before any bundle: the guess repeats `detectInstallTarget`'s rules,
- * so change the two together. <script dangerouslySetInnerHTML={{ __html: installTargetScript({
- * storageKey }) }} />
+ * stored.
+ *
+ * Plain ES5, as it runs before any bundle: the guess repeats `detectInstallTarget`'s rules, so
+ * change the two together.
+ *
+ * ```tsx
+ * <script dangerouslySetInnerHTML={{ __html: installTargetScript({ storageKey }) }} />;
+ * ```
  */
 export function installTargetScript({ storageKey }: InstallTargetScriptOptions = {}): string {
   const stored = Object.fromEntries(
     PANEL_TARGETS.map((target) => [target, INSTALL_TARGET_SLUGS[target]]),
   );
-  const slug = (target: InstallTarget) => JSON.stringify(INSTALL_TARGET_SLUGS[target]);
 
   return `(function(){try{
 var s=${JSON.stringify(stored)},k=${JSON.stringify(storageKey ?? null)},t=null;

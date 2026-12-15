@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
-import { type ReactNode, useLayoutEffect, useState } from "react";
+import { type ReactElement, type ReactNode, useLayoutEffect, useState } from "react";
 
 import Group from "../src/Group";
 import Stack from "../src/Stack";
@@ -127,7 +127,7 @@ const LineHeights = () => (
   </Section>
 );
 
-const Typography = () => {
+const Typography = (): ReactElement => {
   const scheme = useToolbarScheme();
 
   return (

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { type ReactElement, useLayoutEffect, useRef, useState } from "react";
 
 import Grid from "../src/Grid";
 import Stack from "../src/Stack";
@@ -26,7 +26,11 @@ function pick(tokens: object, names: string[]): [string, string][] {
   const all = new Map(entries(tokens));
   return names.flatMap((name) => {
     const value = all.get(name);
-    return value === undefined ? [] : [[name, value] as [string, string]];
+    if (value === undefined) {
+      return [];
+    }
+    const pair: [string, string] = [name, value];
+    return [pair];
   });
 }
 
@@ -39,9 +43,7 @@ const colorRows: [string, string[]][] = [
 const named = new Set(colorRows.flatMap(([, names]) => names));
 
 const rows: [string, [string, string][]][] = [
-  ...colorRows.map(
-    ([label, names]) => [label, pick(colors, names)] as [string, [string, string][]],
-  ),
+  ...colorRows.map(([label, names]): [string, [string, string][]] => [label, pick(colors, names)]),
   ["Other", entries(colors).filter(([name]) => !named.has(name))],
   ["Brand", entries(brand)],
 ];
@@ -167,7 +169,7 @@ const Panel = ({ scheme }: { scheme: "light" | "dark" }) => (
   </section>
 );
 
-const ColorPalette = () => (
+const ColorPalette = (): ReactElement => (
   <Stack gap="xl">
     <Panel scheme="light" />
     <Panel scheme="dark" />

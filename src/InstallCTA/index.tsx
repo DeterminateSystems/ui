@@ -54,7 +54,9 @@ const panels = {
 
 type PanelTarget = keyof typeof panels;
 
-const targets = Object.keys(panels) as PanelTarget[];
+const targets = Object.values(InstallTarget).filter(
+  (target): target is PanelTarget => target in panels,
+);
 
 function isPanelTarget(value: InstallTarget | undefined): value is PanelTarget {
   return targets.some((target) => target === value);

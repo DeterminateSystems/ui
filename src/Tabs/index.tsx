@@ -9,6 +9,7 @@ import {
   type FC,
   type KeyboardEvent,
   type PropsWithChildren,
+  type ReactElement,
   type ReactNode,
   useSyncExternalStore,
 } from "react";
@@ -198,7 +199,7 @@ const Tabs = ({
   onValueChange,
   variant = "card",
   children,
-}: PropsWithChildren<TabsProps>) => (
+}: PropsWithChildren<TabsProps>): ReactElement => (
   <TabsContext.Provider value={{ variant }}>
     <BaseTabs.Root
       value={value}

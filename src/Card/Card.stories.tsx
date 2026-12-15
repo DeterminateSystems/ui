@@ -17,7 +17,7 @@ const meta = {
   decorators: [
     // A card's width, or a story's own `maxWidth`, like the grid's.
     (Story, { parameters }) => (
-      <Width max={parameters.maxWidth ?? "28rem"}>
+      <Width max={typeof parameters.maxWidth === "string" ? parameters.maxWidth : "28rem"}>
         <Story />
       </Width>
     ),

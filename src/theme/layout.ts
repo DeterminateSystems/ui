@@ -81,7 +81,12 @@ const list = stylex.create({
 });
 
 /** Safari stops announcing an unbulleted list as a list without the role. */
-export function listProps(as: LayoutElement) {
+export interface ListProps {
+  role: "list" | undefined;
+  style: typeof list.reset | null;
+}
+
+export function listProps(as: LayoutElement): ListProps {
   const isList = as === "ul" || as === "ol";
   return {
     role: isList ? ("list" as const) : undefined,

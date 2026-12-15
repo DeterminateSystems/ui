@@ -141,7 +141,7 @@ export interface CodeBlockProps {
 export type LineRange = number | `${number}-${number}`;
 
 /** The line numbers `ranges` cover, of the `count` lines there are. */
-function lineSet(ranges: readonly LineRange[] = [], count: number): Set<number> {
+function lineSet(count: number, ranges: readonly LineRange[] = []): Set<number> {
   const lines = new Set<number>();
   for (const range of ranges) {
     const [from, to = from] = String(range).split("-").map(Number);
@@ -176,7 +176,7 @@ const CodeBlock: FC<CodeBlockProps> = ({
   const what = frame === "terminal" ? "command" : "code";
   const lines = useHighlightedLines(code, lang);
   const highlighted = useMemo(
-    () => lineSet(highlightLines, lines.length),
+    () => lineSet(lines.length, highlightLines),
     [highlightLines, lines.length],
   );
 

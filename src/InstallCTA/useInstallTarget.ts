@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { INSTALL_TARGET_SLUGS } from "./script";
-import { detectInstallTarget, parseInstallTarget } from "./types";
-import type { InstallTarget } from "./types";
+import { detectInstallTarget, type InstallTarget, parseInstallTarget } from "./types";
 
 /** The reader's choice stored under `key`, if it's one of `allowed`. */
 export function readStored<T extends InstallTarget>(
