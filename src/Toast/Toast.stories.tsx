@@ -13,10 +13,10 @@ const meta = {
     toast.dismiss();
   },
   decorators: [
-    (Story, { args }) => (
+    (Story) => (
       <>
         <Story />
-        <Toaster {...args} />
+        <Toaster />
       </>
     ),
   ],
@@ -139,7 +139,7 @@ export const Action: Story = {
   },
 };
 
-/** Several at once stack; hover or focus spreads them out. */
+/** Several at once stack at the top center; hover or focus spreads them out. */
 export const Stack: Story = {
   render: () => (
     <Button
@@ -152,6 +152,14 @@ export const Stack: Story = {
       Show three
     </Button>
   ),
+  play: async ({ canvas, canvasElement }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Show three" }));
+    const page = within(canvasElement.ownerDocument.body);
+    const newest = await page.findByText("Settings saved");
+    // Toasts sit at the top center, the newest nearest the top.
+    await expect(newest.getBoundingClientRect().top).toBeLessThan(200);
+    toast.dismiss();
+  },
 };
 
 /** How long a toast stays: `short`, `normal`, `long`, or `persistent` until it's closed. */
@@ -177,29 +185,4 @@ export const Durations: Story = {
       </Button>
     </Group>
   ),
-};
-
-/** At the top center, the stack grows downward and a swipe up dismisses a toast. */
-export const TopCenter: Story = {
-  args: { position: "top-center" },
-  render: () => (
-    <Button
-      onClick={() => {
-        toast.success("Flake published");
-        toast.info("Build cached");
-        toast("Settings saved");
-      }}
-    >
-      Show three
-    </Button>
-  ),
-  play: async ({ canvas, canvasElement }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Show three" }));
-    const page = within(canvasElement.ownerDocument.body);
-    const newest = await page.findByText("Settings saved");
-    await expect(newest).toBeVisible();
-    // The newest toast is the one nearest the top of the window.
-    await expect(newest.getBoundingClientRect().top).toBeLessThan(200);
-    toast.dismiss();
-  },
 };

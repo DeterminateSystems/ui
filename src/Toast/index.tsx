@@ -152,35 +152,14 @@ const styles = stylex.create({
   },
 });
 
-// Where the stack sits, and which way it grows: up from the bottom, or down from the top.
-const viewports = stylex.create({
-  "bottom-right": {
-    insetInlineEnd: { default: space.md, [media.sm]: space.xl },
-    insetBlockEnd: { default: space.md, [media.sm]: space.xl },
-  },
-  "top-center": {
+// At the top center, the stack grows downward, and a swipe up dismisses a toast.
+const place = stylex.create({
+  viewport: {
     insetBlockStart: { default: space.md, [media.sm]: space.xl },
     insetInline: 0,
     marginInline: "auto",
   },
-});
-
-const positions = stylex.create({
-  "bottom-right": {
-    insetInlineEnd: 0,
-    insetBlockEnd: 0,
-    transformOrigin: "bottom center",
-    transform: {
-      default: `translateX(var(--toast-swipe-movement-x)) translateY(calc(var(--toast-swipe-movement-y) - var(--toast-index) * ${PEEK} - (1 - max(0, 1 - var(--toast-index) * 0.1)) * var(--toast-frontmost-height, var(--toast-height)))) scale(max(0, 1 - var(--toast-index) * 0.1))`,
-      ":is([data-expanded])": `translateX(var(--toast-swipe-movement-x)) translateY(calc(var(--toast-offset-y) * -1 - var(--toast-index) * ${GAP} + var(--toast-swipe-movement-y)))`,
-      ":is([data-starting-style], [data-ending-style])": "translateY(150%)",
-      ":is([data-ending-style][data-swipe-direction='right'])": `translateX(calc(var(--toast-swipe-movement-x) + 150%)) translateY(calc(var(--toast-offset-y) * -1 - var(--toast-index) * ${GAP}))`,
-      ":is([data-ending-style][data-swipe-direction='down'])":
-        "translateY(calc(var(--toast-swipe-movement-y) + 150%))",
-    },
-    "::after": { top: "100%" },
-  },
-  "top-center": {
+  toast: {
     insetInline: 0,
     insetBlockStart: 0,
     transformOrigin: "top center",
@@ -194,15 +173,6 @@ const positions = stylex.create({
     "::after": { bottom: "100%" },
   },
 });
-
-/** Where toasts appear. */
-export type ToastPosition = keyof typeof positions;
-
-// The swipe that dismisses a toast: away from the stack, toward the nearest edge.
-const swipes = {
-  "bottom-right": ["down", "right"],
-  "top-center": ["up"],
-} as const;
 
 export interface ToastAction {
   /** The button's label, such as "Undo". */
@@ -322,23 +292,20 @@ function isTone(type: string | undefined): type is ToastTone {
   return TONES.some((tone) => tone === type);
 }
 
-interface ItemProps {
-  toast: BaseToast.Root.ToastObject<ToastData>;
-  position: ToastPosition;
-}
-
-const Item: FC<ItemProps> = ({ toast: item, position }) => {
+const Item: FC<{ toast: BaseToast.Root.ToastObject<ToastData> }> = ({
+  toast: item,
+}) => {
   const tone = isTone(item.type) ? item.type : "neutral";
   const Icon = icons[tone];
   return (
     <BaseToast.Root
       toast={item}
-      swipeDirection={[...swipes[position]]}
+      swipeDirection="up"
       {...stylex.props(
         surface.card,
         focusRing.offset,
         styles.toast,
-        positions[position],
+        place.toast,
       )}
     >
       <BaseToast.Content {...stylex.props(styles.content)}>
@@ -387,31 +354,22 @@ const Item: FC<ItemProps> = ({ toast: item, position }) => {
   );
 };
 
-const List: FC<{ position: ToastPosition }> = ({ position }) => {
+const List: FC = () => {
   const { toasts } = BaseToast.useToastManager<ToastData>();
-  return toasts.map((item) => (
-    <Item key={item.id} toast={item} position={position} />
-  ));
+  return toasts.map((item) => <Item key={item.id} toast={item} />);
 };
 
 export interface ToasterProps {
-  /** `bottom-right` (the default) or `top-center`. */
-  position?: ToastPosition;
   /** How many toasts show at once. Defaults to 3. */
   limit?: number;
 }
 
-/** Where toasts appear: once per page. */
-const Toaster: FC<ToasterProps> = ({
-  position = "bottom-right",
-  limit = 3,
-}) => (
+/** Where toasts appear, at the top center: once per page. */
+const Toaster: FC<ToasterProps> = ({ limit = 3 }) => (
   <BaseToast.Provider toastManager={manager} limit={limit}>
     <BaseToast.Portal>
-      <BaseToast.Viewport
-        {...stylex.props(styles.viewport, viewports[position])}
-      >
-        <List position={position} />
+      <BaseToast.Viewport {...stylex.props(styles.viewport, place.viewport)}>
+        <List />
       </BaseToast.Viewport>
     </BaseToast.Portal>
   </BaseToast.Provider>
