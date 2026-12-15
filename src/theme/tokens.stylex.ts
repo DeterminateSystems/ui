@@ -230,7 +230,7 @@ export const sizes = stylex.defineVars({
   control: step(9),
   cardIcon: step(12),
   /** A terminal window's control dots. */
-  dot: step(2.5),
+  dot: step(2),
   controlSm: step(8),
   /** A badge's height, beside text and beside a heading. */
   badgeSm: step(5),
