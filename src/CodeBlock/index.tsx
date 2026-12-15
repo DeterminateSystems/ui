@@ -68,9 +68,9 @@ const styles = stylex.create({
     whiteSpace: "nowrap",
     fontFamily: fonts.mono,
     fontSize: fontSizes.xs,
-    color: colors.mutedForeground,
+    // A step past muted toward the text, either way.
+    color: `color-mix(in oklab, ${colors.mutedForeground}, ${colors.foreground} 30%)`,
   },
-  // At the strip's end, with or without a title before it.
   // A button's height, with or without one, so the strip doesn't shrink.
   actions: {
     display: "flex",
