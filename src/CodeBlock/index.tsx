@@ -238,6 +238,9 @@ export interface CodeBlockProps {
    * strip goes too, and it's a plain block.
    */
   copy?: boolean;
+
+  /** The block's own, as a link's target: on the whole block, title and all. */
+  id?: string;
 }
 
 /** A line, or a range of them: `3`, or `"5-7"`. */
@@ -279,6 +282,7 @@ const CodeBlock: FC<CodeBlockProps> = ({
   collapse,
   download = false,
   copy = true,
+  id,
 }) => {
   const filename =
     typeof download === "string"
@@ -342,7 +346,7 @@ const CodeBlock: FC<CodeBlockProps> = ({
   }
 
   return (
-    <div {...stylex.props(styles.well)}>
+    <div id={id} {...stylex.props(styles.well)}>
       {strip ? (
         <div {...stylex.props(styles.header)}>
           <Group gap="sm" wrap={false}>

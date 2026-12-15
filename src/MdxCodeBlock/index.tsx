@@ -25,7 +25,8 @@ type CodeProps = {
 /**
  * A Markdown code fence as a `CodeBlock`: MDX's `pre`, with
  * `remarkCodeBlocks` (`@determinate-systems/ui/mdx`) for the fence's title,
- * highlighted lines, line numbers, folded lines and download link.
+ * highlighted lines, line numbers, folded lines and download link. Of the
+ * `pre`'s own attributes, a fence keeps its `id`; `CodeBlock` sets the rest.
  */
 const MdxCodeBlock: FC<MdxCodeBlockProps> = (props) => {
   const code = props.children;
@@ -62,6 +63,7 @@ const MdxCodeBlock: FC<MdxCodeBlockProps> = (props) => {
       collapse={collapse?.split(",") as LineRange[] | undefined}
       download={download === "" ? true : download}
       copy={copy !== "false"}
+      id={props.id}
     />
   );
 };

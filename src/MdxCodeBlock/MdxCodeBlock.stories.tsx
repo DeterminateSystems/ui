@@ -104,3 +104,20 @@ export const CollapsibleSectionsInFences: Story = {
     ).toBeVisible();
   },
 };
+
+/** A fence's `id`, from a rehype plugin, say, makes the block a link's target. */
+export const FenceWithId: Story = {
+  render: () => (
+    <MdxCodeBlock id="add-to-flake">
+      <code className="language-shell" data-title="Add to your flake">
+        {"fh add DeterminateSystems/flake-checker\n"}
+      </code>
+    </MdxCodeBlock>
+  ),
+  play: async ({ canvasElement, canvas }) => {
+    const region = canvas.getByRole("region", { name: "Add to your flake" });
+    await expect(canvasElement.querySelector("#add-to-flake")).toContainElement(
+      region,
+    );
+  },
+};
