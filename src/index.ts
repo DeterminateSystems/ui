@@ -73,6 +73,19 @@ export {
   default as PageLayout,
 } from "./PageLayout";
 export {
+  type ProseCellProps,
+  type ProseFigureProps,
+  type ProseHeadingProps,
+  type ProseImageProps,
+  type ProseLinkProps,
+  type ProseListProps,
+  type ProsePProps,
+  type ProseProps,
+  type ProseSize,
+  default as Prose,
+  proseComponents,
+} from "./Prose";
+export {
   type TabsLinkProps,
   type TabsListProps,
   type TabsPanelProps,

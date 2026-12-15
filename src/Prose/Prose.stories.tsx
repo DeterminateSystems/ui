@@ -1,0 +1,213 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
+
+import InstallCTA from "../InstallCTA";
+import { InstallTarget } from "../install-target";
+import { withWidth } from "../stories";
+import Prose from "./";
+
+const meta = {
+  title: "Components/Prose",
+  component: Prose,
+  tags: ["!autodocs"],
+} satisfies Meta<typeof Prose>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+/** A docs page, at `md`: headings that link to themselves, lists, a table. */
+export const DocsPage: Story = {
+  decorators: [withWidth("44rem")],
+  args: { size: "md" },
+  render: (args) => (
+    <Prose {...args}>
+      <Prose.P>
+        Determinate Nix is Determinate Systems' validated and secure downstream
+        distribution of <Prose.Link href="#">Nix</Prose.Link>. It comes with{" "}
+        <Prose.Strong>Determinate Nixd</Prose.Strong>, a daemon that manages
+        your installation, and with <Prose.Code>flake-schemas</Prose.Code>{" "}
+        enabled.
+      </Prose.P>
+      <Prose.H2 id="install">Install Determinate Nix</Prose.H2>
+      <Prose.P>
+        Run the installer, then open a new terminal so that{" "}
+        <Prose.Code>nix</Prose.Code> is on your path:
+      </Prose.P>
+      <Prose.Pre>
+        <code>
+          {
+            "curl -fsSL https://install.determinate.systems/nix | sh -s -- install\n"
+          }
+        </code>
+      </Prose.Pre>
+      <Prose.H3 id="verify">Verify the installation</Prose.H3>
+      <Prose.P>Check three things:</Prose.P>
+      <Prose.List ordered>
+        <Prose.Item>
+          <Prose.Code>nix --version</Prose.Code> names Determinate Nix.
+        </Prose.Item>
+        <Prose.Item>
+          <Prose.Code>determinate-nixd status</Prose.Code> shows the daemon
+          running.
+        </Prose.Item>
+        <Prose.Item>
+          Flakes work without any extra settings:
+          <Prose.List>
+            <Prose.Item>
+              <Prose.Code>nix flake show</Prose.Code> lists a flake's outputs.
+            </Prose.Item>
+            <Prose.Item>
+              <Prose.Code>nix run</Prose.Code> runs one.
+            </Prose.Item>
+          </Prose.List>
+        </Prose.Item>
+      </Prose.List>
+      <Prose.H3 id="commands">Commands to try</Prose.H3>
+      <Prose.Table>
+        <thead>
+          <tr>
+            <Prose.Th>Command</Prose.Th>
+            <Prose.Th>What it does</Prose.Th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <Prose.Td>
+              <Prose.Code>nix flake show</Prose.Code>
+            </Prose.Td>
+            <Prose.Td>Lists a flake's outputs</Prose.Td>
+          </tr>
+          <tr>
+            <Prose.Td>
+              <Prose.Code>nix develop</Prose.Code>
+            </Prose.Td>
+            <Prose.Td>Enters a flake's development shell</Prose.Td>
+          </tr>
+        </tbody>
+      </Prose.Table>
+      <Prose.Blockquote>
+        <Prose.P>
+          Press <Prose.Kbd>Ctrl</Prose.Kbd> <Prose.Kbd>C</Prose.Kbd> to stop a
+          build at any point; nothing is left half-written in the store.
+        </Prose.P>
+      </Prose.Blockquote>
+      <Prose.H4 id="uninstall">Uninstalling</Prose.H4>
+      <Prose.P>
+        Run <Prose.Code>/nix/nix-installer uninstall</Prose.Code>. It undoes
+        every change the installer made.
+      </Prose.P>
+    </Prose>
+  ),
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole("link", { name: "Install Determinate Nix" }),
+    ).toHaveAttribute("href", "#install");
+    await expect(
+      canvas.getByRole("heading", {
+        level: 2,
+        name: "Install Determinate Nix",
+      }),
+    ).toHaveAttribute("id", "install");
+  },
+};
+
+/** A block that isn't prose, here `InstallCTA`, in the flow of a page. */
+export const WithInstallCTA: Story = {
+  decorators: [withWidth("44rem")],
+  args: { size: "md" },
+  render: (args) => (
+    <Prose {...args}>
+      <Prose.H2 id="get-started">Get started</Prose.H2>
+      <Prose.P>
+        Install Determinate Nix with one command. The installer works on macOS,
+        Linux and WSL, and it can undo everything it does.
+      </Prose.P>
+      <Prose.Block>
+        <InstallCTA initialTarget={InstallTarget.MacOS} />
+      </Prose.Block>
+      <Prose.P>
+        Once it's done, open a new terminal and run{" "}
+        <Prose.Code>nix --version</Prose.Code>.
+      </Prose.P>
+    </Prose>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("tablist")).toBeVisible();
+  },
+};
+
+/** A blog post, at `lg`. */
+export const BlogPost: Story = {
+  decorators: [withWidth("56rem")],
+  args: { size: "lg" },
+  render: (args) => (
+    <Prose {...args}>
+      <Prose.P>
+        A flake pins every one of its inputs in{" "}
+        <Prose.Code>flake.lock</Prose.Code>, so anyone who builds it gets the
+        same result. Publishing it to <Prose.Link href="#">FlakeHub</Prose.Link>{" "}
+        adds semantic versions on top, so you can follow a release line rather
+        than a commit.
+      </Prose.P>
+      <Prose.H2 id="why">Why versions</Prose.H2>
+      <Prose.P>
+        A commit says <em>exactly this</em>; a version range says{" "}
+        <em>anything compatible</em>. Most of the time, the second is what you
+        mean.
+      </Prose.P>
+      <Prose.Figure caption="A flake's releases, newest first.">
+        <Prose.Image
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='500'%3E%3Crect width='1200' height='500' fill='%23e6e6eb'/%3E%3C/svg%3E"
+          width={1200}
+          height={500}
+          alt="A placeholder for a screenshot of a flake's releases."
+        />
+      </Prose.Figure>
+      <Prose.H2 id="how">How to start</Prose.H2>
+      <Prose.P>Three steps:</Prose.P>
+      <Prose.List>
+        <Prose.Item>log in to FlakeHub with GitHub;</Prose.Item>
+        <Prose.Item>add the publishing action to your repository;</Prose.Item>
+        <Prose.Item>push a tag.</Prose.Item>
+      </Prose.List>
+      <Prose.Rule />
+      <Prose.P>
+        Questions? Reach us at{" "}
+        <Prose.Link href="#">hello@determinate.systems</Prose.Link>.
+      </Prose.P>
+    </Prose>
+  ),
+};
+
+/** A README, at `sm`, as FlakeHub shows a flake's: it starts with an `h1`. */
+export const Readme: Story = {
+  decorators: [withWidth("48rem")],
+  args: { size: "sm" },
+  render: (args) => (
+    <Prose {...args}>
+      <Prose.H1 id="readme-flake-checker">Nix Flake Checker</Prose.H1>
+      <Prose.P>
+        A health check for your <Prose.Code>flake.lock</Prose.Code>: it warns
+        when your Nixpkgs is old, isn't from an official branch, or isn't from
+        the <Prose.Code>NixOS</Prose.Code> organization.
+      </Prose.P>
+      <Prose.H2 id="readme-usage">Usage</Prose.H2>
+      <Prose.Pre>
+        <code>{"nix run github:DeterminateSystems/flake-checker\n"}</code>
+      </Prose.Pre>
+      <Prose.H3 id="readme-options">Options</Prose.H3>
+      <Prose.List>
+        <Prose.Item>
+          <Prose.Code>--check-outdated</Prose.Code>: warn about an old Nixpkgs.
+        </Prose.Item>
+        <Prose.Item>
+          <Prose.Code>--fail-mode</Prose.Code>: exit non-zero on any warning.
+        </Prose.Item>
+      </Prose.List>
+      <Prose.H2 id="readme-license">License</Prose.H2>
+      <Prose.P>
+        <Prose.Link href="#">Apache 2.0</Prose.Link>.
+      </Prose.P>
+    </Prose>
+  ),
+};
