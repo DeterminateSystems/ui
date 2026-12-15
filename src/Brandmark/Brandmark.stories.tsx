@@ -66,7 +66,7 @@ export const Decorative: Story = {
   render: (args) => (
     <Group gap="sm" align="center">
       <Brandmark {...args} />
-      <Text>Determinate Systems</Text>
+      <Text>Secure Packages</Text>
     </Group>
   ),
   play: async ({ canvas }) => {
