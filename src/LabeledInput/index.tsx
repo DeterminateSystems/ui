@@ -31,6 +31,7 @@ const styles = stylex.create({
     fontWeight: fontWeights.medium,
     color: colors.danger,
   },
+  reserved: { minHeight: "1lh" },
 });
 
 export const labelStyle = styles.label;
@@ -50,10 +51,12 @@ export const textControl = stylex.create({
       ":focus-visible": colors.ring,
     },
     borderRadius: radii.md,
+    // The focus ring covers the border, so focus shows one ring, not two.
+    outlineOffset: -1,
     // A phone zooms into anything smaller than 16px.
     fontSize: fontSizes.base,
     color: colors.foreground,
-    "::placeholder": { color: colors.mutedForeground },
+    "::placeholder": { color: colors.placeholder },
   },
   /** Several lines: room for them, and a drag to make more. */
   area: {
@@ -68,6 +71,7 @@ export const textControl = stylex.create({
       ":hover": colors.danger,
       ":focus-visible": colors.danger,
     },
+    outlineColor: colors.danger,
   },
   disabled: {
     cursor: "not-allowed",
@@ -79,18 +83,29 @@ export interface FieldTextProps {
   help?: ReactNode;
   /** Shown, and marks the control invalid. */
   error?: ReactNode;
+  /** Keeps a line for the error, so one appearing doesn't move what's below. */
+  reserveError?: boolean;
 }
 
 export const hasError = (error: ReactNode): boolean =>
   error !== undefined && error !== null && error !== false && error !== "";
 
-export const FieldText: FC<FieldTextProps> = ({ help, error }) => (
+export const FieldText: FC<FieldTextProps> = ({
+  help,
+  error,
+  reserveError,
+}) => (
   <>
     {hasError(error) ? (
       // The form library decides, not the browser's validation.
-      <Field.Error match {...stylex.props(styles.error)}>
+      <Field.Error
+        match
+        {...stylex.props(styles.error, reserveError ? styles.reserved : null)}
+      >
         {error}
       </Field.Error>
+    ) : reserveError ? (
+      <p aria-hidden="true" {...stylex.props(styles.error, styles.reserved)} />
     ) : null}
     {help !== undefined ? (
       <Field.Description {...stylex.props(styles.help)}>

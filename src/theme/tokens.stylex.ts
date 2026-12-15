@@ -84,6 +84,8 @@ export const colors = stylex.defineVars({
   /** A well, like inline code. */
   muted: `light-dark(${palette.gray50}, ${palette.darkSurface2})`,
   mutedForeground: `light-dark(${palette.gray600}, ${palette.grayLight})`,
+  /** An empty field's hint: a step quieter than muted text. */
+  placeholder: "light-dark(#8a8a9c, #6f6f86)",
   /**
    * A hovered quiet control. Translucent, so it shows on whatever is behind
    * the control, a well or a tinted footer as much as the page: about

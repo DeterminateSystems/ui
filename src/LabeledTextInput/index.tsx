@@ -15,6 +15,8 @@ export type LabeledTextInputProps = Omit<
   /** Shown, and marks the input invalid. */
   error?: ReactNode;
   help?: ReactNode;
+  /** Keeps a line for `error`, so one appearing doesn't move what's below. */
+  reserveError?: boolean;
   /** Defaults to `text`. */
   type?: "text" | "email" | "url" | "search" | "tel" | "password";
 };
@@ -24,6 +26,7 @@ const LabeledTextInput: FC<LabeledTextInputProps> = ({
   label,
   error,
   help,
+  reserveError,
   type = "text",
   disabled,
   ...props
@@ -50,7 +53,11 @@ const LabeledTextInput: FC<LabeledTextInputProps> = ({
           disabled ? textControl.disabled : null,
         )}
       />
-      <FieldText help={help} error={invalid ? error : undefined} />
+      <FieldText
+        help={help}
+        error={invalid ? error : undefined}
+        reserveError={reserveError}
+      />
     </Field.Root>
   );
 };
