@@ -54,12 +54,12 @@ export const media = stylex.defineConsts({
   xl: "@media (min-width: 80rem)",
 });
 
-/** The breakpoints as ranges of the viewport's width, which don't overlap. */
 /** What sits over the page, in order. */
 export const layers = stylex.defineConsts({
   modal: "50",
 });
 
+/** The breakpoints as ranges of the viewport's width, which don't overlap. */
 export const mediaSteps = stylex.defineConsts({
   sm: "@media (40rem <= width < 48rem)",
   md: "@media (48rem <= width < 64rem)",
