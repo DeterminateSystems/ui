@@ -90,6 +90,8 @@ export const colors = stylex.defineVars({
   card: `light-dark(${palette.white}, ${palette.darkSurface1})`,
   /** An outline button's fill: a step off the page in light, a card's in dark. */
   control: `light-dark(${palette.gray50}, ${palette.darkSurface1})`,
+  /** The logo's name in color: the brand's dark blue, white on the dark page. */
+  wordmark: `light-dark(${brand.darkBlue}, ${palette.white})`,
   link: `light-dark(${brand.richBlue}, ${brand.skyBlue})`,
 
   /** The one loud control. */
@@ -229,6 +231,12 @@ export const sizes = stylex.defineVars({
   brandmarkMd: step(6),
   brandmarkLg: step(8),
   brandmarkXl: step(12),
+  logoSm: step(6),
+  logoMd: step(8),
+  logoLg: step(11),
+  logoVerticalSm: step(16),
+  logoVerticalMd: step(24),
+  logoVerticalLg: step(32),
   input: step(10),
   containerSm: "40rem",
   containerMd: "48rem",

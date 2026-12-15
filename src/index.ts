@@ -72,6 +72,7 @@ export {
   type LabeledTextInputProps,
   default as LabeledTextInput,
 } from "./LabeledTextInput";
+export { type LogoProps, default as Logo } from "./Logo";
 export {
   type PageLayoutProps,
   type PageLayoutWidth,
