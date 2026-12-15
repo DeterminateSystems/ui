@@ -17,13 +17,15 @@ type CodeProps = {
   "data-frame"?: "terminal" | "editor";
   "data-highlight-lines"?: string;
   "data-collapse"?: string;
+  "data-download"?: string;
+  "data-copy"?: string;
   "data-show-line-numbers"?: string | boolean;
 };
 
 /**
  * A Markdown code fence as a `CodeBlock`: MDX's `pre`, with
  * `remarkCodeBlocks` (`@determinate-systems/ui/mdx`) for the fence's title,
- * highlighted lines, line numbers and folded lines.
+ * highlighted lines, line numbers, folded lines and download link.
  */
 const MdxCodeBlock: FC<MdxCodeBlockProps> = (props) => {
   const code = props.children;
@@ -41,6 +43,8 @@ const MdxCodeBlock: FC<MdxCodeBlockProps> = (props) => {
     "data-frame": frame,
     "data-highlight-lines": highlight,
     "data-collapse": collapse,
+    "data-download": download,
+    "data-copy": copy,
     "data-show-line-numbers": showLineNumbers,
   } = code.props;
 
@@ -56,6 +60,8 @@ const MdxCodeBlock: FC<MdxCodeBlockProps> = (props) => {
       }
       highlightLines={highlight?.split(",") as LineRange[] | undefined}
       collapse={collapse?.split(",") as LineRange[] | undefined}
+      download={download === "" ? true : download}
+      copy={copy !== "false"}
     />
   );
 };

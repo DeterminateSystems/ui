@@ -3,7 +3,7 @@
   reads each fence's settings, which MDX otherwise drops, onto its
   `<code>`; `MdxCodeBlock`, as MDX's `pre`, renders them:
 
-    ```nix title="flake.nix" {2,5-7} showLineNumbers collapse={9-20}
+    ```nix title="flake.nix" {2,5-7} showLineNumbers collapse={9-20} download
 
   On its own entry, free of React, for a site's MDX config to import.
 */
@@ -21,6 +21,10 @@ export function parseMeta(meta: string): Record<string, string> {
   const props: Record<string, string> = {};
   const attribute = /(\w+)=(?:"([^"]*)"|'([^']*)'|\{([^}]*)\})/g;
   for (const [, key, double, single, braces] of meta.matchAll(attribute)) {
+    if (key === "copy" && braces?.trim() === "false") {
+      props.dataCopy = "false";
+      continue;
+    }
     if (key === "collapse" && braces !== undefined) {
       const lines = ranges(braces);
       if (lines.length) props.dataCollapse = lines.join(",");
@@ -30,6 +34,7 @@ export function parseMeta(meta: string): Record<string, string> {
     if (value === undefined) continue;
     if (key === "title" || key === "filename") props.dataTitle = value;
     else if (key === "label") props.dataLabel = value;
+    else if (key === "download") props.dataDownload = value;
     else if (key === "frame" && (value === "terminal" || value === "editor"))
       props.dataFrame = value;
   }
@@ -40,6 +45,7 @@ export function parseMeta(meta: string): Record<string, string> {
   );
   if (lines.length) props.dataHighlightLines = lines.join(",");
   if (/(^|\s)showLineNumbers(\s|$)/.test(rest)) props.dataShowLineNumbers = "";
+  if (/(^|\s)download(\s|$)/.test(rest)) props.dataDownload = "";
   return props;
 }
 

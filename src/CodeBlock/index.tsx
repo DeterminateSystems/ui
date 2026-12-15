@@ -11,15 +11,17 @@ import {
   type ReactNode,
 } from "react";
 import { GoUnfold } from "react-icons/go";
+import { HiOutlineArrowDownTray } from "react-icons/hi2";
 
 import CopyButton from "../CopyButton";
 import Group from "../Group";
 import { type HighlightLanguage, useHighlightedLines } from "../Highlight";
 import { gaps } from "../theme/layout";
-import { control, focusRing, transition } from "../theme/styles";
+import { a11y, control, focusRing, transition } from "../theme/styles";
 import {
   colors,
   fontSizes,
+  fontWeights,
   fonts,
   lineHeights,
   radii,
@@ -69,7 +71,37 @@ const styles = stylex.create({
     color: colors.mutedForeground,
   },
   // At the strip's end, with or without a title before it.
-  copy: { display: "flex", marginInlineStart: "auto" },
+  // A button's height, with or without one, so the strip doesn't shrink.
+  actions: {
+    display: "flex",
+    minHeight: sizes.controlSm,
+    marginInlineStart: "auto",
+  },
+  // As `CopyButton` looks beside it.
+  download: {
+    display: "inline-flex",
+    alignItems: "center",
+    flexShrink: 0,
+    minHeight: sizes.controlSm,
+    paddingInline: space.xs,
+    borderRadius: radii.sm,
+    backgroundColor: {
+      default: "transparent",
+      ":hover": colors.accent,
+    },
+    color: {
+      default: colors.mutedForeground,
+      ":hover": colors.foreground,
+    },
+    fontSize: fontSizes.xs,
+    fontWeight: fontWeights.medium,
+    textDecoration: "none",
+  },
+  downloadIcon: {
+    flexShrink: 0,
+    width: sizes.iconXs,
+    height: sizes.iconXs,
+  },
   // Scrolls rather than wraps: a command broken mid-URL reads as two.
   // The lines pad themselves, so a highlighted one is tinted edge to edge.
   // Its own, whatever a site's prose gives a `<pre>`: the well is the frame.
@@ -194,6 +226,18 @@ export interface CodeBlockProps {
    * becomes a row that opens it. Copying still copies every line.
    */
   collapse?: readonly LineRange[];
+
+  /**
+   * A link beside Copy that saves the code as a file: named for the title
+   * (its last part, for a path) with `true`, or as the string given.
+   */
+  download?: boolean | string;
+
+  /**
+   * The copy button: on by default. Without it, a title or `download`, the
+   * strip goes too, and it's a plain block.
+   */
+  copy?: boolean;
 }
 
 /** A line, or a range of them: `3`, or `"5-7"`. */
@@ -233,7 +277,16 @@ const CodeBlock: FC<CodeBlockProps> = ({
   showLineNumbers = false,
   highlightLines,
   collapse,
+  download = false,
+  copy = true,
 }) => {
+  const filename =
+    typeof download === "string"
+      ? download
+      : download
+        ? (title?.split("/").pop() ?? "code.txt")
+        : undefined;
+  const strip = copy || title !== undefined || filename !== undefined;
   const what = frame === "terminal" ? "command" : "code";
   const lines = useHighlightedLines(code, lang);
   const highlighted = useMemo(
@@ -290,17 +343,43 @@ const CodeBlock: FC<CodeBlockProps> = ({
 
   return (
     <div {...stylex.props(styles.well)}>
-      <div {...stylex.props(styles.header)}>
-        <Group gap="sm" wrap={false}>
-          {frame === "terminal" ? <Dots /> : null}
-          {title !== undefined ? (
-            <span {...stylex.props(styles.title)}>{title}</span>
-          ) : null}
-          <span {...stylex.props(styles.copy)}>
-            <CopyButton data={code} what={`the ${what}`} showText />
-          </span>
-        </Group>
-      </div>
+      {strip ? (
+        <div {...stylex.props(styles.header)}>
+          <Group gap="sm" wrap={false}>
+            {frame === "terminal" ? <Dots /> : null}
+            {title !== undefined ? (
+              <span {...stylex.props(styles.title)}>{title}</span>
+            ) : null}
+            <span {...stylex.props(styles.actions, gaps.xxs)}>
+              {filename !== undefined ? (
+                <a
+                  href={`data:text/plain;charset=utf-8,${encodeURIComponent(code)}`}
+                  download={filename}
+                  {...stylex.props(
+                    transition.colors,
+                    focusRing.offset,
+                    focusRing.inset,
+                    styles.download,
+                    gaps.xs,
+                  )}
+                >
+                  <HiOutlineArrowDownTray
+                    aria-hidden="true"
+                    {...stylex.props(styles.downloadIcon)}
+                  />
+                  <span aria-hidden="true">Download</span>
+                  <span {...stylex.props(a11y.visuallyHidden)}>
+                    Download {filename}
+                  </span>
+                </a>
+              ) : null}
+              {copy ? (
+                <CopyButton data={code} what={`the ${what}`} showText />
+              ) : null}
+            </span>
+          </Group>
+        </div>
+      ) : null}
       {/*
         Focusable, so a keyboard can scroll code wider than the well; named,
         so a screen reader says what it landed on.

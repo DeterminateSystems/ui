@@ -23,7 +23,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** A title names the file; a shell language gets a terminal's frame. */
+/** A title names the file; a shell language gets a terminal's frame; `download` saves it. */
 export const FencesWithTitles: Story = {
   render: () => (
     <Stack gap="md">
@@ -42,6 +42,11 @@ export const FencesWithTitles: Story = {
     await expect(
       canvas.getByRole("region", { name: "Log in to FlakeHub" }),
     ).toBeVisible();
+    await expect(
+      canvas.getByRole("link", {
+        name: "Download flakehub-publish.yml",
+      }),
+    ).toHaveAttribute("download", "flakehub-publish.yml");
   },
 };
 

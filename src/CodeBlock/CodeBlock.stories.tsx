@@ -143,6 +143,38 @@ export const CollapsibleSectionOpened: Story = {
   },
 };
 
+/** A link beside Copy that saves the code as a file, named for its title. */
+export const Download: Story = {
+  args: {
+    ...Editor.args,
+    download: true,
+  },
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole("link", { name: "Download flake.nix" });
+    await expect(link).toHaveAttribute("download", "flake.nix");
+    await expect(link.getAttribute("href")).toMatch(/^data:text\/plain/);
+  },
+};
+
+/**
+ * `copy={false}`, with no title: no strip, just the block. For output to
+ * read, not text to run.
+ */
+export const Plain: Story = {
+  args: {
+    lang: undefined,
+    copy: false,
+    code: `Logged in: true
+FlakeHub user name: my-flakehub-username
+FlakeHub organizations: []
+Installation is not bound to a FlakeHub customer.`,
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.queryByRole("button")).toBeNull();
+    await expect(canvas.getByRole("region", { name: "Code" })).toBeVisible();
+  },
+};
+
 /** Without a language, the code is plain text. */
 export const PlainText: Story = {
   args: {
