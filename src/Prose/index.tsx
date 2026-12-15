@@ -10,6 +10,7 @@ import {
 
 import { HiArrowUpRight, HiArrowUturnLeft } from "react-icons/hi2";
 
+import Kbd from "../Kbd";
 import { a11y, focusRing, transition } from "../theme/styles";
 import {
   colors,
@@ -155,16 +156,6 @@ const styles = stylex.create({
     fontFamily: fonts.mono,
     fontSize: prose.small,
     lineHeight: lineHeights.relaxed,
-  },
-  kbd: {
-    paddingInline: "0.3em",
-    borderWidth: 1,
-    borderStyle: "solid",
-    borderColor: colors.border,
-    borderBottomWidth: 2,
-    borderRadius: radii.sm,
-    fontFamily: fonts.mono,
-    fontSize: fontSizes.inlineCode,
   },
   quiet: {
     textDecorationColor: {
@@ -479,15 +470,6 @@ const Pre: FC<ProsePartProps> = (props) => {
     <pre {...attributes} {...stylex.props(styles.flow, styles.pre)}>
       <code>{text}</code>
     </pre>
-  );
-};
-
-const Kbd: FC<ProsePartProps> = (props) => {
-  const [attributes] = own(props);
-  return (
-    <kbd {...attributes} {...stylex.props(styles.kbd)}>
-      {props.children}
-    </kbd>
   );
 };
 

@@ -57,6 +57,12 @@ export {
   installTargetScript,
 } from "./InstallCTA/script";
 export {
+  type KbdGroupProps,
+  type KbdName,
+  type KbdProps,
+  default as Kbd,
+} from "./Kbd";
+export {
   type LabeledRadioInputProps,
   type RadioInputEvent,
   type RadioOptionProps,
