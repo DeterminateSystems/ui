@@ -79,6 +79,7 @@ export {
   default as PageLayout,
 } from "./PageLayout";
 export {
+  type ProseBlockquoteProps,
   type ProseCellProps,
   type ProseFigureProps,
   type ProseHeadingProps,

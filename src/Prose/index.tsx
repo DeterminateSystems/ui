@@ -8,10 +8,11 @@ import {
   type ReactNode,
 } from "react";
 
+import { RiDoubleQuotesL } from "react-icons/ri";
 import { HiArrowUpRight, HiArrowUturnLeft } from "react-icons/hi2";
 
 import Kbd from "../Kbd";
-import { a11y, focusRing, transition } from "../theme/styles";
+import { a11y, focusRing, surface, transition } from "../theme/styles";
 import {
   colors,
   fontSizes,
@@ -118,13 +119,27 @@ const styles = stylex.create({
     paddingInlineStart: "0.25em",
     "::marker": { color: colors.mutedForeground },
   },
-  blockquote: {
+  // A quote is a card, as `Card` is, marked by a quote mark.
+  quote: {
     marginInline: 0,
-    paddingInlineStart: "1em",
-    borderInlineStartWidth: 2,
-    borderInlineStartStyle: "solid",
-    borderInlineStartColor: colors.border,
+    paddingBlock: "1.25em",
+    paddingInline: "1.5em",
+  },
+  mark: {
+    display: "block",
+    width: "1.25em",
+    height: "1.25em",
+    marginBlockEnd: "0.5em",
     color: colors.mutedForeground,
+  },
+  // The quote inside a captioned card: the card is the figure.
+  quoted: {
+    marginInline: 0,
+  },
+  attribution: {
+    marginBlockStart: "1em",
+    color: colors.mutedForeground,
+    fontSize: prose.small,
   },
   hr: {
     marginBlock: "2em",
@@ -430,13 +445,35 @@ const Item: FC<ProsePartProps> = (props) => {
   );
 };
 
-const Blockquote: FC<ProsePartProps> = (props) => {
+export interface ProseBlockquoteProps extends ProsePartProps {
+  /**
+   * Who said it, under the quote: the quote and this become a `<figure>`
+   * and its caption.
+   */
+  attribution?: ReactNode;
+}
+
+const Blockquote: FC<ProseBlockquoteProps> = ({ attribution, ...props }) => {
   const [attributes, hidden] = own(props);
-  return (
+  const mark = (
+    <RiDoubleQuotesL aria-hidden="true" {...stylex.props(styles.mark)} />
+  );
+  return attribution ? (
+    <figure {...stylex.props(styles.flow, surface.card, styles.quote, hidden)}>
+      {mark}
+      <blockquote {...attributes} {...stylex.props(styles.quoted)}>
+        {props.children}
+      </blockquote>
+      <figcaption {...stylex.props(styles.attribution)}>
+        {attribution}
+      </figcaption>
+    </figure>
+  ) : (
     <blockquote
       {...attributes}
-      {...stylex.props(styles.flow, styles.blockquote, hidden)}
+      {...stylex.props(styles.flow, surface.card, styles.quote, hidden)}
     >
+      {mark}
       {props.children}
     </blockquote>
   );

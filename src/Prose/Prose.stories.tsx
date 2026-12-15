@@ -289,14 +289,11 @@ export const BlogPost: Story = {
         <em>anything compatible</em>. Most of the time, the second is what you
         mean.
       </Prose.P>
-      <Prose.Figure caption="A flake's releases, newest first.">
-        <Prose.Image
-          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='500'%3E%3Crect width='1200' height='500' fill='%23e6e6eb'/%3E%3C/svg%3E"
-          width={1200}
-          height={500}
-          alt="A placeholder for a screenshot of a flake's releases."
-        />
-      </Prose.Figure>
+      <Prose.Blockquote attribution="From this post">
+        <Prose.P>
+          A commit says exactly this; a version range says anything compatible.
+        </Prose.P>
+      </Prose.Blockquote>
       <Prose.H2 id="how">How to start</Prose.H2>
       <Prose.P>Three steps:</Prose.P>
       <Prose.List>
