@@ -9,7 +9,7 @@ The package ships them uncompiled, and your site compiles them along with its ow
 ## What's in it
 
 - **Layout:** `Stack` (a column), `Group` (a row), `Grid`, and `Container`, spaced on one scale, and `PageLayout`, a page's header, content, and footer, on the page's background, in a wide or a narrow width.
-- **Components:** `Brandmark`, `BusyIcon`, `CodeInline`, `ColorSchemeToggle`, `ContactModal`, `CopyButton`, `LabeledRadioInput`, `LabeledTextArea`, `LabeledTextInput`, `Logo`, and `Modal`.
+- **Components:** `Alert`, `Brandmark`, `BusyIcon`, `CodeInline`, `ColorSchemeToggle`, `ContactSalesModal`, `CopyButton`, `Honeypot`, `LabeledRadioInput`, `LabeledTextArea`, `LabeledTextInput`, `Logo`, and `Modal`.
 - **Dark mode:** `ColorSchemeToggle` and `ThemeProvider`, from next-themes, and a `<head>` script, `colorSchemeScript`.
 
 Storybook has every component with its options and examples, and pages for the theme's colors and fonts.

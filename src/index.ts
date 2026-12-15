@@ -15,6 +15,7 @@ export type {
 } from "./theme/layout";
 
 // Components
+export { type AlertProps, type AlertTone, default as Alert } from "./Alert";
 export { type BadgeProps, default as Badge } from "./Badge";
 export { type BrandmarkProps, default as Brandmark } from "./Brandmark";
 export { type BusyIconProps, default as BusyIcon } from "./BusyIcon";
@@ -36,10 +37,12 @@ export {
   type LineRange,
 } from "./CodeBlock";
 export {
-  type ContactModalProps,
-  type ContactValues,
-  default as ContactModal,
-} from "./ContactModal";
+  type ContactSalesField,
+  type ContactSalesModalProps,
+  type ContactSalesValues,
+  contactSalesFields,
+  default as ContactSalesModal,
+} from "./ContactSalesModal";
 export { type CodeInlineProps, default as CodeInline } from "./CodeInline";
 export { default as ColorSchemeToggle } from "./ColorSchemeToggle";
 export { type CopyButtonProps, default as CopyButton } from "./CopyButton";
@@ -61,6 +64,7 @@ export {
   type InstallTargetSlug,
   installTargetScript,
 } from "./InstallCTA/script";
+export { type HoneypotProps, default as Honeypot } from "./Honeypot";
 export {
   type LabeledRadioInputProps,
   type RadioInputEvent,
@@ -79,6 +83,7 @@ export {
 export {
   type ModalCloseProps,
   type ModalContentProps,
+  type ModalFormProps,
   type ModalHeaderProps,
   type ModalProps,
   type ModalSize,

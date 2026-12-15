@@ -1,89 +1,99 @@
 "use client";
 
-import * as stylex from "@stylexjs/stylex";
 import {
   useRef,
   useState,
   type FC,
   type FormEvent,
-  type KeyboardEvent,
   type ReactElement,
   type ReactNode,
 } from "react";
-import {
-  HiOutlineCheckCircle,
-  HiOutlineExclamationTriangle,
-  HiOutlinePaperAirplane,
-} from "react-icons/hi2";
+import { HiOutlineCheckCircle, HiOutlinePaperAirplane } from "react-icons/hi2";
 
+import Alert from "../Alert";
 import Button from "../Button";
-import Group from "../Group";
+import Honeypot from "../Honeypot";
 import LabeledTextArea from "../LabeledTextArea";
 import LabeledTextInput from "../LabeledTextInput";
 import Modal from "../Modal";
-import { a11y } from "../theme/styles";
-import {
-  colors,
-  fontSizes,
-  fontWeights,
-  lineHeights,
-  sizes,
-} from "../theme/tokens.stylex";
 
-const styles = stylex.create({
-  // The form wraps the body and the footer without boxing them.
-  form: { display: "contents" },
-  alert: {
-    margin: 0,
-    fontSize: fontSizes.sm,
-    fontWeight: fontWeights.medium,
-    lineHeight: lineHeights.normal,
-    color: colors.danger,
-  },
-  alertIcon: {
-    flexShrink: 0,
-    width: sizes.iconMd,
-    height: sizes.iconMd,
-  },
-  smallPrint: {
-    margin: 0,
-    fontSize: fontSizes.xs,
-    lineHeight: lineHeights.normal,
-    color: colors.mutedForeground,
-  },
-});
-
-/** What the reader sent. `website` is a trap for bots: drop anything that fills it. */
-export interface ContactValues {
+/** One of the form's fields. */
+export interface ContactSalesField {
   name: string;
-  email: string;
-  company: string;
-  message: string;
-  website: string;
+  label: string;
+  /** `textarea` for several lines. Defaults to `text`. */
+  type?: "text" | "email" | "url" | "tel" | "textarea";
+  required?: boolean;
+  autoComplete?: string;
+  placeholder?: string;
+  help?: ReactNode;
+  /** An error for the value, or `undefined`, after `required` and an email's format pass. */
+  validate?: (value: string) => string | undefined;
 }
 
-type Field = "name" | "email";
+/** The fields every site uses today: name, work email, company and a message. */
+export const contactSalesFields: readonly ContactSalesField[] = [
+  { name: "name", label: "Name", autoComplete: "name", required: true },
+  {
+    name: "email",
+    label: "Work email",
+    type: "email",
+    autoComplete: "email",
+    required: true,
+  },
+  { name: "company", label: "Company", autoComplete: "organization" },
+  {
+    name: "message",
+    label: "How can we help? (optional)",
+    type: "textarea",
+    placeholder:
+      "Team size, what you're building with Nix, timelines, anything that helps us help you.",
+  },
+];
+
+/** What the reader sent, by field name, with the honeypot's `website`: drop anything that fills it. */
+export type ContactSalesValues = Record<string, string>;
+
+type Errors = Record<string, string>;
 type Status = "idle" | "submitting" | "success" | "error";
 
-const blank: ContactValues = {
-  name: "",
-  email: "",
-  company: "",
-  message: "",
-  website: "",
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const checkField = (
+  field: ContactSalesField,
+  value: string,
+): string | undefined => {
+  const trimmed = value.trim();
+  if (!trimmed) {
+    return field.required
+      ? `Please enter your ${field.label.toLowerCase()}`
+      : undefined;
+  }
+  if (field.type === "email" && !EMAIL.test(trimmed)) {
+    return "That doesn't look like an email address";
+  }
+  return field.validate?.(trimmed);
 };
 
-const check = (values: ContactValues): Partial<Record<Field, string>> => {
-  const errors: Partial<Record<Field, string>> = {};
-  if (!values.name.trim()) errors.name = "Please enter your name";
-  const email = values.email.trim();
-  if (!email) errors.email = "Please enter your email";
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
-    errors.email = "That doesn't look like an email address";
+const checkAll = (
+  fields: readonly ContactSalesField[],
+  values: ContactSalesValues,
+): Errors => {
+  const errors: Errors = {};
+  for (const field of fields) {
+    const error = checkField(field, values[field.name] ?? "");
+    if (error) errors[field.name] = error;
+  }
   return errors;
 };
 
-export interface ContactModalProps {
+const canFail = (field: ContactSalesField): boolean =>
+  Boolean(field.required || field.type === "email" || field.validate);
+
+const blank = (fields: readonly ContactSalesField[]): ContactSalesValues =>
+  Object.fromEntries(fields.map((field) => [field.name, ""]));
+
+export interface ContactSalesModalProps {
   /** Open it from anywhere on the page. Leave out with `trigger`. */
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -91,16 +101,18 @@ export interface ContactModalProps {
   trigger?: ReactElement;
 
   /**
-   * Sends the form. Throw an `Error` to show its message; resolve, and the
-   * reader sees `successTitle`.
+   * Sends the form, with whatever the site adds: context, a reCAPTCHA token.
+   * Throw an `Error` to show its message; resolve, and the reader sees
+   * `successTitle`.
    */
-  onSubmit: (values: ContactValues) => Promise<void>;
+  onSubmit: (values: ContactSalesValues) => Promise<void>;
+
+  /** Defaults to {@link contactSalesFields}. */
+  fields?: readonly ContactSalesField[];
 
   title?: ReactNode;
   /** What happens next: who'll reply, and when. */
   description?: ReactNode;
-  messageLabel?: ReactNode;
-  messagePlaceholder?: string;
   submitLabel?: ReactNode;
   submittingLabel?: ReactNode;
   successTitle?: ReactNode;
@@ -112,19 +124,20 @@ export interface ContactModalProps {
 }
 
 /**
- * A contact form in a modal: name, work email, company and a message. It
- * checks the fields, sends them with `onSubmit`, and thanks the reader.
- * While it sends, it can't be closed.
+ * A contact form in a modal, built from `Modal`, the labeled inputs, `Alert`
+ * and `Honeypot`. It checks the fields, sends them with `onSubmit`, and
+ * thanks the reader. A field's error appears in room kept for it, and a
+ * failure in the small print's place, so the modal keeps its height. While
+ * it sends, it can't be closed.
  */
-const ContactModal: FC<ContactModalProps> = ({
+const ContactSalesModal: FC<ContactSalesModalProps> = ({
   open,
   onOpenChange,
   trigger,
   onSubmit,
+  fields = contactSalesFields,
   title = "Contact sales",
   description = "Tell us a little about yourself and we'll follow up, usually within one business day.",
-  messageLabel = "How can we help? (optional)",
-  messagePlaceholder = "Team size, what you're building with Nix, timelines, anything that helps us help you.",
   submitLabel = "Send",
   submittingLabel = "Sending…",
   successTitle = "Thanks, we'll be in touch!",
@@ -134,58 +147,44 @@ const ContactModal: FC<ContactModalProps> = ({
 }) => {
   const [ownOpen, setOwnOpen] = useState(false);
   const isOpen = open ?? ownOpen;
-  const [values, setValues] = useState<ContactValues>(blank);
-  const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
+  const [values, setValues] = useState<ContactSalesValues>(() => blank(fields));
+  const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [failure, setFailure] = useState("");
   const submitting = status === "submitting";
 
-  const firstField = useRef<HTMLInputElement>(null);
-  const emailField = useRef<HTMLInputElement>(null);
+  const firstField = useRef<HTMLElement | null>(null);
+  const controls = useRef<Record<string, HTMLElement | null>>({});
 
   const setOpen = (next: boolean) => {
     if (!next && submitting) return;
     if (!next) {
       if (status === "success") {
-        setValues(blank);
+        setValues(blank(fields));
         setErrors({});
       }
-      if (status !== "submitting") setStatus("idle");
+      setStatus("idle");
     }
     setOwnOpen(next);
     onOpenChange?.(next);
   };
 
-  const field = (name: keyof ContactValues) => ({
-    name,
-    value: values[name],
-    onChange: (event: { currentTarget: { value: string } }) => {
-      const next = { ...values, [name]: event.currentTarget.value };
-      setValues(next);
-      if (name in errors) setErrors(check(next));
-    },
-  });
-
-  const blur = (name: Field) => () => {
-    const found = check(values)[name];
-    setErrors((current) => {
-      const { [name]: _, ...rest } = current;
-      return found ? { ...rest, [name]: found } : rest;
-    });
-  };
-
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (submitting) return;
-    const found = check(values);
+    const found = checkAll(fields, values);
     setErrors(found);
-    if (found.name) return firstField.current?.focus();
-    if (found.email) return emailField.current?.focus();
+    const firstError = fields.find((field) => field.name in found);
+    if (firstError) return controls.current[firstError.name]?.focus();
 
+    const honeypot = new FormData(event.currentTarget).get("website");
     setStatus("submitting");
     setFailure("");
     try {
-      await onSubmit(values);
+      await onSubmit({
+        ...values,
+        website: typeof honeypot === "string" ? honeypot : "",
+      });
       setStatus("success");
     } catch (error) {
       setStatus("error");
@@ -194,14 +193,6 @@ const ContactModal: FC<ContactModalProps> = ({
           ? error.message
           : "Something went wrong.",
       );
-    }
-  };
-
-  // ⌘↵ or Ctrl+↵ sends from anywhere in the form, the message included.
-  const sendShortcut = (event: KeyboardEvent<HTMLFormElement>) => {
-    if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
-      event.preventDefault();
-      event.currentTarget.requestSubmit();
     }
   };
 
@@ -230,67 +221,67 @@ const ContactModal: FC<ContactModalProps> = ({
             </Modal.Footer>
           </>
         ) : (
-          <form
-            noValidate
-            onSubmit={submit}
-            onKeyDown={sendShortcut}
-            {...stylex.props(styles.form)}
-          >
+          <Modal.Form onSubmit={submit}>
             <Modal.Header>
               <Modal.Title>{title}</Modal.Title>
               <Modal.Description>{description}</Modal.Description>
             </Modal.Header>
             <Modal.Body>
-              <LabeledTextInput
-                {...field("name")}
-                ref={firstField}
-                label="Name"
-                autoComplete="name"
-                required
-                onBlur={blur("name")}
-                error={errors.name}
-              />
-              <LabeledTextInput
-                {...field("email")}
-                ref={emailField}
-                label="Work email"
-                type="email"
-                autoComplete="email"
-                required
-                onBlur={blur("email")}
-                error={errors.email}
-              />
-              <LabeledTextInput
-                {...field("company")}
-                label="Company"
-                autoComplete="organization"
-              />
-              <LabeledTextArea
-                {...field("message")}
-                label={messageLabel}
-                placeholder={messagePlaceholder}
-              />
-              <div aria-hidden="true" {...stylex.props(a11y.visuallyHidden)}>
-                <LabeledTextInput
-                  {...field("website")}
-                  label="Website"
-                  tabIndex={-1}
-                  autoComplete="off"
-                />
-              </div>
-              {status === "error" ? (
-                <Group gap="xs" align="start" wrap={false}>
-                  <HiOutlineExclamationTriangle
-                    aria-hidden="true"
-                    {...stylex.props(styles.alert, styles.alertIcon)}
+              {fields.map((field, index) => {
+                const shared = {
+                  name: field.name,
+                  label: field.label,
+                  value: values[field.name] ?? "",
+                  required: field.required,
+                  autoComplete: field.autoComplete,
+                  placeholder: field.placeholder,
+                  help: field.help,
+                  error: errors[field.name],
+                  reserveError: canFail(field),
+                  ref: (
+                    element: HTMLInputElement | HTMLTextAreaElement | null,
+                  ) => {
+                    controls.current[field.name] = element;
+                    if (index === 0) firstField.current = element;
+                  },
+                  onChange: (event: { currentTarget: { value: string } }) => {
+                    const value = event.currentTarget.value;
+                    setValues((current) => ({
+                      ...current,
+                      [field.name]: value,
+                    }));
+                    if (field.name in errors) {
+                      const error = checkField(field, value);
+                      setErrors(({ [field.name]: _, ...rest }) =>
+                        error ? { ...rest, [field.name]: error } : rest,
+                      );
+                    }
+                  },
+                  onBlur: () => {
+                    if (!canFail(field)) return;
+                    const error = checkField(field, values[field.name] ?? "");
+                    setErrors(({ [field.name]: _, ...rest }) =>
+                      error ? { ...rest, [field.name]: error } : rest,
+                    );
+                  },
+                };
+                return field.type === "textarea" ? (
+                  <LabeledTextArea key={field.name} {...shared} />
+                ) : (
+                  <LabeledTextInput
+                    key={field.name}
+                    {...shared}
+                    type={field.type}
                   />
-                  <p role="alert" {...stylex.props(styles.alert)}>
-                    {failure} {errorHelp}
-                  </p>
-                </Group>
-              ) : null}
-              {smallPrint ? (
-                <p {...stylex.props(styles.smallPrint)}>{smallPrint}</p>
+                );
+              })}
+              <Honeypot />
+              {status === "error" ? (
+                <Alert>
+                  {failure} {errorHelp}
+                </Alert>
+              ) : smallPrint ? (
+                <Modal.Note>{smallPrint}</Modal.Note>
               ) : null}
             </Modal.Body>
             <Modal.Footer>
@@ -305,11 +296,11 @@ const ContactModal: FC<ContactModalProps> = ({
                 {submitting ? submittingLabel : submitLabel}
               </Button>
             </Modal.Footer>
-          </form>
+          </Modal.Form>
         )}
       </Modal.Content>
     </Modal>
   );
 };
 
-export default ContactModal;
+export default ContactSalesModal;
