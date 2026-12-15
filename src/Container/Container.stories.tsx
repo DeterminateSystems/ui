@@ -23,7 +23,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
-export const Prose: Story = {
+export const Narrow: Story = {
   args: {
     size: "sm",
     as: "main",
