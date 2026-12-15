@@ -106,6 +106,40 @@ export const DefaultOpen: Story = {
   },
 };
 
+/** In the upper part of the window, rather than the middle. */
+export const Top: Story = {
+  args: { defaultOpen: true },
+  tags: ["!autodocs"],
+  render: (args) => (
+    <Modal {...args}>
+      <Modal.Trigger render={<Button>Invite a member</Button>} />
+      <Modal.Content size="sm" placement="top">
+        <Modal.Header>
+          <Modal.Title>Invite a member</Modal.Title>
+          <Modal.Description>
+            They get an email with a link to join DeterminateSystems.
+          </Modal.Description>
+        </Modal.Header>
+        <Modal.Footer>
+          <Modal.Close render={<Button size="sm">Cancel</Button>} />
+          <Button size="sm" variant="primary">
+            Send invite
+          </Button>
+        </Modal.Footer>
+      </Modal.Content>
+    </Modal>
+  ),
+  play: async () => {
+    const dialog = await screen.findByRole("dialog", {
+      name: "Invite a member",
+    });
+    await waitFor(() => expect(dialog).toBeVisible());
+    await expect(dialog.getBoundingClientRect().top).toBeLessThan(
+      window.innerHeight / 4,
+    );
+  },
+};
+
 /** Long content, already open. */
 export const LongContentOpen: Story = {
   ...LongContent,

@@ -52,6 +52,11 @@ const styles = stylex.create({
     justifyContent: "center",
     padding: { default: space.md, [media.sm]: space.xl },
   },
+  // In the upper part of the window, where it stays as its content grows.
+  top: {
+    alignItems: "flex-start",
+    paddingBlockStart: { default: space.md, [media.sm]: "12vh" },
+  },
   // The page's own background, framed as a card is.
   panel: {
     display: "grid",
@@ -201,11 +206,14 @@ const Trigger: FC<ModalTriggerProps> = (props) => <Dialog.Trigger {...props} />;
 export interface ModalContentProps {
   /** How wide it gets. Defaults to `md`. */
   size?: ModalSize;
+  /** `center` (the default), or `top` for the upper part of the window. */
+  placement?: "center" | "top";
 }
 
 /** The modal itself, over a dimmed page, with a close button in its corner. */
 const Content: FC<PropsWithChildren<ModalContentProps>> = ({
   size = "md",
+  placement = "center",
   children,
 }) => {
   const popup = useRef<HTMLDivElement>(null);
@@ -213,7 +221,12 @@ const Content: FC<PropsWithChildren<ModalContentProps>> = ({
   return (
     <Dialog.Portal>
       <Dialog.Backdrop {...stylex.props(styles.backdrop)} />
-      <Dialog.Viewport {...stylex.props(styles.viewport)}>
+      <Dialog.Viewport
+        {...stylex.props(
+          styles.viewport,
+          placement === "top" ? styles.top : null,
+        )}
+      >
         <Dialog.Popup
           ref={popup}
           initialFocus={(openType) =>
