@@ -3,6 +3,8 @@
 import { Dialog } from "@base-ui/react/dialog";
 import * as stylex from "@stylexjs/stylex";
 import {
+  createContext,
+  useContext,
   useRef,
   type ComponentProps,
   type FC,
@@ -114,7 +116,6 @@ const styles = stylex.create({
   },
   title: {
     margin: 0,
-    fontSize: fontSizes.base,
     fontWeight: fontWeights.semibold,
     lineHeight: lineHeights.tight,
   },
@@ -158,7 +159,15 @@ const widths = stylex.create({
   lg: { maxWidth: sizes.modalLg },
 });
 
+const titleSizes = stylex.create({
+  sm: { fontSize: fontSizes.base },
+  md: { fontSize: fontSizes.base },
+  lg: { fontSize: fontSizes.xl },
+});
+
 export type ModalSize = keyof typeof widths;
+
+const SizeContext = createContext<ModalSize>("md");
 
 export type ModalProps = PropsWithChildren<
   Pick<
@@ -205,7 +214,9 @@ const Content: FC<PropsWithChildren<ModalContentProps>> = ({
           }
           {...stylex.props(styles.popup, widths[size])}
         >
-          <Card padding="none">{children}</Card>
+          <SizeContext value={size}>
+            <Card padding="none">{children}</Card>
+          </SizeContext>
           <Dialog.Close
             aria-label="Close"
             {...stylex.props(
@@ -252,7 +263,11 @@ const Header: FC<PropsWithChildren<ModalHeaderProps>> = ({
 
 /** Names the modal, for screen readers too. */
 const Title: FC<PropsWithChildren> = ({ children }) => (
-  <Dialog.Title {...stylex.props(styles.title)}>{children}</Dialog.Title>
+  <Dialog.Title
+    {...stylex.props(styles.title, titleSizes[useContext(SizeContext)])}
+  >
+    {children}
+  </Dialog.Title>
 );
 
 /** A line under the title, which screen readers read with it. */
