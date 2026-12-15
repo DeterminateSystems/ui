@@ -1,12 +1,22 @@
 "use client";
 
+import { Collapsible } from "@base-ui/react/collapsible";
 import * as stylex from "@stylexjs/stylex";
-import { useMemo, type FC } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type FC,
+  type ReactNode,
+} from "react";
+import { GoUnfold } from "react-icons/go";
 
 import CopyButton from "../CopyButton";
 import Group from "../Group";
 import { type HighlightLanguage, useHighlightedLines } from "../Highlight";
-import { focusRing } from "../theme/styles";
+import { gaps } from "../theme/layout";
+import { control, focusRing, transition } from "../theme/styles";
 import {
   colors,
   fontSizes,
@@ -23,9 +33,6 @@ import {
   window's three dots, so it reads as one at a glance; an editor's names
   the file. The copy button sits in the strip, always visible, rather than
   appearing on hover: it's often the point of the block.
-
-  It matches the frames the Expressive Code themes draw (expressive-code.ts),
-  so code looks the same on a site that uses either.
 */
 const styles = stylex.create({
   well: {
@@ -102,6 +109,39 @@ const styles = stylex.create({
     backgroundColor: `color-mix(in srgb, ${colors.oceanBlue} 14%, transparent)`,
     backgroundImage: `linear-gradient(to right, ${colors.oceanBlue} 0 2px, transparent 2px)`,
   },
+  // A folded run of lines: a row that opens it, and then the lines alone.
+  section: {
+    display: "grid",
+    gridColumn: "1 / -1",
+    gridTemplateColumns: "subgrid",
+  },
+  // A row like a line's: with numbers, the icon in their column and the
+  // words where the code starts.
+  fold: {
+    display: "grid",
+    gridColumn: "1 / -1",
+    gridTemplateColumns: "subgrid",
+    alignItems: "center",
+    paddingInline: space.md,
+    textAlign: "start",
+    fontSize: fontSizes.xs,
+    color: {
+      default: colors.mutedForeground,
+      ":hover": colors.foreground,
+    },
+    backgroundColor: `color-mix(in srgb, ${colors.border} 40%, transparent)`,
+    cursor: "pointer",
+  },
+  gutter: { display: "flex", justifyContent: "flex-end" },
+  // Without numbers: the icon, then the words, from where the code starts.
+  inline: { display: "flex", alignItems: "center" },
+  icon: {
+    flexShrink: 0,
+    width: sizes.iconSm,
+    height: sizes.iconSm,
+  },
+  // Focused when opened, to keep the reader's place: not a control.
+  panel: { outlineStyle: "none" },
   // Not selected or copied with the code, and not read out.
   number: {
     textAlign: "end",
@@ -143,6 +183,12 @@ export interface CodeBlockProps {
    * `[2, "5-7"]`. A screen reader hears them as highlighted.
    */
   highlightLines?: readonly LineRange[];
+
+  /**
+   * Lines to fold away, numbered from 1, as `highlightLines`: each run
+   * becomes a row that opens it. Copying still copies every line.
+   */
+  collapse?: readonly LineRange[];
 }
 
 /** A line, or a range of them: `3`, or `"5-7"`. */
@@ -181,6 +227,7 @@ const CodeBlock: FC<CodeBlockProps> = ({
   label,
   showLineNumbers = false,
   highlightLines,
+  collapse,
 }) => {
   const what = frame === "terminal" ? "command" : "code";
   const lines = useHighlightedLines(code, lang);
@@ -188,6 +235,53 @@ const CodeBlock: FC<CodeBlockProps> = ({
     () => lineSet(highlightLines, lines.length),
     [highlightLines, lines.length],
   );
+  const collapsed = useMemo(
+    () => lineSet(collapse, lines.length),
+    [collapse, lines.length],
+  );
+
+  const renderLine = (line: ReactNode, index: number) => {
+    // Lines in order, and never reordered: the index is the line.
+    const number = index + 1;
+    const marked = highlighted.has(number);
+    const Line = marked ? "mark" : "span";
+    return (
+      <Line
+        key={index}
+        {...stylex.props(styles.line, marked && styles.highlighted)}
+      >
+        {showLineNumbers ? (
+          <span aria-hidden="true" {...stylex.props(styles.number)}>
+            {number}
+          </span>
+        ) : null}
+        <span>{line}</span>
+      </Line>
+    );
+  };
+
+  // Each run of folded lines as one section, the rest line by line.
+  const rows: ReactNode[] = [];
+  for (let index = 0; index < lines.length;) {
+    if (!collapsed.has(index + 1)) {
+      rows.push(renderLine(lines[index], index));
+      index++;
+      continue;
+    }
+    const start = index;
+    while (index < lines.length && collapsed.has(index + 1)) index++;
+    rows.push(
+      <Section
+        key={`section-${start}`}
+        count={index - start}
+        showLineNumbers={showLineNumbers}
+      >
+        {lines
+          .slice(start, index)
+          .map((line, offset) => renderLine(line, start + offset))}
+      </Section>,
+    );
+  }
 
   return (
     <div {...stylex.props(styles.well)}>
@@ -217,28 +311,68 @@ const CodeBlock: FC<CodeBlockProps> = ({
         <code
           {...stylex.props(styles.lines, showLineNumbers && styles.numbered)}
         >
-          {lines.map((line, index) => {
-            // Lines in order, and never reordered: the index is the line.
-            const number = index + 1;
-            const marked = highlighted.has(number);
-            const Line = marked ? "mark" : "span";
-            return (
-              <Line
-                key={index}
-                {...stylex.props(styles.line, marked && styles.highlighted)}
-              >
-                {showLineNumbers ? (
-                  <span aria-hidden="true" {...stylex.props(styles.number)}>
-                    {number}
-                  </span>
-                ) : null}
-                <span>{line}</span>
-              </Line>
-            );
-          })}
+          {rows}
         </code>
       </pre>
     </div>
+  );
+};
+
+/** Folded lines: a row that says how many, and shows them when clicked. */
+const Section: FC<{
+  count: number;
+  showLineNumbers: boolean;
+  children: ReactNode;
+}> = ({ count, showLineNumbers, children }) => {
+  const [open, setOpen] = useState(false);
+  const panel = useRef<HTMLDivElement>(null);
+  const label = `${count} collapsed ${count === 1 ? "line" : "lines"}`;
+  const icon = <GoUnfold aria-hidden="true" {...stylex.props(styles.icon)} />;
+
+  // The row goes once it's opened: keep the reader's place on the lines.
+  useEffect(() => {
+    if (open) panel.current?.focus();
+  }, [open]);
+
+  return (
+    <Collapsible.Root
+      open={open}
+      onOpenChange={setOpen}
+      render={<span />}
+      {...stylex.props(styles.section)}
+    >
+      {open ? null : (
+        <Collapsible.Trigger
+          {...stylex.props(
+            control.reset,
+            transition.colors,
+            focusRing.offset,
+            focusRing.inset,
+            styles.fold,
+          )}
+        >
+          {showLineNumbers ? (
+            <>
+              <span {...stylex.props(styles.gutter)}>{icon}</span>
+              <span>{label}</span>
+            </>
+          ) : (
+            <span {...stylex.props(styles.inline, gaps.xs)}>
+              {icon}
+              {label}
+            </span>
+          )}
+        </Collapsible.Trigger>
+      )}
+      <Collapsible.Panel
+        ref={panel}
+        tabIndex={-1}
+        render={<span />}
+        {...stylex.props(styles.section, styles.panel)}
+      >
+        {children}
+      </Collapsible.Panel>
+    </Collapsible.Root>
   );
 };
 

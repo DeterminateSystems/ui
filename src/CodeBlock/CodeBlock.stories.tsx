@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect } from "storybook/test";
+import { expect, within } from "storybook/test";
 
 import { phoneModes } from "../../.storybook/modes";
 import { withWidth } from "../stories";
@@ -15,7 +15,7 @@ const meta = {
   argTypes: {
     lang: {
       control: "select",
-      options: [undefined, "shellscript", "console"],
+      options: [undefined, "shellscript", "nix", "json", "yaml", "toml"],
     },
     frame: { control: "inline-radio", options: ["terminal", "editor"] },
   },
@@ -31,18 +31,17 @@ export const Terminal: Story = {};
 /** A file: an editor's frame, with its name. */
 export const Editor: Story = {
   args: {
-    title: "install.sh",
-    lang: "shellscript",
-    frame: "editor",
-    code: `#!/usr/bin/env bash
-set -euo pipefail
+    title: "flake.nix",
+    lang: "nix",
+    code: `{
+  inputs.nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0.1";
 
-# Install Determinate Nix, then check it.
-curl -fsSL https://install.determinate.systems/nix \\
-  | sh -s -- install --no-confirm
-
-. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
-nix --version`,
+  outputs = { self, nixpkgs }: {
+    # A package for every system.
+    packages.x86_64-linux.default =
+      nixpkgs.legacyPackages.x86_64-linux.hello;
+  };
+}`,
   },
 };
 
@@ -64,18 +63,18 @@ export const LineNumbers: Story = {
   },
 };
 
-/** Highlighted lines, singly or as ranges: here, the options and the install. */
+/** Highlighted lines, singly or as ranges: here, the input and the outputs. */
 export const HighlightedLines: Story = {
   args: {
     ...Editor.args,
-    highlightLines: [2, "5-6"],
+    highlightLines: [2, "4-8"],
   },
   play: async ({ canvas }) => {
     // Each highlighted line is a `<mark>`, which a screen reader announces.
     const marks = canvas
-      .getByRole("region", { name: "install.sh" })
+      .getByRole("region", { name: "flake.nix" })
       .querySelectorAll("mark");
-    await expect(marks).toHaveLength(3);
+    await expect(marks).toHaveLength(6);
   },
 };
 
@@ -85,6 +84,62 @@ export const LineNumbersAndHighlightedLines: Story = {
     ...Editor.args,
     showLineNumbers: true,
     highlightLines: [5, 6],
+  },
+};
+
+/**
+ * Lines folded away, as one row a reader opens: here, the workflow's
+ * triggers. Copying still copies every line.
+ */
+export const CollapsibleSections: Story = {
+  args: {
+    title: ".github/workflows/flakehub.yml",
+    lang: "yaml",
+    showLineNumbers: true,
+    collapse: ["2-9"],
+    code: `on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "The tag to publish"
+        type: string
+        required: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: DeterminateSystems/flakehub-push@main`,
+  },
+  play: async ({ canvas }) => {
+    const code = within(
+      canvas.getByRole("region", { name: ".github/workflows/flakehub.yml" }),
+    );
+    const fold = code.getByRole("button", { name: "8 collapsed lines" });
+    await expect(fold).toHaveAttribute("aria-expanded", "false");
+    await expect(code.queryByText("workflow_dispatch")).toBeNull();
+  },
+};
+
+/** Opened: the row gives way to its lines, and the reader stays on them. */
+export const CollapsibleSectionOpened: Story = {
+  args: CollapsibleSections.args,
+  play: async ({ canvas, userEvent }) => {
+    const code = within(
+      canvas.getByRole("region", { name: ".github/workflows/flakehub.yml" }),
+    );
+    await userEvent.click(
+      code.getByRole("button", { name: "8 collapsed lines" }),
+    );
+    await expect(code.queryByRole("button")).toBeNull();
+    await expect(code.getByText("workflow_dispatch")).toBeVisible();
+    await expect(
+      code.getByText("workflow_dispatch").closest("[tabindex='-1']"),
+    ).toHaveFocus();
   },
 };
 

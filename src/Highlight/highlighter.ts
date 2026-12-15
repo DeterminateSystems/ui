@@ -1,14 +1,52 @@
 import { createHighlighterCoreSync, type HighlighterCore } from "@shikijs/core";
 import { createJavaScriptRegexEngine } from "@shikijs/engine-javascript";
+import diff from "@shikijs/langs/diff";
+import json from "@shikijs/langs/json";
+import jsonc from "@shikijs/langs/jsonc";
+import nix from "@shikijs/langs/nix";
 import shellscript from "@shikijs/langs/shellscript";
 import shellsession from "@shikijs/langs/shellsession";
+import toml from "@shikijs/langs/toml";
+import yaml from "@shikijs/langs/yaml";
+import config from "virtual:determinate-ui/config";
 
 import theme from "./theme";
 
+/*
+  What every site needs, and so what every bundle that highlights carries:
+  shell, Nix and configuration. A site lists the rest in its config,
+  `determinate-ui.config.ts`, and pays only for what it lists.
+*/
+const defaults = [
+  shellscript,
+  shellsession,
+  nix,
+  json,
+  jsonc,
+  yaml,
+  toml,
+  diff,
+];
+
 /**
- * A language for `Highlight`: `shellscript` (or `shell`, `bash`, `sh`,
- * `zsh`), `shellsession` (or `console`) for a session with prompts and
- * output, or `text` for plain.
+ * Names that borrow another language's grammar, once a site lists it:
+ * TSX and JSX are TypeScript's and JavaScript's, C++ is C's (C++'s own is
+ * half a megabyte). `output` is plain text.
+ */
+const langAlias = {
+  tsx: "typescript",
+  jsx: "javascript",
+  cpp: "c",
+  "c++": "c",
+  output: "text",
+};
+
+/**
+ * A language for `Highlight`, by name or a code fence's alias. These are
+ * built in: `shell` (and `sh`, `bash`, `zsh`), `console` for a session with
+ * prompts and output, `nix`, `json`, `jsonc`, `yaml`, `toml`, `diff`, and
+ * `text` for plain. Any other is one the site's config lists; one it
+ * doesn't shows as plain text.
  */
 export type HighlightLanguage =
   | "shellscript"
@@ -18,9 +56,20 @@ export type HighlightLanguage =
   | "zsh"
   | "shellsession"
   | "console"
+  | "nix"
+  | "json"
+  | "jsonc"
+  | "yaml"
+  | "yml"
+  | "toml"
+  | "diff"
   | "text"
   | "plaintext"
-  | "txt";
+  | "txt"
+  | "output"
+  // A language from the site's config, by any name; keeps the names above
+  // suggested.
+  | (string & {});
 
 let highlighter: HighlighterCore | undefined;
 
@@ -34,13 +83,20 @@ let highlighter: HighlighterCore | undefined;
 export function getHighlighter(): HighlighterCore {
   highlighter ??= createHighlighterCoreSync({
     themes: [theme],
-    langs: [...shellscript, ...shellsession],
+    langs: [...defaults, ...(config.languages ?? []).flat()],
+    langAlias,
+    // Forgiving: a grammar pattern the engine can't take is skipped rather
+    // than failing the language.
     engine: createJavaScriptRegexEngine({ forgiving: true }),
   });
   return highlighter;
 }
 
-/** The language to highlight `lang` as: itself if it's known, or else plain text. */
+/**
+ * The language to highlight `lang` as: itself, if it's known, and plain
+ * text if not, so a block in a language the site's config doesn't list
+ * still shows.
+ */
 export function resolveLanguage(shiki: HighlighterCore, lang: string): string {
   if (["text", "plaintext", "txt", "plain"].includes(lang)) return lang;
   const name = shiki.resolveLangAlias(lang);

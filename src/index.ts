@@ -36,6 +36,10 @@ export {
   type LineRange,
 } from "./CodeBlock";
 export { type CodeInlineProps, default as CodeInline } from "./CodeInline";
+export {
+  type MdxCodeBlockProps,
+  default as MdxCodeBlock,
+} from "./MdxCodeBlock";
 export { default as ColorSchemeToggle } from "./ColorSchemeToggle";
 export { type CopyButtonProps, default as CopyButton } from "./CopyButton";
 export {
