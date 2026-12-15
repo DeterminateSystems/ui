@@ -67,14 +67,17 @@ const styles = stylex.create({
     lineHeight: lineHeights.normal,
   },
   // A heading's link to itself: the heading, until it's pointed at.
-  self: {
-    color: "inherit",
-    textDecorationLine: "underline",
-    textDecorationThickness: "from-font",
-    textUnderlineOffset: "0.2em",
-    textDecorationColor: {
-      default: "transparent",
-      ":hover": colors.borderHover,
+  // A heading's link to itself: a "#" after it, there when the heading is
+  // pointed at, as in the docs.
+  anchor: {
+    marginInlineStart: "0.35em",
+    color: colors.mutedForeground,
+    fontWeight: fontWeights.medium,
+    textDecorationLine: "none",
+    opacity: {
+      default: 0,
+      [stylex.when.ancestor(":hover")]: 0.6,
+      ":hover": 1,
     },
   },
   // Underlined in the text's color, as the docs' are; the underline fades
@@ -298,24 +301,33 @@ const heading =
   (Tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6", level: stylex.StyleXStyles) =>
   (props: ProseHeadingProps) => {
     const [attributes, hidden] = own(props);
-    // A heading with an `id` links to itself, unless only screen readers
-    // see it, where a link would be a stop for the keyboard with nothing
-    // to show.
+    // A heading with an `id` gets a "#" to link to it by. Screen readers
+    // and the keyboard go by the heading itself, so it's hidden from both,
+    // and from a search index's titles; a heading only screen readers see
+    // has none.
     return (
       <Tag
         {...attributes}
-        {...stylex.props(styles.flow, styles.heading, level, hidden)}
+        {...stylex.props(
+          stylex.defaultMarker(),
+          styles.flow,
+          styles.heading,
+          level,
+          hidden,
+        )}
       >
+        {props.children}
         {props.id !== undefined && hidden === null ? (
           <a
             href={`#${props.id}`}
-            {...stylex.props(transition.colors, focusRing.offset, styles.self)}
+            aria-hidden="true"
+            tabIndex={-1}
+            data-pagefind-ignore=""
+            {...stylex.props(transition.colors, styles.anchor)}
           >
-            {props.children}
+            #
           </a>
-        ) : (
-          props.children
-        )}
+        ) : null}
       </Tag>
     );
   };
