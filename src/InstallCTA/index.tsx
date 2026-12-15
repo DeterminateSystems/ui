@@ -22,10 +22,7 @@ import {
   NIXOS_GUIDE_PATH,
   parseInstallTarget,
 } from "./types";
-import useInstallTarget, {
-  readStored,
-  rememberedTarget,
-} from "./useInstallTarget";
+import useInstallTarget, { readStored, rememberedTarget } from "./useInstallTarget";
 
 export { InstallTarget, INSTALL_COMMAND, detectInstallTarget } from "./types";
 
@@ -165,16 +162,8 @@ const InstallCard: FC<InstallCardProps> = ({
                   download
                   size="lg"
                   fullWidth
-                  icon={
-                    <img
-                      src={pkgIcon}
-                      alt=""
-                      {...stylex.props(styles.downloadIcon)}
-                    />
-                  }
-                  endIcon={
-                    <HiArrowDownTray {...stylex.props(styles.downloadArrow)} />
-                  }
+                  icon={<img src={pkgIcon} alt="" {...stylex.props(styles.downloadIcon)} />}
+                  endIcon={<HiArrowDownTray {...stylex.props(styles.downloadArrow)} />}
                 >
                   Download Determinate Nix
                 </Button>
@@ -182,11 +171,7 @@ const InstallCard: FC<InstallCardProps> = ({
             ) : (
               <div {...stylex.props(styles.command)}>
                 {command ?? (
-                  <CodeBlock
-                    code={INSTALL_COMMAND}
-                    lang="shellscript"
-                    label="Install command"
-                  />
+                  <CodeBlock code={INSTALL_COMMAND} lang="shellscript" label="Install command" />
                 )}
               </div>
             )}
@@ -272,9 +257,7 @@ const InstallCTA: FC<InstallCTAProps> = ({ initialTarget, ...props }) => {
           // Keyed by target, so the card that stays isn't mounted again.
           <div
             key={target}
-            data-install-cta-target={
-              shown === undefined ? INSTALL_TARGET_SLUGS[target] : undefined
-            }
+            data-install-cta-target={shown === undefined ? INSTALL_TARGET_SLUGS[target] : undefined}
           >
             <InstallCard initialTarget={target} {...props} />
           </div>

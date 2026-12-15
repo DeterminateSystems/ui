@@ -10,14 +10,7 @@ import { useState, type FC, type ReactNode, type Ref } from "react";
 import { FieldText, hasError, labelStyle } from "../LabeledInput";
 import { gaps } from "../theme/layout";
 import { focusRing, transition } from "../theme/styles";
-import {
-  colors,
-  fontSizes,
-  lineHeights,
-  radii,
-  sizes,
-  space,
-} from "../theme/tokens.stylex";
+import { colors, fontSizes, lineHeights, radii, sizes, space } from "../theme/tokens.stylex";
 
 const styles = stylex.create({
   root: { display: "flex", flexDirection: "column" },
@@ -159,18 +152,10 @@ const LabeledRadioInput: FC<LabeledRadioInputProps> = ({
         }
         {...stylex.props(styles.fieldset, gaps.sm)}
       >
-        <Fieldset.Legend {...stylex.props(labelStyle, styles.legend)}>
-          {label}
-        </Fieldset.Legend>
+        <Fieldset.Legend {...stylex.props(labelStyle, styles.legend)}>{label}</Fieldset.Legend>
         {options.map(({ value, children }) => (
           <Field.Item key={value}>
-            <Field.Label
-              {...stylex.props(
-                styles.option,
-                gaps.sm,
-                disabled && styles.disabled,
-              )}
-            >
+            <Field.Label {...stylex.props(styles.option, gaps.sm, disabled && styles.disabled)}>
               <Radio.Root
                 value={value}
                 render={(props, state) => (

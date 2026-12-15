@@ -61,12 +61,7 @@ const Container: FC<ContainerProps> = ({
 }) => (
   <Element
     {...rest}
-    {...stylex.props(
-      styles.container,
-      styles[size],
-      styles[gutters],
-      stepped && styles.stepped,
-    )}
+    {...stylex.props(styles.container, styles[size], styles[gutters], stepped && styles.stepped)}
   />
 );
 

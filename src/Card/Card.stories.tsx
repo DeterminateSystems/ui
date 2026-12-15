@@ -26,13 +26,9 @@ const meta = {
     <Card {...args}>
       <Card.Header>
         <Card.Title>Lorem ipsum</Card.Title>
-        <Card.Description>
-          Dolor sit amet, consectetur adipiscing elit.
-        </Card.Description>
+        <Card.Description>Dolor sit amet, consectetur adipiscing elit.</Card.Description>
       </Card.Header>
-      <Card.Body>
-        Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-      </Card.Body>
+      <Card.Body>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</Card.Body>
       <Card.Footer>
         <Button variant="primary">Lorem ipsum</Button>
         <Button variant="ghost">Dolor sit</Button>
@@ -65,9 +61,7 @@ export const DividedFooter: Story = {
     <Card {...args}>
       <Card.Header>
         <Card.Title>lorem/ipsum-dolor</Card.Title>
-        <Card.Description>
-          Sit amet, consectetur adipiscing elit.
-        </Card.Description>
+        <Card.Description>Sit amet, consectetur adipiscing elit.</Card.Description>
       </Card.Header>
       <Card.Footer divided>
         <span>v3.11.2</span>
@@ -89,9 +83,7 @@ export const Link: Story = {
     <Card href="#">
       <Card.Header>
         <Card.Title>Duis aute irure</Card.Title>
-        <Card.Description>
-          Duis aute irure dolor in reprehenderit in voluptate.
-        </Card.Description>
+        <Card.Description>Duis aute irure dolor in reprehenderit in voluptate.</Card.Description>
       </Card.Header>
     </Card>
   ),
@@ -126,15 +118,10 @@ export const BadgeStart: Story = {
 export const BothCorners: Story = {
   render: (args) => (
     <Card {...args}>
-      <Card.Corners
-        start={<Card.Icon icon={HiCube} />}
-        end={<Badge tone="success">Dolor</Badge>}
-      />
+      <Card.Corners start={<Card.Icon icon={HiCube} />} end={<Badge tone="success">Dolor</Badge>} />
       <Card.Header>
         <Card.Title>Lorem ipsum</Card.Title>
-        <Card.Description>
-          Dolor sit amet, consectetur adipiscing elit.
-        </Card.Description>
+        <Card.Description>Dolor sit amet, consectetur adipiscing elit.</Card.Description>
       </Card.Header>
     </Card>
   ),
@@ -152,9 +139,7 @@ export const External: Story = {
       <Card.Corners start={<Card.Icon icon={HiShieldCheck} />} />
       <Card.Header>
         <Card.Title>Sunt in culpa qui officia</Card.Title>
-        <Card.Description>
-          Deserunt mollit anim id est laborum.
-        </Card.Description>
+        <Card.Description>Deserunt mollit anim id est laborum.</Card.Description>
       </Card.Header>
       <Card.Meta>example.com</Card.Meta>
     </Card>
@@ -181,9 +166,7 @@ export const Grid: Story = {
         />
         <Card.Header>
           <Card.Title>Lorem ipsum</Card.Title>
-          <Card.Description>
-            Dolor sit amet, consectetur adipiscing elit.
-          </Card.Description>
+          <Card.Description>Dolor sit amet, consectetur adipiscing elit.</Card.Description>
         </Card.Header>
         <Card.Meta>example.net</Card.Meta>
       </Card>
@@ -208,9 +191,7 @@ export const Columns: Story = {
         <Card.Column>
           <Card.Header>
             <Card.Title>Totam rem</Card.Title>
-            <Card.Description>
-              Aperiam, eaque ipsa quae ab illo inventore.
-            </Card.Description>
+            <Card.Description>Aperiam, eaque ipsa quae ab illo inventore.</Card.Description>
           </Card.Header>
         </Card.Column>
       </Card.Columns>
@@ -246,9 +227,7 @@ export const SignIn: Story = {
         <Card.Column>
           <Card.Header>
             <Card.Title as="h2">Ut enim ad minim veniam</Card.Title>
-            <Card.Description>
-              Quis nostrud exercitation ullamco laboris.
-            </Card.Description>
+            <Card.Description>Quis nostrud exercitation ullamco laboris.</Card.Description>
           </Card.Header>
           <Stack gap="sm">
             {providers.map(({ icon, name }) => (

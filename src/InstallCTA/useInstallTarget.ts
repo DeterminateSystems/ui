@@ -63,9 +63,7 @@ function useInstallTarget<T extends InstallTarget>(
   const isAllowed = (target: InstallTarget | undefined): target is T =>
     allowed.some((candidate) => candidate === target);
 
-  const [target, setTarget] = useState<T>(() =>
-    isAllowed(initial) ? initial : allowed[0],
-  );
+  const [target, setTarget] = useState<T>(() => (isAllowed(initial) ? initial : allowed[0]));
 
   useEffect(() => {
     if (isAllowed(initial)) return;
@@ -78,10 +76,7 @@ function useInstallTarget<T extends InstallTarget>(
   function choose(next: T) {
     setTarget(next);
     store(storageKey, next);
-    document.documentElement.setAttribute(
-      "data-install-target",
-      INSTALL_TARGET_SLUGS[next],
-    );
+    document.documentElement.setAttribute("data-install-target", INSTALL_TARGET_SLUGS[next]);
   }
 
   return [target, choose];

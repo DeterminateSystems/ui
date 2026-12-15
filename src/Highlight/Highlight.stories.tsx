@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import CodeBlock from "../CodeBlock";
-import { withWidth } from "../stories";
 import Stack from "../Stack";
+import { withWidth } from "../stories";
 import Highlight, { type HighlightLanguage } from "./";
 
 const samples: { label: string; lang: HighlightLanguage; code: string }[] = [

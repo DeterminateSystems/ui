@@ -16,9 +16,7 @@ export function systemColorScheme(): Scheme {
 /** The URL's, else the last choice, else the browser's. */
 export function startingColorScheme(): Scheme {
   if (typeof window === "undefined") return "light";
-  const match = /simulatedSystemColorScheme:(light|dark)/.exec(
-    window.location.search,
-  );
+  const match = /simulatedSystemColorScheme:(light|dark)/.exec(window.location.search);
   if (match) return match[1] as Scheme;
   try {
     const stored = window.localStorage.getItem(COLOR_SCHEME_STORAGE_KEY);

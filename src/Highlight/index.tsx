@@ -2,11 +2,7 @@
 
 import { useMemo, type CSSProperties, type FC, type ReactNode } from "react";
 
-import {
-  getHighlighter,
-  type HighlightLanguage,
-  resolveLanguage,
-} from "./highlighter";
+import { getHighlighter, type HighlightLanguage, resolveLanguage } from "./highlighter";
 import theme from "./theme";
 
 export type { HighlightLanguage };

@@ -119,19 +119,11 @@ export default defineConfig({
     ts({
       declaration: true,
       declarationDir: "lib",
-      exclude: [
-        "lib/**/*",
-        "**/*.stories.ts",
-        "**/*.stories.tsx",
-        "src/stories/**",
-      ],
+      exclude: ["lib/**/*", "**/*.stories.ts", "**/*.stories.tsx", "src/stories/**"],
       noEmitOnError: true,
     }),
     // What every page needs, whatever components it uses. The color scheme
     // rules are here, as StyleX can't select `:root[data-theme]`.
-    stylesheet(
-      ["src/styles/reset.css", "src/styles/color-scheme.css"],
-      "global.min.css",
-    ),
+    stylesheet(["src/styles/reset.css", "src/styles/color-scheme.css"], "global.min.css"),
   ],
 });

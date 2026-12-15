@@ -1,10 +1,4 @@
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type SyntheticEvent,
-} from "react";
+import { useCallback, useEffect, useRef, useState, type SyntheticEvent } from "react";
 
 const delay = 1_000;
 

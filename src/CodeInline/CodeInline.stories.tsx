@@ -36,9 +36,7 @@ export const AccessibleName: Story = {
   parameters: { chromatic: { disableSnapshot: true } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(
-      await canvas.findByRole("button", { name: "FlakeHub, copy" }),
-    ).toBeInTheDocument();
+    await expect(await canvas.findByRole("button", { name: "FlakeHub, copy" })).toBeInTheDocument();
   },
 };
 
@@ -57,25 +55,15 @@ export const Failed: Story = {
     };
   },
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(
-      canvas.getByRole("button", { name: "FlakeHub, copy" }),
-    );
+    await userEvent.click(canvas.getByRole("button", { name: "FlakeHub, copy" }));
     await waitFor(() =>
-      expect(canvas.getByRole("status")).toHaveTextContent(
-        "Couldn't copy FlakeHub",
-      ),
+      expect(canvas.getByRole("status")).toHaveTextContent("Couldn't copy FlakeHub"),
     );
-    await expect(
-      canvas.getByRole("button", { name: "FlakeHub, couldn't copy" }),
-    ).toBeVisible();
+    await expect(canvas.getByRole("button", { name: "FlakeHub, couldn't copy" })).toBeVisible();
     await expect(await screen.findByText("Couldn't copy")).toBeVisible();
 
     await userEvent.keyboard("{Escape}");
-    await waitFor(() =>
-      expect(screen.queryByText("Couldn't copy")).not.toBeInTheDocument(),
-    );
-    await expect(
-      canvas.getByRole("button", { name: "FlakeHub, copy" }),
-    ).toBeVisible();
+    await waitFor(() => expect(screen.queryByText("Couldn't copy")).not.toBeInTheDocument());
+    await expect(canvas.getByRole("button", { name: "FlakeHub, copy" })).toBeVisible();
   },
 };

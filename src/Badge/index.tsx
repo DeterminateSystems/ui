@@ -1,6 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import type { FC, HTMLAttributes, ReactNode } from "react";
 
+import { gaps } from "../theme/layout";
 import {
   colors,
   fontSizes,
@@ -10,7 +11,6 @@ import {
   sizes,
   space,
 } from "../theme/tokens.stylex";
-import { gaps } from "../theme/layout";
 import type { BrandTone } from "../theme/tones";
 
 /*
@@ -75,21 +75,11 @@ const styles = stylex.create({
   },
 });
 
-type Tone =
-  | "neutral"
-  | "info"
-  | "success"
-  | "highlight"
-  | "warning"
-  | "danger"
-  | BrandTone;
+type Tone = "neutral" | "info" | "success" | "highlight" | "warning" | "danger" | BrandTone;
 type Variant = "subtle" | "outline";
 type Size = "sm" | "md";
 
-export interface BadgeProps extends Omit<
-  HTMLAttributes<HTMLSpanElement>,
-  "className" | "style"
-> {
+export interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, "className" | "style"> {
   /**
    * What it says about its subject: `neutral` (the default), `info`,
    * `success`, `highlight` for something new, `warning` or `danger`. Or a

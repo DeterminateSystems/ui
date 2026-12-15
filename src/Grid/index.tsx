@@ -75,8 +75,7 @@ const Grid: FC<GridProps> = ({
   ...rest
 }) => {
   const list = listProps(Element);
-  const [base, sm, md, lg, xl] =
-    columns === undefined ? [] : columnsAt(columns);
+  const [base, sm, md, lg, xl] = columns === undefined ? [] : columnsAt(columns);
   return (
     <Element
       role={list.role}
@@ -87,9 +86,7 @@ const Grid: FC<GridProps> = ({
         gaps[gap],
         rowGap !== undefined && rowGaps[rowGap],
         columnGap !== undefined && columnGaps[columnGap],
-        columns === undefined
-          ? styles.fit(minChildWidth)
-          : styles.fixed(base!, sm!, md!, lg!, xl!),
+        columns === undefined ? styles.fit(minChildWidth) : styles.fixed(base!, sm!, md!, lg!, xl!),
       )}
     />
   );

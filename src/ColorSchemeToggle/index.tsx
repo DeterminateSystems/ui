@@ -2,11 +2,7 @@
 
 import { useTheme } from "next-themes";
 import { useEffect, useState, type FC } from "react";
-import {
-  HiOutlineComputerDesktop,
-  HiOutlineMoon,
-  HiOutlineSun,
-} from "react-icons/hi2";
+import { HiOutlineComputerDesktop, HiOutlineMoon, HiOutlineSun } from "react-icons/hi2";
 
 import Button from "../Button";
 import type { ColorSchemePreference } from "../color-scheme";

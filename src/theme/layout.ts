@@ -103,10 +103,7 @@ export type LayoutElement =
   | "ul"
   | "ol";
 
-export type LayoutProps = Omit<
-  HTMLAttributes<HTMLElement>,
-  "className" | "style"
-> & {
+export type LayoutProps = Omit<HTMLAttributes<HTMLElement>, "className" | "style"> & {
   /** Default `div`. */
   as?: LayoutElement;
 };

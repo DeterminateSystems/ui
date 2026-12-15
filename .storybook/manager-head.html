@@ -11,9 +11,7 @@
       } catch (e) {}
     }
     if (!scheme) {
-      scheme = matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
+      scheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     }
     var root = document.documentElement;
     root.dataset.scheme = scheme;
@@ -32,8 +30,7 @@
   .sidebar-item[data-nodetype="document"]:not([data-selected="true"]) {
     color: light-dark(#55556a, #b5b5c4) !important;
   }
-  .sidebar-item[data-nodetype="document"]:not([data-selected="true"])
-    svg[type] {
+  .sidebar-item[data-nodetype="document"]:not([data-selected="true"]) svg[type] {
     color: light-dark(#0d4d9c, #1e9fd9) !important;
     opacity: 1;
   }
@@ -42,10 +39,7 @@
   .sidebar-item:not([data-selected="true"]):is(:hover, [data-focus-visible]) {
     color: inherit !important;
   }
-  .sidebar-item:not([data-selected="true"]):is(
-      :hover,
-      [data-focus-visible]
-    )::before {
+  .sidebar-item:not([data-selected="true"]):is(:hover, [data-focus-visible])::before {
     background-color: light-dark(#f1f1f4, #252532) !important;
   }
 
@@ -58,9 +52,7 @@
   }
 
   /* The "…" menu's fill and shadow follow the gray. */
-  html[data-scheme="light"]
-    .sidebar-item[data-selected="true"]
-    [data-testid="context-menu"] {
+  html[data-scheme="light"] .sidebar-item[data-selected="true"] [data-testid="context-menu"] {
     background-color: #e4e4ea !important;
     box-shadow: #e4e4ea 0 0 5px 5px !important;
     color: #13131a !important;
@@ -76,8 +68,7 @@
   }
 
   /* Guide lines stop at a filled row. */
-  .sidebar-item:is([data-selected="true"], :hover, [data-focus-visible])
-    [data-indent-line] {
+  .sidebar-item:is([data-selected="true"], :hover, [data-focus-visible]) [data-indent-line] {
     visibility: hidden;
   }
 </style>

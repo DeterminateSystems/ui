@@ -31,10 +31,7 @@ function pick(tokens: object, names: string[]): [string, string][] {
 }
 
 const colorRows: [string, string[]][] = [
-  [
-    "Surfaces",
-    ["background", "muted", "accent", "border", "borderHover", "ring"],
-  ],
+  ["Surfaces", ["background", "muted", "accent", "border", "borderHover", "ring"]],
   ["Text", ["foreground", "mutedForeground"]],
   ["Status", ["info", "success", "highlight", "warning", "danger"]],
 ];
@@ -43,8 +40,7 @@ const named = new Set(colorRows.flatMap(([, names]) => names));
 
 const rows: [string, [string, string][]][] = [
   ...colorRows.map(
-    ([label, names]) =>
-      [label, pick(colors, names)] as [string, [string, string][]],
+    ([label, names]) => [label, pick(colors, names)] as [string, [string, string][]],
   ),
   ["Other", entries(colors).filter(([name]) => !named.has(name))],
   ["Brand", entries(brand)],
@@ -93,9 +89,7 @@ const Swatch = ({ name, value }: { name: string; value: string }) => {
         }}
       >
         <div style={{ fontWeight: fontWeights.medium }}>{name}</div>
-        <div style={{ color: colors.mutedForeground, fontFamily: fonts.mono }}>
-          {resolved}
-        </div>
+        <div style={{ color: colors.mutedForeground, fontFamily: fonts.mono }}>{resolved}</div>
       </figcaption>
     </figure>
   );
