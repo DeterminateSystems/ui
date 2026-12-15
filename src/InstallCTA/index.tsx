@@ -26,12 +26,12 @@ import useInstallTarget, { readStored, rememberedTarget } from "./useInstallTarg
 
 export { InstallTarget, INSTALL_COMMAND, detectInstallTarget } from "./types";
 
-type Panel = {
+interface Panel {
   /** The tab's own short name; the panel's title gives the full one. */
   label: string;
   icon: IconType;
   lead: string;
-};
+}
 
 /** The tabs that open a panel, in order. NixOS is a link, so it isn't one. */
 const panels = {
@@ -144,7 +144,9 @@ const InstallCard: FC<InstallCardProps> = ({
       value={active}
       onValueChange={(value) => {
         const target = parseInstallTarget(value);
-        if (isPanelTarget(target)) choose(target);
+        if (isPanelTarget(target)) {
+          choose(target);
+        }
       }}
     >
       {targets.map((target) => (
@@ -237,7 +239,9 @@ const InstallCTA: FC<InstallCTAProps> = ({ initialTarget, ...props }) => {
   );
 
   useEffect(() => {
-    if (shown !== undefined) return;
+    if (shown !== undefined) {
+      return;
+    }
     setShown(
       readStored(props.storageKey, targets) ??
         headTarget() ??

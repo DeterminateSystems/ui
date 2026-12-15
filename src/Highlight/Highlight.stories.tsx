@@ -52,8 +52,8 @@ export const Samples: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Stack gap="lg">
-      <CodeBlock title="Shell" lang="shellscript" code={samples[0]!.code} />
-      <CodeBlock title="Shell session" lang="console" code={samples[1]!.code} />
+      <CodeBlock title="Shell" lang="shellscript" code={samples[0].code} />
+      <CodeBlock title="Shell session" lang="console" code={samples[1].code} />
     </Stack>
   ),
 };

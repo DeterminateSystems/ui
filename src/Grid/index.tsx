@@ -37,7 +37,9 @@ const BREAKPOINTS: readonly Breakpoint[] = ["sm", "md", "lg", "xl"];
 
 /** Each breakpoint's column count, carried up from the last one set. */
 function columnsAt(columns: Responsive<number>): string[] {
-  if (typeof columns === "number") return Array(5).fill(repeat(columns));
+  if (typeof columns === "number") {
+    return Array(5).fill(repeat(columns));
+  }
   let current = columns.base;
   return [
     repeat(current),
@@ -86,7 +88,7 @@ const Grid: FC<GridProps> = ({
         gaps[gap],
         rowGap !== undefined && rowGaps[rowGap],
         columnGap !== undefined && columnGaps[columnGap],
-        columns === undefined ? styles.fit(minChildWidth) : styles.fixed(base!, sm!, md!, lg!, xl!),
+        columns === undefined ? styles.fit(minChildWidth) : styles.fixed(base, sm, md, lg, xl),
       )}
     />
   );

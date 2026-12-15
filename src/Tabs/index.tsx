@@ -205,7 +205,9 @@ const Tabs = ({
       defaultValue={defaultValue}
       // Base UI reports `null` when the open tab goes away.
       onValueChange={(next: unknown) => {
-        if (typeof next === "string") onValueChange?.(next);
+        if (typeof next === "string") {
+          onValueChange?.(next);
+        }
       }}
       {...stylex.props(roots[variant])}
     >
@@ -320,8 +322,12 @@ const noOrigin = () => null;
  */
 function isExternal(href: string, origin: string | null): boolean {
   const url = href.replace(/^[\u0000-\u0020]+|[\t\n\r]/g, "");
-  if (!/^([a-z][a-z\d+.-]*:|\/\/)/i.test(url)) return false;
-  if (origin === null) return true;
+  if (!/^([a-z][a-z\d+.-]*:|\/\/)/i.test(url)) {
+    return false;
+  }
+  if (origin === null) {
+    return true;
+  }
   try {
     return new URL(url, origin).origin !== origin;
   } catch {
@@ -338,7 +344,9 @@ function isExternal(href: string, origin: string | null): boolean {
 function arrowOntoTrailing(event: KeyboardEvent<HTMLElement>, direction: TextDirection) {
   const [forward, back] =
     direction === "rtl" ? ["ArrowLeft", "ArrowRight"] : ["ArrowRight", "ArrowLeft"];
-  if (event.key !== forward && event.key !== back) return;
+  if (event.key !== forward && event.key !== back) {
+    return;
+  }
 
   const row = event.currentTarget;
   const tabs = Array.from(row.querySelectorAll<HTMLElement>('[role="tab"]:not([data-disabled])'));
@@ -347,10 +355,14 @@ function arrowOntoTrailing(event: KeyboardEvent<HTMLElement>, direction: TextDir
   const at = items.indexOf(event.target as HTMLElement);
   const onLink = at >= tabs.length;
   const onLastTab = at === tabs.length - 1;
-  if (at < 0 || (!onLink && !onLastTab)) return;
+  if (at < 0 || (!onLink && !onLastTab)) {
+    return;
+  }
 
   const next = items[at + (event.key === forward ? 1 : -1)];
-  if (!next || (onLastTab && event.key === back)) return;
+  if (!next || (onLastTab && event.key === back)) {
+    return;
+  }
 
   event.preventDefault();
   next.focus();

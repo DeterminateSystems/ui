@@ -49,7 +49,9 @@ new MutationObserver(() => {
   const title = docs
     ? heading(document.title).replace(/ - (?:(?! - ).)*⋅ Storybook$/, "")
     : heading(document.title);
-  if (title !== document.title) document.title = title;
+  if (title !== document.title) {
+    document.title = title;
+  }
 }).observe(document.head, {
   childList: true,
   subtree: true,

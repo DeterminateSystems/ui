@@ -39,10 +39,16 @@ export const Default: Story = {
     const inline = root.style.colorScheme;
     localStorage.removeItem("theme");
     return () => {
-      if (stored === null) localStorage.removeItem("theme");
-      else localStorage.setItem("theme", stored);
-      if (attribute === null) root.removeAttribute("data-theme");
-      else root.setAttribute("data-theme", attribute);
+      if (stored === null) {
+        localStorage.removeItem("theme");
+      } else {
+        localStorage.setItem("theme", stored);
+      }
+      if (attribute === null) {
+        root.removeAttribute("data-theme");
+      } else {
+        root.setAttribute("data-theme", attribute);
+      }
       root.style.colorScheme = inline;
     };
   },
@@ -60,14 +66,16 @@ export const Default: Story = {
 
     // Round the cycle, back to where it started.
     for (let step = 0; step <= order.length; step++) {
-      const current = order[(start + step) % order.length]!;
-      const next = order[(start + step + 1) % order.length]!;
+      const current = order[(start + step) % order.length];
+      const next = order[(start + step + 1) % order.length];
       await expect(toggle()).toHaveAccessibleName(`Color scheme: ${current}. Switch to ${next}.`);
       // Checked after a click, which sets it: a rerun can leave it unset.
       if (step > 0) {
         await expect(root).toHaveAttribute("data-theme", current === "system" ? system : current);
       }
-      if (step < order.length) await userEvent.click(toggle());
+      if (step < order.length) {
+        await userEvent.click(toggle());
+      }
     }
     await expect(localStorage.getItem("theme")).toBe(order[start]);
   },

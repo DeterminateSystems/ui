@@ -28,7 +28,7 @@ export const Copied: Story = {
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Copy the lorem ipsum" }));
     await expect(navigator.clipboard.writeText).toHaveBeenCalledWith(args.data);
-    await waitFor(() =>
+    await waitFor(async () =>
       expect(canvas.getByRole("status")).toHaveTextContent("Copied to the clipboard."),
     );
     await expect(canvas.getByRole("button", { name: "Copy the lorem ipsum" })).toBeVisible();
@@ -76,7 +76,7 @@ export const CouldntCopyClicked: Story = {
   },
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Copy the dolor sit" }));
-    await waitFor(() =>
+    await waitFor(async () =>
       expect(canvas.getByRole("status")).toHaveTextContent("Couldn't copy to the clipboard."),
     );
     await expect(await screen.findByText("Couldn't copy")).toBeVisible();

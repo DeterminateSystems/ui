@@ -145,8 +145,10 @@ function lineSet(ranges: readonly LineRange[] = [], count: number): Set<number> 
   const lines = new Set<number>();
   for (const range of ranges) {
     const [from, to = from] = String(range).split("-").map(Number);
-    const last = Math.min(to!, count);
-    for (let line = Math.max(from!, 1); line <= last; line++) lines.add(line);
+    const last = Math.min(to, count);
+    for (let line = Math.max(from, 1); line <= last; line++) {
+      lines.add(line);
+    }
   }
   return lines;
 }
@@ -183,7 +185,7 @@ const CodeBlock: FC<CodeBlockProps> = ({
       <div {...stylex.props(styles.header)}>
         <Group gap="sm" wrap={false}>
           {frame === "terminal" ? <Dots /> : null}
-          {title !== undefined ? <span {...stylex.props(styles.title)}>{title}</span> : null}
+          {title === undefined ? null : <span {...stylex.props(styles.title)}>{title}</span>}
           <span {...stylex.props(styles.copy)}>
             <CopyButton data={code} what={`the ${what}`} showText />
           </span>

@@ -8,9 +8,7 @@ export type CopyStatus = "idle" | "copied" | "failed";
  * A copy handler, how the last copy went, and a way to clear it. "copied"
  * clears after a second; "failed" stays until cleared or tried again.
  */
-function useCopy(
-  data: string,
-): [(event?: SyntheticEvent<Element>) => void, CopyStatus, () => void] {
+function useCopy(data: string): [(event?: SyntheticEvent) => void, CopyStatus, () => void] {
   const [status, setStatus] = useState<CopyStatus>("idle");
   const timeoutId = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -23,12 +21,12 @@ function useCopy(
   }, []);
 
   const handleCopy = useCallback(
-    (event?: SyntheticEvent<Element>) => {
+    (event?: SyntheticEvent) => {
       event?.preventDefault();
       reset();
 
       Promise.resolve()
-        .then(() => navigator.clipboard.writeText(data))
+        .then(async () => navigator.clipboard.writeText(data))
         .then(
           () => {
             setStatus("copied");

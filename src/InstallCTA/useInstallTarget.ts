@@ -9,7 +9,9 @@ export function readStored<T extends InstallTarget>(
   key: string | undefined,
   allowed: readonly T[],
 ): T | undefined {
-  if (key === undefined) return undefined;
+  if (key === undefined) {
+    return undefined;
+  }
   try {
     const target = parseInstallTarget(localStorage.getItem(key));
     return allowed.find((candidate) => candidate === target);
@@ -36,7 +38,9 @@ export function rememberedTarget<T extends InstallTarget>(
 }
 
 function store(key: string | undefined, target: InstallTarget) {
-  if (key === undefined) return;
+  if (key === undefined) {
+    return;
+  }
   try {
     localStorage.setItem(key, target);
   } catch {
@@ -66,7 +70,9 @@ function useInstallTarget<T extends InstallTarget>(
   const [target, setTarget] = useState<T>(() => (isAllowed(initial) ? initial : allowed[0]));
 
   useEffect(() => {
-    if (isAllowed(initial)) return;
+    if (isAllowed(initial)) {
+      return;
+    }
 
     setTarget(rememberedTarget(allowed, storageKey));
     // `allowed` is a constant in practice; a new array each render

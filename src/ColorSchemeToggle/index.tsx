@@ -34,12 +34,14 @@ const ColorSchemeToggle: FC = () => {
   useEffect(() => setMounted(true), []);
   const preference: ColorSchemePreference =
     mounted && (theme === "light" || theme === "dark") ? theme : "system";
-  const next = CYCLE[(CYCLE.indexOf(preference) + 1) % CYCLE.length]!;
+  const next = CYCLE[(CYCLE.indexOf(preference) + 1) % CYCLE.length];
 
   // Keeps `data-theme-preference`, which picks the icon, in step with the
   // choice once it changes here.
   useEffect(() => {
-    if (mounted) document.documentElement.dataset.themePreference = preference;
+    if (mounted) {
+      document.documentElement.dataset.themePreference = preference;
+    }
   }, [mounted, preference]);
 
   return (

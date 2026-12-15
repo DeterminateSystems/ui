@@ -25,7 +25,9 @@ export function useToolbarScheme(): Scheme {
   useEffect(() => {
     const update = (event: GlobalsEvent) => {
       const next = schemeOf(event);
-      if (next) setScheme(next);
+      if (next) {
+        setScheme(next);
+      }
     };
     channel.on(SET_GLOBALS, update);
     channel.on(GLOBALS_UPDATED, update);

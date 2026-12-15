@@ -49,7 +49,9 @@ const rows: [string, [string, string][]][] = [
 /** `rgb(…)` to `#rrggbb`. */
 function toHex(rgb: string): string {
   const parts = rgb.match(/[\d.]+/g)?.map(Number);
-  if (!rgb.startsWith("rgb") || !parts || parts.length < 3) return rgb;
+  if (!rgb.startsWith("rgb") || !parts || parts.length < 3) {
+    return rgb;
+  }
   const hex = parts
     .slice(0, 3)
     .map((part) => Math.round(part).toString(16).padStart(2, "0"))

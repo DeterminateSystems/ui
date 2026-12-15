@@ -14,7 +14,7 @@ const baseUIParts = [
       .flatMap((file) => [
         ...readFileSync(`${src}/${file}`, "utf8").matchAll(/from "(@base-ui\/react\/[\w-]+)"/g),
       ])
-      .map((match) => match[1]!),
+      .map((match) => match[1]),
   ),
 ];
 

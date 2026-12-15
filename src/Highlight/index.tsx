@@ -36,7 +36,9 @@ export function useHighlightedLines(
   lang: HighlightLanguage | undefined,
 ): ReactNode[] {
   return useMemo(() => {
-    if (lang === undefined) return code.split("\n");
+    if (lang === undefined) {
+      return code.split("\n");
+    }
     const shiki = getHighlighter();
     const lines = shiki.codeToTokensBase(code, {
       lang: resolveLanguage(shiki, lang),

@@ -145,7 +145,9 @@ const LabeledRadioInput: FC<LabeledRadioInputProps> = ({
               });
             }}
             onBlur={(event) => {
-              if (event.currentTarget.contains(event.relatedTarget)) return;
+              if (event.currentTarget.contains(event.relatedTarget)) {
+                return;
+              }
               onBlur?.({ target: { name, value: value ?? "" }, type: "blur" });
             }}
           />

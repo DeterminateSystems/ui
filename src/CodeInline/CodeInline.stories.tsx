@@ -56,14 +56,14 @@ export const Failed: Story = {
   },
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "FlakeHub, copy" }));
-    await waitFor(() =>
+    await waitFor(async () =>
       expect(canvas.getByRole("status")).toHaveTextContent("Couldn't copy FlakeHub"),
     );
     await expect(canvas.getByRole("button", { name: "FlakeHub, couldn't copy" })).toBeVisible();
     await expect(await screen.findByText("Couldn't copy")).toBeVisible();
 
     await userEvent.keyboard("{Escape}");
-    await waitFor(() => expect(screen.queryByText("Couldn't copy")).not.toBeInTheDocument());
+    await waitFor(async () => expect(screen.queryByText("Couldn't copy")).not.toBeInTheDocument());
     await expect(canvas.getByRole("button", { name: "FlakeHub, copy" })).toBeVisible();
   },
 };

@@ -44,8 +44,8 @@ export const FieldText: FC<FieldTextProps> = ({ help, error }) => (
         {error}
       </Field.Error>
     ) : null}
-    {help !== undefined ? (
+    {help === undefined ? null : (
       <Field.Description {...stylex.props(styles.help)}>{help}</Field.Description>
-    ) : null}
+    )}
   </>
 );

@@ -348,13 +348,13 @@ const Header: FC<CardHeaderProps> = ({ end, children, ...rest }) => {
   return (
     <div {...rest} {...stylex.props(usePart())}>
       <Stack gap="xs">
-        {end != null ? (
+        {end == null ? (
+          title
+        ) : (
           <Group gap="sm" align="start" justify="between" wrap={false}>
             {title}
             <div {...stylex.props(styles.headerEnd)}>{end}</div>
           </Group>
-        ) : (
-          title
         )}
         {below}
       </Stack>
@@ -439,7 +439,7 @@ const Corners: FC<CardCornersProps> = ({ start, end, ...rest }) => {
     <div {...rest} {...stylex.props(usePart())}>
       <Group gap="sm" align="start" justify="between" wrap={false}>
         {start}
-        {trailing != null ? <div {...stylex.props(styles.cornerEnd)}>{trailing}</div> : null}
+        {trailing == null ? null : <div {...stylex.props(styles.cornerEnd)}>{trailing}</div>}
       </Group>
     </div>
   );
