@@ -11,6 +11,7 @@ import {
 import { HiArrowUpRight, HiArrowUturnLeft } from "react-icons/hi2";
 
 import Kbd from "../Kbd";
+import { Anchor } from "../Link";
 import type { Breakpoint, Responsive } from "../theme/layout";
 import { a11y, focusRing, transition } from "../theme/styles";
 import {
@@ -409,16 +410,16 @@ const P: FC<ProsePProps> = (props) => {
 export type ProseLinkProps = Omit<ComponentProps<"a">, "style">;
 
 /**
- * A link. One that opens a new tab (`target="_blank"`, as
- * rehype-external-links sets) shows an arrow and says so to screen
- * readers, and gets `rel="noopener noreferrer"` unless it has a `rel`.
+ * A link, through `LinkProvider`. One that opens a new tab
+ * (`target="_blank"`, as rehype-external-links sets) shows an arrow and
+ * says so to screen readers.
  * remark-gfm's footnote links are quieter: a reference is underlined only
  * when pointed at, and a link back is an arrow, named by its `aria-label`.
  */
 const Link: FC<ProseLinkProps> = ({
   className: _,
   children,
-  rel,
+  href = "",
   ...props
 }) => {
   const external = props.target === "_blank";
@@ -426,9 +427,9 @@ const Link: FC<ProseLinkProps> = ({
   const reference = data["data-footnote-ref"] !== undefined;
   const back = data["data-footnote-backref"] !== undefined;
   return (
-    <a
+    <Anchor
       {...props}
-      rel={rel ?? (external ? "noopener noreferrer" : undefined)}
+      href={href}
       {...stylex.props(
         transition.colors,
         focusRing.offset,
@@ -453,7 +454,7 @@ const Link: FC<ProseLinkProps> = ({
           </span>
         </>
       ) : null}
-    </a>
+    </Anchor>
   );
 };
 
