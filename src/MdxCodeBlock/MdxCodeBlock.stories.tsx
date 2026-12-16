@@ -14,7 +14,7 @@ import MdxCodeBlock from "./";
   as a site's MDX is, with `MdxCodeBlock` as its `pre`.
 */
 const meta = {
-  title: "Organism/MdxCodeBlock",
+  title: "Organisms/MdxCodeBlock",
   component: MdxCodeBlock,
   tags: ["!autodocs"],
   decorators: [withWidth("40rem")],
