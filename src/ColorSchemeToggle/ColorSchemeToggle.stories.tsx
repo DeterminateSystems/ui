@@ -11,7 +11,7 @@ function toolbarScheme(globals: Record<string, unknown>): "light" | "dark" {
 }
 
 const meta = {
-  title: "Molecules/ColorSchemeToggle",
+  title: "Molecule/ColorSchemeToggle",
   component: ColorSchemeToggle,
   decorators: [
     // Starts in the toolbar's scheme, and starts again when it changes.

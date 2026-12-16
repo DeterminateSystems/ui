@@ -12,7 +12,7 @@ import { Checklist, Text, Width } from "../stories";
 import Card from "./";
 
 const meta = {
-  title: "Molecules/Card",
+  title: "Molecule/Card",
   component: Card,
   decorators: [
     // A card's width, or a story's own `maxWidth`, like the grid's.

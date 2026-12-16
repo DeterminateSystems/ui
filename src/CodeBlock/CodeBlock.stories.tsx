@@ -6,7 +6,7 @@ import { withWidth } from "../stories";
 import CodeBlock from "./";
 
 const meta = {
-  title: "Organisms/CodeBlock",
+  title: "Organism/CodeBlock",
   component: CodeBlock,
   args: {
     code: "curl -fsSL https://install.determinate.systems/nix | sh -s -- install",

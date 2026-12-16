@@ -5,7 +5,7 @@ import { Placeholder, withWidth } from "../stories";
 import Grid from "./";
 
 const meta = {
-  title: "Atoms/Layout/Grid",
+  title: "Atom/Layout/Grid",
   component: Grid,
   decorators: [withWidth("48rem")],
   argTypes: {

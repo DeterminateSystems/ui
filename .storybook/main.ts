@@ -29,20 +29,8 @@ const config: StorybookConfig = {
   features: {
     sidebarOnboardingChecklist: false,
   },
-  // Smallest first: tokens, then the parts they build up to.
-  storySorts: [
-    {
-      order: [
-        "Tokens",
-        "Atoms",
-        ["Layout"],
-        "Molecules",
-        "Organisms",
-        "Templates",
-        "Determinate",
-      ],
-    },
-  ],
+  // The tokens first, then the levels, which sort smallest first.
+  storySorts: [{ order: ["Tokens", "Atom", ["Layout"]] }],
   // Files served as they are: the logo, for the sidebar's brand.
   staticDirs: ["./public"],
   addons: [

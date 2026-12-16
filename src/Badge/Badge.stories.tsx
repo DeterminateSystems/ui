@@ -26,7 +26,7 @@ const labels = {
 } as const;
 
 const meta = {
-  title: "Atoms/Badge",
+  title: "Atom/Badge",
   component: Badge,
   args: { children: "New", tone: "highlight" },
   argTypes: {

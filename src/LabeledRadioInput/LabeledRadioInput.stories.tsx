@@ -5,7 +5,7 @@ import { withWidth } from "../stories";
 import LabeledRadioInput from "./";
 
 const meta = {
-  title: "Molecules/LabeledRadioInput",
+  title: "Molecule/LabeledRadioInput",
   component: LabeledRadioInput,
   args: {
     name: "orgType",

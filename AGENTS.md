@@ -49,18 +49,20 @@ Links are the exception. A link stays a real `<a>`. Base UI has no link primitiv
 The library is organized by [atomic design](https://atomicdesign.bradfrost.com). Every component has a level, from smallest to largest:
 
 - **Tokens:** the theme's values, in `src/theme/`.
-- **Atoms:** one thing that can't be split further: `Button`, `Badge`, `Logo`. The layout components (`Stack`, `Group`, `Grid`, `Container`) are atoms too, under `Atoms/Layout`.
-- **Molecules:** a few atoms working as one: `CopyButton`, `LabeledTextInput`, `Tabs`, `Card`.
-- **Organisms:** a whole section of a page: `CodeBlock`, a navbar, a modal.
-- **Templates:** a page's frame, with no content of its own: `PageLayout`.
-- **Determinate:** organisms that carry our own copy and go straight into our sites: `InstallCTA`. Everything else is generic, and its stories use lorem ipsum.
+- **Atom:** one thing that can't be split further: `Button`, `Badge`, `Logo`. The layout components (`Stack`, `Group`, `Grid`, `Container`) are atoms too, under `Atom/Layout`.
+- **Molecule:** a few atoms working as one: `CopyButton`, `LabeledTextInput`, `Tabs`, `Card`.
+- **Organism:** a whole section of a page: `CodeBlock`, a navbar, a modal.
+- **Template:** a page's frame, with no content of its own: `PageLayout`.
 
 Pages are the sites' own, not the library's.
 
+- **A story's title is `{Level}/{Name}`,** with the level singular: `title: "Molecule/CopyButton"`. The levels sort alphabetically in order of size, so Storybook and Chromatic both list them smallest first.
 - **A component only builds on its own level or smaller ones.** An atom never imports a molecule.
 - **The parts of a compound component share its level.** `Card.Title` is a molecule with `Card`.
-- **A story's title starts with its level:** `title: "Molecules/CopyButton"`. Storybook's sidebar lists the levels in that order, set by `storySorts` in `.storybook/main.ts`.
 - **The level is in the title, not the folder.** Components stay in `src/<Name>/`.
+- **Stories use lorem ipsum,** except for the organisms that carry our own copy and go straight into our sites, like `InstallCTA`.
+
+## Components
 
 - **Break every component into reusable subcomponents,** so the same thing always looks and behaves the same way.
   - Build compound components, one root with named parts, the way Base UI's `Field.Root` / `Field.Label` / `Field.Control` are, rather than one component with many props.

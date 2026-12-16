@@ -5,7 +5,7 @@ import { withWidth } from "../stories";
 import LabeledTextInput from "./";
 
 const meta = {
-  title: "Molecules/LabeledTextInput",
+  title: "Molecule/LabeledTextInput",
   component: LabeledTextInput,
   args: { name: "name", label: "Organization name" },
   decorators: [withWidth("24rem")],

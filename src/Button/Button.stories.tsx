@@ -24,7 +24,7 @@ const labels = {
 } as const;
 
 const meta = {
-  title: "Atoms/Button",
+  title: "Atom/Button",
   component: Button,
   args: { children: "Get started" },
   argTypes: {
