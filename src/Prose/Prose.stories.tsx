@@ -15,110 +15,98 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** A docs page, at `md`: headings that link to themselves, lists, a table. */
+/** A long page, at `md`: headings that link to themselves, lists, a table. */
 export const DocsPage: Story = {
   decorators: [withWidth("44rem"), withInertLinks],
   args: { size: "md" },
   render: (args) => (
     <Prose {...args}>
       <Prose.P>
-        Determinate Nix is Determinate Systems' validated and secure downstream
-        distribution of{" "}
-        <Prose.Link href="https://nixos.org" target="_blank">
-          Nix
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod{" "}
+        <Prose.Link href="https://example.com" target="_blank">
+          tempor
         </Prose.Link>
-        . It comes with{" "}
-        <Prose.Link href="https://docs.determinate.systems/determinate-nix/determinate-nixd">
-          <Prose.Strong>Determinate Nixd</Prose.Strong>
+        . Ut enim ad minim veniam,{" "}
+        <Prose.Link href="/lorem/ipsum">
+          <Prose.Strong>quis nostrud</Prose.Strong>
         </Prose.Link>
-        , a daemon that manages your installation, and with{" "}
-        <Prose.Code>flake-schemas</Prose.Code> enabled.
+        , exercitation ullamco laboris nisi ut aliquip{" "}
+        <Prose.Code>ex-ea-commodo</Prose.Code> consequat.
       </Prose.P>
-      <Prose.H2 id="install">Install Determinate Nix</Prose.H2>
+      <Prose.H2 id="install">Lorem ipsum dolor</Prose.H2>
       <Prose.P>
-        Run the{" "}
-        <Prose.Link href="https://docs.determinate.systems/getting-started/individuals">
-          installer
-        </Prose.Link>
-        , then open a new terminal so that <Prose.Code>nix</Prose.Code> is on
-        your path. On NixOS, follow the{" "}
-        <Prose.Link href="https://docs.determinate.systems/guides/nixos-installation">
-          NixOS installation guide
-        </Prose.Link>{" "}
-        instead.
+        Duis aute irure dolor in{" "}
+        <Prose.Link href="/lorem/reprehenderit">reprehenderit</Prose.Link>, in
+        voluptate velit esse cillum <Prose.Code>dolore</Prose.Code> eu fugiat
+        nulla pariatur. Excepteur sint occaecat{" "}
+        <Prose.Link href="/lorem/cupidatat">cupidatat non proident</Prose.Link>{" "}
+        sunt in culpa.
       </Prose.P>
       <Prose.Pre>
-        <code>
-          {
-            "curl -fsSL https://install.determinate.systems/nix | sh -s -- install\n"
-          }
-        </code>
+        <code>{"lorem ipsum --dolor sit amet\n"}</code>
       </Prose.Pre>
-      <Prose.H3 id="verify">Verify the installation</Prose.H3>
-      <Prose.P>Check three things:</Prose.P>
+      <Prose.H3 id="verify">Sed ut perspiciatis</Prose.H3>
+      <Prose.P>Unde omnis iste natus:</Prose.P>
       <Prose.List ordered>
         <Prose.Item>
-          <Prose.Code>nix --version</Prose.Code> names Determinate Nix.
+          <Prose.Code>lorem --ipsum</Prose.Code> error sit voluptatem.
         </Prose.Item>
         <Prose.Item>
-          <Prose.Code>determinate-nixd status</Prose.Code> shows the daemon
-          running.
+          <Prose.Code>dolor sit</Prose.Code> accusantium doloremque laudantium.
         </Prose.Item>
         <Prose.Item>
-          <Prose.Link href="https://zero-to-nix.com/concepts/flakes">
-            Flakes
-          </Prose.Link>{" "}
-          work without any extra settings:
+          <Prose.Link href="/lorem/totam">Totam rem</Prose.Link> aperiam, eaque
+          ipsa quae:
           <Prose.List>
             <Prose.Item>
-              <Prose.Code>nix flake show</Prose.Code> lists a flake's outputs.
+              <Prose.Code>ab illo</Prose.Code> inventore veritatis.
             </Prose.Item>
             <Prose.Item>
-              <Prose.Code>nix run</Prose.Code> runs one.
+              <Prose.Code>quasi</Prose.Code> architecto beatae.
             </Prose.Item>
           </Prose.List>
         </Prose.Item>
       </Prose.List>
-      <Prose.H3 id="commands">Commands to try</Prose.H3>
+      <Prose.H3 id="commands">Nemo enim ipsam</Prose.H3>
       <Prose.Table>
         <thead>
           <tr>
-            <Prose.Th>Command</Prose.Th>
-            <Prose.Th>What it does</Prose.Th>
+            <Prose.Th>Lorem</Prose.Th>
+            <Prose.Th>Ipsum dolor</Prose.Th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <Prose.Td>
-              <Prose.Code>nix flake show</Prose.Code>
+              <Prose.Code>lorem ipsum</Prose.Code>
             </Prose.Td>
-            <Prose.Td>Lists a flake's outputs</Prose.Td>
+            <Prose.Td>Voluptatem quia voluptas</Prose.Td>
           </tr>
           <tr>
             <Prose.Td>
-              <Prose.Code>nix develop</Prose.Code>
+              <Prose.Code>dolor sit</Prose.Code>
             </Prose.Td>
-            <Prose.Td>Enters a flake's development shell</Prose.Td>
+            <Prose.Td>Sit aspernatur aut odit aut fugit</Prose.Td>
           </tr>
         </tbody>
       </Prose.Table>
       <Prose.Blockquote>
         <Prose.P>
-          Press <Prose.Kbd>Ctrl</Prose.Kbd> <Prose.Kbd>C</Prose.Kbd> to stop a
-          build at any point; nothing is left half-written in the store.
+          Press <Prose.Kbd>Ctrl</Prose.Kbd> <Prose.Kbd>C</Prose.Kbd> sed quia
+          consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.
         </Prose.P>
       </Prose.Blockquote>
-      <Prose.H4 id="uninstall">Uninstalling</Prose.H4>
+      <Prose.H4 id="uninstall">Neque porro</Prose.H4>
       <Prose.P>
-        Run <Prose.Code>/nix/nix-installer uninstall</Prose.Code>. It undoes
-        every change the installer made.
+        Quisquam est <Prose.Code>qui dolorem</Prose.Code>. Ipsum quia dolor sit
+        amet, consectetur, adipisci velit.
       </Prose.P>
     </Prose>
   ),
   play: async ({ canvas }) => {
     const heading = canvas.getByRole("heading", {
       level: 2,
-      name: "Install Determinate Nix",
+      name: "Lorem ipsum dolor",
     });
     await expect(heading).toHaveAttribute("id", "install");
     // The "#" links to it, out of the way of screen readers and the keyboard.
@@ -135,17 +123,17 @@ export const WithInstallCTA: Story = {
   args: { size: "md" },
   render: (args) => (
     <Prose {...args}>
-      <Prose.H2 id="get-started">Get started</Prose.H2>
+      <Prose.H2 id="get-started">Lorem ipsum</Prose.H2>
       <Prose.P>
-        Install Determinate Nix with one command. The installer works on macOS,
-        Linux and WSL, and it can undo everything it does.
+        Dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+        incididunt ut labore et dolore magna aliqua.
       </Prose.P>
       <Prose.Block>
         <InstallCTA initialTarget={InstallTarget.MacOS} />
       </Prose.Block>
       <Prose.P>
-        Once it's done, open a new terminal and run{" "}
-        <Prose.Code>nix --version</Prose.Code>.
+        Ut enim ad minim veniam, quis nostrud{" "}
+        <Prose.Code>exercitation</Prose.Code>.
       </Prose.P>
     </Prose>
   ),
@@ -164,7 +152,7 @@ export const Footnotes: Story = {
   render: (args) => (
     <Prose {...args}>
       <Prose.P>
-        Flakes were introduced as an experimental feature
+        Lorem ipsum dolor sit amet
         <Prose.Sup>
           <Prose.Link
             href="#user-content-fn-1"
@@ -175,7 +163,7 @@ export const Footnotes: Story = {
             1
           </Prose.Link>
         </Prose.Sup>{" "}
-        and have been widely adopted since.
+        consectetur adipiscing elit.
         <Prose.Sup>
           <Prose.Link
             href="#user-content-fn-2"
@@ -194,7 +182,7 @@ export const Footnotes: Story = {
         <Prose.List ordered>
           <Prose.Item id="user-content-fn-1">
             <Prose.P>
-              In Nix 2.4.{" "}
+              Sed do eiusmod.{" "}
               <Prose.Link
                 href="#user-content-fnref-1"
                 data-footnote-backref=""
@@ -206,7 +194,7 @@ export const Footnotes: Story = {
           </Prose.Item>
           <Prose.Item id="user-content-fn-2">
             <Prose.P>
-              Determinate Nix enables them by default.{" "}
+              Tempor incididunt ut labore.{" "}
               <Prose.Link
                 href="#user-content-fnref-2"
                 data-footnote-backref=""
@@ -231,7 +219,7 @@ export const Footnotes: Story = {
     await expect(label.getBoundingClientRect().height).toBeLessThanOrEqual(1);
     await expect(
       canvasElement.querySelector("#user-content-fn-1"),
-    ).toHaveTextContent("In Nix 2.4.");
+    ).toHaveTextContent("Sed do eiusmod.");
     await expect(
       canvas.getByRole("link", { name: "Back to reference 2" }),
     ).toHaveAttribute("href", "#user-content-fnref-2");
@@ -248,23 +236,25 @@ export const ExternalLinks: Story = {
   render: (args) => (
     <Prose {...args}>
       <Prose.P>
-        Read the{" "}
-        <Prose.Link href="https://nix.dev" target="_blank">
-          Nix documentation
+        Lorem ipsum{" "}
+        <Prose.Link href="https://example.com" target="_blank">
+          dolor sit amet
         </Prose.Link>{" "}
-        for the language, or <Prose.Link href="#">our guides</Prose.Link> for
-        Determinate Nix.
+        consectetur, or <Prose.Link href="#">adipiscing elit</Prose.Link> sed do
+        eiusmod.
       </Prose.P>
     </Prose>
   ),
   play: async ({ canvas }) => {
     const external = canvas.getByRole("link", {
-      name: "Nix documentation (opens in a new tab)",
+      name: "dolor sit amet (opens in a new tab)",
     });
     await expect(external).toHaveAttribute("rel", "noopener noreferrer");
     await expect(external.querySelector("svg")).not.toBeNull();
     await expect(
-      canvas.getByRole("link", { name: "our guides" }).querySelector("svg"),
+      canvas
+        .getByRole("link", { name: "adipiscing elit" })
+        .querySelector("svg"),
     ).toBeNull();
   },
 };
@@ -274,42 +264,40 @@ export const BlogPost: Story = {
   decorators: [withWidth("56rem")],
   args: { size: { base: "md", lg: "lg" } },
   play: async ({ canvas }) => {
-    const text = canvas.getByText(/pins every one of its inputs/);
+    const text = canvas.getByText(/consectetur adipiscing elit/);
     const wide = window.matchMedia("(min-width: 64rem)").matches;
     await expect(getComputedStyle(text).fontSize).toBe(wide ? "20px" : "16px");
   },
   render: (args) => (
     <Prose {...args}>
       <Prose.P>
-        A flake pins every one of its inputs in{" "}
-        <Prose.Code>flake.lock</Prose.Code>, so anyone who builds it gets the
-        same result. Publishing it to <Prose.Link href="#">FlakeHub</Prose.Link>{" "}
-        adds semantic versions on top, so you can follow a release line rather
-        than a commit.
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do{" "}
+        <Prose.Code>eiusmod</Prose.Code> tempor incididunt ut labore et dolore
+        magna aliqua. Ut enim ad <Prose.Link href="#">minim veniam</Prose.Link>,
+        quis nostrud exercitation ullamco laboris nisi ut aliquip.
       </Prose.P>
-      <Prose.H2 id="why">Why versions</Prose.H2>
+      <Prose.H2 id="why">Duis aute irure</Prose.H2>
       <Prose.P>
-        A commit says <em>exactly this</em>; a version range says{" "}
-        <em>anything compatible</em>. Most of the time, the second is what you
-        mean.
+        Dolor in <em>reprehenderit</em> in voluptate velit esse cillum dolore{" "}
+        <em>eu fugiat</em> nulla pariatur. Excepteur sint occaecat cupidatat.
       </Prose.P>
-      <Prose.Blockquote attribution="From this post">
+      <Prose.Blockquote attribution="Lorem ipsum">
         <Prose.P>
-          A commit says exactly this; a version range says anything compatible.
+          Non proident, sunt in culpa qui officia deserunt mollit anim.
         </Prose.P>
       </Prose.Blockquote>
-      <Prose.H2 id="how">How to start</Prose.H2>
-      <Prose.P>Three steps:</Prose.P>
+      <Prose.H2 id="how">Sed ut perspiciatis</Prose.H2>
+      <Prose.P>Unde omnis iste:</Prose.P>
       <Prose.List>
-        <Prose.Item>log in to FlakeHub with GitHub;</Prose.Item>
-        <Prose.Item>add the publishing action to your repository;</Prose.Item>
-        <Prose.Item>push a tag.</Prose.Item>
+        <Prose.Item>natus error sit voluptatem;</Prose.Item>
+        <Prose.Item>accusantium doloremque laudantium;</Prose.Item>
+        <Prose.Item>totam rem aperiam.</Prose.Item>
       </Prose.List>
       <Prose.Rule />
       <Prose.P>
-        Questions? Reach us at{" "}
-        <Prose.Link href="mailto:hello@determinate.systems">
-          hello@determinate.systems
+        Eaque ipsa?{" "}
+        <Prose.Link href="mailto:lorem@example.com">
+          lorem@example.com
         </Prose.Link>
         .
       </Prose.P>
@@ -317,34 +305,34 @@ export const BlogPost: Story = {
   ),
 };
 
-/** A README, at `sm`, as FlakeHub shows a flake's: it starts with an `h1`. */
+/** A README, at `sm`: it starts with an `h1`. */
 export const Readme: Story = {
   decorators: [withWidth("48rem")],
   args: { size: "sm" },
   render: (args) => (
     <Prose {...args}>
-      <Prose.H1 id="readme-flake-checker">Nix Flake Checker</Prose.H1>
+      <Prose.H1 id="readme-lorem-ipsum">Lorem Ipsum</Prose.H1>
       <Prose.P>
-        A health check for your <Prose.Code>flake.lock</Prose.Code>: it warns
-        when your Nixpkgs is old, isn't from an official branch, or isn't from
-        the <Prose.Code>NixOS</Prose.Code> organization.
+        Dolor sit amet, <Prose.Code>consectetur</Prose.Code>: adipiscing elit,
+        sed do eiusmod tempor incididunt ut labore et{" "}
+        <Prose.Code>dolore</Prose.Code> magna aliqua.
       </Prose.P>
-      <Prose.H2 id="readme-usage">Usage</Prose.H2>
+      <Prose.H2 id="readme-usage">Ut enim</Prose.H2>
       <Prose.Pre>
-        <code>{"nix run github:DeterminateSystems/flake-checker\n"}</code>
+        <code>{"lorem ipsum dolor/sit-amet\n"}</code>
       </Prose.Pre>
-      <Prose.H3 id="readme-options">Options</Prose.H3>
+      <Prose.H3 id="readme-options">Ad minim</Prose.H3>
       <Prose.List>
         <Prose.Item>
-          <Prose.Code>--check-outdated</Prose.Code>: warn about an old Nixpkgs.
+          <Prose.Code>--veniam</Prose.Code>: quis nostrud exercitation.
         </Prose.Item>
         <Prose.Item>
-          <Prose.Code>--fail-mode</Prose.Code>: exit non-zero on any warning.
+          <Prose.Code>--ullamco</Prose.Code>: laboris nisi ut aliquip.
         </Prose.Item>
       </Prose.List>
-      <Prose.H2 id="readme-license">License</Prose.H2>
+      <Prose.H2 id="readme-license">Duis aute</Prose.H2>
       <Prose.P>
-        <Prose.Link href="#">Apache 2.0</Prose.Link>.
+        <Prose.Link href="#">Irure dolor</Prose.Link>.
       </Prose.P>
     </Prose>
   ),
