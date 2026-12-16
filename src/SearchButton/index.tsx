@@ -1,11 +1,9 @@
 "use client";
 
-import { Button } from "@base-ui/react/button";
-import * as stylex from "@stylexjs/stylex";
 import type { FC } from "react";
-import { LuSearch } from "react-icons/lu";
+import { HiMagnifyingGlass } from "react-icons/hi2";
 
-import { control, focusRing, iconButton, transition } from "../theme/styles";
+import Button from "../Button";
 
 export interface SearchButtonProps {
   /** Opens the site's search. */
@@ -15,18 +13,12 @@ export interface SearchButtonProps {
 /** A magnifying glass that opens the site's search, the twin of `ColorSchemeToggle`. */
 const SearchButton: FC<SearchButtonProps> = ({ onClick }) => (
   <Button
+    variant="ghost"
     onClick={onClick}
     aria-label="Search"
     title="Search"
-    {...stylex.props(
-      control.reset,
-      transition.colors,
-      focusRing.offset,
-      iconButton.button,
-    )}
-  >
-    <LuSearch aria-hidden="true" {...stylex.props(iconButton.icon)} />
-  </Button>
+    icon={<HiMagnifyingGlass />}
+  />
 );
 
 export default SearchButton;
