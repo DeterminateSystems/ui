@@ -9,6 +9,7 @@ import {
   type ComponentProps,
   type FC,
   type PropsWithChildren,
+  type RefObject,
 } from "react";
 import type { IconType } from "react-icons";
 import { HiXMark } from "react-icons/hi2";
@@ -198,12 +199,21 @@ export interface ModalContentProps {
   size?: ModalSize;
   /** `center` (the default), or `top` for the upper part of the window. */
   placement?: "center" | "top";
+  /** Takes focus as it opens, however it was opened: a form's first field, or `true` for the first control. */
+  initialFocus?: RefObject<HTMLElement | null> | boolean;
+  /** `none` for contents that run to its edges, as a search's list does. */
+  padding?: "base" | "none";
+  /** The close button in its corner. On by default. */
+  closeButton?: boolean;
 }
 
 /** The modal itself, over a dimmed page, with a close button in its corner. */
 const Content: FC<PropsWithChildren<ModalContentProps>> = ({
   size = "md",
   placement = "center",
+  initialFocus,
+  padding = "base",
+  closeButton = true,
   children,
 }) => {
   const popup = useRef<HTMLDivElement>(null);
@@ -219,25 +229,28 @@ const Content: FC<PropsWithChildren<ModalContentProps>> = ({
       >
         <Dialog.Popup
           ref={popup}
-          initialFocus={(openType) =>
-            openType === "keyboard" ? true : popup.current
+          initialFocus={
+            initialFocus ??
+            ((openType) => (openType === "keyboard" ? true : popup.current))
           }
           {...stylex.props(styles.popup, widths[size])}
         >
           <SizeContext value={size}>
-            <Card>{children}</Card>
+            <Card padding={padding}>{children}</Card>
           </SizeContext>
-          <Dialog.Close
-            aria-label="Close"
-            {...stylex.props(
-              control.reset,
-              transition.colors,
-              focusRing.offset,
-              styles.close,
-            )}
-          >
-            <HiXMark aria-hidden="true" {...stylex.props(styles.closeIcon)} />
-          </Dialog.Close>
+          {closeButton ? (
+            <Dialog.Close
+              aria-label="Close"
+              {...stylex.props(
+                control.reset,
+                transition.colors,
+                focusRing.offset,
+                styles.close,
+              )}
+            >
+              <HiXMark aria-hidden="true" {...stylex.props(styles.closeIcon)} />
+            </Dialog.Close>
+          ) : null}
         </Dialog.Popup>
       </Dialog.Viewport>
     </Dialog.Portal>
