@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
 import Stack from "../Stack";
+import { withWidth } from "../stories";
 import Alert from "./";
 
 const meta = {
@@ -40,4 +41,13 @@ export const Tones: Story = {
     await expect(canvas.getAllByRole("status")).toHaveLength(2);
     await expect(canvas.getAllByRole("alert")).toHaveLength(2);
   },
+};
+
+/** Text that wraps: the icon stays by the first line. */
+export const MultiLine: Story = {
+  args: {
+    children:
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+  },
+  decorators: [withWidth("24rem")],
 };

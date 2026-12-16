@@ -60,7 +60,7 @@ const Alert: FC<PropsWithChildren<AlertProps>> = ({
   const urgent = tone === "danger" || tone === "warning";
 
   return (
-    <Group gap="xs" align="center" wrap={false}>
+    <Group gap="xs" align="start" wrap={false}>
       <Icon aria-hidden="true" {...stylex.props(styles.icon, tones[tone])} />
       <p
         role={urgent ? "alert" : "status"}
