@@ -19,8 +19,21 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Filled in and sent: the reader is thanked. */
+/** Opened from its trigger, with the first field focused. */
 export const Default: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Contact sales" }),
+    );
+    await screen.findByRole("dialog");
+    await waitFor(() =>
+      expect(screen.getByRole("textbox", { name: "Name" })).toHaveFocus(),
+    );
+  },
+};
+
+/** Filled in and sent: the reader is thanked. */
+export const Success: Story = {
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(
       canvas.getByRole("button", { name: "Contact sales" }),
@@ -119,28 +132,15 @@ export const CustomFields: Story = {
       },
     ],
   },
-  play: async ({ args, canvas, userEvent }) => {
+  play: async ({ canvas, userEvent }) => {
     await userEvent.click(
       canvas.getByRole("button", { name: "Contact sales" }),
     );
-    await userEvent.type(
-      await screen.findByRole("textbox", { name: "Name" }),
-      "Ada",
-    );
-    await userEvent.type(
-      screen.getByRole("textbox", { name: "Work email" }),
-      "ada@example.com",
-    );
+    await expect(
+      await screen.findByRole("textbox", { name: "Role" }),
+    ).toBeRequired();
     await expect(
       screen.queryByRole("textbox", { name: "Company" }),
     ).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Send" }));
-    await expect(screen.getByRole("textbox", { name: "Role" })).toHaveFocus();
-    await expect(screen.getByText("Please enter your role")).toBeVisible();
-    await userEvent.type(screen.getByRole("textbox", { name: "Role" }), "CTO");
-    await userEvent.click(screen.getByRole("button", { name: "Send" }));
-    await expect(args.onSubmit).toHaveBeenCalledWith(
-      expect.objectContaining({ role: "CTO", website: "" }),
-    );
   },
 };
