@@ -12,7 +12,7 @@ The package ships them uncompiled, and your site compiles them along with its ow
 - **Components:** `Brandmark`, `BusyIcon`, `CodeInline`, `ColorSchemeToggle`, `CopyButton`, `LabeledRadioInput`, `LabeledTextInput`, and `Logo`.
 - **Dark mode:** `ColorSchemeToggle` and `ThemeProvider`, from next-themes, and a `<head>` script, `colorSchemeScript`.
 
-Storybook has every component with its options and examples, and pages for the theme's colors and fonts.
+Storybook has every component with its options and examples, from atoms up to templates, and pages for the theme's colors and fonts.
 See [Development](#development) to run it.
 
 ## Usage

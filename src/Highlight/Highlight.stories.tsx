@@ -26,7 +26,7 @@ Logged in to FlakeHub as hackerman`,
 ];
 
 const meta = {
-  title: "Components/Highlight",
+  title: "Atoms/Highlight",
   component: Highlight,
   args: samples[0],
   decorators: [withWidth("40rem")],

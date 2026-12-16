@@ -14,7 +14,7 @@ import {
 import PageLayout from "./";
 
 const meta = {
-  title: "Layout/PageLayout",
+  title: "Templates/PageLayout",
   component: PageLayout,
   args: { content: null },
   parameters: { bleed: true, controls: { disable: true } },
@@ -40,10 +40,10 @@ export const Wide: Story = {
       content={
         <Padding block="xl">
           <Stack gap="lg">
-            <Heading size="lg">Flakes</Heading>
+            <Heading size="lg">Lorem ipsum</Heading>
             <Text>
-              Discover flakes from the Nix community, publish your own, and
-              share private flakes across your organization.
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+              eiusmod tempor incididunt ut labore et dolore.
             </Text>
           </Stack>
         </Padding>
@@ -52,7 +52,7 @@ export const Wide: Story = {
         <Container size="2xl">
           <Padding block="lg">
             <Text size="sm" muted>
-              © Determinate Systems
+              © Lorem ipsum
             </Text>
           </Padding>
         </Container>
@@ -82,10 +82,10 @@ export const Narrow: Story = {
       content={
         <Padding block="xl">
           <Stack gap="lg">
-            <Heading size="lg">Register an organization</Heading>
+            <Heading size="lg">Ut enim ad minim</Heading>
             <Text>
-              Organizations publish flakes, share private ones, and manage who
-              can see them.
+              Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris
+              nisi ut aliquip.
             </Text>
           </Stack>
         </Padding>
@@ -94,7 +94,7 @@ export const Narrow: Story = {
         <Container size="2xl">
           <Padding block="lg">
             <Text size="sm" muted>
-              © Determinate Systems
+              © Lorem ipsum
             </Text>
           </Padding>
         </Container>
@@ -119,10 +119,10 @@ export const Tablet: Story = {
       content={
         <Padding block="xl">
           <Stack gap="lg">
-            <Heading size="lg">Flakes</Heading>
+            <Heading size="lg">Lorem ipsum</Heading>
             <Text>
-              Discover flakes from the Nix community, publish your own, and
-              share private flakes across your organization.
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+              eiusmod tempor incididunt ut labore et dolore.
             </Text>
           </Stack>
         </Padding>
@@ -131,7 +131,7 @@ export const Tablet: Story = {
         <Container size="2xl">
           <Padding block="lg">
             <Text size="sm" muted>
-              © Determinate Systems
+              © Lorem ipsum
             </Text>
           </Padding>
         </Container>
@@ -156,10 +156,10 @@ export const Phone: Story = {
       content={
         <Padding block="xl">
           <Stack gap="lg">
-            <Heading size="lg">Flakes</Heading>
+            <Heading size="lg">Lorem ipsum</Heading>
             <Text>
-              Discover flakes from the Nix community, publish your own, and
-              share private flakes across your organization.
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+              eiusmod tempor incididunt ut labore et dolore.
             </Text>
           </Stack>
         </Padding>
@@ -168,7 +168,7 @@ export const Phone: Story = {
         <Container size="2xl">
           <Padding block="lg">
             <Text size="sm" muted>
-              © Determinate Systems
+              © Lorem ipsum
             </Text>
           </Padding>
         </Container>
