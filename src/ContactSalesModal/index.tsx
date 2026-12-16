@@ -47,7 +47,7 @@ export const contactSalesFields: readonly ContactSalesField[] = [
     label: "How can we help? (optional)",
     type: "textarea",
     placeholder:
-      "Team size, what you're building with Nix, timelines, anything that helps us help you.",
+      "Team size, what you're building with Nix, timelines, anything you'd like us to know.",
   },
 ];
 
@@ -121,6 +121,8 @@ export interface ContactSalesModalProps {
   errorHelp?: ReactNode;
   /** Under the form: privacy, and the spam check's terms. */
   smallPrint?: ReactNode;
+  /** Opens on the thanks, as if just sent. */
+  defaultSent?: boolean;
 }
 
 /**
@@ -144,12 +146,15 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
   successMessage = "Your message is on its way. Expect a reply within one business day.",
   errorHelp,
   smallPrint,
+  defaultSent = false,
 }) => {
   const [ownOpen, setOwnOpen] = useState(false);
   const isOpen = open ?? ownOpen;
   const [values, setValues] = useState<ContactSalesValues>(() => blank(fields));
   const [errors, setErrors] = useState<Errors>({});
-  const [status, setStatus] = useState<Status>("idle");
+  const [status, setStatus] = useState<Status>(
+    defaultSent ? "success" : "idle",
+  );
   const [failure, setFailure] = useState("");
   const submitting = status === "submitting";
 

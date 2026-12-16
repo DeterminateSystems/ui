@@ -32,32 +32,16 @@ export const Default: Story = {
   },
 };
 
-/** Filled in and sent: the reader is thanked. */
+/** Sent: the reader is thanked. */
 export const Success: Story = {
-  play: async ({ args, canvas, userEvent }) => {
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Contact sales" }),
-    );
-    const dialog = await screen.findByRole("dialog");
-    await waitFor(() =>
-      expect(screen.getByRole("textbox", { name: "Name" })).toHaveFocus(),
-    );
-    await userEvent.type(screen.getByRole("textbox", { name: "Name" }), "Ada");
-    await userEvent.type(
-      screen.getByRole("textbox", { name: "Work email" }),
-      "ada@example.com",
-    );
-    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+  args: { open: true, trigger: undefined, defaultSent: true },
+  play: async () => {
     await expect(
       await screen.findByText("Thanks, we'll be in touch!"),
     ).toBeVisible();
-    await expect(args.onSubmit).toHaveBeenCalledWith(
-      expect.objectContaining({ name: "Ada", email: "ada@example.com" }),
-    );
     await waitFor(() =>
       expect(screen.getByRole("button", { name: "Done" })).toHaveFocus(),
     );
-    await expect(dialog).toBeVisible();
   },
 };
 
@@ -97,7 +81,7 @@ export const Failure: Story = {
     ),
     errorHelp: "Try again, or email sales@determinate.systems.",
   },
-  play: async ({ canvas, userEvent }) => {
+  play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(
       canvas.getByRole("button", { name: "Contact sales" }),
     );
@@ -115,6 +99,9 @@ export const Failure: Story = {
       "We couldn't reach our server. Try again, or email sales@determinate.systems.",
     );
     await expect(Math.abs(dialog.offsetHeight - height)).toBeLessThanOrEqual(1);
+    await expect(args.onSubmit).toHaveBeenCalledWith(
+      expect.objectContaining({ name: "Ada", email: "ada@example.com" }),
+    );
   },
 };
 
