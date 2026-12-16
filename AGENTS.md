@@ -51,8 +51,8 @@ The library is organized by [atomic design](https://atomicdesign.bradfrost.com).
 
 - **Tokens:** the theme's values, in `src/theme/`, with a page each for colors and fonts.
 - **Atoms:** one thing that can't be split further: `Button`, `Badge`, `Logo`.
-- **Molecules:** a few atoms working as one: `CopyButton`, `LabeledTextInput`, `Tabs`, `Card`.
-- **Organisms:** a whole section of a page: `CodeBlock`, a navbar, a modal.
+- **Molecules:** a few atoms working as one: `CopyButton`, `LabeledTextInput`, `Tabs`, `Card`, a modal.
+- **Organisms:** a whole section of a page: `CodeBlock`, a navbar, a contact form.
 - **Templates:** a page's frame, with no content of its own: `PageLayout`.
 
 Pages are the sites' own, not the library's.
