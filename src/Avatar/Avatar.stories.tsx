@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import Avatar from "./";
 
 const meta = {
-  title: "Atoms/Avatar",
+  title: "Atom/Avatar",
   component: Avatar,
   args: { src: "/detsys-avatar.svg", alt: "Lorem ipsum" },
 } satisfies Meta<typeof Avatar>;

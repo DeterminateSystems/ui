@@ -27,7 +27,7 @@ import { Heading, Padding, Text, withInertLinks } from "../stories";
 import Navbar from "./";
 
 const meta = {
-  title: "Organisms/Navbar",
+  title: "Organism/Navbar",
   component: Navbar,
   parameters: { bleed: true, controls: { disable: true } },
   decorators: [withInertLinks],
