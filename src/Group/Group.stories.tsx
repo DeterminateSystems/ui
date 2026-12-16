@@ -23,9 +23,9 @@ const meta = {
   },
   args: {
     children: [
-      <Placeholder key="flakes">Flakes</Placeholder>,
-      <Placeholder key="organizations">Organizations</Placeholder>,
-      <Placeholder key="docs">Docs</Placeholder>,
+      <Placeholder key="flakes">Ipsum</Placeholder>,
+      <Placeholder key="organizations">Dolor</Placeholder>,
+      <Placeholder key="docs">Lorem</Placeholder>,
     ],
   },
 } satisfies Meta<typeof Group>;
@@ -48,17 +48,15 @@ export const Between: Story = {
 export const Wrapping: Story = {
   args: {
     children: [
-      <Placeholder key="nix">nix</Placeholder>,
-      <Placeholder key="flakes">flakes</Placeholder>,
-      <Placeholder key="home-manager">home-manager</Placeholder>,
-      <Placeholder key="rust">rust</Placeholder>,
-      <Placeholder key="nixos-modules">nixos-modules</Placeholder>,
-      <Placeholder key="ci">ci</Placeholder>,
-      <Placeholder key="developer-environments">
-        developer-environments
-      </Placeholder>,
-      <Placeholder key="macos">macos</Placeholder>,
-      <Placeholder key="secrets">secrets management</Placeholder>,
+      <Placeholder key="lorem">lorem</Placeholder>,
+      <Placeholder key="ipsum">ipsum</Placeholder>,
+      <Placeholder key="dolor-sit">dolor-sit</Placeholder>,
+      <Placeholder key="sed">sed</Placeholder>,
+      <Placeholder key="amet-consectetur">amet-consectetur</Placeholder>,
+      <Placeholder key="do">do</Placeholder>,
+      <Placeholder key="lorem-ipsum">lorem-ipsum</Placeholder>,
+      <Placeholder key="tempor">tempor</Placeholder>,
+      <Placeholder key="secrets">adipiscing elit</Placeholder>,
     ],
   },
 };

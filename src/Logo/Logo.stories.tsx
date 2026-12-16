@@ -6,7 +6,7 @@ import Stack from "../Stack";
 import Logo from "./";
 
 const meta = {
-  title: "Components/Logo",
+  title: "Atoms/Logo",
   component: Logo,
   argTypes: {
     layout: { control: "inline-radio", options: ["horizontal", "vertical"] },
