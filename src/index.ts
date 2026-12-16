@@ -57,6 +57,14 @@ export {
   installTargetScript,
 } from "./InstallCTA/script";
 export {
+  type LinkProps,
+  type LinkProviderProps,
+  default as Link,
+  isSiblingHost,
+  LinkProvider,
+  PHID_PARAM,
+} from "./Link";
+export {
   type LabeledRadioInputProps,
   type RadioInputEvent,
   type RadioOptionProps,

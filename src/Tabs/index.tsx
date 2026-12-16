@@ -6,6 +6,7 @@ import {
 } from "@base-ui/react/direction-provider";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import * as stylex from "@stylexjs/stylex";
+import { Anchor } from "../Link/Anchor";
 import {
   createContext,
   useContext,
@@ -320,13 +321,13 @@ const Link: FC<PropsWithChildren<TabsLinkProps>> = ({
   const origin = useSyncExternalStore(noChange, pageOrigin, noOrigin);
 
   return (
-    <a href={href} {...tabStyles()}>
+    <Anchor href={href} {...tabStyles()}>
       {Icon ? <Icon aria-hidden="true" {...stylex.props(styles.icon)} /> : null}
       {children}
       {isExternal(href, origin) ? (
         <HiArrowUpRight aria-hidden="true" {...stylex.props(styles.arrow)} />
       ) : null}
-    </a>
+    </Anchor>
   );
 };
 

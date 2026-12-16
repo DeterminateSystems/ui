@@ -1,5 +1,6 @@
 import { Button as BaseButton } from "@base-ui/react/button";
 import * as stylex from "@stylexjs/stylex";
+import { Anchor } from "../Link/Anchor";
 import type {
   AnchorHTMLAttributes,
   ButtonHTMLAttributes,
@@ -376,9 +377,9 @@ const Button: FC<ButtonProps> = ({
   if (rest.href !== undefined) {
     const anchor = rest as AnchorHTMLAttributes<HTMLAnchorElement>;
     return (
-      <a {...anchor} {...look}>
+      <Anchor {...anchor} href={rest.href} {...look}>
         {content}
-      </a>
+      </Anchor>
     );
   }
 
