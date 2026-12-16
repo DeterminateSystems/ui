@@ -19,13 +19,13 @@ const meta = {
   },
   args: {
     children: [
-      <Placeholder key="install">Install Determinate Nix</Placeholder>,
+      <Placeholder key="install">Lorem ipsum dolor</Placeholder>,
       <Placeholder key="login">
-        Log in to FlakeHub with your GitHub account.
+        Sit amet, consectetur adipiscing elit.
       </Placeholder>,
       <Placeholder key="publish">
-        Publish your flake on every release, and use it from any machine your
-        organization has given access to.
+        Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut
+        enim.
       </Placeholder>,
     ],
   },
