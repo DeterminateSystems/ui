@@ -25,18 +25,17 @@ const meta = {
   render: (args) => (
     <Card {...args}>
       <Card.Header>
-        <Card.Title>FlakeHub Cache</Card.Title>
+        <Card.Title>Lorem ipsum</Card.Title>
         <Card.Description>
-          A binary cache for your organization's flakes.
+          Dolor sit amet, consectetur adipiscing elit.
         </Card.Description>
       </Card.Header>
       <Card.Body>
-        Push store paths from CI, and pull them on every machine in your
-        organization.
+        Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
       </Card.Body>
       <Card.Footer>
-        <Button variant="primary">Get started</Button>
-        <Button variant="ghost">Read the docs</Button>
+        <Button variant="primary">Lorem ipsum</Button>
+        <Button variant="ghost">Dolor sit</Button>
       </Card.Footer>
     </Card>
   ),
@@ -53,9 +52,9 @@ export const Simple: Story = {
   render: (args) => (
     <Card {...args}>
       <Card.Header>
-        <Card.Title>Determinate Nix 3.9</Card.Title>
+        <Card.Title>Ut enim ad minim</Card.Title>
       </Card.Header>
-      <Card.Body>Lazy trees are on by default.</Card.Body>
+      <Card.Body>Quis nostrud exercitation ullamco.</Card.Body>
     </Card>
   ),
 };
@@ -65,9 +64,9 @@ export const DividedFooter: Story = {
   render: (args) => (
     <Card {...args}>
       <Card.Header>
-        <Card.Title>DeterminateSystems/nix-installer</Card.Title>
+        <Card.Title>lorem/ipsum-dolor</Card.Title>
         <Card.Description>
-          Install Nix and flakes with one command.
+          Sit amet, consectetur adipiscing elit.
         </Card.Description>
       </Card.Header>
       <Card.Footer divided>
@@ -89,9 +88,9 @@ export const Link: Story = {
   render: () => (
     <Card href="#">
       <Card.Header>
-        <Card.Title>Determinate Nix</Card.Title>
+        <Card.Title>Duis aute irure</Card.Title>
         <Card.Description>
-          Nix, with flakes, lazy trees and parallel evaluation.
+          Duis aute irure dolor in reprehenderit in voluptate.
         </Card.Description>
       </Card.Header>
     </Card>
@@ -102,11 +101,9 @@ export const Link: Story = {
 export const BadgeEnd: Story = {
   render: (args) => (
     <Card {...args}>
-      <Card.Header end={<Badge tone="highlight">New</Badge>}>
-        <Card.Title>Parallel evaluation</Card.Title>
-        <Card.Description>
-          Evaluate a flake's outputs on every core.
-        </Card.Description>
+      <Card.Header end={<Badge tone="highlight">Lorem</Badge>}>
+        <Card.Title>Velit esse cillum</Card.Title>
+        <Card.Description>Dolore eu fugiat nulla pariatur.</Card.Description>
       </Card.Header>
     </Card>
   ),
@@ -116,10 +113,10 @@ export const BadgeEnd: Story = {
 export const BadgeStart: Story = {
   render: (args) => (
     <Card {...args}>
-      <Card.Corners start={<Badge tone="warning">Deprecated</Badge>} />
+      <Card.Corners start={<Badge tone="warning">Ipsum</Badge>} />
       <Card.Header>
-        <Card.Title>nix-channel</Card.Title>
-        <Card.Description>Use flakes and FlakeHub instead.</Card.Description>
+        <Card.Title>excepteur-sint</Card.Title>
+        <Card.Description>Occaecat cupidatat non proident.</Card.Description>
       </Card.Header>
     </Card>
   ),
@@ -131,12 +128,12 @@ export const BothCorners: Story = {
     <Card {...args}>
       <Card.Corners
         start={<Card.Icon icon={HiCube} />}
-        end={<Badge tone="success">Stable</Badge>}
+        end={<Badge tone="success">Dolor</Badge>}
       />
       <Card.Header>
-        <Card.Title>FlakeHub Cache</Card.Title>
+        <Card.Title>Lorem ipsum</Card.Title>
         <Card.Description>
-          A binary cache for your organization's flakes.
+          Dolor sit amet, consectetur adipiscing elit.
         </Card.Description>
       </Card.Header>
     </Card>
@@ -151,15 +148,15 @@ export const BothCorners: Story = {
  */
 export const External: Story = {
   render: () => (
-    <Card href="https://determinate.systems" external>
+    <Card href="https://example.com" external>
       <Card.Corners start={<Card.Icon icon={HiShieldCheck} />} />
       <Card.Header>
-        <Card.Title>Determinate Secure Packages overview</Card.Title>
+        <Card.Title>Sunt in culpa qui officia</Card.Title>
         <Card.Description>
-          What you get, how it fits your Nix setup, and how to start.
+          Deserunt mollit anim id est laborum.
         </Card.Description>
       </Card.Header>
-      <Card.Meta>determinate.systems</Card.Meta>
+      <Card.Meta>example.com</Card.Meta>
     </Card>
   ),
 };
@@ -169,26 +166,26 @@ export const Grid: Story = {
   parameters: { controls: { disable: true }, maxWidth: "52rem" },
   render: () => (
     <LayoutGrid minChildWidth="16rem">
-      <Card href="https://docs.determinate.systems" external>
+      <Card href="https://example.org" external>
         <Card.Corners start={<Card.Icon icon={HiCommandLine} />} />
         <Card.Header>
-          <Card.Title>Install Determinate Nix</Card.Title>
-          <Card.Description>One command, on macOS and Linux.</Card.Description>
+          <Card.Title>Sed ut perspiciatis</Card.Title>
+          <Card.Description>Unde omnis iste natus error sit.</Card.Description>
         </Card.Header>
-        <Card.Meta>docs.determinate.systems</Card.Meta>
+        <Card.Meta>example.org</Card.Meta>
       </Card>
       <Card href="#cache">
         <Card.Corners
           start={<Card.Icon icon={HiCube} />}
-          end={<Badge tone="highlight">New</Badge>}
+          end={<Badge tone="highlight">Lorem</Badge>}
         />
         <Card.Header>
-          <Card.Title>FlakeHub Cache</Card.Title>
+          <Card.Title>Lorem ipsum</Card.Title>
           <Card.Description>
-            A binary cache for your organization's flakes.
+            Dolor sit amet, consectetur adipiscing elit.
           </Card.Description>
         </Card.Header>
-        <Card.Meta>flakehub.com</Card.Meta>
+        <Card.Meta>example.net</Card.Meta>
       </Card>
     </LayoutGrid>
   ),
@@ -202,17 +199,17 @@ export const Columns: Story = {
       <Card.Columns>
         <Card.Column>
           <Card.Header>
-            <Card.Title>Determinate Nix</Card.Title>
+            <Card.Title>Duis aute irure</Card.Title>
             <Card.Description>
-              Nix, with flakes, lazy trees and parallel evaluation.
+              Duis aute irure dolor in reprehenderit in voluptate.
             </Card.Description>
           </Card.Header>
         </Card.Column>
         <Card.Column>
           <Card.Header>
-            <Card.Title>FlakeHub</Card.Title>
+            <Card.Title>Totam rem</Card.Title>
             <Card.Description>
-              Publish, discover and cache flakes for your team.
+              Aperiam, eaque ipsa quae ab illo inventore.
             </Card.Description>
           </Card.Header>
         </Card.Column>
@@ -222,9 +219,9 @@ export const Columns: Story = {
 };
 
 const providers = [
-  { icon: <FaGithub />, name: "GitHub" },
-  { icon: <FaMicrosoft />, name: "Microsoft Entra" },
-  { icon: <SiOkta />, name: "Okta" },
+  { icon: <FaGithub />, name: "Lorem" },
+  { icon: <FaMicrosoft />, name: "Ipsum dolor" },
+  { icon: <SiOkta />, name: "Sit" },
 ];
 
 /**
@@ -237,22 +234,20 @@ export const SignIn: Story = {
     <Card>
       <Card.Columns widths="narrow-start">
         <Card.Column hideWhenStacked>
-          <Text size="display">
-            Privately share and cache flakes across your team
-          </Text>
+          <Text size="display">Lorem ipsum dolor sit amet, consectetur</Text>
           <Checklist
             items={[
-              "Private flakes for your organization",
-              "A secure binary cache for your builds",
-              "Semantic versioning for every flake",
+              "Adipiscing elit, sed do eiusmod",
+              "Tempor incididunt ut labore",
+              "Et dolore magna aliqua",
             ]}
           />
         </Card.Column>
         <Card.Column>
           <Card.Header>
-            <Card.Title as="h2">Welcome to FlakeHub</Card.Title>
+            <Card.Title as="h2">Ut enim ad minim veniam</Card.Title>
             <Card.Description>
-              New user? Register by choosing how you sign in.
+              Quis nostrud exercitation ullamco laboris.
             </Card.Description>
           </Card.Header>
           <Stack gap="sm">

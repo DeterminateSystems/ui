@@ -6,18 +6,18 @@ import CopyButton from "./";
 const meta = {
   title: "Molecules/CopyButton",
   component: CopyButton,
-  args: { data: "flakehub:org/123e4567-e89b-12d3-a456-426614174000" },
+  args: { data: "lorem:ipsum/123e4567-e89b-12d3-a456-426614174000" },
 } satisfies Meta<typeof CopyButton>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { what: "the FlakeHub resource name" },
+  args: { what: "the lorem ipsum" },
 };
 
 export const Copied: Story = {
-  args: { what: "the FlakeHub resource name" },
+  args: { what: "the lorem ipsum" },
   tags: ["!dev", "!autodocs"],
   parameters: { chromatic: { disableSnapshot: true } },
   // The test browser has no clipboard access.
@@ -30,7 +30,7 @@ export const Copied: Story = {
   },
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(
-      canvas.getByRole("button", { name: "Copy the FlakeHub resource name" }),
+      canvas.getByRole("button", { name: "Copy the lorem ipsum" }),
     );
     await expect(navigator.clipboard.writeText).toHaveBeenCalledWith(args.data);
     await waitFor(() =>
@@ -39,13 +39,13 @@ export const Copied: Story = {
       ),
     );
     await expect(
-      canvas.getByRole("button", { name: "Copy the FlakeHub resource name" }),
+      canvas.getByRole("button", { name: "Copy the lorem ipsum" }),
     ).toBeVisible();
   },
 };
 
 export const WithText: Story = {
-  args: { showText: true, what: "the command" },
+  args: { showText: true, what: "the dolor sit" },
 };
 
 /**
@@ -54,7 +54,7 @@ export const WithText: Story = {
  */
 export const CouldntCopy: Story = {
   name: "Couldn't copy",
-  args: { showText: true, what: "the command" },
+  args: { showText: true, what: "the dolor sit" },
   tags: ["!autodocs"],
   beforeEach: () => {
     const writeText = spyOn(navigator.clipboard, "writeText").mockRejectedValue(
@@ -70,7 +70,7 @@ export const CouldntCopy: Story = {
 
 /** "Couldn't copy" clicked, for the tests and Chromatic. */
 export const CouldntCopyClicked: Story = {
-  args: { showText: true, what: "the command" },
+  args: { showText: true, what: "the dolor sit" },
   tags: ["!dev", "!autodocs"],
   beforeEach: () => {
     const writeText = spyOn(navigator.clipboard, "writeText").mockRejectedValue(
@@ -84,7 +84,7 @@ export const CouldntCopyClicked: Story = {
   },
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(
-      canvas.getByRole("button", { name: "Copy the command" }),
+      canvas.getByRole("button", { name: "Copy the dolor sit" }),
     );
     await waitFor(() =>
       expect(canvas.getByRole("status")).toHaveTextContent(
@@ -94,7 +94,7 @@ export const CouldntCopyClicked: Story = {
     await expect(await screen.findByText("Couldn't copy")).toBeVisible();
 
     await userEvent.click(
-      canvas.getByRole("button", { name: "Copy the command" }),
+      canvas.getByRole("button", { name: "Copy the dolor sit" }),
     );
     await expect(navigator.clipboard.writeText).toHaveBeenCalledTimes(2);
     await expect(await screen.findByText("Couldn't copy")).toBeVisible();

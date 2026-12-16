@@ -7,7 +7,7 @@ import LabeledTextInput from "./";
 const meta = {
   title: "Molecules/LabeledTextInput",
   component: LabeledTextInput,
-  args: { name: "name", label: "Organization name" },
+  args: { name: "name", label: "Consectetur adipiscing" },
   decorators: [withWidth("24rem")],
 } satisfies Meta<typeof LabeledTextInput>;
 
@@ -16,21 +16,23 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   play: async ({ canvas, userEvent }) => {
-    const input = canvas.getByRole("textbox", { name: "Organization name" });
-    await userEvent.type(input, "determinatesystems");
-    await expect(input).toHaveValue("determinatesystems");
+    const input = canvas.getByRole("textbox", {
+      name: "Consectetur adipiscing",
+    });
+    await userEvent.type(input, "lorem-ipsum");
+    await expect(input).toHaveValue("lorem-ipsum");
   },
 };
 
 export const WithHelp: Story = {
   args: {
-    help: "Your organization name will be part of flake URLs and can't be changed.",
+    help: "Ut enim ad minim veniam, quis nostrud exercitation.",
   },
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole("textbox", { name: "Organization name" }),
+      canvas.getByRole("textbox", { name: "Consectetur adipiscing" }),
     ).toHaveAccessibleDescription(
-      "Your organization name will be part of flake URLs and can't be changed.",
+      "Ut enim ad minim veniam, quis nostrud exercitation.",
     );
   },
 };
@@ -38,22 +40,22 @@ export const WithHelp: Story = {
 export const WithError: Story = {
   args: {
     name: "email",
-    label: "Contact email",
+    label: "Lorem ipsum",
     type: "email",
     defaultValue: "ada@",
-    error: "Enter an email address, like ada@example.com.",
+    error: "Dolor sit amet, like lorem@example.com.",
   },
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole("textbox", { name: "Contact email" }),
+      canvas.getByRole("textbox", { name: "Lorem ipsum" }),
     ).toHaveAttribute("aria-invalid", "true");
   },
 };
 
 export const Disabled: Story = {
   args: {
-    defaultValue: "determinatesystems",
+    defaultValue: "lorem-ipsum",
     disabled: true,
-    help: "Your organization is already registered and can't be renamed.",
+    help: "Sed do eiusmod tempor incididunt ut labore.",
   },
 };

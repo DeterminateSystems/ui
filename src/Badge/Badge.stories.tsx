@@ -18,7 +18,7 @@ const tones = [
 ] as const;
 const labels = {
   neutral: "v3.8.2",
-  info: "Linux only",
+  info: "Lorem ipsum",
   success: "Stable",
   highlight: "New",
   warning: "Deprecated",
@@ -110,23 +110,23 @@ export const InContext: Story = {
   render: () => (
     <Stack gap="lg">
       <Group as="header" gap="xs">
-        <Heading size="lg">FlakeHub Cache</Heading>
+        <Heading size="lg">Dolor sit amet</Heading>
         <Badge size="md">Beta</Badge>
       </Group>
       <Text>
-        Run <code>fh apply</code> to switch a machine to a new closure{" "}
-        <Badge tone="info">Linux only</Badge>
+        Run <code>lorem ipsum</code> dolor sit amet consectetur{" "}
+        <Badge tone="info">Lorem ipsum</Badge>
       </Text>
       <Card>
         <Card.Header>
           <Card.Title>
-            Determinate Nix{" "}
+            Lorem ipsum{" "}
             <Badge tone="highlight" icon={<HiSparkles />}>
               New
             </Badge>
           </Card.Title>
           <Card.Description>
-            Nix, with lazy trees and parallel evaluation.
+            Consectetur adipiscing elit, sed do eiusmod.
           </Card.Description>
         </Card.Header>
       </Card>

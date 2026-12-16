@@ -38,9 +38,9 @@ export const Sizes: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Group gap="lg" align="center">
-      <BusyIcon size="sm" label="Saving" />
-      <BusyIcon size="md" label="Saving" />
-      <BusyIcon size="lg" label="Saving" />
+      <BusyIcon size="sm" label="Sit" />
+      <BusyIcon size="md" label="Sit" />
+      <BusyIcon size="lg" label="Sit" />
     </Group>
   ),
 };
@@ -51,13 +51,13 @@ export const InText: Story = {
   render: () => (
     <Stack gap="md">
       <Text size="sm">
-        Publishing your flake <BusyIcon size="text" label="Publishing" />
+        Lorem ipsum dolor <BusyIcon size="text" label="Dolor" />
       </Text>
       <Text>
-        Publishing your flake <BusyIcon size="text" label="Publishing" />
+        Lorem ipsum dolor <BusyIcon size="text" label="Dolor" />
       </Text>
       <Text size="lg">
-        Publishing your flake <BusyIcon size="text" label="Publishing" />
+        Lorem ipsum dolor <BusyIcon size="text" label="Dolor" />
       </Text>
     </Stack>
   ),
@@ -68,7 +68,7 @@ export const Muted: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Text muted>
-      Checking for updates <BusyIcon size="text" label="Checking" />
+      Sit amet consectetur <BusyIcon size="text" label="Lorem" />
     </Text>
   ),
 };
