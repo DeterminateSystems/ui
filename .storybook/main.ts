@@ -29,16 +29,16 @@ const config: StorybookConfig = {
   features: {
     sidebarOnboardingChecklist: false,
   },
-  // The levels smallest first, as their names sort, then the tokens.
+  // The tokens, then the levels smallest first, as their names sort.
   storySorts: [
     {
       order: [
+        "Tokens",
         "Atoms",
         "Layout",
         "Molecules",
         "Organisms",
         "Templates",
-        "Tokens",
       ],
     },
   ],
