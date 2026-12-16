@@ -255,8 +255,6 @@ export const sizes = stylex.defineVars({
   modalMd: "30rem",
   modalLg: "36rem",
   cardMax: "48rem",
-  /** A search dialog's width. */
-  searchDialog: "40rem",
 });
 
 export const radii = stylex.defineVars({
