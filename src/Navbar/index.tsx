@@ -22,7 +22,7 @@ import { Anchor } from "../Link";
 import Logo from "../Logo";
 import Stack from "../Stack";
 import { gaps } from "../theme/layout";
-import { control, focusRing, transition } from "../theme/styles";
+import { control, focusRing, navRow, transition } from "../theme/styles";
 import {
   colors,
   fontSizes,
@@ -123,32 +123,11 @@ const styles = stylex.create({
   content: {
     minWidth: sizes.menuMin,
   },
+  // A shared nav row, its contents stacked: a label, a description under it.
   row: {
-    display: "flex",
     flexDirection: "column",
+    alignItems: "stretch",
     justifyContent: "center",
-    minHeight: sizes.controlSm,
-    paddingBlock: space.xs,
-    paddingInline: space.sm,
-    boxSizing: "border-box",
-    borderRadius: radii.md,
-    fontSize: fontSizes.sm,
-    textDecoration: "none",
-    color: {
-      default: colors.mutedForeground,
-      ":hover": colors.foreground,
-      ":is([aria-current=page])": colors.foreground,
-    },
-    borderWidth: 1,
-    borderStyle: "solid",
-    borderColor: {
-      default: "transparent",
-      ":hover": colors.border,
-    },
-    backgroundColor: {
-      default: "transparent",
-      ":hover": colors.muted,
-    },
   },
   current: {
     fontWeight: fontWeights.medium,
@@ -367,6 +346,7 @@ const Link: FC<NavbarLinkProps> = ({ href, active, children }) => {
           {...stylex.props(
             transition.colors,
             focusRing.inset,
+            navRow.base,
             styles.row,
             styles.rowTall,
           )}
@@ -532,6 +512,7 @@ const MenuLink: FC<NavbarMenuLinkProps> = ({
           {...stylex.props(
             transition.colors,
             focusRing.inset,
+            navRow.base,
             styles.row,
             styles.rowTall,
           )}
@@ -548,7 +529,12 @@ const MenuLink: FC<NavbarMenuLinkProps> = ({
         render={<Anchor href={href} />}
         active={active}
         closeOnClick
-        {...stylex.props(transition.colors, focusRing.inset, styles.row)}
+        {...stylex.props(
+          transition.colors,
+          focusRing.inset,
+          navRow.base,
+          styles.row,
+        )}
       >
         {content}
       </NavigationMenu.Link>
