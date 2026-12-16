@@ -15,7 +15,7 @@ import Kbd from "../Kbd";
 import SearchDialog from "./";
 
 const meta = {
-  title: "Organisms/SearchDialog",
+  title: "Organism/SearchDialog",
   component: SearchDialog,
   tags: ["!autodocs"],
   args: { label: "", children: null },
