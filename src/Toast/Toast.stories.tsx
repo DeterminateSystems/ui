@@ -31,28 +31,28 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 export const Tones: Story = {
   render: () => (
     <Group gap="sm">
-      <Button onClick={() => toast("Settings saved")}>Neutral</Button>
+      <Button onClick={() => toast("Lorem ipsum dolor")}>Neutral</Button>
       <Button
-        onClick={() => toast.info("A new version of Determinate Nix is out")}
+        onClick={() => toast.info("Sit amet, consectetur adipiscing elit")}
       >
         Info
       </Button>
       <Button
         onClick={() =>
-          toast.success("Flake published", {
-            description: "DeterminateSystems/nix-installer 3.9.0",
+          toast.success("Sed do eiusmod", {
+            description: "Tempor incididunt ut labore et dolore",
           })
         }
       >
         Success
       </Button>
-      <Button onClick={() => toast.warning("Your token expires in 3 days")}>
+      <Button onClick={() => toast.warning("Ut enim ad minim veniam")}>
         Warning
       </Button>
       <Button
         onClick={() =>
-          toast.danger("Couldn't reach FlakeHub", {
-            description: "Check your connection and try again.",
+          toast.danger("Quis nostrud exercitation", {
+            description: "Ullamco laboris nisi ut aliquip ex ea commodo.",
           })
         }
       >
@@ -63,9 +63,9 @@ export const Tones: Story = {
   play: async ({ canvas, canvasElement }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Success" }));
     const page = within(canvasElement.ownerDocument.body);
-    await expect(await page.findByText("Flake published")).toBeVisible();
+    await expect(await page.findByText("Sed do eiusmod")).toBeVisible();
     await expect(
-      page.getByText("DeterminateSystems/nix-installer 3.9.0"),
+      page.getByText("Tempor incididunt ut labore et dolore"),
     ).toBeVisible();
     await userEvent.click(await page.findByRole("button", { name: "Dismiss" }));
   },
@@ -79,11 +79,11 @@ export const Promise_: Story = {
       <Button
         onClick={() =>
           void toast.promise(
-            wait(1500).then(() => "nixpkgs"),
+            wait(1500).then(() => "consequat"),
             {
-              loading: "Adding input…",
-              success: (name) => `Added ${name}`,
-              error: "Couldn't add the input",
+              loading: "Duis aute irure…",
+              success: (name) => `Dolor ${name}`,
+              error: "In reprehenderit in voluptate",
             },
           )
         }
@@ -96,10 +96,10 @@ export const Promise_: Story = {
             .promise(
               wait(1500).then(() => Promise.reject(new Error("offline"))),
               {
-                loading: "Deleting cache…",
-                success: "Cache deleted",
+                loading: "Velit esse cillum…",
+                success: "Dolore eu fugiat",
                 error: (error) =>
-                  `Couldn't delete the cache: ${error instanceof Error ? error.message : "unknown error"}`,
+                  `Nulla pariatur: ${error instanceof Error ? error.message : "unknown error"}`,
               },
             )
             .catch(() => undefined)
@@ -116,25 +116,23 @@ export const Action: Story = {
   render: () => (
     <Button
       onClick={() =>
-        toast("Member removed", {
-          description: "They no longer have access to DeterminateSystems.",
+        toast("Excepteur sint occaecat", {
+          description: "Cupidatat non proident, sunt in culpa.",
           action: {
             label: "Undo",
-            onClick: () => toast.success("Member restored"),
+            onClick: () => toast.success("Qui officia deserunt"),
           },
         })
       }
     >
-      Remove member
+      Lorem ipsum
     </Button>
   ),
   play: async ({ canvas, canvasElement }) => {
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Remove member" }),
-    );
+    await userEvent.click(canvas.getByRole("button", { name: "Lorem ipsum" }));
     const page = within(canvasElement.ownerDocument.body);
     await userEvent.click(await page.findByRole("button", { name: "Undo" }));
-    await expect(await page.findByText("Member restored")).toBeVisible();
+    await expect(await page.findByText("Qui officia deserunt")).toBeVisible();
     toast.dismiss();
   },
 };
@@ -144,9 +142,9 @@ export const Stack: Story = {
   render: () => (
     <Button
       onClick={() => {
-        toast.success("Flake published");
-        toast.info("Build cached");
-        toast("Settings saved");
+        toast.success("Sed do eiusmod");
+        toast.info("Mollit anim id est");
+        toast("Lorem ipsum dolor");
       }}
     >
       Show three
@@ -155,7 +153,7 @@ export const Stack: Story = {
   play: async ({ canvas, canvasElement }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Show three" }));
     const page = within(canvasElement.ownerDocument.body);
-    const newest = await page.findByText("Settings saved");
+    const newest = await page.findByText("Lorem ipsum dolor");
     // Toasts sit at the top center, the newest nearest the top.
     await expect(newest.getBoundingClientRect().top).toBeLessThan(200);
     toast.dismiss();
@@ -166,18 +164,20 @@ export const Stack: Story = {
 export const Durations: Story = {
   render: () => (
     <Group gap="sm">
-      <Button onClick={() => toast("Copied", { duration: "short" })}>
+      <Button onClick={() => toast("Laborum", { duration: "short" })}>
         Short
       </Button>
-      <Button onClick={() => toast("Settings saved")}>Normal</Button>
-      <Button onClick={() => toast("Build started", { duration: "long" })}>
+      <Button onClick={() => toast("Lorem ipsum dolor")}>Normal</Button>
+      <Button
+        onClick={() => toast("Sed ut perspiciatis", { duration: "long" })}
+      >
         Long
       </Button>
       <Button
         onClick={() =>
-          toast.warning("Your token expires in 3 days", {
+          toast.warning("Ut enim ad minim veniam", {
             duration: "persistent",
-            description: "Create a new one before it does.",
+            description: "Unde omnis iste natus error sit voluptatem.",
           })
         }
       >
