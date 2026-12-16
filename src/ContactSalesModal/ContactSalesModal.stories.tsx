@@ -5,7 +5,7 @@ import Button from "../Button";
 import ContactSalesModal, { contactSalesFields } from "./";
 
 const meta = {
-  title: "Determinate/ContactSalesModal",
+  title: "Organism/ContactSalesModal",
   component: ContactSalesModal,
   args: {
     trigger: <Button variant="primary">Contact sales</Button>,
