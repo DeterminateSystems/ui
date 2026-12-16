@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { HiArrowDownTray } from "react-icons/hi2";
+import { HiArrowDownTray, HiXMark } from "react-icons/hi2";
+import { expect } from "storybook/test";
 
 import Group from "../Group";
 import Stack from "../Stack";
@@ -16,17 +17,17 @@ const tones = [
 ] as const;
 const labels = {
   neutral: "Cancel",
-  info: "Learn more",
+  info: "Adipiscing",
   success: "Approve",
-  highlight: "Try it",
-  warning: "Revoke token",
-  danger: "Delete cache",
+  highlight: "Elit",
+  warning: "Dolor sit",
+  danger: "Lorem ipsum",
 } as const;
 
 const meta = {
-  title: "Components/Button",
+  title: "Atoms/Button",
   component: Button,
-  args: { children: "Get started" },
+  args: { children: "Consectetur" },
   argTypes: {
     variant: {
       control: "inline-radio",
@@ -137,6 +138,33 @@ export const Rounded: Story = {
       ))}
     </Stack>
   ),
+};
+
+/** An icon and no label: a square, named by its `aria-label`. */
+export const IconOnly: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <Stack>
+      {(["sm", "md", "lg"] as const).map((size) => (
+        <Group key={size} gap="sm">
+          {(["outline", "primary", "ghost"] as const).map((variant) => (
+            <Button
+              key={variant}
+              variant={variant}
+              size={size}
+              icon={<HiXMark />}
+              aria-label="Lorem ipsum"
+            />
+          ))}
+        </Group>
+      ))}
+    </Stack>
+  ),
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getAllByRole("button", { name: "Lorem ipsum" }),
+    ).toHaveLength(9);
+  },
 };
 
 /** With `href`, a link that looks like a button. */
