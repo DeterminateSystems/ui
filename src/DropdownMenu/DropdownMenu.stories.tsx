@@ -15,7 +15,7 @@ import { withHeight, withInertLinks } from "../stories";
 import DropdownMenu from "./";
 
 const meta = {
-  title: "Molecule/DropdownMenu",
+  title: "Molecules/DropdownMenu",
   component: DropdownMenu,
   decorators: [withHeight("16rem"), withInertLinks],
   args: { children: null },
