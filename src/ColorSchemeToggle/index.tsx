@@ -1,42 +1,23 @@
 "use client";
 
-import { Button } from "@base-ui/react/button";
-import * as stylex from "@stylexjs/stylex";
 import { useTheme } from "next-themes";
 import { useEffect, useState, type FC } from "react";
-import { LuMonitor, LuMoon, LuSun } from "react-icons/lu";
+import {
+  HiOutlineComputerDesktop,
+  HiOutlineMoon,
+  HiOutlineSun,
+} from "react-icons/hi2";
 
+import Button from "../Button";
 import type { ColorSchemePreference } from "../color-scheme";
-import { control, focusRing, transition } from "../theme/styles";
-import { colors, radii, sizes } from "../theme/tokens.stylex";
-
-const styles = stylex.create({
-  toggle: {
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-    flexShrink: 0,
-    width: sizes.control,
-    height: sizes.control,
-    borderRadius: radii.md,
-    color: {
-      default: colors.mutedForeground,
-      ":hover": colors.foreground,
-    },
-    backgroundColor: {
-      default: "transparent",
-      ":hover": colors.accent,
-    },
-  },
-  icon: {
-    width: sizes.iconMd,
-    height: sizes.iconMd,
-  },
-});
 
 const CYCLE: readonly ColorSchemePreference[] = ["system", "dark", "light"];
 
-const ICONS = { light: LuSun, dark: LuMoon, system: LuMonitor } as const;
+const ICONS = {
+  light: HiOutlineSun,
+  dark: HiOutlineMoon,
+  system: HiOutlineComputerDesktop,
+} as const;
 
 const NAMES: Record<ColorSchemePreference, string> = {
   light: "light",
@@ -67,28 +48,15 @@ const ColorSchemeToggle: FC = () => {
 
   return (
     <Button
+      variant="ghost"
       onClick={() => setTheme(next)}
       aria-label={`Color scheme: ${NAMES[preference]}. Switch to ${NAMES[next]}.`}
       title={`Color scheme: ${NAMES[preference]}`}
-      {...stylex.props(
-        control.reset,
-        transition.colors,
-        focusRing.offset,
-        styles.toggle,
-      )}
-    >
-      {CYCLE.map((choice) => {
+      icon={CYCLE.map((choice) => {
         const Icon = ICONS[choice];
-        return (
-          <Icon
-            key={choice}
-            aria-hidden="true"
-            data-color-scheme-icon={choice}
-            {...stylex.props(styles.icon)}
-          />
-        );
+        return <Icon key={choice} data-color-scheme-icon={choice} />;
       })}
-    </Button>
+    />
   );
 };
 
