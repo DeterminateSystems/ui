@@ -9,7 +9,7 @@ const meta = {
   component: Alert,
   args: {
     tone: "danger",
-    children: "We couldn't reach our server. Try again in a minute.",
+    children: "Lorem ipsum dolor sit amet. Consectetur adipiscing elit.",
   },
 } satisfies Meta<typeof Alert>;
 
@@ -20,7 +20,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("alert")).toHaveTextContent(
-      "We couldn't reach our server.",
+      "Lorem ipsum dolor sit amet.",
     );
   },
 };
@@ -30,10 +30,10 @@ export const Tones: Story = {
   tags: ["!autodocs"],
   render: () => (
     <Stack gap="sm">
-      <Alert tone="info">The cache is warming up.</Alert>
-      <Alert tone="success">Settings saved.</Alert>
-      <Alert tone="warning">This token expires tomorrow.</Alert>
-      <Alert tone="danger">That name is already taken.</Alert>
+      <Alert tone="info">Lorem ipsum dolor sit.</Alert>
+      <Alert tone="success">Consectetur adipiscing.</Alert>
+      <Alert tone="warning">Sed do eiusmod tempor.</Alert>
+      <Alert tone="danger">Ut enim ad minim veniam.</Alert>
     </Stack>
   ),
   play: async ({ canvas }) => {

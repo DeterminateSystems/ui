@@ -7,7 +7,7 @@ import LabeledTextArea from "./";
 const meta = {
   title: "Components/LabeledTextArea",
   component: LabeledTextArea,
-  args: { name: "message", label: "How can we help?" },
+  args: { name: "message", label: "Lorem ipsum?" },
   decorators: [withWidth("24rem")],
 } satisfies Meta<typeof LabeledTextArea>;
 
@@ -16,41 +16,36 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   play: async ({ canvas, userEvent }) => {
-    const area = canvas.getByRole("textbox", { name: "How can we help?" });
-    await userEvent.type(
-      area,
-      "Our team is 40 people.{enter}We build with Nix.",
-    );
-    await expect(area).toHaveValue(
-      "Our team is 40 people.\nWe build with Nix.",
-    );
+    const area = canvas.getByRole("textbox", { name: "Lorem ipsum?" });
+    await userEvent.type(area, "Lorem ipsum dolor.{enter}Sit amet.");
+    await expect(area).toHaveValue("Lorem ipsum dolor.\nSit amet.");
   },
 };
 
 export const WithPlaceholder: Story = {
   args: {
-    placeholder: "Team size, what you're building with Nix, timelines.",
+    placeholder: "Consectetur, adipiscing, elit.",
   },
 };
 
 export const WithHelp: Story = {
-  args: { help: "Optional. We read every one." },
+  args: { help: "Sed do eiusmod tempor." },
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole("textbox", { name: "How can we help?" }),
-    ).toHaveAccessibleDescription("Optional. We read every one.");
+      canvas.getByRole("textbox", { name: "Lorem ipsum?" }),
+    ).toHaveAccessibleDescription("Sed do eiusmod tempor.");
   },
 };
 
 export const WithError: Story = {
-  args: { error: "Your message is too long (5,000 characters max)." },
+  args: { error: "Incididunt ut labore et dolore." },
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole("textbox", { name: "How can we help?" }),
+      canvas.getByRole("textbox", { name: "Lorem ipsum?" }),
     ).toHaveAttribute("aria-invalid", "true");
   },
 };
 
 export const Disabled: Story = {
-  args: { disabled: true, defaultValue: "Our team is 40 people." },
+  args: { disabled: true, defaultValue: "Lorem ipsum dolor." },
 };
