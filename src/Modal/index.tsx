@@ -14,10 +14,10 @@ import {
 import type { IconType } from "react-icons";
 import { HiXMark } from "react-icons/hi2";
 
+import Button from "../Button";
 import Card from "../Card";
 import Group from "../Group";
 import Stack from "../Stack";
-import { control, focusRing, transition } from "../theme/styles";
 import {
   colors,
   fontSizes,
@@ -77,29 +77,13 @@ const styles = stylex.create({
     transitionDuration: motion.duration,
     transitionTimingFunction: motion.easing,
   },
+  // The close button's place, in the corner.
   close: {
     position: "absolute",
     top: { default: space.md, [media.sm]: space.lg },
     insetInlineEnd: { default: space.md, [media.sm]: space.lg },
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-    width: sizes.controlSm,
-    height: sizes.controlSm,
-    borderRadius: radii.md,
-    color: {
-      default: colors.mutedForeground,
-      ":hover": colors.foreground,
-    },
-    backgroundColor: {
-      default: "transparent",
-      ":hover": colors.accent,
-    },
   },
-  closeIcon: {
-    width: sizes.iconMd,
-    height: sizes.iconMd,
-  },
+
   // A card part's side padding, the end clear of the close button.
   header: {
     flexShrink: 0,
@@ -239,17 +223,18 @@ const Content: FC<PropsWithChildren<ModalContentProps>> = ({
             <Card padding={padding}>{children}</Card>
           </SizeContext>
           {closeButton ? (
-            <Dialog.Close
-              aria-label="Close"
-              {...stylex.props(
-                control.reset,
-                transition.colors,
-                focusRing.offset,
-                styles.close,
-              )}
-            >
-              <HiXMark aria-hidden="true" {...stylex.props(styles.closeIcon)} />
-            </Dialog.Close>
+            <div {...stylex.props(styles.close)}>
+              <Dialog.Close
+                render={
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    icon={<HiXMark />}
+                    aria-label="Close"
+                  />
+                }
+              />
+            </div>
           ) : null}
         </Dialog.Popup>
       </Dialog.Viewport>
