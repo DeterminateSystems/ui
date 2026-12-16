@@ -66,6 +66,16 @@ export {
 } from "./InstallCTA/script";
 export { type HoneypotProps, default as Honeypot } from "./Honeypot";
 export {
+  type LinkProps,
+  type LinkProviderProps,
+  type RouterLinkProps,
+  default as Link,
+  isSiblingHost,
+  LinkProvider,
+  PHID_PARAM,
+  SIBLING_HOSTS,
+} from "./Link";
+export {
   type LabeledRadioInputProps,
   type RadioInputEvent,
   type RadioOptionProps,

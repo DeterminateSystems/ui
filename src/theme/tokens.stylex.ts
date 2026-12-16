@@ -54,11 +54,6 @@ export const media = stylex.defineConsts({
   xl: "@media (min-width: 80rem)",
 });
 
-/** What sits over the page, in order. */
-export const layers = stylex.defineConsts({
-  modal: "50",
-});
-
 /** The breakpoints as ranges of the viewport's width, which don't overlap. */
 export const mediaSteps = stylex.defineConsts({
   sm: "@media (40rem <= width < 48rem)",
@@ -76,6 +71,19 @@ export const steps = stylex.defineConsts({
   md: "@container (48rem <= width < 64rem)",
   lg: "@container (64rem <= width < 80rem)",
   xl: "@container (width >= 80rem)",
+});
+
+/**
+ * What sits over the page, lowest first: a sticky header, then popovers
+ * and menus, then modals, then toasts, which stay above a modal. Every
+ * `zIndex` comes from here; a new layer goes in this order, not between
+ * numbers picked by hand.
+ */
+export const layers = stylex.defineConsts({
+  sticky: "30",
+  popover: "40",
+  modal: "50",
+  toast: "60",
 });
 
 export const colors = stylex.defineVars({
