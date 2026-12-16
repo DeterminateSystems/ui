@@ -8,7 +8,7 @@ import { Text } from "../stories";
 import Modal from "./";
 
 const meta = {
-  title: "Organisms/Modal",
+  title: "Molecules/Modal",
   component: Modal,
 } satisfies Meta<typeof Modal>;
 
