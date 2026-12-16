@@ -66,6 +66,12 @@ export {
   installTargetScript,
 } from "./InstallCTA/script";
 export {
+  type KbdGroupProps,
+  type KbdName,
+  type KbdProps,
+  default as Kbd,
+} from "./Kbd";
+export {
   type LinkProps,
   type LinkProviderProps,
   type RouterLinkProps,
@@ -85,7 +91,6 @@ export {
   type LabeledTextInputProps,
   default as LabeledTextInput,
 } from "./LabeledTextInput";
-export { type KbdProps, default as Kbd } from "./Kbd";
 export { type LogoProps, default as Logo } from "./Logo";
 export {
   type ModalCloseProps,
