@@ -55,7 +55,12 @@ function ColorSchemeToggle() {
 
 /** Titles the tab as the Docs page is headed, `Atom/Button`. */
 new MutationObserver(() => {
-  const title = heading(document.title);
+  const docs = new URLSearchParams(location.search)
+    .get("path")
+    ?.startsWith("/docs/");
+  const title = docs
+    ? heading(document.title).replace(/ - .*$/, "")
+    : heading(document.title);
   if (title !== document.title) document.title = title;
 }).observe(document.head, {
   childList: true,
