@@ -82,7 +82,7 @@ export const Default: Story = {
   ),
 };
 
-/** Menus of links, on the page's own background. */
+/** Menus of links: Products is `active`, the section you're in. */
 export const WithMenu: Story = {
   globals: { viewport: { value: "desktop" } },
   render: () => (
@@ -94,7 +94,7 @@ export const WithMenu: Story = {
         </Navbar.Brand>
         <Navbar.Links>
           <Navbar.Link href="/getting-started">Getting started</Navbar.Link>
-          <Navbar.Menu label="Products">
+          <Navbar.Menu label="Products" active>
             <Navbar.MenuLink
               href="/determinate-nix"
               description="Nix for teams, with flakes on"

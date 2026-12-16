@@ -63,9 +63,15 @@ const styles = stylex.create({
       default: colors.mutedForeground,
       ":is([data-highlighted])": colors.foreground,
     },
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: {
+      default: "transparent",
+      ":is([data-highlighted])": colors.border,
+    },
     backgroundColor: {
       default: "transparent",
-      ":is([data-highlighted])": colors.accent,
+      ":is([data-highlighted])": colors.muted,
     },
   },
   icon: {

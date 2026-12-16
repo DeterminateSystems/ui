@@ -82,6 +82,7 @@ const styles = stylex.create({
     fontWeight: {
       default: fontWeights.medium,
       ":is([aria-current=page])": fontWeights.semibold,
+      ":is([data-active])": fontWeights.semibold,
     },
     textDecoration: "none",
     whiteSpace: "nowrap",
@@ -90,6 +91,7 @@ const styles = stylex.create({
       default: colors.mutedForeground,
       ":hover": colors.foreground,
       ":is([aria-current=page])": colors.foreground,
+      ":is([data-active])": colors.foreground,
       ":is([data-popup-open])": colors.foreground,
     },
   },
@@ -405,6 +407,8 @@ const Link: FC<NavbarLinkProps> = ({ href, active, children }) => {
 export interface NavbarMenuProps {
   /** What it's a menu of: "Products". */
   label: string;
+  /** For the section you're in, as the current page's link is marked. */
+  active?: boolean;
   /** Lays out `Navbar.MenuSection`s side by side: a megamenu. */
   columns?: number;
   /** `Navbar.MenuLink`, or with `columns`, `Navbar.MenuSection`. */
@@ -412,7 +416,7 @@ export interface NavbarMenuProps {
 }
 
 /** A menu of more links in the bar. */
-const Menu: FC<NavbarMenuProps> = ({ label, columns, children }) => {
+const Menu: FC<NavbarMenuProps> = ({ label, active, columns, children }) => {
   const { place } = useContext(NavbarContext);
 
   if (place === "panel") {
@@ -435,6 +439,7 @@ const Menu: FC<NavbarMenuProps> = ({ label, columns, children }) => {
   return (
     <NavigationMenu.Item>
       <NavigationMenu.Trigger
+        data-active={active ? "" : undefined}
         {...stylex.props(
           control.reset,
           transition.colors,
