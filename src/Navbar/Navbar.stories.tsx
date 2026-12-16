@@ -1,7 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import {
   HiArrowRightOnRectangle,
+  HiBookOpen,
+  HiBriefcase,
   HiCog6Tooth,
+  HiCpuChip,
+  HiCube,
+  HiNewspaper,
+  HiPencilSquare,
+  HiShieldCheck,
   HiSquares2X2,
 } from "react-icons/hi2";
 import { expect, waitFor, within } from "storybook/test";
@@ -141,6 +148,106 @@ export const WithMenu: Story = {
     await expect(
       body.getByRole("link", { name: /Determinate Nix/ }),
     ).toHaveAttribute("aria-current", "page");
+    await userEvent.keyboard("{Escape}");
+  },
+};
+
+/** A megamenu: a menu with `columns` of titled sections, its links with icons. */
+export const Megamenu: Story = {
+  globals: { viewport: { value: "desktop" } },
+  render: () => (
+    <>
+      <Navbar>
+        <Navbar.Brand href="/">
+          <Logo size="sm" hover />
+        </Navbar.Brand>
+        <Navbar.Links>
+          <Navbar.Menu label="Products" columns={3}>
+            <Navbar.MenuSection title="Products">
+              <Navbar.MenuLink
+                href="/determinate-nix"
+                icon={HiCpuChip}
+                description="Nix for teams, with flakes on"
+              >
+                Determinate Nix
+              </Navbar.MenuLink>
+              <Navbar.MenuLink
+                href="/flakehub"
+                icon={HiCube}
+                description="Publish, discover and cache flakes"
+              >
+                FlakeHub
+              </Navbar.MenuLink>
+              <Navbar.MenuLink
+                href="/secure-packages"
+                icon={HiShieldCheck}
+                description="Nixpkgs with security fixes"
+              >
+                Secure Packages
+              </Navbar.MenuLink>
+            </Navbar.MenuSection>
+            <Navbar.MenuSection title="Developers">
+              <Navbar.MenuLink
+                href="/docs"
+                icon={HiBookOpen}
+                description="Guides and reference"
+              >
+                Docs
+              </Navbar.MenuLink>
+              <Navbar.MenuLink
+                href="/changelog"
+                icon={HiNewspaper}
+                description="What's new in each release"
+              >
+                Changelog
+              </Navbar.MenuLink>
+            </Navbar.MenuSection>
+            <Navbar.MenuSection title="Company">
+              <Navbar.MenuLink
+                href="/blog"
+                icon={HiPencilSquare}
+                description="News and deep dives"
+              >
+                Blog
+              </Navbar.MenuLink>
+              <Navbar.MenuLink
+                href="/careers"
+                icon={HiBriefcase}
+                description="Work with us"
+              >
+                Careers
+              </Navbar.MenuLink>
+            </Navbar.MenuSection>
+          </Navbar.Menu>
+          <Navbar.Link href="/pricing">Pricing</Navbar.Link>
+        </Navbar.Links>
+        <Navbar.Actions collapse>
+          <Button href="/get-started" size="sm" variant="primary">
+            Get started
+          </Button>
+        </Navbar.Actions>
+        <Navbar.Actions>
+          <ColorSchemeToggle />
+        </Navbar.Actions>
+      </Navbar>
+      <Container size="xl">
+        <Padding block="xl">
+          <Stack gap="md">
+            <Heading size="lg">Determinate Systems</Heading>
+            <Text>Nix for teams, from the installer to the cache.</Text>
+          </Stack>
+        </Padding>
+      </Container>
+    </>
+  ),
+  play: async ({ canvasElement, canvas, userEvent }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    canvas.getByRole("button", { name: "Products" }).focus();
+    await userEvent.keyboard("{Enter}");
+    await waitFor(() =>
+      expect(body.getByRole("list", { name: "Developers" })).toBeVisible(),
+    );
+    await expect(body.getByRole("link", { name: /Careers/ })).toBeVisible();
     await userEvent.keyboard("{Escape}");
   },
 };

@@ -6,13 +6,16 @@ import * as stylex from "@stylexjs/stylex";
 import {
   createContext,
   useContext,
+  useId,
   useState,
   type FC,
   type ReactNode,
 } from "react";
+import type { IconType } from "react-icons";
 import { HiBars3, HiCheck, HiChevronDown, HiXMark } from "react-icons/hi2";
 
 import Container from "../Container";
+import Grid from "../Grid";
 import Group from "../Group";
 import Stack from "../Stack";
 import { gaps } from "../theme/layout";
@@ -196,6 +199,16 @@ const styles = stylex.create({
     paddingBlockStart: space.sm,
     fontSize: fontSizes.xs,
     fontWeight: fontWeights.medium,
+    color: colors.mutedForeground,
+  },
+  section: {
+    minWidth: sizes.menuMin,
+  },
+  rowIcon: {
+    flexShrink: 0,
+    width: sizes.iconMd,
+    height: sizes.iconMd,
+    marginBlockStart: space.xxs,
     color: colors.mutedForeground,
   },
 });
@@ -413,21 +426,29 @@ export interface NavbarMenuProps {
   label: string;
   /** Highlights the trigger, for the section you're in. Off by default. */
   active?: boolean;
-  /** `Navbar.MenuLink`. */
+  /** Lays out `Navbar.MenuSection`s side by side: a megamenu. */
+  columns?: number;
+  /** `Navbar.MenuLink`, or with `columns`, `Navbar.MenuSection`. */
   children: ReactNode;
 }
 
 /** A menu of more links in the bar. */
-const Menu: FC<NavbarMenuProps> = ({ label, active, children }) => {
+const Menu: FC<NavbarMenuProps> = ({ label, active, columns, children }) => {
   const { place } = useContext(NavbarContext);
 
   if (place === "panel") {
     return (
       <li>
-        <p {...stylex.props(styles.panelHeading)}>{label}</p>
-        <Stack as="ul" gap="xxs">
-          {children}
-        </Stack>
+        {columns ? (
+          <Stack gap="sm">{children}</Stack>
+        ) : (
+          <>
+            <p {...stylex.props(styles.panelHeading)}>{label}</p>
+            <Stack as="ul" gap="xxs">
+              {children}
+            </Stack>
+          </>
+        )}
       </li>
     );
   }
@@ -450,9 +471,15 @@ const Menu: FC<NavbarMenuProps> = ({ label, active, children }) => {
         </NavigationMenu.Icon>
       </NavigationMenu.Trigger>
       <NavigationMenu.Content {...stylex.props(styles.content)}>
-        <Stack as="ul" gap="none">
-          {children}
-        </Stack>
+        {columns ? (
+          <Grid columns={columns} gap="sm">
+            {children}
+          </Grid>
+        ) : (
+          <Stack as="ul" gap="none">
+            {children}
+          </Stack>
+        )}
       </NavigationMenu.Content>
     </NavigationMenu.Item>
   );
@@ -464,24 +491,64 @@ export interface NavbarMenuLinkProps {
   active?: boolean;
   /** A line under it, saying more. */
   description?: ReactNode;
+  /** Before it, as in a megamenu. */
+  icon?: IconType;
   children: ReactNode;
 }
+
+export interface NavbarMenuSectionProps {
+  title: string;
+  /** `Navbar.MenuLink`. */
+  children: ReactNode;
+}
+
+/** A titled column of links in a megamenu. */
+const MenuSection: FC<NavbarMenuSectionProps> = ({ title, children }) => {
+  const { place } = useContext(NavbarContext);
+  const id = useId();
+
+  return (
+    <div {...stylex.props(place === "bar" ? styles.section : null)}>
+      <Stack gap="xxs">
+        <p id={id} {...stylex.props(styles.panelHeading)}>
+          {title}
+        </p>
+        <Stack
+          as="ul"
+          gap={place === "panel" ? "xxs" : "none"}
+          aria-labelledby={id}
+        >
+          {children}
+        </Stack>
+      </Stack>
+    </div>
+  );
+};
 
 /** A link in a `Navbar.Menu`. */
 const MenuLink: FC<NavbarMenuLinkProps> = ({
   href,
   active,
   description,
+  icon: Icon,
   children,
 }) => {
   const { place, close } = useContext(NavbarContext);
-  const content = (
+  const text = (
     <>
       <RowLabel active={active}>{children}</RowLabel>
       {description !== undefined ? (
         <span {...stylex.props(styles.description)}>{description}</span>
       ) : null}
     </>
+  );
+  const content = Icon ? (
+    <Group gap="sm" align="start" wrap={false}>
+      <Icon aria-hidden="true" {...stylex.props(styles.rowIcon)} />
+      <Stack gap="none">{text}</Stack>
+    </Group>
+  ) : (
+    text
   );
 
   if (place === "panel") {
@@ -551,6 +618,7 @@ export default Object.assign(Navbar, {
   Links,
   Link,
   Menu,
+  MenuSection,
   MenuLink,
   Actions,
 });

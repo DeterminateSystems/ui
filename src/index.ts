@@ -84,6 +84,7 @@ export {
   type NavbarLinksProps,
   type NavbarMenuLinkProps,
   type NavbarMenuProps,
+  type NavbarMenuSectionProps,
   type NavbarProps,
   default as Navbar,
 } from "./Navbar";
