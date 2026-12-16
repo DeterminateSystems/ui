@@ -4,7 +4,7 @@ import { Placeholder, withWidth } from "../stories";
 import Stack from "./";
 
 const meta = {
-  title: "Layout/Stack",
+  title: "Atoms/Layout/Stack",
   component: Stack,
   decorators: [withWidth("24rem")],
   argTypes: {

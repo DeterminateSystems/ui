@@ -44,7 +44,23 @@ Links are the exception. A link stays a real `<a>`. Base UI has no link primitiv
 - **Inherit fonts.** Components don't set `font-family`, except `fonts.mono` for code and code-like text, such as a file name. A button resets with `control.reset`, which inherits the page's font.
 - **Inherit the background** when it would just be the page's black or white. `PageLayout` sets the page's background, and nothing else sets it. Set a background only when it's a different color, such as a card in dark mode, a code well or a filled button.
 
-## Components
+## Atomic design
+
+The library is organized by [atomic design](https://atomicdesign.bradfrost.com). Every component has a level, from smallest to largest:
+
+- **Tokens:** the theme's values, in `src/theme/`.
+- **Atoms:** one thing that can't be split further: `Button`, `Badge`, `Logo`. The layout components (`Stack`, `Group`, `Grid`, `Container`) are atoms too, under `Atoms/Layout`.
+- **Molecules:** a few atoms working as one: `CopyButton`, `LabeledTextInput`, `Tabs`, `Card`.
+- **Organisms:** a whole section of a page: `CodeBlock`, a navbar, a modal.
+- **Templates:** a page's frame, with no content of its own: `PageLayout`.
+- **Determinate:** organisms that carry our own copy and go straight into our sites: `InstallCTA`. Everything else is generic, and its stories use lorem ipsum.
+
+Pages are the sites' own, not the library's.
+
+- **A component only builds on its own level or smaller ones.** An atom never imports a molecule.
+- **The parts of a compound component share its level.** `Card.Title` is a molecule with `Card`.
+- **A story's title starts with its level:** `title: "Molecules/CopyButton"`. Storybook's sidebar lists the levels in that order, set by `storySorts` in `.storybook/main.ts`.
+- **The level is in the title, not the folder.** Components stay in `src/<Name>/`.
 
 - **Break every component into reusable subcomponents,** so the same thing always looks and behaves the same way.
   - Build compound components, one root with named parts, the way Base UI's `Field.Root` / `Field.Label` / `Field.Control` are, rather than one component with many props.

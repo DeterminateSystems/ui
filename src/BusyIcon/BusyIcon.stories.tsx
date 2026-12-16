@@ -7,7 +7,7 @@ import { Text } from "../stories";
 import BusyIcon from "./";
 
 const meta = {
-  title: "Components/BusyIcon",
+  title: "Atoms/BusyIcon",
   component: BusyIcon,
   argTypes: {
     size: { control: "inline-radio", options: ["text", "sm", "md", "lg"] },

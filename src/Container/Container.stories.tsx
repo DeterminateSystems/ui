@@ -5,7 +5,7 @@ import { Heading, Placeholder, Text } from "../stories";
 import Container from "./";
 
 const meta = {
-  title: "Layout/Container",
+  title: "Atoms/Layout/Container",
   component: Container,
   parameters: { layout: "fullscreen" },
   argTypes: {

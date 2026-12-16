@@ -4,7 +4,7 @@ import { expect, screen, spyOn, waitFor } from "storybook/test";
 import CopyButton from "./";
 
 const meta = {
-  title: "Components/CopyButton",
+  title: "Molecules/CopyButton",
   component: CopyButton,
   args: { data: "flakehub:org/123e4567-e89b-12d3-a456-426614174000" },
 } satisfies Meta<typeof CopyButton>;
