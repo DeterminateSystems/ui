@@ -10,8 +10,7 @@ import {
   type FC,
   type ReactNode,
 } from "react";
-import { GoUnfold } from "react-icons/go";
-import { HiOutlineArrowDownTray } from "react-icons/hi2";
+import { HiChevronUpDown, HiOutlineArrowDownTray } from "react-icons/hi2";
 
 import CopyButton from "../CopyButton";
 import Group from "../Group";
@@ -429,7 +428,7 @@ const Section: FC<{
             gaps.xs,
           )}
         >
-          <GoUnfold aria-hidden="true" {...stylex.props(styles.icon)} />
+          <HiChevronUpDown aria-hidden="true" {...stylex.props(styles.icon)} />
           {label}
         </Collapsible.Trigger>
       )}
