@@ -8,7 +8,7 @@ import { withWidth } from "../stories";
 import Tabs from "./";
 
 const meta = {
-  title: "Molecule/Tabs",
+  title: "Molecules/Tabs",
   component: Tabs,
   args: { defaultValue: "overview" },
   argTypes: {

@@ -8,13 +8,16 @@ import {
   useOf,
 } from "@storybook/addon-docs/blocks";
 
-/** Storybook's Docs page, headed with the whole title: `Atom/Button`. */
+/** "Atoms/Button" as "Atom/Button": the sidebar's group is plural, the heading's level singular. */
+const heading = (title: string) => title.replace(/^(\w+?)s\//, "$1/");
+
+/** Storybook's Docs page, headed with the level and the name. */
 export function DocsPage() {
   const { preparedMeta } = useOf("meta");
 
   return (
     <>
-      <Title>{preparedMeta.title}</Title>
+      <Title>{heading(preparedMeta.title)}</Title>
       <Subtitle />
       <Description />
       <Primary />

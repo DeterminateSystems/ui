@@ -7,7 +7,7 @@ import InstallCTA from "./";
 import { InstallTarget } from "./types";
 
 const meta = {
-  title: "Organism/InstallCTA",
+  title: "Organisms/InstallCTA",
   component: InstallCTA,
   decorators: [withInertLinks, withWidth("48rem")],
   beforeEach: () => () =>

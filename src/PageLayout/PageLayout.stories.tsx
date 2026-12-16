@@ -14,7 +14,7 @@ import {
 import PageLayout from "./";
 
 const meta = {
-  title: "Template/PageLayout",
+  title: "Templates/PageLayout",
   component: PageLayout,
   args: { content: null },
   parameters: { bleed: true, controls: { disable: true } },
