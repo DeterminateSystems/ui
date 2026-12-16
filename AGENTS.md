@@ -42,7 +42,7 @@ Links are the exception. A link stays a real `<a>`. Base UI has no link primitiv
   - A list laid out as one is `as="ul"`. The layout keeps it a list to screen readers.
 - **Dark mode comes from the tokens.** Colors are `light-dark()` values, so components don't need their own dark-mode styles.
 - **Inherit fonts.** Components don't set `font-family`, except `fonts.mono` for code and code-like text, such as a file name. A button resets with `control.reset`, which inherits the page's font.
-- **Inherit the background** when it would just be the page's black or white. `PageLayout` sets the page's background, and nothing else sets it. Set a background only when it's a different color, such as a card in dark mode, a code well or a filled button.
+- **Inherit the background** when it would just be the page's black or white. `PageLayout` sets the page's background, and nothing else sets it. Cards inherit it too. Set a background only when it's a different color, such as a code well or a filled button, or when it floats over the page, as a modal does.
 
 ## Atomic design
 

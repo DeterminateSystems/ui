@@ -78,6 +78,16 @@ export {
 export { type KbdProps, default as Kbd } from "./Kbd";
 export { type LogoProps, default as Logo } from "./Logo";
 export {
+  type ModalCloseProps,
+  type ModalContentProps,
+  type ModalHeaderProps,
+  type ModalProps,
+  type ModalSize,
+  type ModalTone,
+  type ModalTriggerProps,
+  default as Modal,
+} from "./Modal";
+export {
   type PageLayoutProps,
   type PageLayoutWidth,
   default as PageLayout,

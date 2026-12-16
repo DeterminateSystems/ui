@@ -138,6 +138,9 @@ export const colors = stylex.defineVars({
   oceanBlueSolid: brand.oceanBlue,
   onBright: palette.gray900,
 
+  /** Dims the page behind a modal. */
+  overlay: "light-dark(rgb(19 19 26 / 40%), rgb(0 0 0 / 60%))",
+
   /** A terminal window's controls. */
   windowClose: "#ff5f57",
   windowMinimize: "#febc2e",
@@ -145,9 +148,6 @@ export const colors = stylex.defineVars({
 
   /** The focus outline. */
   ring: brand.oceanBlue,
-
-  /** Dims the page behind a modal. */
-  overlay: "light-dark(rgb(19 19 26 / 40%), rgb(0 0 0 / 60%))",
 });
 
 /** Code's colors, 4.5:1 or better on the code well (`colors.muted`). */
@@ -251,6 +251,9 @@ export const sizes = stylex.defineVars({
   containerLg: "64rem",
   containerXl: "80rem",
   container2xl: "90rem",
+  modalSm: "24rem",
+  modalMd: "30rem",
+  modalLg: "36rem",
   cardMax: "48rem",
   /** A search dialog's width. */
   searchDialog: "40rem",
