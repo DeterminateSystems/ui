@@ -40,9 +40,10 @@ Links are the exception. A link stays a real `<a>`. Base UI has no link primitiv
   - Components take variants, not styles. A part that needs its own padding or border is its own element, with a layout inside it.
   - Where a layout can't be the element, such as Base UI's own, compose `gaps` from `src/theme/layout.ts`, so the gap still comes from the scale.
   - A list laid out as one is `as="ul"`. The layout keeps it a list to screen readers.
+- **Stack with `layers`.** Every `zIndex` comes from `layers` in `src/theme/tokens.stylex.ts`: sticky, then popover, then modal, then toast. A new layer goes into that order there, never as a number in a component.
 - **Dark mode comes from the tokens.** Colors are `light-dark()` values, so components don't need their own dark-mode styles.
 - **Inherit fonts.** Components don't set `font-family`, except `fonts.mono` for code and code-like text, such as a file name. A button resets with `control.reset`, which inherits the page's font.
-- **Inherit the background** when it would just be the page's black or white. `PageLayout` sets the page's background, and nothing else sets it. Set a background only when it's a different color, such as a card in dark mode, a code well or a filled button.
+- **Inherit the background** when it would just be the page's black or white. `PageLayout` sets the page's background, and nothing else sets it. Cards inherit it too. Set a background only when it's a different color, such as a code well or a filled button, or when it floats over the page, as a modal does.
 
 ## Atomic design
 
@@ -70,6 +71,8 @@ The layout components (`Stack`, `Group`, `Grid`, `Container`) sit apart from the
   - Build compound components, one root with named parts, the way Base UI's `Field.Root` / `Field.Label` / `Field.Control` are, rather than one component with many props.
   - Build specific components from general ones. For example, `PageLayout` puts its content in a `Container` and a `Stack`. It isn't a one-off.
   - Before writing new markup or styles, check whether an existing component or shared style already does the job.
+- **Icons are [Heroicons](https://heroicons.com),** from `react-icons/hi2`. Brand logos, which Heroicons doesn't have, come from Font Awesome (`fa6`) or Simple Icons (`si`).
+- **An icon button is a `Button`** with an `icon` and no label, named with `aria-label`: a close, a menu, a clear. Don't style a square button by hand.
 - **Render conditionally with a ternary,** `{footer ? <footer>{footer}</footer> : null}`, not `&&`, as [React's docs](https://react.dev/learn/conditional-rendering) recommend: `{count && …}` renders a stray `0` when `count` is 0.
 - Each component lives in `src/<Name>/index.tsx`, with its stories in `src/<Name>/<Name>.stories.tsx`. Export it, and its prop types, from `src/index.ts`.
 - **Sites render in the browser today, and may use server components later.** Start a component with `"use client"` when it uses hooks or event handlers, or passes a function to a Base UI part. Leave it off otherwise.
