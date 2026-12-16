@@ -1,6 +1,5 @@
 "use client";
 
-import { Button as BaseButton } from "@base-ui/react/button";
 import * as stylex from "@stylexjs/stylex";
 import {
   Children,
@@ -11,19 +10,20 @@ import {
 } from "react";
 import type { IconType } from "react-icons";
 import {
-  LuInfo,
-  LuLightbulb,
-  LuOctagonAlert,
-  LuPencilLine,
-  LuSparkles,
-  LuTriangleAlert,
-  LuX,
-} from "react-icons/lu";
+  HiOutlineExclamationCircle,
+  HiOutlineExclamationTriangle,
+  HiOutlineInformationCircle,
+  HiOutlineLightBulb,
+  HiOutlinePencilSquare,
+  HiOutlineSparkles,
+  HiXMark,
+} from "react-icons/hi2";
 
+import Button from "../Button";
 import Group from "../Group";
 import useDismissed from "../hooks/useDismissed";
 import Stack from "../Stack";
-import { a11y, control, focusRing, transition } from "../theme/styles";
+import { a11y } from "../theme/styles";
 import {
   colors,
   fontWeights,
@@ -72,22 +72,6 @@ const styles = stylex.create({
     alignItems: "center",
     height: "1lh",
   },
-  closeButton: {
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-    width: sizes.controlXs,
-    height: sizes.controlXs,
-    borderRadius: radii.sm,
-    color: {
-      default: colors.mutedForeground,
-      ":hover": colors.foreground,
-    },
-    backgroundColor: {
-      default: "transparent",
-      ":hover": colors.accent,
-    },
-  },
   title: {
     margin: 0,
     fontWeight: fontWeights.semibold,
@@ -98,12 +82,12 @@ export type CalloutTone =
   "neutral" | "info" | "success" | "highlight" | "warning" | "danger";
 
 const tones: Record<CalloutTone, { icon: IconType; name: string }> = {
-  neutral: { icon: LuPencilLine, name: "Note" },
-  info: { icon: LuInfo, name: "Info" },
-  success: { icon: LuLightbulb, name: "Tip" },
-  highlight: { icon: LuSparkles, name: "Featured" },
-  warning: { icon: LuTriangleAlert, name: "Warning" },
-  danger: { icon: LuOctagonAlert, name: "Danger" },
+  neutral: { icon: HiOutlinePencilSquare, name: "Note" },
+  info: { icon: HiOutlineInformationCircle, name: "Info" },
+  success: { icon: HiOutlineLightBulb, name: "Tip" },
+  highlight: { icon: HiOutlineSparkles, name: "Featured" },
+  warning: { icon: HiOutlineExclamationTriangle, name: "Warning" },
+  danger: { icon: HiOutlineExclamationCircle, name: "Danger" },
 };
 
 export interface CalloutProps extends Omit<
@@ -156,19 +140,13 @@ const Callout = ({
         </div>
         {dismissId !== undefined ? (
           <span {...stylex.props(styles.close)}>
-            <BaseButton
-              type="button"
-              onClick={dismiss}
+            <Button
+              variant="ghost"
+              size="sm"
+              icon={<HiXMark />}
               aria-label="Dismiss"
-              {...stylex.props(
-                control.reset,
-                transition.colors,
-                focusRing.offset,
-                styles.closeButton,
-              )}
-            >
-              <LuX aria-hidden="true" {...stylex.props(styles.glyph)} />
-            </BaseButton>
+              onClick={dismiss}
+            />
           </span>
         ) : null}
       </Group>

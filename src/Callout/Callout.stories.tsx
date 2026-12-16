@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
-import { LuLock } from "react-icons/lu";
+import { HiOutlineLockClosed } from "react-icons/hi2";
 
 import CodeInline from "../CodeInline";
 import Stack from "../Stack";
@@ -147,7 +147,7 @@ export const WithCode: Story = {
 export const Icons: Story = {
   render: () => (
     <Stack>
-      <Callout tone="neutral" icon={LuLock}>
+      <Callout tone="neutral" icon={HiOutlineLockClosed}>
         <Callout.Title>Lorem ipsum</Callout.Title>
         <Text>Dolor sit amet, consectetur adipiscing elit.</Text>
       </Callout>
