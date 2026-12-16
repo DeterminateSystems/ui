@@ -19,12 +19,12 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   render: (args) => (
     <Modal {...args}>
-      <Modal.Trigger render={<Button tone="danger">Delete cache</Button>} />
+      <Modal.Trigger render={<Button tone="danger">Lorem ipsum</Button>} />
       <Modal.Content size="sm">
         <Modal.Header icon={HiOutlineTrash} tone="danger">
-          <Modal.Title>Delete this cache?</Modal.Title>
+          <Modal.Title>Dolor sit amet?</Modal.Title>
           <Modal.Description>
-            Everything in it goes, and builds that used it start from scratch.
+            Consectetur adipiscing elit, sed do eiusmod tempor incididunt.
           </Modal.Description>
         </Modal.Header>
         <Modal.Footer>
@@ -42,48 +42,46 @@ export const Default: Story = {
 export const LongContent: Story = {
   render: (args) => (
     <Modal {...args}>
-      <Modal.Trigger render={<Button>Publish a flake</Button>} />
+      <Modal.Trigger render={<Button>Ut enim ad minim</Button>} />
       <Modal.Content size="lg">
         <Modal.Header>
-          <Modal.Title>Publish a flake</Modal.Title>
+          <Modal.Title>Ut enim ad minim</Modal.Title>
           <Modal.Description>
-            What FlakeHub needs before the first release.
+            Veniam, quis nostrud exercitation ullamco laboris.
           </Modal.Description>
         </Modal.Header>
         <Modal.Body>
           <Text size="sm">
-            A flake is a directory with a <code>flake.nix</code> at its root.
-            Its inputs are the other flakes it depends on, and its outputs are
-            what it provides: packages, development shells, NixOS modules, and
-            more.
+            Lorem ipsum dolor sit amet, <code>consectetur</code> adipiscing
+            elit, sed do eiusmod tempor incididunt ut labore et dolore magna
+            aliqua.
           </Text>
           <Text size="sm">
-            FlakeHub publishes from GitHub Actions. Add the publishing workflow
-            to your repository, and every tag that looks like a version becomes
-            a release.
+            Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris
+            nisi ut aliquip ex ea commodo consequat.
           </Text>
           <Text size="sm">
-            Each release is a tarball of the flake's source, so anyone can use
-            it without cloning the repository. Its version follows semantic
-            versioning, so consumers can ask for a range rather than a commit.
+            Duis aute irure dolor in reprehenderit in voluptate velit esse
+            cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
+            cupidatat non proident.
           </Text>
           <Text size="sm">
-            Before you tag, check that <code>nix flake check</code> passes. A
-            release can't be changed once it's published, only yanked.
+            Sunt in culpa qui officia <code>deserunt mollit</code> anim id est
+            laborum.
           </Text>
           <Text size="sm">
-            A private flake is visible only to your organization. Its releases
-            resolve only for machines that have logged in to FlakeHub.
+            Sed ut perspiciatis unde omnis iste natus error sit voluptatem
+            accusantium doloremque laudantium.
           </Text>
           <Text size="sm">
-            When the workflow finishes, the release appears on the flake's page
-            with its version, its outputs, and its source.
+            Totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et
+            quasi architecto beatae vitae dicta sunt explicabo.
           </Text>
         </Modal.Body>
         <Modal.Footer>
-          <Modal.Close render={<Button size="sm">Not now</Button>} />
+          <Modal.Close render={<Button size="sm">Cancel</Button>} />
           <Button size="sm" variant="primary">
-            Set up publishing
+            Lorem ipsum
           </Button>
         </Modal.Footer>
       </Modal.Content>
@@ -100,7 +98,7 @@ export const DefaultOpen: Story = {
   play: async () => {
     await waitFor(() =>
       expect(
-        screen.getByRole("dialog", { name: "Delete this cache?" }),
+        screen.getByRole("dialog", { name: "Dolor sit amet?" }),
       ).toBeVisible(),
     );
   },
@@ -112,18 +110,18 @@ export const Top: Story = {
   tags: ["!autodocs"],
   render: (args) => (
     <Modal {...args}>
-      <Modal.Trigger render={<Button>Invite a member</Button>} />
+      <Modal.Trigger render={<Button>Nemo enim ipsam</Button>} />
       <Modal.Content size="sm" placement="top">
         <Modal.Header>
-          <Modal.Title>Invite a member</Modal.Title>
+          <Modal.Title>Nemo enim ipsam</Modal.Title>
           <Modal.Description>
-            They get an email with a link to join DeterminateSystems.
+            Voluptatem quia voluptas sit aspernatur aut odit aut fugit.
           </Modal.Description>
         </Modal.Header>
         <Modal.Footer>
           <Modal.Close render={<Button size="sm">Cancel</Button>} />
           <Button size="sm" variant="primary">
-            Send invite
+            Lorem ipsum
           </Button>
         </Modal.Footer>
       </Modal.Content>
@@ -131,7 +129,7 @@ export const Top: Story = {
   ),
   play: async () => {
     const dialog = await screen.findByRole("dialog", {
-      name: "Invite a member",
+      name: "Nemo enim ipsam",
     });
     await waitFor(() => expect(dialog).toBeVisible());
     await expect(dialog.getBoundingClientRect().top).toBeLessThan(
@@ -149,7 +147,7 @@ export const LongContentOpen: Story = {
   play: async () => {
     await waitFor(() =>
       expect(
-        screen.getByRole("dialog", { name: "Publish a flake" }),
+        screen.getByRole("dialog", { name: "Ut enim ad minim" }),
       ).toBeVisible(),
     );
   },
@@ -165,9 +163,9 @@ export const Keyboard: Story = {
   tags: ["!dev", "!autodocs"],
   parameters: { chromatic: { disableSnapshot: true } },
   play: async ({ canvas, userEvent }) => {
-    const trigger = canvas.getByRole("button", { name: "Delete cache" });
+    const trigger = canvas.getByRole("button", { name: "Lorem ipsum" });
     const dialog = () =>
-      screen.queryByRole("dialog", { name: "Delete this cache?" });
+      screen.queryByRole("dialog", { name: "Dolor sit amet?" });
     const closed = () =>
       waitFor(() => expect(dialog()).not.toBeInTheDocument());
 
@@ -177,7 +175,7 @@ export const Keyboard: Story = {
       expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus(),
     );
     await expect(dialog()).toHaveAccessibleDescription(
-      "Everything in it goes, and builds that used it start from scratch.",
+      "Consectetur adipiscing elit, sed do eiusmod tempor incididunt.",
     );
     await userEvent.keyboard("{Escape}");
     await closed();
