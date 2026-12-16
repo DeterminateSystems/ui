@@ -17,7 +17,7 @@ import { HiMagnifyingGlass, HiXMark } from "react-icons/hi2";
 
 import Kbd from "../Kbd";
 import { gaps } from "../theme/layout";
-import { a11y, control, focusRing, transition } from "../theme/styles";
+import { a11y, control, focusRing, surface, transition } from "../theme/styles";
 import {
   colors,
   fontSizes,
@@ -113,17 +113,13 @@ const styles = stylex.create({
     zIndex: layers.popover,
     outlineStyle: "none",
   },
+  // A card's frame, on the page's background as a modal is.
   popup: {
     boxSizing: "border-box",
     width: "var(--anchor-width)",
     maxHeight: "min(var(--available-height), 24rem)",
     overflowY: "auto",
-    borderWidth: 1,
-    borderStyle: "solid",
-    borderColor: colors.border,
-    borderRadius: radii.xl,
     backgroundColor: colors.background,
-    color: colors.foreground,
     outlineStyle: "none",
   },
   group: {
@@ -411,7 +407,7 @@ const List: FC<ComboboxListProps> = ({ children, empty, status }) => {
         sideOffset={4}
         {...stylex.props(styles.positioner)}
       >
-        <Autocomplete.Popup {...stylex.props(styles.popup)}>
+        <Autocomplete.Popup {...stylex.props(surface.card, styles.popup)}>
           {content}
         </Autocomplete.Popup>
       </Autocomplete.Positioner>
