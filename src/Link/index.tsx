@@ -6,9 +6,13 @@ import { HiArrowUpRight } from "react-icons/hi2";
 
 import { a11y, focusRing, transition } from "../theme/styles";
 import { colors } from "../theme/tokens.stylex";
-import { Anchor, type AnchorProps } from "./Anchor";
+import { Anchor, type RouterLinkProps } from "./Anchor";
 
-export { LinkProvider, type LinkProviderProps } from "./Anchor";
+export {
+  LinkProvider,
+  type LinkProviderProps,
+  type RouterLinkProps,
+} from "./Anchor";
 export { isSiblingHost, PHID_PARAM } from "./siblings";
 
 const styles = stylex.create({
@@ -37,7 +41,7 @@ const styles = stylex.create({
   },
 });
 
-export type LinkProps = Omit<AnchorProps, "className" | "style"> & {
+export type LinkProps = Omit<RouterLinkProps, "className" | "style"> & {
   /** `always` (the default), or `hover` for a list of links, such as a footer's: never in a sentence. */
   underline?: "always" | "hover";
 };

@@ -4,7 +4,7 @@ import { expect, userEvent } from "storybook/test";
 import { Text, withInertLinks } from "../stories";
 import Stack from "../Stack";
 import Link, { LinkProvider } from "./";
-import type { AnchorProps } from "./Anchor";
+import type { RouterLinkProps } from "./Anchor";
 
 const meta = {
   title: "Components/Link",
@@ -110,7 +110,7 @@ export const SiblingSite: Story = {
   },
 };
 
-const RouterLink = ({ href, ...props }: AnchorProps) => (
+const RouterLink = ({ href, ...props }: RouterLinkProps) => (
   <a
     {...props}
     href={href}

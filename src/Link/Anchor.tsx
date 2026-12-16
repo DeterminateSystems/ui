@@ -13,7 +13,8 @@ import {
 
 import { attachVisitor, hasOrigin, newTabRel } from "./siblings";
 
-export type AnchorProps = ComponentPropsWithRef<"a"> & { href: string };
+/** An `<a>`'s props, with `href`: what a site's router link takes from `LinkProvider`. */
+export type RouterLinkProps = ComponentPropsWithRef<"a"> & { href: string };
 
 export interface LinkProviderProps {
   /**
@@ -21,7 +22,7 @@ export interface LinkProviderProps {
    * wrapper that hands `href` to React Router's or TanStack's as `to`.
    * Without one, every link is a plain `<a>`.
    */
-  component?: ElementType<AnchorProps>;
+  component?: ElementType<RouterLinkProps>;
   /**
    * The visitor's PostHog id, such as `() => posthog.get_distinct_id()`.
    * A link to another Determinate site carries it as `?phid=`, so that
@@ -47,7 +48,12 @@ export const LinkProvider: FC<PropsWithChildren<LinkProviderProps>> = ({
 };
 
 /** An `<a>`, or the site's router link for a path on the site. Internal. */
-export const Anchor: FC<AnchorProps> = ({ href, rel, onClick, ...props }) => {
+export const Anchor: FC<RouterLinkProps> = ({
+  href,
+  rel,
+  onClick,
+  ...props
+}) => {
   const { component: RouterLink, visitorId } = useContext(LinkContext);
   const newTab = props.target === "_blank";
   const routed =
@@ -55,7 +61,7 @@ export const Anchor: FC<AnchorProps> = ({ href, rel, onClick, ...props }) => {
     !hasOrigin(href) &&
     !newTab &&
     props.download === undefined;
-  const Element: ElementType<AnchorProps> = routed ? RouterLink : "a";
+  const Element: ElementType<RouterLinkProps> = routed ? RouterLink : "a";
 
   const click = (event: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(event);

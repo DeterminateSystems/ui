@@ -59,6 +59,7 @@ export {
 export {
   type LinkProps,
   type LinkProviderProps,
+  type RouterLinkProps,
   default as Link,
   isSiblingHost,
   LinkProvider,
