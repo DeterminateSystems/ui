@@ -73,6 +73,19 @@ export const withWidth =
     </Width>
   );
 
+const heights = stylex.create({
+  min: (min: string) => ({ minHeight: min }),
+});
+
+/** Room below the story, for a menu that opens down. */
+export const withHeight =
+  (min: string): Decorator =>
+  (Story) => (
+    <div {...stylex.props(heights.min(min))}>
+      <Story />
+    </div>
+  );
+
 /** Stops external links from navigating the preview away. */
 export const withInertLinks: Decorator = (Story) => (
   <div

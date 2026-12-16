@@ -73,6 +73,12 @@ export const steps = stylex.defineConsts({
   xl: "@container (width >= 80rem)",
 });
 
+/** What sits over the page, in order. */
+export const layers = stylex.defineConsts({
+  sticky: "30",
+  popover: "40",
+});
+
 export const colors = stylex.defineVars({
   background: `light-dark(${palette.white}, ${palette.darkPage})`,
   foreground: `light-dark(${palette.gray900}, ${palette.white})`,
@@ -243,6 +249,10 @@ export const sizes = stylex.defineVars({
   containerXl: "80rem",
   container2xl: "90rem",
   cardMax: "48rem",
+  /** The navbar's height, as security.determinate.systems' is. */
+  navbar: step(18),
+  /** How narrow a menu may get: wide enough for "Settings", and a badge. */
+  menuMin: step(48),
 });
 
 export const radii = stylex.defineVars({
