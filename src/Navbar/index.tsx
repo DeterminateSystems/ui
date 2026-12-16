@@ -17,6 +17,7 @@ import { HiBars3, HiChevronDown, HiXMark } from "react-icons/hi2";
 import Container from "../Container";
 import Grid from "../Grid";
 import Group from "../Group";
+import Logo from "../Logo";
 import Stack from "../Stack";
 import { gaps } from "../theme/layout";
 import { control, focusRing, transition } from "../theme/styles";
@@ -287,8 +288,8 @@ export interface NavbarBrandProps {
   href: string;
   /** Its name, when the brand is only a picture: "Determinate Systems, home". */
   label?: string;
-  /** A `Logo`, or a `Brandmark` and the site's name. */
-  children: ReactNode;
+  /** Our `Logo` by default; or a `Brandmark` and the site's name. */
+  children?: ReactNode;
 }
 
 /** The site's logo, at the start: the way home. */
@@ -307,7 +308,7 @@ const Brand: FC<NavbarBrandProps> = ({ href, label, children }) => {
         stylex.defaultMarker(),
       )}
     >
-      {children}
+      {children ?? <Logo size="lg" hover />}
     </a>
   );
 };

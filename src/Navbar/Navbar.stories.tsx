@@ -15,12 +15,10 @@ import { expect, waitFor, within } from "storybook/test";
 
 import { desktopModes, phoneModes } from "../../.storybook/modes";
 import Avatar from "../Avatar";
-import Brandmark from "../Brandmark";
 import Button from "../Button";
 import ColorSchemeToggle from "../ColorSchemeToggle";
 import Container from "../Container";
 import DropdownMenu from "../DropdownMenu";
-import Logo from "../Logo";
 import PageLayout from "../PageLayout";
 import Stack from "../Stack";
 import { Heading, Padding, Text, withInertLinks } from "../stories";
@@ -45,9 +43,7 @@ export const Default: Story = {
   render: () => (
     <>
       <Navbar>
-        <Navbar.Brand href="/">
-          <Logo size="lg" hover />
-        </Navbar.Brand>
+        <Navbar.Brand href="/" />
         <Navbar.Links>
           <Navbar.Link href="/docs" active>
             Lorem
@@ -90,10 +86,7 @@ export const WithMenu: Story = {
   render: () => (
     <>
       <Navbar>
-        <Navbar.Brand href="/">
-          <Brandmark size="lg" hover />
-          Lorem
-        </Navbar.Brand>
+        <Navbar.Brand href="/" />
         <Navbar.Links>
           <Navbar.Link href="/getting-started">Adipiscing</Navbar.Link>
           <Navbar.Menu label="Elit" active>
@@ -162,9 +155,7 @@ export const Megamenu: Story = {
   render: () => (
     <>
       <Navbar>
-        <Navbar.Brand href="/">
-          <Logo size="lg" hover />
-        </Navbar.Brand>
+        <Navbar.Brand href="/" />
         <Navbar.Links>
           <Navbar.Menu label="Elit" columns={3}>
             <Navbar.MenuSection title="Elit">
@@ -263,9 +254,7 @@ export const SignedIn: Story = {
   render: () => (
     <>
       <Navbar>
-        <Navbar.Brand href="/">
-          <Logo size="lg" hover />
-        </Navbar.Brand>
+        <Navbar.Brand href="/" />
         <Navbar.Links>
           <Navbar.Link href="/flakes" active>
             Lorem
@@ -346,9 +335,7 @@ export const NarrowPage: Story = {
       width="narrow"
       header={
         <Navbar>
-          <Navbar.Brand href="/">
-            <Logo size="lg" hover />
-          </Navbar.Brand>
+          <Navbar.Brand href="/" />
           <Navbar.Links>
             <Navbar.Link href="/flakes">Lorem</Navbar.Link>
             <Navbar.Link href="/organizations" active>
