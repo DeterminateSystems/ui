@@ -15,9 +15,11 @@ import {
 import type { IconType } from "react-icons";
 import { HiMagnifyingGlass, HiXMark } from "react-icons/hi2";
 
+import Button, { type ButtonProps } from "../Button";
 import Kbd from "../Kbd";
+import { Anchor } from "../Link";
 import { gaps } from "../theme/layout";
-import { a11y, control, focusRing, surface, transition } from "../theme/styles";
+import { a11y, surface, transition } from "../theme/styles";
 import {
   colors,
   fontSizes,
@@ -79,24 +81,7 @@ const styles = stylex.create({
     height: sizes.input,
     fontSize: fontSizes.base,
   },
-  clear: {
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-    flexShrink: 0,
-    width: sizes.controlSm,
-    height: sizes.controlSm,
-    borderRadius: radii.md,
-    cursor: "pointer",
-    color: {
-      default: colors.mutedForeground,
-      ":hover": colors.foreground,
-    },
-  },
-  clearIcon: {
-    width: sizes.iconSm,
-    height: sizes.iconSm,
-  },
+
   list: {
     overflowY: "auto",
     overscrollBehavior: "contain",
@@ -338,18 +323,18 @@ const Input: FC<ComboboxInputProps> = ({ label, placeholder, closeHint }) => {
       />
       {query !== "" ? (
         <Autocomplete.Clear
-          aria-label="Clear"
-          {...stylex.props(
-            control.reset,
-            transition.colors,
-            focusRing.offset,
-            styles.clear,
+          render={({ children: _, ...props }) => (
+            <Button
+              {...(props as ButtonProps)}
+              variant="ghost"
+              size="sm"
+              icon={<HiXMark />}
+              aria-label="Clear"
+            />
           )}
-        >
-          <HiXMark aria-hidden="true" {...stylex.props(styles.clearIcon)} />
-        </Autocomplete.Clear>
+        />
       ) : null}
-      {closeHint ? <Kbd>Esc</Kbd> : null}
+      {closeHint ? <Kbd name="escape" /> : null}
     </div>
   );
 };
@@ -490,7 +475,7 @@ const Item: FC<ComboboxItemProps> = ({
         onSelect?.();
         dialog?.close();
       }}
-      render={href !== undefined ? <a href={href} /> : undefined}
+      render={href !== undefined ? <Anchor href={href} /> : undefined}
       {...stylex.props(transition.colors, styles.item, gaps.sm)}
     >
       {Icon ? (
@@ -512,13 +497,19 @@ const Item: FC<ComboboxItemProps> = ({
 };
 
 export interface ComboboxFooterProps {
-  /** `[key, what it does]` pairs: `[["↵", "to open"]]`. */
+  /** `[keys, what they do]` pairs: `[[<Kbd name="enter" />, "to open"]]`. */
   hints?: readonly (readonly [ReactNode, string])[];
 }
 
 const defaultHints = [
-  ["↑ ↓", "to move"],
-  ["↵", "to open"],
+  [
+    <Kbd.Group key="move">
+      <Kbd name="up" />
+      <Kbd name="down" />
+    </Kbd.Group>,
+    "to move",
+  ],
+  [<Kbd key="open" name="enter" />, "to open"],
 ] as const;
 
 /** The keys the list answers to, under it. */
@@ -526,7 +517,7 @@ const Footer: FC<ComboboxFooterProps> = ({ hints = defaultHints }) => (
   <div aria-hidden="true" {...stylex.props(styles.footer, gaps.md)}>
     {hints.map(([key, what], index) => (
       <span key={index} {...stylex.props(styles.hint, gaps.xs)}>
-        <Kbd>{key}</Kbd>
+        {key}
         {what}
       </span>
     ))}

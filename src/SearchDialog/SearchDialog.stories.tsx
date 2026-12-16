@@ -61,7 +61,11 @@ export const Empty: Story = {
           size="sm"
           icon={<HiMagnifyingGlass aria-hidden="true" />}
         >
-          Search <Kbd>⌘ K</Kbd>
+          Search{" "}
+          <Kbd.Group>
+            <Kbd name="command" />
+            <Kbd>K</Kbd>
+          </Kbd.Group>
         </Button>
       }
     >
@@ -93,9 +97,15 @@ export const Empty: Story = {
         </Combobox.List>
         <Combobox.Footer
           hints={[
-            ["↑ ↓", "to move"],
-            ["↵", "to open"],
-            ["Esc", "to close"],
+            [
+              <Kbd.Group key="move">
+                <Kbd name="up" />
+                <Kbd name="down" />
+              </Kbd.Group>,
+              "to move",
+            ],
+            [<Kbd key="open" name="enter" />, "to open"],
+            [<Kbd key="close" name="escape" />, "to close"],
           ]}
         />
       </Combobox>
@@ -171,7 +181,11 @@ export const Results: Story = {
             size="sm"
             icon={<HiMagnifyingGlass aria-hidden="true" />}
           >
-            Search <Kbd>⌘ K</Kbd>
+            Search{" "}
+            <Kbd.Group>
+              <Kbd name="command" />
+              <Kbd>K</Kbd>
+            </Kbd.Group>
           </Button>
         }
       >
@@ -209,9 +223,15 @@ export const Results: Story = {
           </Combobox.List>
           <Combobox.Footer
             hints={[
-              ["↑ ↓", "to move"],
-              ["↵", "to open"],
-              ["Esc", "to close"],
+              [
+                <Kbd.Group key="move">
+                  <Kbd name="up" />
+                  <Kbd name="down" />
+                </Kbd.Group>,
+                "to move",
+              ],
+              [<Kbd key="open" name="enter" />, "to open"],
+              [<Kbd key="close" name="escape" />, "to close"],
             ]}
           />
         </Combobox>
