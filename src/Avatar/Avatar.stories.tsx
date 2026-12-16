@@ -5,7 +5,7 @@ import Avatar from "./";
 const meta = {
   title: "Components/Avatar",
   component: Avatar,
-  args: { src: "/detsys-avatar.svg", alt: "DeterminateSystems" },
+  args: { src: "/detsys-avatar.svg", alt: "Lorem ipsum" },
 } satisfies Meta<typeof Avatar>;
 
 export default meta;

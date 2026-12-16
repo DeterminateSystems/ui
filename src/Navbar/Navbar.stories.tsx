@@ -38,7 +38,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** The logo, the links, a call to action that moves into the menu on a phone, then the color scheme and Log in. */
+/** The logo, the links, a call to action that moves into the menu on a phone, then the color scheme, then a sign-in button. */
 export const Default: Story = {
   globals: { viewport: { value: "desktop" } },
   parameters: { chromatic: { modes: desktopModes } },
@@ -50,31 +50,31 @@ export const Default: Story = {
         </Navbar.Brand>
         <Navbar.Links>
           <Navbar.Link href="/docs" active>
-            Docs
+            Lorem
           </Navbar.Link>
-          <Navbar.Link href="/blog">Blog</Navbar.Link>
-          <Navbar.Link href="/pricing">Pricing</Navbar.Link>
-          <Navbar.Link href="/changelog">Changelog</Navbar.Link>
+          <Navbar.Link href="/blog">Ipsum</Navbar.Link>
+          <Navbar.Link href="/pricing">Dolor</Navbar.Link>
+          <Navbar.Link href="/changelog">Amet</Navbar.Link>
         </Navbar.Links>
         <Navbar.Actions collapse>
           <Button href="/get-started" size="sm" variant="primary">
-            Get started
+            Sit amet
           </Button>
         </Navbar.Actions>
         <Navbar.Actions>
           <ColorSchemeToggle />
           <Button href="/login" size="sm">
-            Log in
+            Consectetur
           </Button>
         </Navbar.Actions>
       </Navbar>
       <Container size="xl">
         <Padding block="xl">
           <Stack gap="md">
-            <Heading size="lg">Documentation</Heading>
+            <Heading size="lg">Lorem ipsum</Heading>
             <Text>
-              Guides and reference for installing Determinate Nix, building with
-              flakes, and running Nix across your organization.
+              Quis nostrud exercitation for installing Lorem ipsum, building
+              with flakes, and running Nix across your organization.
             </Text>
           </Stack>
         </Padding>
@@ -92,35 +92,35 @@ export const WithMenu: Story = {
       <Navbar>
         <Navbar.Brand href="/">
           <Brandmark size="lg" hover />
-          Docs
+          Lorem
         </Navbar.Brand>
         <Navbar.Links>
-          <Navbar.Link href="/getting-started">Getting started</Navbar.Link>
-          <Navbar.Menu label="Products" active>
+          <Navbar.Link href="/getting-started">Adipiscing</Navbar.Link>
+          <Navbar.Menu label="Elit" active>
             <Navbar.MenuLink
               href="/determinate-nix"
-              description="Nix for teams, with flakes on"
+              description="Consectetur adipiscing elit"
               active
             >
-              Determinate Nix
+              Lorem ipsum
             </Navbar.MenuLink>
             <Navbar.MenuLink
               href="/flakehub"
-              description="Publish, discover and cache flakes"
+              description="Sed do eiusmod tempor"
             >
-              FlakeHub
+              Labore
             </Navbar.MenuLink>
             <Navbar.MenuLink
               href="/secure-packages"
-              description="Nixpkgs with security fixes, supported"
+              description="Ut enim ad minim veniam"
             >
-              Secure Packages
+              Magna aliqua
             </Navbar.MenuLink>
           </Navbar.Menu>
-          <Navbar.Menu label="Resources">
-            <Navbar.MenuLink href="/blog">Blog</Navbar.MenuLink>
-            <Navbar.MenuLink href="/changelog">Changelog</Navbar.MenuLink>
-            <Navbar.MenuLink href="/guides">Guides</Navbar.MenuLink>
+          <Navbar.Menu label="Tempor">
+            <Navbar.MenuLink href="/blog">Ipsum</Navbar.MenuLink>
+            <Navbar.MenuLink href="/changelog">Amet</Navbar.MenuLink>
+            <Navbar.MenuLink href="/guides">Incididunt</Navbar.MenuLink>
           </Navbar.Menu>
         </Navbar.Links>
         <Navbar.Actions>
@@ -130,7 +130,7 @@ export const WithMenu: Story = {
       <Container size="xl">
         <Padding block="xl">
           <Stack gap="md">
-            <Heading size="lg">Determinate Nix</Heading>
+            <Heading size="lg">Lorem ipsum</Heading>
             <Text>
               Nix for teams, with flakes and the parallel evaluator on from the
               start.
@@ -142,14 +142,14 @@ export const WithMenu: Story = {
   ),
   play: async ({ canvasElement, canvas, userEvent }) => {
     const body = within(canvasElement.ownerDocument.body);
-    const trigger = canvas.getByRole("button", { name: "Products" });
+    const trigger = canvas.getByRole("button", { name: "Elit" });
     trigger.focus();
     await userEvent.keyboard("{Enter}");
     await waitFor(() =>
-      expect(body.getByRole("link", { name: /FlakeHub/ })).toBeVisible(),
+      expect(body.getByRole("link", { name: /^Labore/ })).toBeVisible(),
     );
     await expect(
-      body.getByRole("link", { name: /Determinate Nix/ }),
+      body.getByRole("link", { name: /^Lorem ipsum/ }),
     ).toHaveAttribute("aria-current", "page");
     await userEvent.keyboard("{Escape}");
   },
@@ -166,68 +166,68 @@ export const Megamenu: Story = {
           <Logo size="lg" hover />
         </Navbar.Brand>
         <Navbar.Links>
-          <Navbar.Menu label="Products" columns={3}>
-            <Navbar.MenuSection title="Products">
+          <Navbar.Menu label="Elit" columns={3}>
+            <Navbar.MenuSection title="Elit">
               <Navbar.MenuLink
                 href="/determinate-nix"
                 icon={HiCpuChip}
-                description="Nix for teams, with flakes on"
+                description="Consectetur adipiscing elit"
               >
-                Determinate Nix
+                Lorem ipsum
               </Navbar.MenuLink>
               <Navbar.MenuLink
                 href="/flakehub"
                 icon={HiCube}
-                description="Publish, discover and cache flakes"
+                description="Sed do eiusmod tempor"
               >
-                FlakeHub
+                Labore
               </Navbar.MenuLink>
               <Navbar.MenuLink
                 href="/secure-packages"
                 icon={HiShieldCheck}
-                description="Nixpkgs with security fixes"
+                description="Ut enim ad minim veniam"
               >
-                Secure Packages
+                Magna aliqua
               </Navbar.MenuLink>
             </Navbar.MenuSection>
-            <Navbar.MenuSection title="Developers">
+            <Navbar.MenuSection title="Incididunt">
               <Navbar.MenuLink
                 href="/docs"
                 icon={HiBookOpen}
-                description="Guides and reference"
+                description="Quis nostrud exercitation"
               >
-                Docs
+                Lorem
               </Navbar.MenuLink>
               <Navbar.MenuLink
                 href="/changelog"
                 icon={HiNewspaper}
-                description="What's new in each release"
+                description="Ullamco laboris nisi"
               >
-                Changelog
+                Amet
               </Navbar.MenuLink>
             </Navbar.MenuSection>
-            <Navbar.MenuSection title="Company">
+            <Navbar.MenuSection title="Ullamco">
               <Navbar.MenuLink
                 href="/blog"
                 icon={HiPencilSquare}
-                description="News and deep dives"
+                description="Duis aute irure dolor"
               >
-                Blog
+                Ipsum
               </Navbar.MenuLink>
               <Navbar.MenuLink
                 href="/careers"
                 icon={HiBriefcase}
-                description="Work with us"
+                description="In voluptate velit"
               >
-                Careers
+                Laboris
               </Navbar.MenuLink>
             </Navbar.MenuSection>
           </Navbar.Menu>
-          <Navbar.Link href="/pricing">Pricing</Navbar.Link>
+          <Navbar.Link href="/pricing">Dolor</Navbar.Link>
         </Navbar.Links>
         <Navbar.Actions collapse>
           <Button href="/get-started" size="sm" variant="primary">
-            Get started
+            Sit amet
           </Button>
         </Navbar.Actions>
         <Navbar.Actions>
@@ -237,8 +237,8 @@ export const Megamenu: Story = {
       <Container size="xl">
         <Padding block="xl">
           <Stack gap="md">
-            <Heading size="lg">Determinate Systems</Heading>
-            <Text>Nix for teams, from the installer to the cache.</Text>
+            <Heading size="lg">Lorem ipsum</Heading>
+            <Text>Sed do eiusmod tempor incididunt ut labore et dolore.</Text>
           </Stack>
         </Padding>
       </Container>
@@ -246,17 +246,17 @@ export const Megamenu: Story = {
   ),
   play: async ({ canvasElement, canvas, userEvent }) => {
     const body = within(canvasElement.ownerDocument.body);
-    canvas.getByRole("button", { name: "Products" }).focus();
+    canvas.getByRole("button", { name: "Elit" }).focus();
     await userEvent.keyboard("{Enter}");
     await waitFor(() =>
-      expect(body.getByRole("list", { name: "Developers" })).toBeVisible(),
+      expect(body.getByRole("list", { name: "Incididunt" })).toBeVisible(),
     );
-    await expect(body.getByRole("link", { name: /Careers/ })).toBeVisible();
+    await expect(body.getByRole("link", { name: /^Laboris/ })).toBeVisible();
     await userEvent.keyboard("{Escape}");
   },
 };
 
-/** Signed in: an avatar's account menu where Log in was. */
+/** Signed in: an avatar's account menu where the sign-in button was. */
 export const SignedIn: Story = {
   globals: { viewport: { value: "desktop" } },
   parameters: { chromatic: { modes: desktopModes } },
@@ -268,10 +268,10 @@ export const SignedIn: Story = {
         </Navbar.Brand>
         <Navbar.Links>
           <Navbar.Link href="/flakes" active>
-            Flakes
+            Lorem
           </Navbar.Link>
-          <Navbar.Link href="/organizations">Organizations</Navbar.Link>
-          <Navbar.Link href="/docs">Docs</Navbar.Link>
+          <Navbar.Link href="/organizations">Ipsum</Navbar.Link>
+          <Navbar.Link href="/docs">Lorem</Navbar.Link>
         </Navbar.Links>
         <Navbar.Actions>
           <ColorSchemeToggle />
@@ -280,15 +280,15 @@ export const SignedIn: Story = {
               <Avatar src="/detsys-avatar.svg" alt="" />
             </DropdownMenu.Trigger>
             <DropdownMenu.Content>
-              <DropdownMenu.Group label="DeterminateSystems">
+              <DropdownMenu.Group label="Lorem ipsum">
                 <DropdownMenu.LinkItem
                   href="/dashboard"
                   icon={<HiSquares2X2 />}
                 >
-                  Dashboard
+                  Lorem
                 </DropdownMenu.LinkItem>
                 <DropdownMenu.LinkItem href="/settings" icon={<HiCog6Tooth />}>
-                  Settings
+                  Dolor
                 </DropdownMenu.LinkItem>
               </DropdownMenu.Group>
               <DropdownMenu.Separator />
@@ -296,7 +296,7 @@ export const SignedIn: Story = {
                 href="/logout"
                 icon={<HiArrowRightOnRectangle />}
               >
-                Log out
+                Sit amet
               </DropdownMenu.LinkItem>
             </DropdownMenu.Content>
           </DropdownMenu>
@@ -305,8 +305,10 @@ export const SignedIn: Story = {
       <Container size="xl">
         <Padding block="xl">
           <Stack gap="md">
-            <Heading size="lg">Flakes</Heading>
-            <Text>Every flake your organizations publish, newest first.</Text>
+            <Heading size="lg">Lorem</Heading>
+            <Text>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            </Text>
           </Stack>
         </Padding>
       </Container>
@@ -320,18 +322,16 @@ export const Phone: Story = {
   parameters: { chromatic: { modes: phoneModes } },
   render: Default.render,
   play: async ({ canvas, userEvent }) => {
-    await expect(canvas.queryByRole("link", { name: "Pricing" })).toBeNull();
+    await expect(canvas.queryByRole("link", { name: "Dolor" })).toBeNull();
     await userEvent.click(canvas.getByRole("button", { name: "Menu" }));
     await waitFor(() =>
-      expect(canvas.getByRole("link", { name: "Pricing" })).toBeVisible(),
+      expect(canvas.getByRole("link", { name: "Dolor" })).toBeVisible(),
     );
-    await expect(canvas.getByRole("link", { name: "Docs" })).toHaveAttribute(
+    await expect(canvas.getByRole("link", { name: "Lorem" })).toHaveAttribute(
       "aria-current",
       "page",
     );
-    await expect(
-      canvas.getByRole("link", { name: "Get started" }),
-    ).toBeVisible();
+    await expect(canvas.getByRole("link", { name: "Sit amet" })).toBeVisible();
   },
 };
 
@@ -350,16 +350,16 @@ export const NarrowPage: Story = {
             <Logo size="lg" hover />
           </Navbar.Brand>
           <Navbar.Links>
-            <Navbar.Link href="/flakes">Flakes</Navbar.Link>
+            <Navbar.Link href="/flakes">Lorem</Navbar.Link>
             <Navbar.Link href="/organizations" active>
-              Organizations
+              Ipsum
             </Navbar.Link>
-            <Navbar.Link href="/docs">Docs</Navbar.Link>
+            <Navbar.Link href="/docs">Lorem</Navbar.Link>
           </Navbar.Links>
           <Navbar.Actions>
             <ColorSchemeToggle />
             <Button href="/login" size="sm">
-              Log in
+              Consectetur
             </Button>
           </Navbar.Actions>
         </Navbar>
@@ -367,10 +367,10 @@ export const NarrowPage: Story = {
       content={
         <Padding block="xl">
           <Stack gap="lg">
-            <Heading size="lg">Register an organization</Heading>
+            <Heading size="lg">Lorem ipsum dolor sit</Heading>
             <Text>
-              Organizations publish flakes, share private ones, and manage who
-              can see them.
+              Ipsum publish flakes, share private ones, and manage who can see
+              them.
             </Text>
           </Stack>
         </Padding>
@@ -380,7 +380,7 @@ export const NarrowPage: Story = {
   play: async ({ canvas }) => {
     const brand = canvas.getAllByRole("link")[0];
     const heading = canvas.getByRole("heading", {
-      name: "Register an organization",
+      name: "Lorem ipsum dolor sit",
     });
     await expect(heading.getBoundingClientRect().left).toBeGreaterThan(
       brand.getBoundingClientRect().left,

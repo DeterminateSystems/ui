@@ -38,24 +38,24 @@ export const Account: Story = {
       />
       <DropdownMenu.Content>
         <DropdownMenu.LinkItem href="/dashboard" icon={<HiSquares2X2 />}>
-          Dashboard
+          Lorem
         </DropdownMenu.LinkItem>
         <DropdownMenu.LinkItem
           href="/invitations"
           icon={<HiEnvelope />}
-          trailing={<Badge tone="highlight">2 new</Badge>}
+          trailing={<Badge tone="highlight">Lorem</Badge>}
         >
-          Invitations
+          Ipsum
         </DropdownMenu.LinkItem>
         <DropdownMenu.LinkItem href="/settings" icon={<HiCog6Tooth />}>
-          Settings
+          Dolor
         </DropdownMenu.LinkItem>
         <DropdownMenu.Separator />
         <DropdownMenu.LinkItem
           href="/logout"
           icon={<HiArrowRightOnRectangle />}
         >
-          Log out
+          Sit amet
         </DropdownMenu.LinkItem>
       </DropdownMenu.Content>
     </DropdownMenu>
@@ -70,9 +70,9 @@ export const Account: Story = {
       within(menu)
         .getAllByRole("menuitem")
         .map((item) => item.textContent),
-    ).toEqual(["Dashboard", "Invitations2 new", "Settings", "Log out"]);
+    ).toEqual(["Lorem", "IpsumLorem", "Dolor", "Sit amet"]);
     await expect(
-      within(menu).getByRole("menuitem", { name: "Settings" }),
+      within(menu).getByRole("menuitem", { name: "Dolor" }),
     ).toHaveAttribute("href", "/settings");
 
     await userEvent.keyboard("{ArrowDown}");
@@ -90,9 +90,9 @@ export const FromAvatar: Story = {
         <Avatar src="/detsys-avatar.svg" alt="" />
       </DropdownMenu.Trigger>
       <DropdownMenu.Content>
-        <DropdownMenu.Group label="DeterminateSystems">
+        <DropdownMenu.Group label="Lorem ipsum">
           <DropdownMenu.LinkItem href="/settings" icon={<HiCog6Tooth />}>
-            Settings
+            Dolor
           </DropdownMenu.LinkItem>
         </DropdownMenu.Group>
         <DropdownMenu.Separator />
@@ -100,7 +100,7 @@ export const FromAvatar: Story = {
           href="/logout"
           icon={<HiArrowRightOnRectangle />}
         >
-          Log out
+          Sit amet
         </DropdownMenu.LinkItem>
       </DropdownMenu.Content>
     </DropdownMenu>
@@ -110,7 +110,7 @@ export const FromAvatar: Story = {
     const body = within(canvasElement.ownerDocument.body);
     await userEvent.click(canvas.getByRole("button", { name: "Account" }));
     await expect(await body.findByRole("menu")).toBeVisible();
-    await expect(body.getByText("DeterminateSystems")).toBeVisible();
+    await expect(body.getByText("Lorem ipsum")).toBeVisible();
   },
 };
 
@@ -118,14 +118,14 @@ export const FromAvatar: Story = {
 export const Actions: Story = {
   render: () => (
     <DropdownMenu>
-      <DropdownMenu.Trigger render={<Button size="sm">Release</Button>} />
+      <DropdownMenu.Trigger render={<Button size="sm">Lorem</Button>} />
       <DropdownMenu.Content align="start">
-        <DropdownMenu.Group label="Release 0.1.42">
-          <DropdownMenu.Item>Copy flake reference</DropdownMenu.Item>
-          <DropdownMenu.Item>Copy store path</DropdownMenu.Item>
+        <DropdownMenu.Group label="Lorem ipsum">
+          <DropdownMenu.Item>Dolor sit amet</DropdownMenu.Item>
+          <DropdownMenu.Item>Consectetur elit</DropdownMenu.Item>
         </DropdownMenu.Group>
         <DropdownMenu.Separator />
-        <DropdownMenu.Item disabled>Yank release</DropdownMenu.Item>
+        <DropdownMenu.Item disabled>Sed do eiusmod</DropdownMenu.Item>
       </DropdownMenu.Content>
     </DropdownMenu>
   ),
