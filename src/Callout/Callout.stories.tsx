@@ -17,20 +17,17 @@ const tones = [
 ] as const;
 
 const examples = {
-  neutral: ["Note", "Flakes are on by default in Determinate Nix."],
-  info: ["Linux only", "This feature needs systemd."],
-  success: ["Tip", "Run it with --json to read the output in a script."],
-  highlight: ["New in 3.9", "Lazy trees make evaluation up to 3× faster."],
+  neutral: ["Lorem ipsum", "Dolor sit amet, consectetur adipiscing elit."],
+  info: ["Sed do eiusmod", "Tempor incididunt ut labore et dolore."],
+  success: ["Ut enim", "Ad minim veniam, quis nostrud exercitation."],
+  highlight: ["Duis aute", "Irure dolor in reprehenderit in voluptate."],
   warning: [
-    "Back up your store first",
+    "Excepteur sint",
     <>
-      Uninstalling removes everything under <code>/nix</code>.
+      Occaecat cupidatat non proident, sunt in <code>culpa</code>.
     </>,
   ],
-  danger: [
-    "This can't be undone",
-    "Deleting a cache deletes every path in it.",
-  ],
+  danger: ["Nemo enim", "Ipsam voluptatem quia voluptas sit aspernatur."],
 } as const;
 
 const meta = {
@@ -63,30 +60,30 @@ export const Tones: Story = {
   render: () => (
     <Stack>
       <Callout tone="neutral">
-        <Callout.Title>Note</Callout.Title>
-        <Text>Flakes are on by default in Determinate Nix.</Text>
+        <Callout.Title>Lorem ipsum</Callout.Title>
+        <Text>Dolor sit amet, consectetur adipiscing elit.</Text>
       </Callout>
       <Callout tone="info">
-        <Callout.Title>Linux only</Callout.Title>
-        <Text>This feature needs systemd.</Text>
+        <Callout.Title>Sed do eiusmod</Callout.Title>
+        <Text>Tempor incididunt ut labore et dolore.</Text>
       </Callout>
       <Callout tone="success">
-        <Callout.Title>Tip</Callout.Title>
-        <Text>Run it with --json to read the output in a script.</Text>
+        <Callout.Title>Ut enim</Callout.Title>
+        <Text>Ad minim veniam, quis nostrud exercitation.</Text>
       </Callout>
       <Callout tone="highlight">
-        <Callout.Title>New in 3.9</Callout.Title>
-        <Text>Lazy trees make evaluation up to 3× faster.</Text>
+        <Callout.Title>Duis aute</Callout.Title>
+        <Text>Irure dolor in reprehenderit in voluptate.</Text>
       </Callout>
       <Callout tone="warning">
-        <Callout.Title>Back up your store first</Callout.Title>
+        <Callout.Title>Excepteur sint</Callout.Title>
         <Text>
-          Uninstalling removes everything under <code>/nix</code>.
+          Occaecat cupidatat non proident, sunt in <code>culpa</code>.
         </Text>
       </Callout>
       <Callout tone="danger">
-        <Callout.Title>This can&apos;t be undone</Callout.Title>
-        <Text>Deleting a cache deletes every path in it.</Text>
+        <Callout.Title>Nemo enim</Callout.Title>
+        <Text>Ipsam voluptatem quia voluptas sit aspernatur.</Text>
       </Callout>
     </Stack>
   ),
@@ -97,19 +94,19 @@ export const WithoutTitle: Story = {
   render: () => (
     <Callout tone="warning">
       <Text>
-        Uninstalling removes everything under <code>/nix</code>.
+        Occaecat cupidatat non proident, sunt in <code>culpa</code>.
       </Text>
     </Callout>
   ),
 };
 
-/** `highlight` features something, like a webinar, without a title. */
+/** `highlight` features something, without a title. */
 export const Featured: Story = {
   render: () => (
     <Callout tone="highlight">
       <Text>
-        For more on provenance in Determinate Nix, watch our Provenance and
-        SBOMs with Nix webinar.
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+        tempor incididunt ut labore.
       </Text>
     </Callout>
   ),
@@ -119,15 +116,15 @@ export const Featured: Story = {
 export const Paragraphs: Story = {
   render: () => (
     <Callout tone="info">
-      <Callout.Title>The reference manual</Callout.Title>
+      <Callout.Title>Lorem ipsum dolor</Callout.Title>
       <Text>
-        It follows the Nix version Determinate Nix is based on, so it may still
-        mention channels and <code>nix-*</code> commands that don&apos;t apply
-        to Determinate Nix.
+        Sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
+        ut labore et dolore magna aliqua, ut enim ad <code>minim-*</code>{" "}
+        veniam.
       </Text>
       <Text>
-        For our recommended practices, see the Determinate documentation
-        instead.
+        Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+        consequat.
       </Text>
     </Callout>
   ),
@@ -137,11 +134,10 @@ export const Paragraphs: Story = {
 export const WithCode: Story = {
   render: () => (
     <Callout tone="success">
-      <Callout.Title>Tip</Callout.Title>
+      <Callout.Title>Ut enim</Callout.Title>
       <Text>
-        Pin the installer to a version with{" "}
-        <CodeInline code="--version 3.9.1" />, so every machine gets the same
-        Nix.
+        Ad minim veniam with <CodeInline code="--lorem ipsum" />, quis nostrud
+        exercitation ullamco.
       </Text>
     </Callout>
   ),
@@ -152,11 +148,11 @@ export const Icons: Story = {
   render: () => (
     <Stack>
       <Callout tone="neutral" icon={LuLock}>
-        <Callout.Title>Private flake</Callout.Title>
-        <Text>Only members of your organization can see it.</Text>
+        <Callout.Title>Lorem ipsum</Callout.Title>
+        <Text>Dolor sit amet, consectetur adipiscing elit.</Text>
       </Callout>
       <Callout tone="info" icon={false}>
-        <Text>No icon: the text has the width to itself.</Text>
+        <Text>Sed do eiusmod tempor incididunt ut labore.</Text>
       </Callout>
     </Stack>
   ),
@@ -173,30 +169,30 @@ export const Dismissible: Story = {
   render: () => (
     <Stack>
       <Callout tone="neutral" dismissId="callout-story-neutral">
-        <Callout.Title>Note</Callout.Title>
-        <Text>Flakes are on by default in Determinate Nix.</Text>
+        <Callout.Title>Lorem ipsum</Callout.Title>
+        <Text>Dolor sit amet, consectetur adipiscing elit.</Text>
       </Callout>
       <Callout tone="info" dismissId="callout-story-info">
-        <Callout.Title>Linux only</Callout.Title>
-        <Text>This feature needs systemd.</Text>
+        <Callout.Title>Sed do eiusmod</Callout.Title>
+        <Text>Tempor incididunt ut labore et dolore.</Text>
       </Callout>
       <Callout tone="success" dismissId="callout-story-success">
-        <Callout.Title>Tip</Callout.Title>
-        <Text>Run it with --json to read the output in a script.</Text>
+        <Callout.Title>Ut enim</Callout.Title>
+        <Text>Ad minim veniam, quis nostrud exercitation.</Text>
       </Callout>
       <Callout tone="highlight" dismissId="callout-story-highlight">
-        <Callout.Title>New in 3.9</Callout.Title>
-        <Text>Lazy trees make evaluation up to 3× faster.</Text>
+        <Callout.Title>Duis aute</Callout.Title>
+        <Text>Irure dolor in reprehenderit in voluptate.</Text>
       </Callout>
       <Callout tone="warning" dismissId="callout-story-warning">
-        <Callout.Title>Back up your store first</Callout.Title>
+        <Callout.Title>Excepteur sint</Callout.Title>
         <Text>
-          Uninstalling removes everything under <code>/nix</code>.
+          Occaecat cupidatat non proident, sunt in <code>culpa</code>.
         </Text>
       </Callout>
       <Callout tone="danger" dismissId="callout-story-danger">
-        <Callout.Title>This can&apos;t be undone</Callout.Title>
-        <Text>Deleting a cache deletes every path in it.</Text>
+        <Callout.Title>Nemo enim</Callout.Title>
+        <Text>Ipsam voluptatem quia voluptas sit aspernatur.</Text>
       </Callout>
     </Stack>
   ),
@@ -211,7 +207,7 @@ export const Dismissing: Story = {
   },
   render: () => (
     <Callout tone="highlight" dismissId="callout-test">
-      <Text>Lazy trees make evaluation up to 3× faster.</Text>
+      <Text>Irure dolor in reprehenderit in voluptate.</Text>
     </Callout>
   ),
   play: async ({ canvas, userEvent }) => {
@@ -226,16 +222,15 @@ export const InText: Story = {
   render: () => (
     <Stack>
       <Text>
-        Determinate Nix keeps your store in <code>/nix</code>, and the installer
-        records everything it changed, so it can put the system back the way it
-        was.
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+        tempor incididunt ut labore et dolore magna aliqua.
       </Text>
       <Callout tone="warning">
         <Text>
-          Uninstalling removes everything under <code>/nix</code>.
+          Occaecat cupidatat non proident, sunt in <code>culpa</code>.
         </Text>
       </Callout>
-      <Text>To uninstall, run the uninstaller the installer left behind.</Text>
+      <Text>Ut enim ad minim veniam, quis nostrud exercitation ullamco.</Text>
     </Stack>
   ),
 };
