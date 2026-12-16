@@ -46,6 +46,13 @@ const styles = stylex.create({
     lineHeight: lineHeights.tight,
   },
 
+  sticky: {
+    position: "sticky",
+    insetBlockStart: space.lg,
+    alignSelf: "start",
+    flexShrink: 0,
+  },
+
   box: {
     paddingBlock: space.sm,
     paddingInline: space.md,
@@ -117,6 +124,7 @@ export const Text: FC<TextProps> = ({ size = "base", muted, children }) => (
 interface HeadingProps {
   as?: "h2" | "h3" | "h4";
   size?: "sm" | "md" | "lg";
+  id?: string;
   children: ReactNode;
 }
 
@@ -129,9 +137,10 @@ const headingSizes = stylex.create({
 export const Heading: FC<HeadingProps> = ({
   as: Element = "h2",
   size = "md",
+  id,
   children,
 }) => (
-  <Element {...stylex.props(styles.heading, headingSizes[size])}>
+  <Element id={id} {...stylex.props(styles.heading, headingSizes[size])}>
     {children}
   </Element>
 );
@@ -148,6 +157,11 @@ export const Padding: FC<{
   children: ReactNode;
 }> = ({ block, children }) => (
   <div {...stylex.props(paddings[block])}>{children}</div>
+);
+
+/** Stays in view as the page scrolls past it: a sidebar beside the content. */
+export const Sticky: FC<{ children: ReactNode }> = ({ children }) => (
+  <div {...stylex.props(styles.sticky)}>{children}</div>
 );
 
 export const Placeholder: FC<{ children: ReactNode }> = ({ children }) => (
