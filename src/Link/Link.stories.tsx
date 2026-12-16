@@ -6,7 +6,7 @@ import Stack from "../Stack";
 import Link, { LinkProvider, type RouterLinkProps } from "./";
 
 const meta = {
-  title: "Atoms/Link",
+  title: "Atom/Link",
   component: Link,
   decorators: [withInertLinks],
   args: { href: "/lorem", children: "dolor sit amet" },
