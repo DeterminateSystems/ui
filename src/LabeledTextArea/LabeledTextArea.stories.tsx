@@ -5,7 +5,7 @@ import { withWidth } from "../stories";
 import LabeledTextArea from "./";
 
 const meta = {
-  title: "Molecule/LabeledTextArea",
+  title: "Molecules/LabeledTextArea",
   component: LabeledTextArea,
   args: { name: "message", label: "Lorem ipsum?" },
   decorators: [withWidth("24rem")],
