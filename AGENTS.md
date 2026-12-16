@@ -49,14 +49,16 @@ Links are the exception. A link stays a real `<a>`. Base UI has no link primitiv
 The library is organized by [atomic design](https://atomicdesign.bradfrost.com). Every component has a level, from smallest to largest:
 
 - **Tokens:** the theme's values, in `src/theme/`.
-- **Atom:** one thing that can't be split further: `Button`, `Badge`, `Logo`. The layout components (`Stack`, `Group`, `Grid`, `Container`) are atoms too.
+- **Atom:** one thing that can't be split further: `Button`, `Badge`, `Logo`.
 - **Molecule:** a few atoms working as one: `CopyButton`, `LabeledTextInput`, `Tabs`, `Card`.
 - **Organism:** a whole section of a page: `CodeBlock`, a navbar, a modal.
 - **Template:** a page's frame, with no content of its own: `PageLayout`.
 
 Pages are the sites' own, not the library's.
 
-- **A story's title is `{Level}/{Name}`,** with the level singular and nothing nested under it: `title: "Molecule/CopyButton"`. The levels sort alphabetically in order of size, so Storybook and Chromatic both list them smallest first.
+The layout components (`Stack`, `Group`, `Grid`, `Container`) sit apart from the levels, under `Layout`, because every level uses them. They count as atoms, so any component can build on them, and `Layout` sorts between `Atom` and `Molecule`.
+
+- **A story's title is `{Level}/{Name}`,** with the level singular and nothing nested under it: `title: "Molecule/CopyButton"`. The levels sort alphabetically in order of size, so Storybook and Chromatic both list them smallest first. A Docs page's heading shows the whole title, `Molecule/CopyButton`.
 - **A component only builds on its own level or smaller ones.** An atom never imports a molecule.
 - **The parts of a compound component share its level.** `Card.Title` is a molecule with `Card`.
 - **The level is in the title, not the folder.** Components stay in `src/<Name>/`.
