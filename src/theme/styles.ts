@@ -86,7 +86,7 @@ export const a11y = stylex.create({
   },
 });
 
-/** A card's frame: a thin border, a large radius, and the card color, or with `outline` the background it sits on. */
+/** A card's frame: a thin border and a large radius, on the background it sits on. */
 export const surface = stylex.create({
   card: {
     overflow: "hidden",
@@ -94,7 +94,6 @@ export const surface = stylex.create({
     borderStyle: "solid",
     borderColor: colors.border,
     borderRadius: radii.xl,
-    backgroundColor: colors.card,
     color: colors.foreground,
   },
   outline: {
