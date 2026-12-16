@@ -13,7 +13,7 @@ import {
 } from "react-icons/hi2";
 import { expect, waitFor, within } from "storybook/test";
 
-import { phoneModes } from "../../.storybook/modes";
+import { desktopModes, phoneModes } from "../../.storybook/modes";
 import Avatar from "../Avatar";
 import Brandmark from "../Brandmark";
 import Button from "../Button";
@@ -41,6 +41,7 @@ type Story = StoryObj<typeof meta>;
 /** The logo, the links, a call to action that moves into the menu on a phone, then the color scheme and Log in. */
 export const Default: Story = {
   globals: { viewport: { value: "desktop" } },
+  parameters: { chromatic: { modes: desktopModes } },
   render: () => (
     <>
       <Navbar>
@@ -85,6 +86,7 @@ export const Default: Story = {
 /** Menus of links: Products is `active`, the section you're in. */
 export const WithMenu: Story = {
   globals: { viewport: { value: "desktop" } },
+  parameters: { chromatic: { modes: desktopModes } },
   render: () => (
     <>
       <Navbar>
@@ -156,6 +158,7 @@ export const WithMenu: Story = {
 /** A megamenu: a menu with `columns` of titled sections, its links with icons. */
 export const Megamenu: Story = {
   globals: { viewport: { value: "desktop" } },
+  parameters: { chromatic: { modes: desktopModes } },
   render: () => (
     <>
       <Navbar>
@@ -256,6 +259,7 @@ export const Megamenu: Story = {
 /** Signed in: an avatar's account menu where Log in was. */
 export const SignedIn: Story = {
   globals: { viewport: { value: "desktop" } },
+  parameters: { chromatic: { modes: desktopModes } },
   render: () => (
     <>
       <Navbar>
@@ -334,6 +338,9 @@ export const Phone: Story = {
 /** Over a narrow `PageLayout`: the bar is as wide as a wide page, so the content sits inside it. */
 export const NarrowPage: Story = {
   globals: { viewport: { value: "wideDesktop" } },
+  parameters: {
+    chromatic: { modes: { ...desktopModes, desktop: { disable: true } } },
+  },
   render: () => (
     <PageLayout
       width="narrow"
