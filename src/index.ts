@@ -15,6 +15,7 @@ export type {
 } from "./theme/layout";
 
 // Components
+export { type AvatarProps, default as Avatar } from "./Avatar";
 export { type BadgeProps, default as Badge } from "./Badge";
 export { type BrandmarkProps, default as Brandmark } from "./Brandmark";
 export { type BusyIconProps, default as BusyIcon } from "./BusyIcon";
@@ -57,6 +58,15 @@ export {
   installTargetScript,
 } from "./InstallCTA/script";
 export {
+  type DropdownMenuContentProps,
+  type DropdownMenuGroupProps,
+  type DropdownMenuItemProps,
+  type DropdownMenuLinkItemProps,
+  type DropdownMenuProps,
+  type DropdownMenuTriggerProps,
+  default as DropdownMenu,
+} from "./DropdownMenu";
+export {
   type LabeledRadioInputProps,
   type RadioInputEvent,
   type RadioOptionProps,
@@ -67,6 +77,16 @@ export {
   default as LabeledTextInput,
 } from "./LabeledTextInput";
 export { type LogoProps, default as Logo } from "./Logo";
+export {
+  type NavbarActionsProps,
+  type NavbarBrandProps,
+  type NavbarLinkProps,
+  type NavbarLinksProps,
+  type NavbarMenuLinkProps,
+  type NavbarMenuProps,
+  type NavbarProps,
+  default as Navbar,
+} from "./Navbar";
 export {
   type PageLayoutProps,
   type PageLayoutWidth,
