@@ -5,7 +5,7 @@ import Stack from "../Stack";
 import Alert from "./";
 
 const meta = {
-  title: "Components/Alert",
+  title: "Molecules/Alert",
   component: Alert,
   args: {
     tone: "danger",
