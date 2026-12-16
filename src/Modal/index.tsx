@@ -13,9 +13,10 @@ import {
 import type { IconType } from "react-icons";
 import { HiXMark } from "react-icons/hi2";
 
+import Card from "../Card";
 import Group from "../Group";
 import Stack from "../Stack";
-import { control, focusRing, surface, transition } from "../theme/styles";
+import { control, focusRing, transition } from "../theme/styles";
 import {
   colors,
   fontSizes,
@@ -57,14 +58,6 @@ const styles = stylex.create({
     alignItems: "flex-start",
     paddingBlockStart: { default: space.md, [media.sm]: "12vh" },
   },
-  // The page's own background, framed as a card is.
-  panel: {
-    display: "grid",
-    gridTemplateRows: "minmax(0, 1fr)",
-    minHeight: 0,
-    backgroundColor: colors.background,
-    color: colors.foreground,
-  },
   popup: {
     position: "relative",
     display: "flex",
@@ -72,6 +65,7 @@ const styles = stylex.create({
     width: "100%",
     maxHeight: "100%",
     borderRadius: radii.xl,
+    backgroundColor: colors.background,
     outline: "none",
     opacity: { default: 1, [OUT]: 0 },
     transform: {
@@ -84,8 +78,8 @@ const styles = stylex.create({
   },
   close: {
     position: "absolute",
-    top: space.md,
-    insetInlineEnd: space.md,
+    top: { default: space.md, [media.sm]: space.lg },
+    insetInlineEnd: { default: space.md, [media.sm]: space.lg },
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
@@ -105,11 +99,10 @@ const styles = stylex.create({
     width: sizes.iconMd,
     height: sizes.iconMd,
   },
+  // A card part's side padding, the end clear of the close button.
   header: {
     flexShrink: 0,
-    paddingBlockStart: space.lg,
-    paddingBlockEnd: space.lg,
-    paddingInlineStart: space.lg,
+    paddingInlineStart: { default: space.lg, [media.sm]: space.xl },
     paddingInlineEnd: space["4xl"],
   },
   icon: {
@@ -141,16 +134,13 @@ const styles = stylex.create({
     flexGrow: 1,
     minHeight: 0,
     overflowY: "auto",
-    paddingInline: space.lg,
-    paddingBlockEnd: space.md,
+    paddingInline: { default: space.lg, [media.sm]: space.xl },
     fontSize: fontSizes.sm,
     lineHeight: lineHeights.normal,
   },
   footer: {
     flexShrink: 0,
-    paddingInline: space.lg,
-    paddingBlockStart: space.md,
-    paddingBlockEnd: space.lg,
+    paddingInline: { default: space.lg, [media.sm]: space.xl },
   },
 });
 
@@ -173,7 +163,7 @@ const widths = stylex.create({
 
 const titleSizes = stylex.create({
   sm: { fontSize: fontSizes.base },
-  md: { fontSize: fontSizes.base },
+  md: { fontSize: fontSizes.xl },
   lg: { fontSize: fontSizes.xl },
 });
 
@@ -235,9 +225,7 @@ const Content: FC<PropsWithChildren<ModalContentProps>> = ({
           {...stylex.props(styles.popup, widths[size])}
         >
           <SizeContext value={size}>
-            <div {...stylex.props(surface.outline, styles.panel)}>
-              <Stack gap="none">{children}</Stack>
-            </div>
+            <Card>{children}</Card>
           </SizeContext>
           <Dialog.Close
             aria-label="Close"
@@ -275,10 +263,10 @@ const Header: FC<PropsWithChildren<ModalHeaderProps>> = ({
         <span {...stylex.props(styles.icon, tones[tone])}>
           <Icon aria-hidden="true" {...stylex.props(styles.iconGlyph)} />
         </span>
-        <Stack gap="xs">{children}</Stack>
+        <Stack gap="sm">{children}</Stack>
       </Group>
     ) : (
-      <Stack gap="xs">{children}</Stack>
+      <Stack gap="sm">{children}</Stack>
     )}
   </div>
 );
