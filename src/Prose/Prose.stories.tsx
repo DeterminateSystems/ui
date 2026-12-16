@@ -7,7 +7,7 @@ import { withInertLinks, withWidth } from "../stories";
 import Prose from "./";
 
 const meta = {
-  title: "Organism/Prose",
+  title: "Organisms/Prose",
   component: Prose,
   tags: ["!autodocs"],
 } satisfies Meta<typeof Prose>;

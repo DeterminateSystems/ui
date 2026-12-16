@@ -7,7 +7,7 @@ import { Text } from "../stories";
 import Kbd from "./";
 
 const meta = {
-  title: "Atom/Kbd",
+  title: "Atoms/Kbd",
   component: Kbd,
   tags: ["!autodocs"],
 } satisfies Meta<typeof Kbd>;
