@@ -4,7 +4,7 @@ import { expect, fn } from "storybook/test";
 import SearchButton from "./";
 
 const meta = {
-  title: "Molecule/SearchButton",
+  title: "Molecules/SearchButton",
   component: SearchButton,
   args: { onClick: fn() },
 } satisfies Meta<typeof SearchButton>;
