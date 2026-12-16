@@ -94,6 +94,7 @@ export const SiblingSite: Story = {
     await expect(sibling.getAttribute("href")).toBe(
       "https://docs.determinate.systems/guides/flakehub-cache?phid=visitor-123",
     );
+    await userEvent.click(sibling);
     await new Promise((done) => setTimeout(done, 600));
     await expect(sibling).toHaveAttribute(
       "href",

@@ -42,6 +42,11 @@ export function newTabRel(href: string, hosts: readonly string[]): string {
   }
 }
 
+const pending = new WeakMap<
+  HTMLAnchorElement,
+  { clean: string; timer: ReturnType<typeof setTimeout> }
+>();
+
 export function attachVisitor(
   link: HTMLAnchorElement,
   id: string,
@@ -52,11 +57,17 @@ export function attachVisitor(
     const url = new URL(link.href);
     if (url.hostname === window.location.hostname) return;
     if (!isSiblingHost(url.hostname, hosts)) return;
-    const original = link.getAttribute("href");
+    const previous = pending.get(link);
+    const clean = previous?.clean ?? link.getAttribute("href");
+    if (clean === null) return;
+    if (previous) clearTimeout(previous.timer);
     url.searchParams.set(PHID_PARAM, id);
-    link.href = url.toString();
-    setTimeout(() => {
-      if (original !== null) link.setAttribute("href", original);
+    const tagged = url.toString();
+    link.href = tagged;
+    const timer = setTimeout(() => {
+      pending.delete(link);
+      if (link.href === tagged) link.setAttribute("href", clean);
     }, 500);
+    pending.set(link, { clean, timer });
   } catch {}
 }
