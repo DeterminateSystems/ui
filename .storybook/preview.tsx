@@ -14,6 +14,7 @@ import {
 } from "@storybook/addon-docs/blocks";
 
 import { COLOR_SCHEME_GLOBAL, startingColorScheme } from "./colorScheme";
+import { DocsPage } from "./DocsPage";
 import { themes } from "./themes";
 import { useToolbarScheme } from "./useToolbarScheme";
 import { allModes } from "./modes";
@@ -84,6 +85,7 @@ const preview: Preview = {
 
     docs: {
       container: ThemedDocs,
+      page: DocsPage,
     },
 
     a11y: {

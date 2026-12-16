@@ -8,7 +8,7 @@ import { withWidth } from "../stories";
 import Tabs from "./";
 
 const meta = {
-  title: "Components/Tabs",
+  title: "Molecules/Tabs",
   component: Tabs,
   args: { defaultValue: "overview" },
   argTypes: {
@@ -17,16 +17,16 @@ const meta = {
   decorators: [withWidth("36rem")],
   render: (args) => (
     <Tabs {...args}>
-      <Tabs.List label="Sections">
-        <Tabs.Tab value="overview">Overview</Tabs.Tab>
-        <Tabs.Tab value="install">Install</Tabs.Tab>
-        <Tabs.Tab value="usage">Usage</Tabs.Tab>
+      <Tabs.List label="Consectetur">
+        <Tabs.Tab value="overview">Lorem</Tabs.Tab>
+        <Tabs.Tab value="install">Ipsum</Tabs.Tab>
+        <Tabs.Tab value="usage">Dolor</Tabs.Tab>
       </Tabs.List>
       <Tabs.Panel value="overview">
-        Determinate Nix is Determinate Systems' distribution of Nix.
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
       </Tabs.Panel>
-      <Tabs.Panel value="install">Install it with the installer.</Tabs.Panel>
-      <Tabs.Panel value="usage">Then use it like any Nix.</Tabs.Panel>
+      <Tabs.Panel value="install">Sed do eiusmod tempor incididunt.</Tabs.Panel>
+      <Tabs.Panel value="usage">Ut labore et dolore magna aliqua.</Tabs.Panel>
     </Tabs>
   ),
 } satisfies Meta<typeof Tabs>;
@@ -55,26 +55,26 @@ export const BottomWithLink: Story = {
   args: { defaultValue: "macos" },
   render: (args) => (
     <Tabs {...args}>
-      <Tabs.Panel value="macos">Instructions for macOS.</Tabs.Panel>
-      <Tabs.Panel value="windows">Instructions for Windows.</Tabs.Panel>
-      <Tabs.Panel value="linux">Instructions for Linux.</Tabs.Panel>
+      <Tabs.Panel value="macos">Lorem ipsum dolor.</Tabs.Panel>
+      <Tabs.Panel value="windows">Dolor sit amet, consectetur.</Tabs.Panel>
+      <Tabs.Panel value="linux">Ipsum dolor sit amet.</Tabs.Panel>
       <Tabs.List
-        label="Operating system"
+        label="Lorem ipsum"
         placement="bottom"
         trailing={
           <Tabs.Link href="#nixos" icon={SiNixos}>
-            NixOS
+            Sit
           </Tabs.Link>
         }
       >
         <Tabs.Tab value="macos" icon={FaApple}>
-          macOS
+          Lorem
         </Tabs.Tab>
         <Tabs.Tab value="windows" icon={FaWindows}>
-          Windows
+          Dolor
         </Tabs.Tab>
         <Tabs.Tab value="linux" icon={FaLinux}>
-          Linux
+          Ipsum
         </Tabs.Tab>
       </Tabs.List>
     </Tabs>
@@ -89,25 +89,23 @@ export const LinkArrows: Story = {
   args: { defaultValue: "macos" },
   render: (args) => (
     <Tabs {...args}>
-      <Tabs.Panel value="macos">Instructions for macOS.</Tabs.Panel>
+      <Tabs.Panel value="macos">Lorem ipsum dolor.</Tabs.Panel>
       <Tabs.List
-        label="Operating system"
+        label="Lorem ipsum"
         trailing={
           <>
-            <Tabs.Link href={`${window.location.origin}/guide`}>
-              Guide
-            </Tabs.Link>
-            <Tabs.Link href=" https://example.com/">Elsewhere</Tabs.Link>
+            <Tabs.Link href={`${window.location.origin}/guide`}>Amet</Tabs.Link>
+            <Tabs.Link href=" https://example.com/">Aliquip</Tabs.Link>
           </>
         }
       >
-        <Tabs.Tab value="macos">macOS</Tabs.Tab>
+        <Tabs.Tab value="macos">Lorem</Tabs.Tab>
       </Tabs.List>
     </Tabs>
   ),
   play: async ({ canvas }) => {
-    const guide = canvas.getByRole("link", { name: "Guide" });
-    const elsewhere = canvas.getByRole("link", { name: "Elsewhere" });
+    const guide = canvas.getByRole("link", { name: "Amet" });
+    const elsewhere = canvas.getByRole("link", { name: "Aliquip" });
     await expect(guide.querySelector("svg")).toBeNull();
     await expect(elsewhere.querySelector("svg")).not.toBeNull();
   },
@@ -119,26 +117,26 @@ export const KeyboardNavigation: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
 
-    await userEvent.click(canvas.getByRole("tab", { name: "Overview" }));
+    await userEvent.click(canvas.getByRole("tab", { name: "Lorem" }));
     await userEvent.keyboard("{ArrowRight}");
 
-    const install = canvas.getByRole("tab", { name: "Install" });
+    const install = canvas.getByRole("tab", { name: "Ipsum" });
     await expect(install).toHaveAttribute("aria-selected", "true");
     await expect(install).toHaveFocus();
     // The panel the open tab names: Base UI can keep the last one mounted
     // for a moment as it switches.
     await expect(
-      canvas.getByRole("tabpanel", { name: "Install" }),
-    ).toHaveTextContent("Install it with the installer.");
+      canvas.getByRole("tabpanel", { name: "Ipsum" }),
+    ).toHaveTextContent("Sed do eiusmod tempor incididunt.");
 
     await userEvent.keyboard("{End}");
-    await expect(canvas.getByRole("tab", { name: "Usage" })).toHaveAttribute(
+    await expect(canvas.getByRole("tab", { name: "Dolor" })).toHaveAttribute(
       "aria-selected",
       "true",
     );
 
     await userEvent.keyboard("{ArrowRight}");
-    await expect(canvas.getByRole("tab", { name: "Overview" })).toHaveFocus();
+    await expect(canvas.getByRole("tab", { name: "Lorem" })).toHaveFocus();
   },
 };
 
@@ -151,8 +149,8 @@ export const KeyboardToLink: Story = {
   parameters: { chromatic: { disableSnapshot: true } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const linux = canvas.getByRole("tab", { name: "Linux" });
-    const nixos = canvas.getByRole("link", { name: "NixOS" });
+    const linux = canvas.getByRole("tab", { name: "Ipsum" });
+    const nixos = canvas.getByRole("link", { name: "Sit" });
 
     await userEvent.click(linux);
     await userEvent.keyboard("{ArrowRight}");
@@ -176,8 +174,8 @@ export const KeyboardToLinkRightToLeft: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const linux = canvas.getByRole("tab", { name: "Linux" });
-    const nixos = canvas.getByRole("link", { name: "NixOS" });
+    const linux = canvas.getByRole("tab", { name: "Ipsum" });
+    const nixos = canvas.getByRole("link", { name: "Sit" });
 
     await userEvent.click(linux);
     await userEvent.keyboard("{ArrowLeft}");
