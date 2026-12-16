@@ -101,6 +101,12 @@ export const SiblingSite: Story = {
       "https://docs.determinate.systems/guides/flakehub-cache",
     );
 
+    await new Promise((done) => setTimeout(done, 600));
+    await userEvent.pointer({ keys: "[MouseMiddle]", target: sibling });
+    await expect(sibling.getAttribute("href")).toBe(
+      "https://docs.determinate.systems/guides/flakehub-cache?phid=visitor-123",
+    );
+
     const other = canvas.getByRole("link", { name: "The installer's source" });
     await userEvent.click(other);
     await expect(other).toHaveAttribute(

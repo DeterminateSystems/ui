@@ -49,6 +49,7 @@ export const Anchor: FC<RouterLinkProps> = ({
   href,
   rel,
   onClick,
+  onAuxClick,
   ...props
 }) => {
   const {
@@ -64,10 +65,18 @@ export const Anchor: FC<RouterLinkProps> = ({
     props.download === undefined;
   const Element: ElementType<RouterLinkProps> = routed ? RouterLink : "a";
 
+  const attach = (link: HTMLAnchorElement) => {
+    const id = visitorId?.();
+    if (id) attachVisitor(link, id, siblingHosts);
+  };
   const click = (event: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(event);
-    const id = visitorId?.();
-    if (id) attachVisitor(event.currentTarget, id, siblingHosts);
+    attach(event.currentTarget);
+  };
+  // A middle click opens a new tab without a `click`.
+  const auxClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    onAuxClick?.(event);
+    if (event.button === 1) attach(event.currentTarget);
   };
 
   return (
@@ -76,6 +85,7 @@ export const Anchor: FC<RouterLinkProps> = ({
       href={href}
       rel={rel ?? (newTab ? newTabRel(href, siblingHosts) : undefined)}
       onClick={click}
+      onAuxClick={auxClick}
     />
   );
 };
