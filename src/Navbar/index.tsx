@@ -242,7 +242,7 @@ const Navbar: FC<NavbarProps> = ({
   return (
     <Collapsible.Root open={open} onOpenChange={setOpen}>
       <header {...stylex.props(styles.header)}>
-        <Container size="xl">
+        <Container size="2xl">
           <div {...stylex.props(styles.bar)}>
             <Group gap="md" wrap={false}>
               <NavbarContext.Provider value={{ place: "bar", label, close }}>
@@ -264,7 +264,7 @@ const Navbar: FC<NavbarProps> = ({
           </div>
         </Container>
         <Collapsible.Panel {...stylex.props(styles.panel)}>
-          <Container size="xl">
+          <Container size="2xl">
             <div {...stylex.props(styles.panelBody)}>
               <Stack gap="md">
                 <NavbarContext.Provider

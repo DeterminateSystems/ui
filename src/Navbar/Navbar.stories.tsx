@@ -21,6 +21,7 @@ import ColorSchemeToggle from "../ColorSchemeToggle";
 import Container from "../Container";
 import DropdownMenu from "../DropdownMenu";
 import Logo from "../Logo";
+import PageLayout from "../PageLayout";
 import Stack from "../Stack";
 import { Heading, Padding, Text, withInertLinks } from "../stories";
 import Navbar from "./";
@@ -44,7 +45,7 @@ export const Default: Story = {
     <>
       <Navbar>
         <Navbar.Brand href="/">
-          <Logo size="sm" hover />
+          <Logo size="lg" hover />
         </Navbar.Brand>
         <Navbar.Links>
           <Navbar.Link href="/docs" active>
@@ -88,7 +89,7 @@ export const WithMenu: Story = {
     <>
       <Navbar>
         <Navbar.Brand href="/">
-          <Brandmark size="md" hover />
+          <Brandmark size="lg" hover />
           Docs
         </Navbar.Brand>
         <Navbar.Links>
@@ -159,7 +160,7 @@ export const Megamenu: Story = {
     <>
       <Navbar>
         <Navbar.Brand href="/">
-          <Logo size="sm" hover />
+          <Logo size="lg" hover />
         </Navbar.Brand>
         <Navbar.Links>
           <Navbar.Menu label="Products" columns={3}>
@@ -259,7 +260,7 @@ export const SignedIn: Story = {
     <>
       <Navbar>
         <Navbar.Brand href="/">
-          <Logo size="sm" hover />
+          <Logo size="lg" hover />
         </Navbar.Brand>
         <Navbar.Links>
           <Navbar.Link href="/flakes" active>
@@ -327,5 +328,55 @@ export const Phone: Story = {
     await expect(
       canvas.getByRole("link", { name: "Get started" }),
     ).toBeVisible();
+  },
+};
+
+/** Over a narrow `PageLayout`: the bar is as wide as a wide page, so the content sits inside it. */
+export const NarrowPage: Story = {
+  globals: { viewport: { value: "wideDesktop" } },
+  render: () => (
+    <PageLayout
+      width="narrow"
+      header={
+        <Navbar>
+          <Navbar.Brand href="/">
+            <Logo size="lg" hover />
+          </Navbar.Brand>
+          <Navbar.Links>
+            <Navbar.Link href="/flakes">Flakes</Navbar.Link>
+            <Navbar.Link href="/organizations" active>
+              Organizations
+            </Navbar.Link>
+            <Navbar.Link href="/docs">Docs</Navbar.Link>
+          </Navbar.Links>
+          <Navbar.Actions>
+            <ColorSchemeToggle />
+            <Button href="/login" size="sm">
+              Log in
+            </Button>
+          </Navbar.Actions>
+        </Navbar>
+      }
+      content={
+        <Padding block="xl">
+          <Stack gap="lg">
+            <Heading size="lg">Register an organization</Heading>
+            <Text>
+              Organizations publish flakes, share private ones, and manage who
+              can see them.
+            </Text>
+          </Stack>
+        </Padding>
+      }
+    />
+  ),
+  play: async ({ canvas }) => {
+    const brand = canvas.getAllByRole("link")[0];
+    const heading = canvas.getByRole("heading", {
+      name: "Register an organization",
+    });
+    await expect(heading.getBoundingClientRect().left).toBeGreaterThan(
+      brand.getBoundingClientRect().left,
+    );
   },
 };
