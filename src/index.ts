@@ -36,6 +36,15 @@ export {
   type LineRange,
 } from "./CodeBlock";
 export { type CodeInlineProps, default as CodeInline } from "./CodeInline";
+export {
+  type ComboboxFooterProps,
+  type ComboboxGroupProps,
+  type ComboboxInputProps,
+  type ComboboxItemProps,
+  type ComboboxListProps,
+  type ComboboxProps,
+  default as Combobox,
+} from "./Combobox";
 export { default as ColorSchemeToggle } from "./ColorSchemeToggle";
 export { type CopyButtonProps, default as CopyButton } from "./CopyButton";
 export {
@@ -66,12 +75,17 @@ export {
   type LabeledTextInputProps,
   default as LabeledTextInput,
 } from "./LabeledTextInput";
+export { type KbdProps, default as Kbd } from "./Kbd";
 export { type LogoProps, default as Logo } from "./Logo";
 export {
   type PageLayoutProps,
   type PageLayoutWidth,
   default as PageLayout,
 } from "./PageLayout";
+export {
+  type SearchDialogProps,
+  default as SearchDialog,
+} from "./SearchDialog";
 export {
   type TabsLinkProps,
   type TabsListProps,
