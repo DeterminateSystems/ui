@@ -6,7 +6,7 @@ import { withWidth } from "../stories";
 import Combobox from "./";
 
 const meta = {
-  title: "Organism/Combobox",
+  title: "Organisms/Combobox",
   component: Combobox,
   tags: ["!autodocs"],
   args: { children: null },
