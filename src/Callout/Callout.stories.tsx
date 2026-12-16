@@ -31,7 +31,7 @@ const examples = {
 } as const;
 
 const meta = {
-  title: "Molecules/Callout",
+  title: "Molecule/Callout",
   component: Callout,
   args: { tone: "info", children: null },
   argTypes: {
