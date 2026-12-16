@@ -99,10 +99,21 @@ export {
   default as Navbar,
 } from "./Navbar";
 export {
+  type OnThisPageHeading,
+  type OnThisPageProps,
+  default as OnThisPage,
+} from "./OnThisPage";
+export {
   type PageLayoutProps,
   type PageLayoutWidth,
   default as PageLayout,
 } from "./PageLayout";
+export {
+  type SideNavLinkProps,
+  type SideNavProps,
+  type SideNavSectionProps,
+  default as SideNav,
+} from "./SideNav";
 export {
   type TabsLinkProps,
   type TabsListProps,

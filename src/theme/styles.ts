@@ -1,6 +1,13 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { colors, motion, radii } from "./tokens.stylex";
+import {
+  colors,
+  fontSizes,
+  motion,
+  radii,
+  sizes,
+  space,
+} from "./tokens.stylex";
 
 /* Shared styles: put them first in `stylex.props(...)`, as later ones win. */
 
@@ -77,5 +84,39 @@ export const surface = stylex.create({
     borderStyle: "solid",
     borderColor: colors.border,
     borderRadius: radii.xl,
+  },
+});
+
+/**
+ * A row in a list of links, as a navbar's menus and a docs sidebar have:
+ * quiet until it's pointed at, then a thin border and a faint fill. The
+ * current page's row (`aria-current="page"`) is in the text's color.
+ */
+export const navRow = stylex.create({
+  base: {
+    display: "flex",
+    alignItems: "center",
+    minHeight: sizes.controlSm,
+    paddingBlock: space.xs,
+    paddingInline: space.sm,
+    boxSizing: "border-box",
+    borderRadius: radii.md,
+    fontSize: fontSizes.sm,
+    textDecoration: "none",
+    color: {
+      default: colors.mutedForeground,
+      ":hover": colors.foreground,
+      ":is([aria-current=page])": colors.foreground,
+    },
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: {
+      default: "transparent",
+      ":hover": colors.border,
+    },
+    backgroundColor: {
+      default: "transparent",
+      ":hover": colors.muted,
+    },
   },
 });
