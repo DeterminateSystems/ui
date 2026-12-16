@@ -9,7 +9,7 @@ const meta = {
   title: "Components/Link",
   component: Link,
   decorators: [withInertLinks],
-  args: { href: "/flakes", children: "Browse flakes" },
+  args: { href: "/lorem", children: "dolor sit amet" },
 } satisfies Meta<typeof Link>;
 
 export default meta;
@@ -19,7 +19,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   render: (args) => (
     <Text>
-      Publish once, then <Link {...args} /> to see it alongside the rest.
+      Lorem ipsum, then <Link {...args} /> consectetur adipiscing elit.
     </Text>
   ),
 };
@@ -30,18 +30,18 @@ export const UnderlineOnHover: Story = {
   render: (args) => (
     <Stack as="ul" gap="xs">
       <li>
-        <Link {...args} href="/flakes">
-          Flakes
+        <Link {...args} href="/lorem">
+          Lorem
         </Link>
       </li>
       <li>
-        <Link {...args} href="/cache">
-          Cache
+        <Link {...args} href="/ipsum">
+          Ipsum
         </Link>
       </li>
       <li>
-        <Link {...args} href="/pricing">
-          Pricing
+        <Link {...args} href="/dolor">
+          Dolor
         </Link>
       </li>
     </Stack>
@@ -53,16 +53,16 @@ export const NewTab: Story = {
   args: {
     href: "https://github.com/NixOS/nixpkgs",
     target: "_blank",
-    children: "Nixpkgs",
+    children: "dolor sit amet",
   },
   render: (args) => (
     <Text>
-      The packages come from <Link {...args} />.
+      Lorem ipsum <Link {...args} />.
     </Text>
   ),
   play: async ({ canvas }) => {
     const link = canvas.getByRole("link", {
-      name: "Nixpkgs (opens in a new tab)",
+      name: "dolor sit amet (opens in a new tab)",
     });
     await expect(link).toHaveAttribute("rel", "noopener noreferrer");
   },
@@ -72,7 +72,7 @@ export const NewTab: Story = {
 export const SiblingSite: Story = {
   args: {
     href: "https://docs.determinate.systems/guides/flakehub-cache",
-    children: "Read the cache guide",
+    children: "Lorem ipsum dolor",
   },
   render: (args) => (
     <LinkProvider visitorId={() => "visitor-123"}>
@@ -82,14 +82,14 @@ export const SiblingSite: Story = {
         </Text>
         <Text>
           <Link href="https://github.com/DeterminateSystems/nix-installer">
-            The installer's source
+            Sit amet consectetur
           </Link>
         </Text>
       </Stack>
     </LinkProvider>
   ),
   play: async ({ canvas }) => {
-    const sibling = canvas.getByRole("link", { name: "Read the cache guide" });
+    const sibling = canvas.getByRole("link", { name: "Lorem ipsum dolor" });
     await userEvent.click(sibling);
     await expect(sibling.getAttribute("href")).toBe(
       "https://docs.determinate.systems/guides/flakehub-cache?phid=visitor-123",
@@ -107,7 +107,7 @@ export const SiblingSite: Story = {
       "https://docs.determinate.systems/guides/flakehub-cache?phid=visitor-123",
     );
 
-    const other = canvas.getByRole("link", { name: "The installer's source" });
+    const other = canvas.getByRole("link", { name: "Sit amet consectetur" });
     await userEvent.click(other);
     await expect(other).toHaveAttribute(
       "href",
@@ -134,20 +134,20 @@ export const WithRouter: Story = {
     <LinkProvider component={RouterLink}>
       <Stack gap="sm">
         <Text>
-          <Link href="/flakes">Browse flakes</Link>
+          <Link href="/lorem">Lorem ipsum</Link>
         </Text>
         <Text>
-          <Link href="https://nixos.org">NixOS</Link>
+          <Link href="https://nixos.org">Dolor sit</Link>
         </Text>
       </Stack>
     </LinkProvider>
   ),
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole("link", { name: "Browse flakes" }),
+      canvas.getByRole("link", { name: "Lorem ipsum" }),
     ).toHaveAttribute("data-router");
     await expect(
-      canvas.getByRole("link", { name: "NixOS" }),
+      canvas.getByRole("link", { name: "Dolor sit" }),
     ).not.toHaveAttribute("data-router");
   },
 };
@@ -158,21 +158,21 @@ export const CustomSiblingHosts: Story = {
     <LinkProvider visitorId={() => "visitor-123"} siblingHosts={["nixos.org"]}>
       <Stack gap="sm">
         <Text>
-          <Link href="https://nixos.org/download">Download NixOS</Link>
+          <Link href="https://nixos.org/download">Lorem ipsum</Link>
         </Text>
         <Text>
-          <Link href="https://docs.determinate.systems/">Determinate docs</Link>
+          <Link href="https://docs.determinate.systems/">Dolor sit amet</Link>
         </Text>
       </Stack>
     </LinkProvider>
   ),
   play: async ({ canvas }) => {
-    const listed = canvas.getByRole("link", { name: "Download NixOS" });
+    const listed = canvas.getByRole("link", { name: "Lorem ipsum" });
     await userEvent.click(listed);
     await expect(listed.getAttribute("href")).toBe(
       "https://nixos.org/download?phid=visitor-123",
     );
-    const unlisted = canvas.getByRole("link", { name: "Determinate docs" });
+    const unlisted = canvas.getByRole("link", { name: "Dolor sit amet" });
     await userEvent.click(unlisted);
     await expect(unlisted).toHaveAttribute(
       "href",
