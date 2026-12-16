@@ -12,7 +12,7 @@ import {
   type ReactNode,
 } from "react";
 import type { IconType } from "react-icons";
-import { HiBars3, HiCheck, HiChevronDown, HiXMark } from "react-icons/hi2";
+import { HiBars3, HiChevronDown, HiXMark } from "react-icons/hi2";
 
 import Container from "../Container";
 import Grid from "../Grid";
@@ -79,7 +79,10 @@ const styles = stylex.create({
     paddingInline: space.sm,
     borderRadius: radii.md,
     fontSize: fontSizes.sm,
-    fontWeight: fontWeights.medium,
+    fontWeight: {
+      default: fontWeights.medium,
+      ":is([aria-current=page])": fontWeights.semibold,
+    },
     textDecoration: "none",
     whiteSpace: "nowrap",
     cursor: "pointer",
@@ -87,14 +90,7 @@ const styles = stylex.create({
       default: colors.mutedForeground,
       ":hover": colors.foreground,
       ":is([aria-current=page])": colors.foreground,
-      ":is([data-active])": colors.foreground,
       ":is([data-popup-open])": colors.foreground,
-    },
-    backgroundColor: {
-      default: "transparent",
-      ":hover": colors.accent,
-      ":is([aria-current=page])": colors.accent,
-      ":is([data-active])": colors.accent,
     },
   },
   chevron: {
@@ -138,22 +134,19 @@ const styles = stylex.create({
       ":hover": colors.foreground,
       ":is([aria-current=page])": colors.foreground,
     },
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: {
+      default: "transparent",
+      ":hover": colors.border,
+    },
     backgroundColor: {
       default: "transparent",
-      ":hover": colors.accent,
+      ":hover": colors.muted,
     },
-  },
-  rowLabel: {
-    display: "inline-flex",
-    alignItems: "center",
   },
   current: {
     fontWeight: fontWeights.medium,
-  },
-  check: {
-    flexShrink: 0,
-    width: sizes.iconXs,
-    height: sizes.iconXs,
   },
   rowTall: {
     minHeight: sizes.control,
@@ -370,20 +363,6 @@ export interface NavbarLinkProps {
   children: ReactNode;
 }
 
-const RowLabel: FC<{ active?: boolean; children: ReactNode }> = ({
-  active,
-  children,
-}) => (
-  <span
-    {...stylex.props(styles.rowLabel, gaps.xs, active ? styles.current : null)}
-  >
-    {children}
-    {active ? (
-      <HiCheck aria-hidden="true" {...stylex.props(styles.check)} />
-    ) : null}
-  </span>
-);
-
 /** A link in the bar. */
 const Link: FC<NavbarLinkProps> = ({ href, active, children }) => {
   const { place, close } = useContext(NavbarContext);
@@ -402,7 +381,9 @@ const Link: FC<NavbarLinkProps> = ({ href, active, children }) => {
             styles.rowTall,
           )}
         >
-          <RowLabel active={active}>{children}</RowLabel>
+          <span {...stylex.props(active ? styles.current : null)}>
+            {children}
+          </span>
         </a>
       </li>
     );
@@ -424,8 +405,6 @@ const Link: FC<NavbarLinkProps> = ({ href, active, children }) => {
 export interface NavbarMenuProps {
   /** What it's a menu of: "Products". */
   label: string;
-  /** Highlights the trigger, for the section you're in. Off by default. */
-  active?: boolean;
   /** Lays out `Navbar.MenuSection`s side by side: a megamenu. */
   columns?: number;
   /** `Navbar.MenuLink`, or with `columns`, `Navbar.MenuSection`. */
@@ -433,7 +412,7 @@ export interface NavbarMenuProps {
 }
 
 /** A menu of more links in the bar. */
-const Menu: FC<NavbarMenuProps> = ({ label, active, columns, children }) => {
+const Menu: FC<NavbarMenuProps> = ({ label, columns, children }) => {
   const { place } = useContext(NavbarContext);
 
   if (place === "panel") {
@@ -456,7 +435,6 @@ const Menu: FC<NavbarMenuProps> = ({ label, active, columns, children }) => {
   return (
     <NavigationMenu.Item>
       <NavigationMenu.Trigger
-        data-active={active ? "" : undefined}
         {...stylex.props(
           control.reset,
           transition.colors,
@@ -536,7 +514,7 @@ const MenuLink: FC<NavbarMenuLinkProps> = ({
   const { place, close } = useContext(NavbarContext);
   const text = (
     <>
-      <RowLabel active={active}>{children}</RowLabel>
+      <span {...stylex.props(active ? styles.current : null)}>{children}</span>
       {description !== undefined ? (
         <span {...stylex.props(styles.description)}>{description}</span>
       ) : null}
