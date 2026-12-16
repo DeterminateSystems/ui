@@ -17,52 +17,50 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const flakes = [
-  "DeterminateSystems/nix-installer",
-  "DeterminateSystems/flake-checker",
-  "DeterminateSystems/flake-schemas",
-  "DeterminateSystems/fh",
-  "NixOS/nixpkgs",
-  "NixOS/nix",
-  "nix-community/home-manager",
-  "nix-community/disko",
+const words = [
+  "lorem ipsum",
+  "lorem dolor",
+  "sit amet",
+  "consectetur",
+  "lorem adipiscing",
+  "elit sed",
+  "eiusmod",
+  "tempor",
 ];
 
 /** A popup of suggestions under a search box, filtered as you type. */
 export const Default: Story = {
   render: () => (
-    <Combobox items={flakes}>
-      <Combobox.Input label="Find a flake" placeholder="Find a flake…" />
-      <Combobox.List empty="No flakes match.">
-        {(flake) => <Combobox.Item key={flake} title={flake} icon={HiCube} />}
+    <Combobox items={words}>
+      <Combobox.Input label="Lorem ipsum" placeholder="Lorem ipsum…" />
+      <Combobox.List empty="Dolor sit amet.">
+        {(word) => <Combobox.Item key={word} title={word} icon={HiCube} />}
       </Combobox.List>
     </Combobox>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const body = within(canvasElement.ownerDocument.body);
-    const input = canvas.getByRole("combobox", { name: "Find a flake" });
+    const input = canvas.getByRole("combobox", { name: "Lorem ipsum" });
 
-    await userEvent.type(input, "nix");
+    await userEvent.type(input, "lorem");
     await waitFor(() =>
       expect(body.getAllByRole("option").length).toBeGreaterThan(0),
     );
-    await expect(
-      body.queryByRole("option", { name: /flake-checker/ }),
-    ).toBeNull();
+    await expect(body.queryByRole("option", { name: /sit amet/ })).toBeNull();
 
     await userEvent.keyboard("{ArrowDown}{Enter}");
-    await expect(input).toHaveValue("NixOS/nixpkgs");
+    await expect(input).toHaveValue("lorem dolor");
   },
 };
 
 /** Nothing matches the query. */
 export const NoMatches: Story = {
   render: () => (
-    <Combobox items={flakes} defaultValue="zzz">
-      <Combobox.Input label="Find a flake" placeholder="Find a flake…" />
-      <Combobox.List empty="No flakes match.">
-        {(flake) => <Combobox.Item key={flake} title={flake} icon={HiCube} />}
+    <Combobox items={words} defaultValue="zzz">
+      <Combobox.Input label="Lorem ipsum" placeholder="Lorem ipsum…" />
+      <Combobox.List empty="Dolor sit amet.">
+        {(word) => <Combobox.Item key={word} title={word} icon={HiCube} />}
       </Combobox.List>
     </Combobox>
   ),
@@ -70,6 +68,6 @@ export const NoMatches: Story = {
     const canvas = within(canvasElement);
     const body = within(canvasElement.ownerDocument.body);
     await userEvent.click(canvas.getByRole("combobox"));
-    await expect(await body.findByText("No flakes match.")).toBeVisible();
+    await expect(await body.findByText("Dolor sit amet.")).toBeVisible();
   },
 };

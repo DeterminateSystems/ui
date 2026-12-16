@@ -27,44 +27,39 @@ type Story = StoryObj<typeof meta>;
 
 const pages = [
   {
-    href: "/flakehub/cache",
-    title: "FlakeHub Cache",
+    href: "/lorem",
+    title: "Lorem ipsum",
     sections: [
-      { href: "/flakehub/cache#push", title: "Pushing to the cache" },
-      { href: "/flakehub/cache#pull", title: "Pulling from the cache" },
+      { href: "/lorem#dolor", title: "Dolor sit amet" },
+      { href: "/lorem#consectetur", title: "Consectetur adipiscing" },
     ],
   },
   {
-    href: "/guides/migrating-to-flakehub-cache",
-    title: "Migrating to FlakeHub Cache",
-    sections: [
-      {
-        href: "/guides/migrating-to-flakehub-cache#cachix",
-        title: "From Cachix",
-      },
-    ],
+    href: "/lorem-sed",
+    title: "Lorem sed do eiusmod",
+    sections: [{ href: "/lorem-sed#tempor", title: "Tempor incididunt" }],
   },
   {
-    href: "/determinate-nix",
-    title: "Determinate Nix",
+    href: "/ut-enim",
+    title: "Ut enim",
     sections: [
-      { href: "/determinate-nix#install", title: "Installing" },
-      { href: "/determinate-nix#upgrade", title: "Upgrading" },
+      { href: "/ut-enim#minim", title: "Ad minim veniam" },
+      { href: "/ut-enim#nostrud", title: "Quis nostrud" },
     ],
   },
 ];
 
 /**
- * The docs' search: recent and suggested pages before you type, then pages
+ * Recent and suggested pages before you type, then pages
  * and their sections as the results come in. ⌘ K, Ctrl K, or `/` opens it.
  */
-export const Docs: Story = {
+export const Grouped: Story = {
   render: () => {
     const [query, setQuery] = useState("");
     const [results, setResults] = useState<typeof pages | null>([]);
     const [recent, setRecent] = useState([
-      { href: "/determinate-nix", title: "Determinate Nix" },
-      { href: "/flakehub/cache", title: "FlakeHub Cache" },
+      { href: "/ut-enim", title: "Ut enim" },
+      { href: "/lorem", title: "Lorem ipsum" },
     ]);
 
     useEffect(() => {
@@ -88,7 +83,7 @@ export const Docs: Story = {
 
     return (
       <SearchDialog
-        label="Search the docs"
+        label="Lorem ipsum"
         trigger={
           <Button
             variant="outline"
@@ -101,15 +96,15 @@ export const Docs: Story = {
       >
         <Combobox value={query} onValueChange={setQuery}>
           <Combobox.Input
-            label="Search the docs"
-            placeholder="Search the docs…"
+            label="Lorem ipsum"
+            placeholder="Lorem ipsum…"
             closeHint
           />
           {query.trim() === "" ? (
             <Combobox.List>
               {recent.length > 0 ? (
                 <Combobox.Group
-                  label="Recently viewed"
+                  label="Dolor sit"
                   action={
                     <Button
                       variant="ghost"
@@ -130,17 +125,17 @@ export const Docs: Story = {
                   ))}
                 </Combobox.Group>
               ) : null}
-              <Combobox.Group label="Suggested">
+              <Combobox.Group label="Amet">
                 <Combobox.Item
-                  href="/getting-started"
-                  title="Getting started"
-                  description="Install Determinate Nix and build your first flake"
+                  href="/exercitation"
+                  title="Exercitation ullamco"
+                  description="Laboris nisi ut aliquip ex ea commodo"
                   icon={HiBookOpen}
                 />
                 <Combobox.Item
-                  href="/flakehub"
-                  title="FlakeHub"
-                  description="Publish, discover, and cache flakes"
+                  href="/duis"
+                  title="Duis aute"
+                  description="Irure dolor in reprehenderit"
                   icon={HiBookOpen}
                 />
               </Combobox.Group>
@@ -186,21 +181,21 @@ export const Docs: Story = {
     const trigger = canvas.getByRole("button", { name: /Search/ });
 
     await userEvent.keyboard("{Meta>}k{/Meta}");
-    const dialog = await body.findByRole("dialog", { name: "Search the docs" });
+    const dialog = await body.findByRole("dialog", { name: "Lorem ipsum" });
     const input = within(dialog).getByRole("combobox");
     await waitFor(() => expect(input).toHaveFocus());
     await waitFor(() =>
       expect(
-        within(dialog).getByRole("group", { name: "Recently viewed" }),
+        within(dialog).getByRole("group", { name: "Dolor sit" }),
       ).toBeVisible(),
     );
 
-    await userEvent.type(input, "cache");
+    await userEvent.type(input, "lorem");
     await expect(
       await within(dialog).findByRole("option", {
-        name: /Pushing to the cache/,
+        name: /Dolor sit amet/,
       }),
-    ).toHaveAttribute("href", "/flakehub/cache#push");
+    ).toHaveAttribute("href", "/lorem#dolor");
     await waitFor(() =>
       expect(input.getAttribute("aria-activedescendant")).toBeTruthy(),
     );
@@ -211,44 +206,38 @@ export const Docs: Story = {
   },
 };
 
-const vulnerabilities = [
+const records = [
   {
-    id: "CVE-2026-31337",
-    severity: "critical",
-    summary: "Heap overflow in libxml2's HTML parser",
+    id: "LOREM-0001",
+    tone: "danger",
+    badge: "lorem",
+    summary: "Lorem ipsum dolor sit amet",
   },
   {
-    id: "CVE-2026-28810",
-    severity: "high",
-    summary: "OpenSSL accepts a malformed certificate chain",
+    id: "LOREM-0002",
+    tone: "warning",
+    badge: "ipsum",
+    summary: "Consectetur adipiscing elit",
   },
   {
-    id: "CVE-2026-27144",
-    severity: "medium",
-    summary: "curl leaks credentials on a cross-origin redirect",
+    id: "LOREM-0003",
+    tone: "info",
+    badge: "dolor",
+    summary: "Sed do eiusmod tempor",
   },
   {
-    id: "CVE-2026-20412",
-    severity: "low",
-    summary: "zlib reads past the end of a crafted stream",
+    id: "LOREM-0004",
+    tone: "neutral",
+    badge: "sit",
+    summary: "Incididunt ut labore",
   },
 ] as const;
 
-const tones = {
-  critical: "danger",
-  high: "warning",
-  medium: "info",
-  low: "neutral",
-} as const;
-
-/**
- * Vulnerabilities, by id or words from the summary, filtered here as you
- * type, each with its severity at the end.
- */
-export const Vulnerabilities: Story = {
+/** Filtered here as you type, each with a badge at the end. */
+export const WithMeta: Story = {
   render: () => (
     <SearchDialog
-      label="Search vulnerabilities"
+      label="Dolor sit amet"
       defaultOpen
       trigger={
         <Button variant="outline" size="sm">
@@ -256,19 +245,15 @@ export const Vulnerabilities: Story = {
         </Button>
       }
     >
-      <Combobox
-        items={vulnerabilities.map((entry) => `${entry.id} ${entry.summary}`)}
-      >
+      <Combobox items={records.map((entry) => `${entry.id} ${entry.summary}`)}>
         <Combobox.Input
-          label="Vulnerability ID or summary"
-          placeholder="Search vulnerabilities"
+          label="Dolor sit amet"
+          placeholder="Dolor sit amet…"
           closeHint
         />
-        <Combobox.List empty="Nothing on the dashboard matches.">
+        <Combobox.List empty="Nulla pariatur.">
           {(value) => {
-            const entry = vulnerabilities.find((item) =>
-              value.startsWith(item.id),
-            )!;
+            const entry = records.find((item) => value.startsWith(item.id))!;
             return (
               <Combobox.Item
                 key={entry.id}
@@ -277,8 +262,8 @@ export const Vulnerabilities: Story = {
                 title={entry.id}
                 description={entry.summary}
                 meta={
-                  <Badge tone={tones[entry.severity]} size="sm">
-                    {entry.severity}
+                  <Badge tone={entry.tone} size="sm">
+                    {entry.badge}
                   </Badge>
                 }
               />
@@ -291,16 +276,16 @@ export const Vulnerabilities: Story = {
   play: async ({ canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
     const dialog = await body.findByRole("dialog", {
-      name: "Search vulnerabilities",
+      name: "Dolor sit amet",
     });
     const input = within(dialog).getByRole("combobox");
 
-    await userEvent.type(input, "openssl");
+    await userEvent.type(input, "adipiscing");
     await waitFor(() =>
       expect(within(dialog).getAllByRole("option")).toHaveLength(1),
     );
     await expect(
-      within(dialog).getByRole("option", { name: /CVE-2026-28810/ }),
-    ).toHaveAttribute("href", "/v/CVE-2026-28810");
+      within(dialog).getByRole("option", { name: /LOREM-0002/ }),
+    ).toHaveAttribute("href", "/v/LOREM-0002");
   },
 };
