@@ -144,3 +144,32 @@ export const WithRouter: Story = {
     ).not.toHaveAttribute("data-router");
   },
 };
+
+/** A site's own list of sibling hosts, in place of `SIBLING_HOSTS`. */
+export const CustomSiblingHosts: Story = {
+  render: () => (
+    <LinkProvider visitorId={() => "visitor-123"} siblingHosts={["nixos.org"]}>
+      <Stack gap="sm">
+        <Text>
+          <Link href="https://nixos.org/download">Download NixOS</Link>
+        </Text>
+        <Text>
+          <Link href="https://docs.determinate.systems/">Determinate docs</Link>
+        </Text>
+      </Stack>
+    </LinkProvider>
+  ),
+  play: async ({ canvas }) => {
+    const listed = canvas.getByRole("link", { name: "Download NixOS" });
+    await userEvent.click(listed);
+    await expect(listed.getAttribute("href")).toBe(
+      "https://nixos.org/download?phid=visitor-123",
+    );
+    const unlisted = canvas.getByRole("link", { name: "Determinate docs" });
+    await userEvent.click(unlisted);
+    await expect(unlisted).toHaveAttribute(
+      "href",
+      "https://docs.determinate.systems/",
+    );
+  },
+};
