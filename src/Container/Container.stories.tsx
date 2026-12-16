@@ -13,7 +13,7 @@ const meta = {
   },
   args: {
     children: (
-      <Placeholder>Content, centered at the container's width</Placeholder>
+      <Placeholder>Lorem ipsum, centered at the container's width</Placeholder>
     ),
   },
 } satisfies Meta<typeof Container>;
@@ -29,10 +29,10 @@ export const Narrow: Story = {
     as: "main",
     children: (
       <Stack>
-        <Heading size="lg">Install Determinate Nix</Heading>
+        <Heading size="lg">Lorem ipsum dolor</Heading>
         <Text>
-          Determinate Nix installs in one command, on macOS and Linux, and the
-          installer records everything it changed, so you can put it all back.
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+          eiusmod tempor incididunt ut labore et dolore magna aliqua.
         </Text>
       </Stack>
     ),

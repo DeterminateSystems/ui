@@ -73,6 +73,19 @@ export const steps = stylex.defineConsts({
   xl: "@container (width >= 80rem)",
 });
 
+/**
+ * What sits over the page, lowest first: a sticky header, then popovers
+ * and menus, then modals, then toasts, which stay above a modal. Every
+ * `zIndex` comes from here; a new layer goes in this order, not between
+ * numbers picked by hand.
+ */
+export const layers = stylex.defineConsts({
+  sticky: "30",
+  popover: "40",
+  modal: "50",
+  toast: "60",
+});
+
 export const colors = stylex.defineVars({
   background: `light-dark(${palette.white}, ${palette.darkPage})`,
   foreground: `light-dark(${palette.gray900}, ${palette.white})`,

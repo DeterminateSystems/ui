@@ -1,6 +1,7 @@
 "use client";
 
 import * as stylex from "@stylexjs/stylex";
+import { Anchor } from "../Link";
 import {
   Children,
   createContext,
@@ -73,7 +74,7 @@ const styles = stylex.create({
       ":has([data-card-link]:hover)": colors.borderHover,
     },
     backgroundColor: {
-      default: colors.card,
+      default: "transparent",
       ":has([data-card-link]:hover)": colors.muted,
     },
     outlineStyle: {
@@ -387,10 +388,10 @@ const Title: FC<CardTitleProps> = ({
       {href === undefined ? (
         children
       ) : (
-        <a
+        <Anchor
           href={href}
           data-card-link=""
-          {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+          {...(external && { target: "_blank" })}
           {...stylex.props(styles.titleLink)}
         >
           {children}
@@ -400,7 +401,7 @@ const Title: FC<CardTitleProps> = ({
               (opens in a new tab)
             </span>
           ) : null}
-        </a>
+        </Anchor>
       )}
     </Element>
   );
