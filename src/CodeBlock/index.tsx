@@ -153,15 +153,12 @@ const styles = stylex.create({
     gridColumn: "1 / -1",
     gridTemplateColumns: "subgrid",
   },
-  // A row like a line's: with numbers, the icon in their column and the
-  // words where the code starts.
   fold: {
-    display: "grid",
+    display: "flex",
     gridColumn: "1 / -1",
-    gridTemplateColumns: "subgrid",
     alignItems: "center",
+    justifyContent: "center",
     paddingInline: space.md,
-    textAlign: "start",
     fontSize: fontSizes.xs,
     color: {
       default: colors.mutedForeground,
@@ -170,9 +167,6 @@ const styles = stylex.create({
     backgroundColor: `color-mix(in srgb, ${colors.border} 40%, transparent)`,
     cursor: "pointer",
   },
-  gutter: { display: "flex", justifyContent: "flex-end" },
-  // Without numbers: the icon, then the words, from where the code starts.
-  inline: { display: "flex", alignItems: "center" },
   icon: {
     flexShrink: 0,
     width: sizes.iconSm,
@@ -334,11 +328,7 @@ const CodeBlock: FC<CodeBlockProps> = ({
     const start = index;
     while (index < lines.length && collapsed.has(index + 1)) index++;
     rows.push(
-      <Section
-        key={`section-${start}`}
-        count={index - start}
-        showLineNumbers={showLineNumbers}
-      >
+      <Section key={`section-${start}`} count={index - start}>
         {lines
           .slice(start, index)
           .map((line, offset) => renderLine(line, start + offset))}
@@ -410,13 +400,11 @@ const CodeBlock: FC<CodeBlockProps> = ({
 /** Folded lines: a row that says how many, and shows them when clicked. */
 const Section: FC<{
   count: number;
-  showLineNumbers: boolean;
   children: ReactNode;
-}> = ({ count, showLineNumbers, children }) => {
+}> = ({ count, children }) => {
   const [open, setOpen] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const label = `${count} collapsed ${count === 1 ? "line" : "lines"}`;
-  const icon = <GoUnfold aria-hidden="true" {...stylex.props(styles.icon)} />;
 
   // The row goes once it's opened: keep the reader's place on the lines.
   useEffect(() => {
@@ -438,19 +426,11 @@ const Section: FC<{
             focusRing.offset,
             focusRing.inset,
             styles.fold,
+            gaps.xs,
           )}
         >
-          {showLineNumbers ? (
-            <>
-              <span {...stylex.props(styles.gutter)}>{icon}</span>
-              <span>{label}</span>
-            </>
-          ) : (
-            <span {...stylex.props(styles.inline, gaps.xs)}>
-              {icon}
-              {label}
-            </span>
-          )}
+          <GoUnfold aria-hidden="true" {...stylex.props(styles.icon)} />
+          {label}
         </Collapsible.Trigger>
       )}
       <Collapsible.Panel
