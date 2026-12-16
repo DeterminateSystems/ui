@@ -48,7 +48,7 @@ Links are the exception. A link stays a real `<a>`. Base UI has no link primitiv
 
 The library is organized by [atomic design](https://atomicdesign.bradfrost.com). Every component has a level, from smallest to largest:
 
-- **Tokens:** the theme's values, in `src/theme/`.
+- **Token:** the theme's values, in `src/theme/`, with a page each for colors and fonts.
 - **Atom:** one thing that can't be split further: `Button`, `Badge`, `Logo`.
 - **Molecule:** a few atoms working as one: `CopyButton`, `LabeledTextInput`, `Tabs`, `Card`.
 - **Organism:** a whole section of a page: `CodeBlock`, a navbar, a modal.
