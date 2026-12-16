@@ -4,6 +4,7 @@ import { Menu as BaseMenu } from "@base-ui/react/menu";
 import * as stylex from "@stylexjs/stylex";
 import type { FC, ReactElement, ReactNode } from "react";
 
+import { Anchor } from "../Link";
 import { gaps } from "../theme/layout";
 import { control, focusRing, transition } from "../theme/styles";
 import {
@@ -223,7 +224,11 @@ export interface DropdownMenuLinkItemProps extends ItemContentProps {
 
 /** A link in the menu. */
 const LinkItem: FC<DropdownMenuLinkItemProps> = ({ href, ...content }) => (
-  <BaseMenu.LinkItem render={<a href={href} />} closeOnClick {...itemStyles()}>
+  <BaseMenu.LinkItem
+    render={<Anchor href={href} />}
+    closeOnClick
+    {...itemStyles()}
+  >
     <ItemContent {...content} />
   </BaseMenu.LinkItem>
 );

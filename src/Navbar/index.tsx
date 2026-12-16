@@ -14,9 +14,11 @@ import {
 import type { IconType } from "react-icons";
 import { HiBars3, HiChevronDown, HiXMark } from "react-icons/hi2";
 
+import Button from "../Button";
 import Container from "../Container";
 import Grid from "../Grid";
 import Group from "../Group";
+import { Anchor } from "../Link";
 import Logo from "../Logo";
 import Stack from "../Stack";
 import { gaps } from "../theme/layout";
@@ -159,21 +161,6 @@ const styles = stylex.create({
     fontSize: fontSizes.xs,
     color: colors.mutedForeground,
   },
-  iconButton: {
-    alignItems: "center",
-    justifyContent: "center",
-    flexShrink: 0,
-    width: sizes.control,
-    height: sizes.control,
-    borderRadius: radii.md,
-    cursor: "pointer",
-    color: colors.foreground,
-    backgroundColor: { default: "transparent", ":hover": colors.accent },
-  },
-  icon: {
-    width: sizes.iconLg,
-    height: sizes.iconLg,
-  },
   panel: {
     display: { default: "block", [media.lg]: "none" },
     position: "absolute",
@@ -251,18 +238,18 @@ const Navbar: FC<NavbarProps> = ({
               <NavbarContext.Provider value={{ place: "bar", label, close }}>
                 {children}
               </NavbarContext.Provider>
-              <Collapsible.Trigger
-                aria-label={menuLabel}
-                {...stylex.props(
-                  control.reset,
-                  transition.colors,
-                  focusRing.offset,
-                  styles.narrow,
-                  styles.iconButton,
-                )}
-              >
-                <MenuIcon aria-hidden="true" {...stylex.props(styles.icon)} />
-              </Collapsible.Trigger>
+              <div {...stylex.props(styles.narrow)}>
+                <Collapsible.Trigger
+                  render={
+                    <Button
+                      variant="ghost"
+                      size="md"
+                      icon={<MenuIcon />}
+                      aria-label={menuLabel}
+                    />
+                  }
+                />
+              </div>
             </Group>
           </div>
         </Container>
@@ -298,7 +285,7 @@ const Brand: FC<NavbarBrandProps> = ({ href, label, children }) => {
   if (place === "panel") return null;
 
   return (
-    <a
+    <Anchor
       href={href}
       aria-label={label}
       {...stylex.props(
@@ -309,7 +296,7 @@ const Brand: FC<NavbarBrandProps> = ({ href, label, children }) => {
       )}
     >
       {children ?? <Logo size="lg" hover />}
-    </a>
+    </Anchor>
   );
 };
 
@@ -373,7 +360,7 @@ const Link: FC<NavbarLinkProps> = ({ href, active, children }) => {
   if (place === "panel") {
     return (
       <li>
-        <a
+        <Anchor
           href={href}
           aria-current={active ? "page" : undefined}
           onClick={close}
@@ -387,7 +374,7 @@ const Link: FC<NavbarLinkProps> = ({ href, active, children }) => {
           <span {...stylex.props(active ? styles.current : null)}>
             {children}
           </span>
-        </a>
+        </Anchor>
       </li>
     );
   }
@@ -395,7 +382,7 @@ const Link: FC<NavbarLinkProps> = ({ href, active, children }) => {
   return (
     <NavigationMenu.Item>
       <NavigationMenu.Link
-        render={<a href={href} />}
+        render={<Anchor href={href} />}
         active={active}
         {...stylex.props(transition.colors, focusRing.offset, styles.item)}
       >
@@ -538,7 +525,7 @@ const MenuLink: FC<NavbarMenuLinkProps> = ({
   if (place === "panel") {
     return (
       <li>
-        <a
+        <Anchor
           href={href}
           aria-current={active ? "page" : undefined}
           onClick={close}
@@ -550,7 +537,7 @@ const MenuLink: FC<NavbarMenuLinkProps> = ({
           )}
         >
           {content}
-        </a>
+        </Anchor>
       </li>
     );
   }
@@ -558,7 +545,7 @@ const MenuLink: FC<NavbarMenuLinkProps> = ({
   return (
     <li>
       <NavigationMenu.Link
-        render={<a href={href} />}
+        render={<Anchor href={href} />}
         active={active}
         closeOnClick
         {...stylex.props(transition.colors, focusRing.inset, styles.row)}
