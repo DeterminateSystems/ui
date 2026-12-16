@@ -58,7 +58,7 @@ Pages are the sites' own, not the library's.
 
 The layout components (`Stack`, `Group`, `Grid`, `Container`) sit apart from the levels, under `Layout`, because every level uses them. They count as atoms, so any component can build on them, and `Layout` sorts between `Atoms` and `Molecules`.
 
-- **A story's title is `{Levels}/{Name}`,** with the level plural and nothing nested under it: `title: "Molecules/CopyButton"`. The sidebar groups by the plural, and a Docs page's heading shows the level singular, `Molecule/CopyButton`. The levels sort alphabetically in order of size, so Storybook and Chromatic both list them smallest first.
+- **A story's title is `{Levels}/{Name}`,** with the level plural and nothing nested under it: `title: "Molecules/CopyButton"`. The sidebar groups by the plural, and a Docs page's heading and the browser tab show the level singular, `Molecule/CopyButton`. The levels sort alphabetically in order of size, so Storybook and Chromatic both list them smallest first.
 - **A component only builds on its own level or smaller ones.** An atom never imports a molecule.
 - **The parts of a compound component share its level.** `Card.Title` is a molecule with `Card`.
 - **The level is in the title, not the folder.** Components stay in `src/<Name>/`.

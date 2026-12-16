@@ -8,8 +8,7 @@ import {
   useOf,
 } from "@storybook/addon-docs/blocks";
 
-/** "Atoms/Button" as "Atom/Button": the sidebar's group is plural, the heading's level singular. */
-const heading = (title: string) => title.replace(/^(\w+?)s\//, "$1/");
+import { heading } from "./heading";
 
 /** Storybook's Docs page, headed with the level and the name. */
 export function DocsPage() {
