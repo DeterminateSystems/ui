@@ -1,7 +1,7 @@
 "use client";
 
 import * as stylex from "@stylexjs/stylex";
-import { Anchor } from "../Link/Anchor";
+import { Anchor } from "../Link";
 import {
   Children,
   createContext,

@@ -3,8 +3,7 @@ import { expect, userEvent } from "storybook/test";
 
 import { Text, withInertLinks } from "../stories";
 import Stack from "../Stack";
-import Link, { LinkProvider } from "./";
-import type { RouterLinkProps } from "./Anchor";
+import Link, { LinkProvider, type RouterLinkProps } from "./";
 
 const meta = {
   title: "Components/Link",

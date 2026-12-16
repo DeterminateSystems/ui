@@ -6,7 +6,7 @@ import {
 } from "@base-ui/react/direction-provider";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import * as stylex from "@stylexjs/stylex";
-import { Anchor } from "../Link/Anchor";
+import { Anchor } from "../Link";
 import {
   createContext,
   useContext,

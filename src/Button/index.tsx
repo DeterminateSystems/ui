@@ -1,6 +1,6 @@
 import { Button as BaseButton } from "@base-ui/react/button";
 import * as stylex from "@stylexjs/stylex";
-import { Anchor } from "../Link/Anchor";
+import { Anchor } from "../Link";
 import type {
   AnchorHTMLAttributes,
   ButtonHTMLAttributes,
