@@ -4,17 +4,17 @@ import { Toast as BaseToast } from "@base-ui/react/toast";
 import * as stylex from "@stylexjs/stylex";
 import type { FC, ReactNode } from "react";
 import type { IconType } from "react-icons";
-import { HiXMark } from "react-icons/hi2";
 import {
-  LuCircleCheck,
-  LuInfo,
-  LuOctagonAlert,
-  LuTriangleAlert,
-} from "react-icons/lu";
+  HiOutlineCheckCircle,
+  HiOutlineExclamationCircle,
+  HiOutlineExclamationTriangle,
+  HiOutlineInformationCircle,
+  HiXMark,
+} from "react-icons/hi2";
 
 import BusyIcon from "../BusyIcon";
 import Button from "../Button";
-import { control, focusRing, surface, transition } from "../theme/styles";
+import { focusRing, surface } from "../theme/styles";
 import {
   colors,
   fontSizes,
@@ -22,7 +22,6 @@ import {
   layers,
   lineHeights,
   media,
-  radii,
   sizes,
   space,
 } from "../theme/tokens.stylex";
@@ -32,17 +31,16 @@ export type ToastTone =
   "neutral" | "info" | "success" | "warning" | "danger" | "loading";
 
 const icons: Partial<Record<ToastTone, IconType>> = {
-  info: LuInfo,
-  success: LuCircleCheck,
-  warning: LuTriangleAlert,
-  danger: LuOctagonAlert,
+  info: HiOutlineInformationCircle,
+  success: HiOutlineCheckCircle,
+  warning: HiOutlineExclamationTriangle,
+  danger: HiOutlineExclamationCircle,
 };
 
 // How far each toast behind the front one peeks out, and the gap between them when they spread.
 const PEEK = space.sm;
 const GAP = space.sm;
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
-const HOVER = "@media (hover: hover)";
 
 /*
   Stacked, each toast behind the front one is smaller and peeks out above it; on hover or focus
@@ -57,9 +55,11 @@ const styles = stylex.create({
       [media.sm]: sizes.toast,
     },
   },
+  // It floats over the page, so it paints the page's own background.
   toast: {
     position: "absolute",
     width: "100%",
+    backgroundColor: colors.background,
     boxSizing: "border-box",
     overflow: "visible",
     userSelect: "none",
@@ -132,23 +132,6 @@ const styles = stylex.create({
   action: {
     flexShrink: 0,
     alignSelf: "center",
-  },
-  close: {
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-    flexShrink: 0,
-    width: sizes.controlXs,
-    height: sizes.controlXs,
-    borderRadius: radii.sm,
-    color: {
-      default: colors.mutedForeground,
-      [HOVER]: { default: colors.mutedForeground, ":hover": colors.foreground },
-    },
-    backgroundColor: {
-      default: "transparent",
-      [HOVER]: { default: "transparent", ":hover": colors.accent },
-    },
   },
 });
 
@@ -338,17 +321,16 @@ const Item: FC<{ toast: BaseToast.Root.ToastObject<ToastData> }> = ({
         {/* Base UI hides the close button from screen readers, but it's focusable: a focusable
             control has to be announced. */}
         <BaseToast.Close
-          aria-label="Dismiss"
           aria-hidden={false}
-          {...stylex.props(
-            control.reset,
-            transition.colors,
-            focusRing.offset,
-            styles.close,
-          )}
-        >
-          <HiXMark aria-hidden="true" {...stylex.props(styles.glyph)} />
-        </BaseToast.Close>
+          render={
+            <Button
+              variant="ghost"
+              size="sm"
+              icon={<HiXMark />}
+              aria-label="Dismiss"
+            />
+          }
+        />
       </BaseToast.Content>
     </BaseToast.Root>
   );
