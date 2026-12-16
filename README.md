@@ -13,7 +13,7 @@ The package ships them uncompiled, and your site compiles them along with its ow
 - **Links:** `LinkProvider`, set once, sends every link in the library, `Link` and `Button`'s included, through a site's router, and carries the visitor's PostHog id to Determinate's other sites.
 - **Dark mode:** `ColorSchemeToggle` and `ThemeProvider`, from next-themes, and a `<head>` script, `colorSchemeScript`.
 
-Storybook has every component with its options and examples, and pages for the theme's colors and fonts.
+Storybook has every component with its options and examples, from atoms up to templates, and pages for the theme's colors and fonts.
 See [Development](#development) to run it.
 
 ## Usage
