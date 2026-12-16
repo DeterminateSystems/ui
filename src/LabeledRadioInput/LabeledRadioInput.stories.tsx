@@ -5,27 +5,27 @@ import { withWidth } from "../stories";
 import LabeledRadioInput from "./";
 
 const meta = {
-  title: "Components/LabeledRadioInput",
+  title: "Molecules/LabeledRadioInput",
   component: LabeledRadioInput,
   args: {
     name: "orgType",
-    label: "This organization belongs to:",
+    label: "Lorem ipsum dolor:",
     options: [
       {
-        value: "Personal",
+        value: "Lorem",
         children: (
           <>
-            <strong>My personal account.</strong> This organization is for you,
-            Ada Lovelace.
+            <strong>Sed do eiusmod.</strong> Ut enim ad minim veniam,
+            Consectetur.
           </>
         ),
       },
       {
-        value: "Business",
+        value: "Ipsum",
         children: (
           <>
-            <strong>A business or institution.</strong> For example, Determinate
-            Systems, Inc., or the World Health Organization.
+            <strong>Dolor sit amet.</strong> Quis nostrud, exercitation Tempor
+            incididunt ut labore.
           </>
         ),
       },
@@ -42,44 +42,44 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   play: async ({ args, canvas, userEvent }) => {
     await expect(
-      canvas.getByRole("radiogroup", { name: "This organization belongs to:" }),
+      canvas.getByRole("radiogroup", { name: "Lorem ipsum dolor:" }),
     ).toBeVisible();
 
-    await userEvent.click(canvas.getByText("A business or institution."));
+    await userEvent.click(canvas.getByText("Dolor sit amet."));
     await expect(
-      canvas.getByRole("radio", { name: /A business or institution/ }),
+      canvas.getByRole("radio", { name: /Dolor sit amet/ }),
     ).toBeChecked();
     await expect(args.onChange).toHaveBeenLastCalledWith({
-      target: { name: "orgType", value: "Business" },
+      target: { name: "orgType", value: "Ipsum" },
       type: "change",
     });
 
     // Moving between options isn't a blur.
     await userEvent.keyboard("{ArrowUp}");
     await expect(
-      canvas.getByRole("radio", { name: /My personal account/ }),
+      canvas.getByRole("radio", { name: /Sed do eiusmod/ }),
     ).toBeChecked();
     await expect(args.onBlur).not.toHaveBeenCalled();
 
     // Leaving the group is.
     await userEvent.tab();
     await expect(args.onBlur).toHaveBeenLastCalledWith({
-      target: { name: "orgType", value: "Personal" },
+      target: { name: "orgType", value: "Lorem" },
       type: "blur",
     });
   },
 };
 
 export const Selected: Story = {
-  args: { selected: "Personal" },
+  args: { selected: "Lorem" },
 };
 
 /** Set by the form, as `value={watch("orgType")}` does. */
 export const Controlled: Story = {
-  args: { value: "Business" },
+  args: { value: "Ipsum" },
   play: async ({ args, canvas, userEvent }) => {
     const business = canvas.getByRole("radio", {
-      name: /A business or institution/,
+      name: /Dolor sit amet/,
     });
     await expect(business).toBeChecked();
 
@@ -87,14 +87,14 @@ export const Controlled: Story = {
     await userEvent.tab();
     await userEvent.tab();
     await expect(args.onBlur).toHaveBeenLastCalledWith({
-      target: { name: "orgType", value: "Business" },
+      target: { name: "orgType", value: "Ipsum" },
       type: "blur",
     });
 
     // A choice goes to `onChange`; the form decides what shows.
-    await userEvent.click(canvas.getByText("My personal account."));
+    await userEvent.click(canvas.getByText("Sed do eiusmod."));
     await expect(args.onChange).toHaveBeenLastCalledWith({
-      target: { name: "orgType", value: "Personal" },
+      target: { name: "orgType", value: "Lorem" },
       type: "change",
     });
     await expect(business).toBeChecked();
@@ -104,11 +104,11 @@ export const Controlled: Story = {
 export const WithError: Story = {
   args: {
     required: true,
-    help: "You can't change this later.",
-    error: "Choose who the organization belongs to.",
+    help: "Ut enim ad minim veniam.",
+    error: "Adipiscing elit, sed do eiusmod.",
   },
 };
 
 export const Disabled: Story = {
-  args: { selected: "Business", disabled: true },
+  args: { selected: "Ipsum", disabled: true },
 };

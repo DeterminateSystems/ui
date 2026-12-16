@@ -6,7 +6,7 @@ import { Text, Width } from "../stories";
 import CodeInline from "./";
 
 const meta = {
-  title: "Components/CodeInline",
+  title: "Atoms/CodeInline",
   component: CodeInline,
   args: { code: "FlakeHub" },
   decorators: [

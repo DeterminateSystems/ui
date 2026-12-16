@@ -44,6 +44,26 @@ Links are the exception. A link stays a real `<a>`. Base UI has no link primitiv
 - **Inherit fonts.** Components don't set `font-family`, except `fonts.mono` for code and code-like text, such as a file name. A button resets with `control.reset`, which inherits the page's font.
 - **Inherit the background** when it would just be the page's black or white. `PageLayout` sets the page's background, and nothing else sets it. Set a background only when it's a different color, such as a card in dark mode, a code well or a filled button.
 
+## Atomic design
+
+The library is organized by [atomic design](https://atomicdesign.bradfrost.com). Every component has a level, from smallest to largest:
+
+- **Tokens:** the theme's values, in `src/theme/`, with a page each for colors and fonts.
+- **Atoms:** one thing that can't be split further: `Button`, `Badge`, `Logo`.
+- **Molecules:** a few atoms working as one: `CopyButton`, `LabeledTextInput`, `Tabs`, `Card`.
+- **Organisms:** a whole section of a page: `CodeBlock`, a navbar, a modal.
+- **Templates:** a page's frame, with no content of its own: `PageLayout`.
+
+Pages are the sites' own, not the library's.
+
+The layout components (`Stack`, `Group`, `Grid`, `Container`) sit apart from the levels, under `Layout`, because every level uses them. They count as atoms, so any component can build on them, and `Layout` sorts between `Atoms` and `Molecules`.
+
+- **A story's title is `{Levels}/{Name}`,** with the level plural and nothing nested under it: `title: "Molecules/CopyButton"`. The sidebar groups by the plural, and a Docs page's heading and the browser tab show the level singular, `Molecule/CopyButton`. The levels sort alphabetically in order of size, so Storybook and Chromatic both list them smallest first.
+- **A component only builds on its own level or smaller ones.** An atom never imports a molecule.
+- **The parts of a compound component share its level.** `Card.Title` is a molecule with `Card`.
+- **The level is in the title, not the folder.** Components stay in `src/<Name>/`.
+- **Stories use lorem ipsum,** except for the organisms that carry our own copy and go straight into our sites, like `InstallCTA`.
+
 ## Components
 
 - **Break every component into reusable subcomponents,** so the same thing always looks and behaves the same way.

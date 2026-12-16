@@ -6,7 +6,7 @@ import { Text } from "../stories";
 import Brandmark from "./";
 
 const meta = {
-  title: "Components/Brandmark",
+  title: "Atoms/Brandmark",
   component: Brandmark,
   args: { label: "Determinate Systems" },
   argTypes: {

@@ -17,16 +17,16 @@ const meta = {
   args: {
     minChildWidth: "12rem",
     children: [
-      <Placeholder key="nixpkgs">NixOS/nixpkgs</Placeholder>,
+      <Placeholder key="nixpkgs">ipsum/amet</Placeholder>,
       <Placeholder key="installer">
-        DeterminateSystems/nix-installer, for macOS, Linux, and WSL
+        lorem/ipsum, dolor sit amet consectetur
       </Placeholder>,
-      <Placeholder key="fh">DeterminateSystems/fh</Placeholder>,
+      <Placeholder key="fh">lorem/dolor</Placeholder>,
       <Placeholder key="hardware">
-        NixOS/nixos-hardware, with modules for laptops, desktops, and boards
+        adipiscing/elit, sed do eiusmod tempor incididunt
       </Placeholder>,
-      <Placeholder key="nix-src">DeterminateSystems/nix-src</Placeholder>,
-      <Placeholder key="home-manager">nix-community/home-manager</Placeholder>,
+      <Placeholder key="nix-src">lorem/sit</Placeholder>,
+      <Placeholder key="home-manager">consectetur/elit</Placeholder>,
     ],
   },
 } satisfies Meta<typeof Grid>;

@@ -16,17 +16,17 @@ const tones = [
 ] as const;
 const labels = {
   neutral: "Cancel",
-  info: "Learn more",
+  info: "Adipiscing",
   success: "Approve",
-  highlight: "Try it",
-  warning: "Revoke token",
-  danger: "Delete cache",
+  highlight: "Elit",
+  warning: "Dolor sit",
+  danger: "Lorem ipsum",
 } as const;
 
 const meta = {
-  title: "Components/Button",
+  title: "Atoms/Button",
   component: Button,
-  args: { children: "Get started" },
+  args: { children: "Consectetur" },
   argTypes: {
     variant: {
       control: "inline-radio",
