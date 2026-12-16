@@ -28,10 +28,26 @@ const words = [
   "tempor",
 ];
 
-/** A popup of suggestions under a search box, filtered as you type. */
-export const Default: Story = {
+/** Nothing matches the query. */
+export const Empty: Story = {
   render: () => (
-    <Combobox items={words}>
+    <Combobox items={words} defaultValue="zzz" defaultOpen>
+      <Combobox.Input label="Lorem ipsum" placeholder="Lorem ipsum…" />
+      <Combobox.List empty="Dolor sit amet.">
+        {(word) => <Combobox.Item key={word} title={word} icon={HiCube} />}
+      </Combobox.List>
+    </Combobox>
+  ),
+  play: async ({ canvasElement }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    await expect(await body.findByText("Dolor sit amet.")).toBeVisible();
+  },
+};
+
+/** The suggestions that match, filtered as you type. */
+export const Results: Story = {
+  render: () => (
+    <Combobox items={words} defaultValue="lorem" defaultOpen>
       <Combobox.Input label="Lorem ipsum" placeholder="Lorem ipsum…" />
       <Combobox.List empty="Dolor sit amet.">
         {(word) => <Combobox.Item key={word} title={word} icon={HiCube} />}
@@ -43,31 +59,15 @@ export const Default: Story = {
     const body = within(canvasElement.ownerDocument.body);
     const input = canvas.getByRole("combobox", { name: "Lorem ipsum" });
 
-    await userEvent.type(input, "lorem");
-    await waitFor(() =>
-      expect(body.getAllByRole("option").length).toBeGreaterThan(0),
-    );
+    await waitFor(() => expect(body.getAllByRole("option")).toHaveLength(3));
     await expect(body.queryByRole("option", { name: /sit amet/ })).toBeNull();
 
+    await userEvent.click(input);
     await userEvent.keyboard("{ArrowDown}{Enter}");
-    await expect(input).toHaveValue("lorem dolor");
-  },
-};
+    await expect(input).toHaveValue("lorem ipsum");
 
-/** Nothing matches the query. */
-export const NoMatches: Story = {
-  render: () => (
-    <Combobox items={words} defaultValue="zzz">
-      <Combobox.Input label="Lorem ipsum" placeholder="Lorem ipsum…" />
-      <Combobox.List empty="Dolor sit amet.">
-        {(word) => <Combobox.Item key={word} title={word} icon={HiCube} />}
-      </Combobox.List>
-    </Combobox>
-  ),
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const body = within(canvasElement.ownerDocument.body);
-    await userEvent.click(canvas.getByRole("combobox"));
-    await expect(await body.findByText("Dolor sit amet.")).toBeVisible();
+    await userEvent.clear(input);
+    await userEvent.type(input, "lorem");
+    await waitFor(() => expect(body.getAllByRole("option")).toHaveLength(3));
   },
 };

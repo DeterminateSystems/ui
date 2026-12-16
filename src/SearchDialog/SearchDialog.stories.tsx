@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
-  HiBookOpen,
+  HiDocumentText,
   HiClock,
   HiHashtag,
   HiMagnifyingGlass,
@@ -49,20 +49,100 @@ const pages = [
   },
 ];
 
-/**
- * Recent and suggested pages before you type, then pages
- * and their sections as the results come in. ⌘ K, Ctrl K, or `/` opens it.
- */
-export const Grouped: Story = {
+/** Before you type: recent and suggested pages. ⌘ K, Ctrl K, or `/` opens it. */
+export const Empty: Story = {
+  render: () => (
+    <SearchDialog
+      label="Lorem ipsum"
+      defaultOpen
+      trigger={
+        <Button
+          variant="outline"
+          size="sm"
+          icon={<HiMagnifyingGlass aria-hidden="true" />}
+        >
+          Search <Kbd>⌘ K</Kbd>
+        </Button>
+      }
+    >
+      <Combobox>
+        <Combobox.Input
+          label="Lorem ipsum"
+          placeholder="Lorem ipsum…"
+          closeHint
+        />
+        <Combobox.List>
+          <Combobox.Group label="Dolor sit">
+            <Combobox.Item href="/ut-enim" title="Ut enim" icon={HiClock} />
+            <Combobox.Item href="/lorem" title="Lorem ipsum" icon={HiClock} />
+          </Combobox.Group>
+          <Combobox.Group label="Amet">
+            <Combobox.Item
+              href="/exercitation"
+              title="Exercitation ullamco"
+              description="Laboris nisi ut aliquip ex ea commodo"
+              icon={HiDocumentText}
+            />
+            <Combobox.Item
+              href="/duis"
+              title="Duis aute"
+              description="Irure dolor in reprehenderit"
+              icon={HiDocumentText}
+            />
+          </Combobox.Group>
+        </Combobox.List>
+        <Combobox.Footer
+          hints={[
+            ["↑ ↓", "to move"],
+            ["↵", "to open"],
+            ["Esc", "to close"],
+          ]}
+        />
+      </Combobox>
+    </SearchDialog>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(canvasElement.ownerDocument.body);
+    let dialog = await body.findByRole("dialog", { name: "Lorem ipsum" });
+    await waitFor(() =>
+      expect(within(dialog).getByRole("combobox")).toHaveFocus(),
+    );
+    await expect(
+      within(dialog).getByRole("group", { name: "Dolor sit" }),
+    ).toBeVisible();
+
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(dialog).not.toBeInTheDocument());
+    await expect(canvas.getByRole("button", { name: /Search/ })).toBeVisible();
+
+    await userEvent.keyboard("{Meta>}k{/Meta}");
+    dialog = await body.findByRole("dialog", { name: "Lorem ipsum" });
+    await waitFor(() =>
+      expect(within(dialog).getByRole("combobox")).toHaveFocus(),
+    );
+    await waitFor(() =>
+      expect(
+        within(dialog).getByRole("group", { name: "Dolor sit" }),
+      ).toBeVisible(),
+    );
+  },
+};
+
+/** Pages and their sections, as the results come in. */
+export const Results: Story = {
   render: () => {
-    const [query, setQuery] = useState("");
-    const [results, setResults] = useState<typeof pages | null>([]);
-    const [recent, setRecent] = useState([
-      { href: "/ut-enim", title: "Ut enim" },
-      { href: "/lorem", title: "Lorem ipsum" },
-    ]);
+    const [query, setQuery] = useState("lorem");
+    const [results, setResults] = useState<typeof pages | null>(
+      pages.slice(0, 2),
+    );
+    const first = useRef(true);
 
     useEffect(() => {
+      if (first.current) {
+        first.current = false;
+        return;
+      }
       const words = query.trim().toLowerCase();
       if (words === "") return setResults([]);
       setResults(null);
@@ -84,6 +164,7 @@ export const Grouped: Story = {
     return (
       <SearchDialog
         label="Lorem ipsum"
+        defaultOpen
         trigger={
           <Button
             variant="outline"
@@ -100,70 +181,32 @@ export const Grouped: Story = {
             placeholder="Lorem ipsum…"
             closeHint
           />
-          {query.trim() === "" ? (
-            <Combobox.List>
-              {recent.length > 0 ? (
-                <Combobox.Group
-                  label="Dolor sit"
-                  action={
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => setRecent([])}
-                    >
-                      Clear
-                    </Button>
-                  }
-                >
-                  {recent.map((page) => (
-                    <Combobox.Item
-                      key={page.href}
-                      href={page.href}
-                      title={page.title}
-                      icon={HiClock}
-                    />
-                  ))}
-                </Combobox.Group>
-              ) : null}
-              <Combobox.Group label="Amet">
+          <Combobox.List
+            status={results === null ? "Searching…" : undefined}
+            empty={
+              query.trim() === ""
+                ? undefined
+                : `No results for “${query.trim()}”.`
+            }
+          >
+            {(results ?? []).flatMap((page) => [
+              <Combobox.Item
+                key={page.href}
+                href={page.href}
+                title={page.title}
+                icon={HiDocumentText}
+              />,
+              ...page.sections.map((section) => (
                 <Combobox.Item
-                  href="/exercitation"
-                  title="Exercitation ullamco"
-                  description="Laboris nisi ut aliquip ex ea commodo"
-                  icon={HiBookOpen}
+                  key={section.href}
+                  href={section.href}
+                  title={section.title}
+                  description={page.title}
+                  icon={HiHashtag}
                 />
-                <Combobox.Item
-                  href="/duis"
-                  title="Duis aute"
-                  description="Irure dolor in reprehenderit"
-                  icon={HiBookOpen}
-                />
-              </Combobox.Group>
-            </Combobox.List>
-          ) : (
-            <Combobox.List
-              status={results === null ? "Searching…" : undefined}
-              empty={`No results for “${query.trim()}”.`}
-            >
-              {(results ?? []).flatMap((page) => [
-                <Combobox.Item
-                  key={page.href}
-                  href={page.href}
-                  title={page.title}
-                  icon={HiBookOpen}
-                />,
-                ...page.sections.map((section) => (
-                  <Combobox.Item
-                    key={section.href}
-                    href={section.href}
-                    title={section.title}
-                    description={page.title}
-                    icon={HiHashtag}
-                  />
-                )),
-              ])}
-            </Combobox.List>
-          )}
+              )),
+            ])}
+          </Combobox.List>
           <Combobox.Footer
             hints={[
               ["↑ ↓", "to move"],
@@ -176,33 +219,27 @@ export const Grouped: Story = {
     );
   },
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
     const body = within(canvasElement.ownerDocument.body);
-    const trigger = canvas.getByRole("button", { name: /Search/ });
-
-    await userEvent.keyboard("{Meta>}k{/Meta}");
     const dialog = await body.findByRole("dialog", { name: "Lorem ipsum" });
     const input = within(dialog).getByRole("combobox");
-    await waitFor(() => expect(input).toHaveFocus());
-    await waitFor(() =>
-      expect(
-        within(dialog).getByRole("group", { name: "Dolor sit" }),
-      ).toBeVisible(),
-    );
-
-    await userEvent.type(input, "lorem");
     await expect(
-      await within(dialog).findByRole("option", {
-        name: /Dolor sit amet/,
-      }),
+      await within(dialog).findByRole("option", { name: /Dolor sit amet/ }),
     ).toHaveAttribute("href", "/lorem#dolor");
+
+    await userEvent.clear(input);
+    await userEvent.type(input, "enim");
+    await expect(
+      await within(dialog).findByRole("option", { name: /Ad minim veniam/ }),
+    ).toBeVisible();
     await waitFor(() =>
       expect(input.getAttribute("aria-activedescendant")).toBeTruthy(),
     );
 
-    await userEvent.keyboard("{Escape}");
-    await waitFor(() => expect(dialog).not.toBeInTheDocument());
-    await expect(trigger).toBeVisible();
+    await userEvent.clear(input);
+    await userEvent.type(input, "lorem");
+    await expect(
+      await within(dialog).findByRole("option", { name: /Dolor sit amet/ }),
+    ).toBeVisible();
   },
 };
 
@@ -233,7 +270,7 @@ const records = [
   },
 ] as const;
 
-/** Filtered here as you type, each with a badge at the end. */
+/** Results filtered here as you type, each with a badge at the end. */
 export const WithMeta: Story = {
   render: () => (
     <SearchDialog

@@ -260,6 +260,8 @@ export interface ComboboxProps {
    * the results come from elsewhere, already matched to the query.
    */
   items?: readonly string[];
+  /** Opens the popup at first. */
+  defaultOpen?: boolean;
   /** The list under the input, in place of a popup: in a dialog, say. */
   inline?: boolean;
   /** `Combobox.Input`, `Combobox.List`, and `Combobox.Footer`. */
@@ -272,6 +274,7 @@ const Root: FC<ComboboxProps> = ({
   defaultValue = "",
   onValueChange,
   items,
+  defaultOpen,
   inline: inlineProp,
   children,
 }) => {
@@ -295,6 +298,7 @@ const Root: FC<ComboboxProps> = ({
         filter={items ? undefined : null}
         inline={inline}
         open={inline ? true : undefined}
+        defaultOpen={defaultOpen}
         autoHighlight
         openOnInputClick={!inline}
       >
@@ -417,19 +421,16 @@ const List: FC<ComboboxListProps> = ({ children, empty, status }) => {
 
 export interface ComboboxGroupProps {
   label: string;
-  /** Beside the label: a button that clears the group, say. */
-  action?: ReactNode;
   children: ReactNode;
 }
 
 /** Suggestions under a label that stays in view as they scroll. */
-const Group: FC<ComboboxGroupProps> = ({ label, action, children }) => (
+const Group: FC<ComboboxGroupProps> = ({ label, children }) => (
   <Autocomplete.Group {...stylex.props(styles.group)}>
     <div {...stylex.props(styles.groupHeading)}>
       <Autocomplete.GroupLabel {...stylex.props(styles.groupLabel)}>
         {label}
       </Autocomplete.GroupLabel>
-      {action}
     </div>
     {children}
   </Autocomplete.Group>
