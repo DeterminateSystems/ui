@@ -6,7 +6,7 @@ import Group from "../Group";
 import Toaster, { toast } from "./";
 
 const meta = {
-  title: "Molecules/Toast",
+  title: "Molecule/Toast",
   component: Toaster,
   tags: ["!autodocs"],
   beforeEach: () => {
