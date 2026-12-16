@@ -203,7 +203,7 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
       disablePointerDismissal={submitting}
     >
       {trigger ? <Modal.Trigger render={trigger} /> : null}
-      <Modal.Content size="sm" initialFocus={firstField}>
+      <Modal.Content size="md" initialFocus={firstField}>
         {status === "success" ? (
           <>
             <Modal.Header icon={HiOutlineCheckCircle} tone="success">
