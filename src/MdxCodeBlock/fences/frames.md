@@ -17,9 +17,9 @@ fh init
 git push origin main
 ```
 
-`frame="terminal" title="Log in to FlakeHub"`:
+`frame="terminal" title="Lorem ipsum dolor"`:
 
-```shell frame="terminal" title="Log in to FlakeHub"
+```shell frame="terminal" title="Lorem ipsum dolor"
 determinate-nixd login
 ```
 

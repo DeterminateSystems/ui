@@ -181,7 +181,7 @@ wsl -- bash -c "curl -fsSL https://install.determinate.systems/nix | sh -s -- in
     lang: "markdown",
     code: `## Install
 
-Run the installer, then **restart your shell**:
+Lorem ipsum dolor, then **sit amet**:
 
 - macOS and Linux
 - WSL, on Windows`,

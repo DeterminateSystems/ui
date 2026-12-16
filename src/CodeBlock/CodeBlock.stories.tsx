@@ -48,7 +48,7 @@ export const Editor: Story = {
 /** Several commands, with a title that says what they do. */
 export const TerminalWithTitle: Story = {
   args: {
-    title: "Push a flake to FlakeHub",
+    title: "Lorem ipsum dolor",
     code: `fh login
 fh init
 git push origin main # FlakeHub publishes on push`,

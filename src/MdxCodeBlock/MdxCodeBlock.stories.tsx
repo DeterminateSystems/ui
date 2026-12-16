@@ -40,7 +40,7 @@ export const FencesWithTitles: Story = {
       canvas.getByRole("region", { name: "flake.nix" }),
     ).toBeVisible();
     await expect(
-      canvas.getByRole("region", { name: "Log in to FlakeHub" }),
+      canvas.getByRole("region", { name: "Lorem ipsum dolor" }),
     ).toBeVisible();
     await expect(
       canvas.getByRole("link", {
@@ -109,13 +109,13 @@ export const CollapsibleSectionsInFences: Story = {
 export const FenceWithId: Story = {
   render: () => (
     <MdxCodeBlock id="add-to-flake">
-      <code className="language-shell" data-title="Add to your flake">
+      <code className="language-shell" data-title="Sit amet consectetur">
         {"fh add DeterminateSystems/flake-checker\n"}
       </code>
     </MdxCodeBlock>
   ),
   play: async ({ canvasElement, canvas }) => {
-    const region = canvas.getByRole("region", { name: "Add to your flake" });
+    const region = canvas.getByRole("region", { name: "Sit amet consectetur" });
     await expect(canvasElement.querySelector("#add-to-flake")).toContainElement(
       region,
     );
