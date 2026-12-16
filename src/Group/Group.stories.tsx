@@ -4,7 +4,7 @@ import { Placeholder, withWidth } from "../stories";
 import Group from "./";
 
 const meta = {
-  title: "Atom/Layout/Group",
+  title: "Atom/Group",
   component: Group,
   decorators: [withWidth("32rem")],
   argTypes: {
