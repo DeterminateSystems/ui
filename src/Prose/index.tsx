@@ -502,11 +502,11 @@ const Code: FC<ProsePartProps> = (props) => {
  */
 const Pre: FC<ProsePartProps> = (props) => {
   const [attributes] = own(props);
-  const child = Children.only(props.children);
+  const child = props.children;
   const text =
     isValidElement<{ children?: ReactNode }>(child) && typeof child.props.children === "string"
       ? child.props.children.replace(/\n$/, "")
-      : props.children;
+      : child;
   return (
     <pre {...attributes} {...stylex.props(styles.flow, styles.pre)}>
       <code>{text}</code>
