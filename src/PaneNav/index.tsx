@@ -3,7 +3,7 @@
 import * as stylex from "@stylexjs/stylex";
 import {
   Children,
-  useEffect,
+  useLayoutEffect,
   useRef,
   type AnchorHTMLAttributes,
   type FC,
@@ -100,15 +100,27 @@ export interface PaneNavProps {
 const PaneNav = ({ "aria-label": label, children }: PaneNavProps): ReactElement => {
   const list = useRef<HTMLUListElement>(null);
 
-  useEffect(() => {
+  // Keeps the current pane in view: before the first paint, so the row
+  // doesn't jump, and whenever the row or the item changes size, as when the
+  // page's fonts load or the window narrows.
+  useLayoutEffect(() => {
     const row = list.current;
     const current = row?.querySelector<HTMLElement>('[aria-current="page"]');
     if (row === null || current === null || current === undefined) {
       return;
     }
-    if (row.scrollWidth > row.clientWidth) {
-      row.scrollLeft = current.offsetLeft - (row.clientWidth - current.offsetWidth) / 2;
-    }
+    const reveal = () => {
+      const start = current.offsetLeft - row.offsetLeft;
+      const end = start + current.offsetWidth;
+      if (start < row.scrollLeft || end > row.scrollLeft + row.clientWidth) {
+        row.scrollLeft = start - (row.clientWidth - current.offsetWidth) / 2;
+      }
+    };
+    reveal();
+    const observer = new ResizeObserver(reveal);
+    observer.observe(row);
+    observer.observe(current);
+    return () => observer.disconnect();
   }, []);
 
   return (
