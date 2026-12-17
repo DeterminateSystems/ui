@@ -102,12 +102,14 @@ const styles = stylex.create({
       ":hover": "currentColor",
     },
   },
+  // Small, faint, and raised, like a footnote's mark: there, not loud.
   arrow: {
     display: "inline-block",
-    width: "0.75em",
-    height: "0.75em",
+    width: "0.7em",
+    height: "0.7em",
     marginInlineStart: "0.125em",
-    color: colors.mutedForeground,
+    verticalAlign: "0.3em",
+    opacity: 0.55,
   },
 });
 

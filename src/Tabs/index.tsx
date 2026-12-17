@@ -125,10 +125,14 @@ const styles = stylex.create({
     height: sizes.iconSm,
   },
   // A link's arrow: it leaves the site.
+  // Small, faint, and raised, like a footnote's mark: there, not loud.
   arrow: {
     flexShrink: 0,
-    width: sizes.iconXs,
-    height: sizes.iconXs,
+    alignSelf: "flex-start",
+    width: "0.7em",
+    height: "0.7em",
+    marginBlockStart: "0.15em",
+    opacity: 0.55,
   },
 
   panelCard: {
