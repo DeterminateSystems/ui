@@ -26,6 +26,8 @@ const styles = stylex.create({
 });
 
 export const labelStyle = styles.label;
+export const helpStyle = styles.help;
+export const errorStyle = styles.error;
 
 export interface FieldTextProps {
   help?: ReactNode;
