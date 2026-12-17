@@ -1,0 +1,126 @@
+"use client";
+
+import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
+import * as stylex from "@stylexjs/stylex";
+import { isValidElement, type FC, type ReactElement, type ReactNode } from "react";
+
+import { focusRing } from "../theme/styles";
+import {
+  brand,
+  colors,
+  fontSizes,
+  layers,
+  lineHeights,
+  radii,
+  space,
+} from "../theme/tokens.stylex";
+
+const styles = stylex.create({
+  positioner: {
+    zIndex: layers.tooltip,
+  },
+  popup: {
+    boxSizing: "border-box",
+    maxWidth: "min(18rem, var(--available-width))",
+    paddingBlock: space.xxs,
+    paddingInline: space.xs,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: colors.tooltipBorder,
+    borderRadius: radii.sm,
+    backgroundColor: colors.tooltip,
+    color: brand.white,
+    fontSize: fontSizes.xs,
+    lineHeight: lineHeights.normal,
+    overflowWrap: "break-word",
+    transformOrigin: "var(--transform-origin)",
+    transitionProperty: "opacity, transform",
+    transitionDuration: "120ms",
+    opacity: {
+      default: 1,
+      ":is([data-starting-style], [data-ending-style])": 0,
+    },
+    transform: {
+      default: "none",
+      ":is([data-starting-style], [data-ending-style])": "scale(0.96)",
+    },
+  },
+  // Text with more to say: a dotted rule under it, as an abbreviation has.
+  text: {
+    borderRadius: radii.xs,
+    textDecorationLine: "underline",
+    textDecorationStyle: "dotted",
+    textDecorationColor: colors.mutedForeground,
+    textUnderlineOffset: "0.2em",
+    cursor: "help",
+  },
+});
+
+export interface TooltipProps {
+  /** What it says: a few words. */
+  content: ReactNode;
+  /** `top` (the default), `bottom`, `left` or `right` of what it points at. */
+  side?: "top" | "bottom" | "left" | "right";
+  /** How long the pointer rests before it shows, in milliseconds. Defaults to 300. */
+  delay?: number;
+  /** Shows nothing, leaving what it wraps as it is. */
+  disabled?: boolean;
+  /**
+   * What it points at. A focusable element, like an icon `Button`, is the
+   * trigger itself; text is wrapped to take focus, with a dotted rule under
+   * it, so a keyboard reaches it too.
+   */
+  children: ReactNode;
+}
+
+/**
+ * A few words about what's under the pointer or focus: what an icon button
+ * does, the exact time behind "3 days ago". Not on touch, so don't put
+ * anything there that can't be done without it.
+ */
+const Tooltip = ({
+  content,
+  side = "top",
+  delay = 300,
+  disabled = false,
+  children,
+}: TooltipProps): ReactElement => (
+  <BaseTooltip.Root disabled={disabled}>
+    <BaseTooltip.Trigger
+      delay={delay}
+      render={
+        isValidElement(children) ? (
+          children
+        ) : (
+          // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- so a keyboard can reach its tooltip
+          <span tabIndex={0} {...stylex.props(focusRing.offset, styles.text)} />
+        )
+      }
+    >
+      {isValidElement(children) ? undefined : children}
+    </BaseTooltip.Trigger>
+    <BaseTooltip.Portal>
+      <BaseTooltip.Positioner side={side} sideOffset={6} {...stylex.props(styles.positioner)}>
+        <BaseTooltip.Popup {...stylex.props(styles.popup)}>{content}</BaseTooltip.Popup>
+      </BaseTooltip.Positioner>
+    </BaseTooltip.Portal>
+  </BaseTooltip.Root>
+);
+
+export interface TooltipProviderProps {
+  /** How long the pointer rests before the first shows. Defaults to 300. */
+  delay?: number;
+  children: ReactNode;
+}
+
+/**
+ * Around a group of tooltips, like a toolbar's: once one has shown, the
+ * next shows at once as the pointer moves on.
+ */
+const Provider: FC<TooltipProviderProps> = ({ delay = 300, children }) => (
+  <BaseTooltip.Provider delay={delay}>{children}</BaseTooltip.Provider>
+);
+
+Tooltip.Provider = Provider;
+
+export default Tooltip;
