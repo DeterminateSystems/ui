@@ -27,8 +27,7 @@ import {
 } from "../theme/tokens.stylex";
 
 /** The kinds of toast, each with its icon and color. */
-export type ToastTone =
-  "neutral" | "info" | "success" | "warning" | "danger" | "loading";
+export type ToastTone = "neutral" | "info" | "success" | "warning" | "danger" | "loading";
 
 const icons: Partial<Record<ToastTone, IconType>> = {
   info: HiOutlineInformationCircle,
@@ -191,11 +190,7 @@ interface ToastData {
 
 const manager = BaseToast.createToastManager<ToastData>();
 
-function add(
-  tone: ToastTone,
-  title: ReactNode,
-  options: ToastOptions = {},
-): string {
+function add(tone: ToastTone, title: ReactNode, options: ToastOptions = {}): string {
   const { description, action, duration = "normal", id } = options;
   const toast = {
     title,
@@ -226,22 +221,17 @@ function message<Value>(text: PromiseMessage<Value>, value: Value): ReactNode {
  * for one with its tone's icon. Needs a `Toaster` on the page.
  */
 export const toast = Object.assign(
-  (title: ReactNode, options?: ToastOptions): string =>
-    add("neutral", title, options),
+  (title: ReactNode, options?: ToastOptions): string => add("neutral", title, options),
   {
-    info: (title: ReactNode, options?: ToastOptions): string =>
-      add("info", title, options),
-    success: (title: ReactNode, options?: ToastOptions): string =>
-      add("success", title, options),
-    warning: (title: ReactNode, options?: ToastOptions): string =>
-      add("warning", title, options),
-    danger: (title: ReactNode, options?: ToastOptions): string =>
-      add("danger", title, options),
+    info: (title: ReactNode, options?: ToastOptions): string => add("info", title, options),
+    success: (title: ReactNode, options?: ToastOptions): string => add("success", title, options),
+    warning: (title: ReactNode, options?: ToastOptions): string => add("warning", title, options),
+    danger: (title: ReactNode, options?: ToastOptions): string => add("danger", title, options),
     /** A toast that stays until it's updated or closed. */
     loading: (title: ReactNode, options?: ToastOptions): string =>
       add("loading", title, { duration: "persistent", ...options }),
     /** A loading toast that becomes a success or a danger one when `promise` settles. */
-    promise: <Value,>(
+    promise: async <Value,>(
       promise: Promise<Value>,
       messages: ToastPromiseMessages<Value>,
     ): Promise<Value> =>
@@ -262,45 +252,37 @@ export const toast = Object.assign(
   },
 );
 
-const TONES: readonly ToastTone[] = [
-  "neutral",
-  "info",
-  "success",
-  "warning",
-  "danger",
-  "loading",
-];
+const TONES: readonly ToastTone[] = ["neutral", "info", "success", "warning", "danger", "loading"];
 
 function isTone(type: string | undefined): type is ToastTone {
   return TONES.some((tone) => tone === type);
 }
 
-const Item: FC<{ toast: BaseToast.Root.ToastObject<ToastData> }> = ({
-  toast: item,
-}) => {
+const Item: FC<{ toast: BaseToast.Root.ToastObject<ToastData> }> = ({ toast: item }) => {
   const tone = isTone(item.type) ? item.type : "neutral";
   const Icon = icons[tone];
+  let mark: ReactNode = null;
+  if (tone === "loading") {
+    mark = (
+      <span {...stylex.props(styles.icon, styles.loading)}>
+        <BusyIcon size="text" />
+      </span>
+    );
+  } else if (Icon !== undefined) {
+    mark = (
+      <span aria-hidden="true" {...stylex.props(styles.icon, styles[tone])}>
+        <Icon {...stylex.props(styles.glyph)} />
+      </span>
+    );
+  }
   return (
     <BaseToast.Root
       toast={item}
       swipeDirection="up"
-      {...stylex.props(
-        surface.card,
-        focusRing.offset,
-        styles.toast,
-        place.toast,
-      )}
+      {...stylex.props(surface.card, focusRing.offset, styles.toast, place.toast)}
     >
       <BaseToast.Content {...stylex.props(styles.content)}>
-        {tone === "loading" ? (
-          <span {...stylex.props(styles.icon, styles.loading)}>
-            <BusyIcon size="text" />
-          </span>
-        ) : Icon === undefined ? null : (
-          <span aria-hidden="true" {...stylex.props(styles.icon, styles[tone])}>
-            <Icon {...stylex.props(styles.glyph)} />
-          </span>
-        )}
+        {mark}
         <div {...stylex.props(styles.text)}>
           <BaseToast.Title {...stylex.props(styles.title)} />
           <BaseToast.Description {...stylex.props(styles.description)} />
@@ -322,14 +304,7 @@ const Item: FC<{ toast: BaseToast.Root.ToastObject<ToastData> }> = ({
             control has to be announced. */}
         <BaseToast.Close
           aria-hidden={false}
-          render={
-            <Button
-              variant="ghost"
-              size="sm"
-              icon={<HiXMark />}
-              aria-label="Dismiss"
-            />
-          }
+          render={<Button variant="ghost" size="sm" icon={<HiXMark />} aria-label="Dismiss" />}
         />
       </BaseToast.Content>
     </BaseToast.Root>

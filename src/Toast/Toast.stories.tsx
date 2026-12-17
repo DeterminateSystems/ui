@@ -25,18 +25,17 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const wait = async (ms: number): Promise<void> =>
+  new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
 
 /** Each tone, with its icon. */
 export const Tones: Story = {
   render: () => (
     <Group gap="sm">
       <Button onClick={() => toast("Lorem ipsum dolor")}>Neutral</Button>
-      <Button
-        onClick={() => toast.info("Sit amet, consectetur adipiscing elit")}
-      >
-        Info
-      </Button>
+      <Button onClick={() => toast.info("Sit amet, consectetur adipiscing elit")}>Info</Button>
       <Button
         onClick={() =>
           toast.success("Sed do eiusmod", {
@@ -46,9 +45,7 @@ export const Tones: Story = {
       >
         Success
       </Button>
-      <Button onClick={() => toast.warning("Ut enim ad minim veniam")}>
-        Warning
-      </Button>
+      <Button onClick={() => toast.warning("Ut enim ad minim veniam")}>Warning</Button>
       <Button
         onClick={() =>
           toast.danger("Quis nostrud exercitation", {
@@ -64,9 +61,7 @@ export const Tones: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Success" }));
     const page = within(canvasElement.ownerDocument.body);
     await expect(await page.findByText("Sed do eiusmod")).toBeVisible();
-    await expect(
-      page.getByText("Tempor incididunt ut labore et dolore"),
-    ).toBeVisible();
+    await expect(page.getByText("Tempor incididunt ut labore et dolore")).toBeVisible();
     await userEvent.click(await page.findByRole("button", { name: "Dismiss" }));
   },
 };
@@ -77,24 +72,26 @@ export const Promise_: Story = {
   render: () => (
     <Group gap="sm">
       <Button
-        onClick={() =>
-          void toast.promise(
-            wait(1500).then(() => "consequat"),
-            {
-              loading: "Duis aute irure…",
-              success: (name) => `Dolor ${name}`,
-              error: "In reprehenderit in voluptate",
-            },
-          )
-        }
+        onClick={() => {
+          toast
+            .promise(
+              wait(1500).then(() => "consequat"),
+              {
+                loading: "Duis aute irure…",
+                success: (name) => `Dolor ${name}`,
+                error: "In reprehenderit in voluptate",
+              },
+            )
+            .catch(() => undefined);
+        }}
       >
         Succeeds
       </Button>
       <Button
-        onClick={() =>
-          void toast
+        onClick={() => {
+          toast
             .promise(
-              wait(1500).then(() => Promise.reject(new Error("offline"))),
+              wait(1500).then(async () => Promise.reject(new Error("offline"))),
               {
                 loading: "Velit esse cillum…",
                 success: "Dolore eu fugiat",
@@ -102,8 +99,8 @@ export const Promise_: Story = {
                   `Nulla pariatur: ${error instanceof Error ? error.message : "unknown error"}`,
               },
             )
-            .catch(() => undefined)
-        }
+            .catch(() => undefined);
+        }}
       >
         Fails
       </Button>
@@ -164,15 +161,9 @@ export const Stack: Story = {
 export const Durations: Story = {
   render: () => (
     <Group gap="sm">
-      <Button onClick={() => toast("Laborum", { duration: "short" })}>
-        Short
-      </Button>
+      <Button onClick={() => toast("Laborum", { duration: "short" })}>Short</Button>
       <Button onClick={() => toast("Lorem ipsum dolor")}>Normal</Button>
-      <Button
-        onClick={() => toast("Sed ut perspiciatis", { duration: "long" })}
-      >
-        Long
-      </Button>
+      <Button onClick={() => toast("Sed ut perspiciatis", { duration: "long" })}>Long</Button>
       <Button
         onClick={() =>
           toast.warning("Ut enim ad minim veniam", {
