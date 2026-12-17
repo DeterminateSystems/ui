@@ -141,8 +141,12 @@ export const PerPage: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const body = within(canvasElement.ownerDocument.body);
-    await userEvent.click(canvas.getByRole("combobox", { name: "Per page" }));
-    await userEvent.click(await body.findByRole("option", { name: "100" }));
+    // By keyboard: a click right after the list opens is ignored, as a guard
+    // against picking by accident, so a quick test's click can be lost.
+    canvas.getByRole("combobox", { name: "Per page" }).focus();
+    await userEvent.keyboard("{Enter}");
+    await expect(await body.findByRole("option", { name: "50" })).toHaveFocus();
+    await userEvent.keyboard("{ArrowDown}{Enter}");
     await expect(canvas.getByRole("combobox", { name: "Per page" })).toHaveTextContent("100");
     await expect(canvas.getByText("1–100 of 430 lorem ipsum")).toBeVisible();
     await expect(canvasElement.querySelector('[aria-current="page"]')).toHaveTextContent("Page 1");
