@@ -86,17 +86,14 @@ function useCurrentHeading(ids: readonly string[]): string | undefined {
   const key = ids.join(" ");
 
   useEffect(() => {
-    const headings = key
-      .split(" ")
-      .map((id) => document.getElementById(id))
-      .filter((heading) => heading !== null);
-    if (headings.length === 0) {
-      return;
-    }
-
+    const targets = key.split(" ");
     let scheduled = false;
+    // Looked up each time, so headings that mount or change later count.
     const update = () => {
       scheduled = false;
+      const headings = targets
+        .map((id) => document.getElementById(id))
+        .filter((heading) => heading !== null);
       const root = document.documentElement;
       const top = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
       const atBottom = window.innerHeight + window.scrollY >= root.scrollHeight - 1;
