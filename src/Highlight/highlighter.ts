@@ -42,7 +42,9 @@ export function getHighlighter(): HighlighterCore {
 
 /** The language to highlight `lang` as: itself if it's known, or else plain text. */
 export function resolveLanguage(shiki: HighlighterCore, lang: string): string {
-  if (["text", "plaintext", "txt", "plain"].includes(lang)) return lang;
+  if (["text", "plaintext", "txt", "plain"].includes(lang)) {
+    return lang;
+  }
   const name = shiki.resolveLangAlias(lang);
   return shiki.getLoadedLanguages().includes(name) ? lang : "text";
 }
