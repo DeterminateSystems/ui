@@ -59,7 +59,7 @@ new MutationObserver(() => {
     .get("path")
     ?.startsWith("/docs/");
   const title = docs
-    ? heading(document.title).replace(/ - .*$/, "")
+    ? heading(document.title).replace(/ - (?:(?! - ).)*⋅ Storybook$/, "")
     : heading(document.title);
   if (title !== document.title) document.title = title;
 }).observe(document.head, {
