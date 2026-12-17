@@ -4,11 +4,7 @@ import { Button as BaseButton } from "@base-ui/react/button";
 import * as stylex from "@stylexjs/stylex";
 import type { FC } from "react";
 import type { IconType } from "react-icons";
-import {
-  HiCheck,
-  HiOutlineExclamationTriangle,
-  HiOutlineSquare2Stack,
-} from "react-icons/hi2";
+import { HiCheck, HiOutlineExclamationTriangle, HiOutlineSquare2Stack } from "react-icons/hi2";
 
 import CopyFailure from "../CopyFailure";
 import useCopy, { type CopyStatus } from "../hooks/useCopy";
@@ -91,18 +87,10 @@ const CodeInline: FC<CodeInlineProps> = ({ code }) => {
           type="button"
           onClick={handleCopy}
           aria-label={`${code}, ${actions[status]}`}
-          {...stylex.props(
-            control.reset,
-            transition.colors,
-            focusRing.offset,
-            styles.chip,
-          )}
+          {...stylex.props(control.reset, transition.colors, focusRing.offset, styles.chip)}
         >
           <code {...stylex.props(styles.code)}>{code}</code>
-          <Icon
-            aria-hidden="true"
-            {...stylex.props(styles.icon, iconColors[status])}
-          />
+          <Icon aria-hidden="true" {...stylex.props(styles.icon, iconColors[status])} />
         </BaseButton>
       </CopyFailure>
       <span role="status" {...stylex.props(a11y.visuallyHidden)}>

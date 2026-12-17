@@ -1,11 +1,7 @@
 import { InstallTarget } from "./types";
 
 /** The systems with a panel of their own: what a reader can choose and store. */
-export const PANEL_TARGETS = [
-  InstallTarget.MacOS,
-  InstallTarget.WSL,
-  InstallTarget.Linux,
-] as const;
+export const PANEL_TARGETS = [InstallTarget.MacOS, InstallTarget.WSL, InstallTarget.Linux] as const;
 
 /** A short, attribute-friendly word for each target: `data-os="wsl"`. */
 export const INSTALL_TARGET_SLUGS = {
@@ -15,8 +11,7 @@ export const INSTALL_TARGET_SLUGS = {
   [InstallTarget.NixOS]: "nixos",
 } as const satisfies Record<InstallTarget, string>;
 
-export type InstallTargetSlug =
-  (typeof INSTALL_TARGET_SLUGS)[keyof typeof INSTALL_TARGET_SLUGS];
+export type InstallTargetSlug = (typeof INSTALL_TARGET_SLUGS)[keyof typeof INSTALL_TARGET_SLUGS];
 
 export interface InstallTargetScriptOptions {
   /**
@@ -26,27 +21,28 @@ export interface InstallTargetScriptOptions {
   storageKey?: string;
 }
 
+function slug(target: InstallTarget): string {
+  return JSON.stringify(INSTALL_TARGET_SLUGS[target]);
+}
+
 /**
- * A script for the page's `<head>` that works out, before first paint, the
- * install target `InstallCTA` should open on, and puts its slug on `<html>`
- * as `data-install-target`, which the card shows from first paint. It decides
- * as the card does: the reader's stored choice, if it's a system with a
- * panel, or else `detectInstallTarget`'s guess from the user agent, which
- * isn't stored.
+ * A script for the page's `<head>` that works out, before first paint, the install target
+ * `InstallCTA` should open on, and puts its slug on `<html>` as `data-install-target`, which the
+ * card shows from first paint. It decides as the card does: the reader's stored choice, if it's a
+ * system with a panel, or else `detectInstallTarget`'s guess from the user agent, which isn't
+ * stored.
  *
- * Plain ES5, as it runs before any bundle: the guess repeats
- * `detectInstallTarget`'s rules, so change the two together.
+ * Plain ES5, as it runs before any bundle: the guess repeats `detectInstallTarget`'s rules, so
+ * change the two together.
  *
- *   <script dangerouslySetInnerHTML={{ __html: installTargetScript({ storageKey }) }} />
+ * ```tsx
+ * <script dangerouslySetInnerHTML={{ __html: installTargetScript({ storageKey }) }} />;
+ * ```
  */
-export function installTargetScript({
-  storageKey,
-}: InstallTargetScriptOptions = {}): string {
+export function installTargetScript({ storageKey }: InstallTargetScriptOptions = {}): string {
   const stored = Object.fromEntries(
     PANEL_TARGETS.map((target) => [target, INSTALL_TARGET_SLUGS[target]]),
   );
-  const slug = (target: InstallTarget) =>
-    JSON.stringify(INSTALL_TARGET_SLUGS[target]);
 
   return `(function(){try{
 var s=${JSON.stringify(stored)},k=${JSON.stringify(storageKey ?? null)},t=null;

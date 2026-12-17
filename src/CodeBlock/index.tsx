@@ -7,15 +7,7 @@ import CopyButton from "../CopyButton";
 import Group from "../Group";
 import { type HighlightLanguage, useHighlightedLines } from "../Highlight";
 import { focusRing } from "../theme/styles";
-import {
-  colors,
-  fontSizes,
-  fonts,
-  lineHeights,
-  radii,
-  sizes,
-  space,
-} from "../theme/tokens.stylex";
+import { colors, fontSizes, fonts, lineHeights, radii, sizes, space } from "../theme/tokens.stylex";
 
 /*
   Laid out like security.determinate.systems' code block (`NixInput` there):
@@ -149,15 +141,14 @@ export interface CodeBlockProps {
 export type LineRange = number | `${number}-${number}`;
 
 /** The line numbers `ranges` cover, of the `count` lines there are. */
-function lineSet(
-  ranges: readonly LineRange[] = [],
-  count: number,
-): Set<number> {
+function lineSet(count: number, ranges: readonly LineRange[] = []): Set<number> {
   const lines = new Set<number>();
   for (const range of ranges) {
     const [from, to = from] = String(range).split("-").map(Number);
-    const last = Math.min(to!, count);
-    for (let line = Math.max(from!, 1); line <= last; line++) lines.add(line);
+    const last = Math.min(to, count);
+    for (let line = Math.max(from, 1); line <= last; line++) {
+      lines.add(line);
+    }
   }
   return lines;
 }
@@ -185,7 +176,7 @@ const CodeBlock: FC<CodeBlockProps> = ({
   const what = frame === "terminal" ? "command" : "code";
   const lines = useHighlightedLines(code, lang);
   const highlighted = useMemo(
-    () => lineSet(highlightLines, lines.length),
+    () => lineSet(lines.length, highlightLines),
     [highlightLines, lines.length],
   );
 
@@ -194,9 +185,7 @@ const CodeBlock: FC<CodeBlockProps> = ({
       <div {...stylex.props(styles.header)}>
         <Group gap="sm" wrap={false}>
           {frame === "terminal" ? <Dots /> : null}
-          {title !== undefined ? (
-            <span {...stylex.props(styles.title)}>{title}</span>
-          ) : null}
+          {title === undefined ? null : <span {...stylex.props(styles.title)}>{title}</span>}
           <span {...stylex.props(styles.copy)}>
             <CopyButton data={code} what={`the ${what}`} showText />
           </span>
@@ -209,24 +198,17 @@ const CodeBlock: FC<CodeBlockProps> = ({
       <pre
         tabIndex={0}
         role="region"
-        aria-label={
-          label ?? title ?? (frame === "terminal" ? "Command" : "Code")
-        }
+        aria-label={label ?? title ?? (frame === "terminal" ? "Command" : "Code")}
         {...stylex.props(focusRing.offset, focusRing.inset, styles.pre)}
       >
-        <code
-          {...stylex.props(styles.lines, showLineNumbers && styles.numbered)}
-        >
+        <code {...stylex.props(styles.lines, showLineNumbers && styles.numbered)}>
           {lines.map((line, index) => {
             // Lines in order, and never reordered: the index is the line.
             const number = index + 1;
             const marked = highlighted.has(number);
             const Line = marked ? "mark" : "span";
             return (
-              <Line
-                key={index}
-                {...stylex.props(styles.line, marked && styles.highlighted)}
-              >
+              <Line key={index} {...stylex.props(styles.line, marked && styles.highlighted)}>
                 {showLineNumbers ? (
                   <span aria-hidden="true" {...stylex.props(styles.number)}>
                     {number}

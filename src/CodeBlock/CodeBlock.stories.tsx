@@ -72,9 +72,7 @@ export const HighlightedLines: Story = {
   },
   play: async ({ canvas }) => {
     // Each highlighted line is a `<mark>`, which a screen reader announces.
-    const marks = canvas
-      .getByRole("region", { name: "install.sh" })
-      .querySelectorAll("mark");
+    const marks = canvas.getByRole("region", { name: "install.sh" }).querySelectorAll("mark");
     await expect(marks).toHaveLength(3);
   },
 };

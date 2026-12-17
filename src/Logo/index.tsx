@@ -82,9 +82,7 @@ const Logo: FC<LogoProps> = ({
   return (
     <svg
       viewBox={viewBox}
-      {...(label.trim()
-        ? { role: "img", "aria-label": label }
-        : { "aria-hidden": true })}
+      {...(label.trim() ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
       {...stylex.props(
         styles.logo,
         heights[layout][size],
@@ -117,22 +115,13 @@ const Logo: FC<LogoProps> = ({
                 gradientUnits="userSpaceOnUse"
               >
                 {gradient.stops.map(({ offset, color, opacity }) => (
-                  <stop
-                    key={offset}
-                    offset={offset}
-                    stopColor={color}
-                    stopOpacity={opacity}
-                  />
+                  <stop key={offset} offset={offset} stopColor={color} stopOpacity={opacity} />
                 ))}
               </linearGradient>
             ))}
           </defs>
           {drawing.color.mark.map(({ points }, index) => (
-            <polygon
-              key={points}
-              points={points}
-              fill={`url(#${id}-${index})`}
-            />
+            <polygon key={points} points={points} fill={`url(#${id}-${index})`} />
           ))}
         </>
       )}

@@ -19,7 +19,9 @@ function clean(dir) {
   return {
     name: "clean",
     buildStart() {
-      if (done) return;
+      if (done) {
+        return;
+      }
       fs.rmSync(dir, { recursive: true, force: true });
       done = true;
     },
@@ -37,7 +39,9 @@ function stylesheet(sources, fileName) {
   return {
     name: `stylesheet:${fileName}`,
     buildStart() {
-      for (const source of sources) this.addWatchFile(source);
+      for (const source of sources) {
+        this.addWatchFile(source);
+      }
     },
     generateBundle() {
       const { code } = transform({
@@ -63,7 +67,9 @@ function useClient() {
     name: "use-client",
     transform(code, id) {
       const directive = /^\s*["']use client["'];?/;
-      if (!directive.test(code)) return null;
+      if (!directive.test(code)) {
+        return null;
+      }
       ids.add(id);
       // Kept as a statement without tree-shaking, below the imports.
       return { code: code.replace(directive, ""), map: null };
@@ -111,7 +117,9 @@ export default defineConfig({
       "@shikijs/langs",
     ].some((dep) => id === dep || id.startsWith(`${dep}/`)),
   onwarn(warning, warn) {
-    if (warning.code !== "MODULE_LEVEL_DIRECTIVE") warn(warning);
+    if (warning.code !== "MODULE_LEVEL_DIRECTIVE") {
+      warn(warning);
+    }
   },
   plugins: [
     clean("lib"),
@@ -119,19 +127,11 @@ export default defineConfig({
     ts({
       declaration: true,
       declarationDir: "lib",
-      exclude: [
-        "lib/**/*",
-        "**/*.stories.ts",
-        "**/*.stories.tsx",
-        "src/stories/**",
-      ],
+      exclude: ["lib/**/*", "**/*.stories.ts", "**/*.stories.tsx", "src/stories/**"],
       noEmitOnError: true,
     }),
     // What every page needs, whatever components it uses. The color scheme
     // rules are here, as StyleX can't select `:root[data-theme]`.
-    stylesheet(
-      ["src/styles/reset.css", "src/styles/color-scheme.css"],
-      "global.min.css",
-    ),
+    stylesheet(["src/styles/reset.css", "src/styles/color-scheme.css"], "global.min.css"),
   ],
 });
