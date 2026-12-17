@@ -13,7 +13,7 @@ import {
 } from "react-icons/hi2";
 import { expect, waitFor, within } from "storybook/test";
 
-import { desktopModes, phoneModes } from "../../.storybook/modes";
+import { desktopModes, phoneModes, wideDesktopModes } from "../../.storybook/modes";
 import Avatar from "../Avatar";
 import Button from "../Button";
 import ColorSchemeToggle from "../ColorSchemeToggle";
@@ -306,9 +306,7 @@ export const Phone: Story = {
 /** Over a narrow `PageLayout`: the bar is as wide as a wide page, so the content sits inside it. */
 export const NarrowPage: Story = {
   globals: { viewport: { value: "wideDesktop" } },
-  parameters: {
-    chromatic: { modes: { ...desktopModes, desktop: { disable: true } } },
-  },
+  parameters: { chromatic: { modes: wideDesktopModes } },
   render: () => (
     <PageLayout
       width="narrow"
