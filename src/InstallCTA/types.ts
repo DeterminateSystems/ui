@@ -1,6 +1,4 @@
-/**
- * The systems the install card has a tab for.
- */
+/** The systems the install card has a tab for. */
 export enum InstallTarget {
   MacOS = "macOS",
   WSL = "Windows Subsystem for Linux (WSL)",
@@ -19,9 +17,7 @@ export const MACOS_PACKAGE_URL =
 /** NixOS already has Nix, so its tab leads to this guide on the same site instead. */
 export const NIXOS_GUIDE_PATH = "/guides/nixos-installation";
 
-export function parseInstallTarget(
-  value: string | null | undefined,
-): InstallTarget | undefined {
+export function parseInstallTarget(value: string | null | undefined): InstallTarget | undefined {
   return Object.values(InstallTarget).find((target) => target === value);
 }
 
@@ -31,9 +27,7 @@ export function parseInstallTarget(
  *
  * @param userAgent The user agent. Defaults to the browser's `navigator.userAgent`.
  */
-export function detectInstallTarget(
-  userAgent = navigator.userAgent,
-): InstallTarget {
+export function detectInstallTarget(userAgent = navigator.userAgent): InstallTarget {
   if (userAgent.includes("Windows")) {
     return InstallTarget.WSL;
   }

@@ -2,14 +2,7 @@
 
 import { Dialog } from "@base-ui/react/dialog";
 import * as stylex from "@stylexjs/stylex";
-import {
-  type FC,
-  type ReactElement,
-  type ReactNode,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { type FC, type ReactElement, type ReactNode, useEffect, useRef, useState } from "react";
 
 import { ComboboxDialogContext } from "../Combobox";
 import Modal from "../Modal";
@@ -51,12 +44,14 @@ const SearchDialog: FC<SearchDialogProps> = ({
   });
 
   useEffect(() => {
-    if (!shortcut) return;
+    if (!shortcut) {
+      return;
+    }
 
     const onKeyDown = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
       const typing =
-        target?.closest("input, textarea, select, [contenteditable]") != null;
+        (target?.closest("input, textarea, select, [contenteditable]") ?? null) !== null;
 
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
@@ -74,16 +69,8 @@ const SearchDialog: FC<SearchDialogProps> = ({
   return (
     <Modal open={open} onOpenChange={setOpen}>
       {trigger ? <Modal.Trigger render={trigger} /> : null}
-      <Modal.Content
-        size="lg"
-        placement="top"
-        padding="none"
-        closeButton={false}
-        initialFocus
-      >
-        <Dialog.Title {...stylex.props(a11y.visuallyHidden)}>
-          {label}
-        </Dialog.Title>
+      <Modal.Content size="lg" placement="top" padding="none" closeButton={false} initialFocus>
+        <Dialog.Title {...stylex.props(a11y.visuallyHidden)}>{label}</Dialog.Title>
         <ComboboxDialogContext.Provider value={{ close: () => setOpen(false) }}>
           {children}
         </ComboboxDialogContext.Provider>

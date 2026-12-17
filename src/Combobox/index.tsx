@@ -16,7 +16,7 @@ import {
 import type { IconType } from "react-icons";
 import { HiMagnifyingGlass, HiXMark } from "react-icons/hi2";
 
-import Button, { type ButtonProps } from "../Button";
+import Button from "../Button";
 import Kbd from "../Kbd";
 import { Anchor } from "../Link";
 import { gaps } from "../theme/layout";
@@ -334,13 +334,14 @@ const Root: FC<ComboboxProps> = ({
     highlighted.current = undefined;
     requestAnimationFrame(() => {
       const input = field.current?.querySelector("input");
-      if (!input || document.activeElement !== input) return;
+      if (!input || document.activeElement !== input) {
+        return;
+      }
       input.blur();
       input.focus();
     });
   };
-  const inline =
-    useContext(ComboboxDialogContext) !== null || inlineProp === true;
+  const inline = useContext(ComboboxDialogContext) !== null || inlineProp === true;
 
   return (
     <ComboboxContext.Provider
@@ -368,7 +369,7 @@ const Root: FC<ComboboxProps> = ({
         autoHighlight
         openOnInputClick={!inline}
         onItemHighlighted={(item) => {
-          highlighted.current = item as string | undefined;
+          highlighted.current = item;
         }}
       >
         {children}
@@ -387,37 +388,25 @@ export interface ComboboxInputProps {
 
 /** The search box: an icon, the input, and a button that clears it. */
 const Input: FC<ComboboxInputProps> = ({ label, placeholder, closeHint }) => {
-  const { query, inline, field, highlighted, removers, rehighlight } =
-    useContext(ComboboxContext);
+  const { query, inline, field, highlighted, removers, rehighlight } = useContext(ComboboxContext);
 
   return (
     <div
       ref={field}
-      {...stylex.props(
-        styles.field,
-        gaps.sm,
-        inline ? styles.fieldInline : styles.fieldBox,
-      )}
+      {...stylex.props(styles.field, gaps.sm, inline ? styles.fieldInline : styles.fieldBox)}
     >
-      <HiMagnifyingGlass
-        aria-hidden="true"
-        {...stylex.props(styles.searchIcon)}
-      />
+      <HiMagnifyingGlass aria-hidden="true" {...stylex.props(styles.searchIcon)} />
       <Autocomplete.Input
         aria-label={label}
         placeholder={placeholder}
         autoCorrect="off"
         spellCheck={false}
         onKeyDown={(event) => {
-          if (
-            event.key !== "Delete" &&
-            !(event.shiftKey && event.key === "Backspace")
-          ) {
+          if (event.key !== "Delete" && !(event.shiftKey && event.key === "Backspace")) {
             return;
           }
           const value = highlighted.current;
-          const remove =
-            value === undefined ? undefined : removers.current.get(value);
+          const remove = value === undefined ? undefined : removers.current.get(value);
           if (remove) {
             event.preventDefault();
             remove();
@@ -426,19 +415,13 @@ const Input: FC<ComboboxInputProps> = ({ label, placeholder, closeHint }) => {
         }}
         {...stylex.props(styles.input, inline ? styles.inputLarge : null)}
       />
-      {query !== "" ? (
+      {query === "" ? null : (
         <Autocomplete.Clear
           render={({ children: _, ...props }) => (
-            <Button
-              {...(props as ButtonProps)}
-              variant="ghost"
-              size="sm"
-              icon={<HiXMark />}
-              aria-label="Clear"
-            />
+            <Button {...props} variant="ghost" size="sm" icon={<HiXMark />} aria-label="Clear" />
           )}
         />
-      ) : null}
+      )}
       {closeHint ? <Kbd name="escape" /> : null}
     </div>
   );
@@ -460,27 +443,23 @@ export interface ComboboxListProps {
 const List: FC<ComboboxListProps> = ({ children, empty, status }) => {
   const { inline, filtered, field } = useContext(ComboboxContext);
   const nothing =
-    !filtered &&
-    typeof children !== "function" &&
-    Children.toArray(children).length === 0;
+    !filtered && typeof children !== "function" && Children.toArray(children).length === 0;
   const message = <p {...stylex.props(styles.message)}>{empty}</p>;
+  let emptyState: ReactNode = null;
+  if (empty !== undefined && filtered) {
+    emptyState = <Autocomplete.Empty>{message}</Autocomplete.Empty>;
+  } else if (empty !== undefined && nothing) {
+    emptyState = message;
+  }
   const content = (
     <>
-      <Autocomplete.Status
-        {...stylex.props(status ? styles.message : a11y.visuallyHidden)}
-      >
+      <Autocomplete.Status {...stylex.props(status ? styles.message : a11y.visuallyHidden)}>
         {status}
       </Autocomplete.Status>
       {status ? null : (
         <>
-          {empty === undefined ? null : filtered ? (
-            <Autocomplete.Empty>{message}</Autocomplete.Empty>
-          ) : nothing ? (
-            message
-          ) : null}
-          <Autocomplete.List
-            {...stylex.props(styles.list, inline ? styles.listInline : null)}
-          >
+          {emptyState}
+          <Autocomplete.List {...stylex.props(styles.list, inline ? styles.listInline : null)}>
             {children}
           </Autocomplete.List>
         </>
@@ -488,15 +467,13 @@ const List: FC<ComboboxListProps> = ({ children, empty, status }) => {
     </>
   );
 
-  if (inline) return content;
+  if (inline) {
+    return content;
+  }
 
   return (
     <Autocomplete.Portal>
-      <Autocomplete.Positioner
-        anchor={field}
-        sideOffset={4}
-        {...stylex.props(styles.positioner)}
-      >
+      <Autocomplete.Positioner anchor={field} sideOffset={4} {...stylex.props(styles.positioner)}>
         <Autocomplete.Popup {...stylex.props(surface.card, styles.popup)}>
           {content}
         </Autocomplete.Popup>
@@ -533,11 +510,7 @@ export interface ComboboxGroupActionProps {
 }
 
 /** A button beside a group's label: "Clear", say. */
-const GroupAction: FC<ComboboxGroupActionProps> = ({
-  onClick,
-  label,
-  children,
-}) => {
+const GroupAction: FC<ComboboxGroupActionProps> = ({ onClick, label, children }) => {
   const { rehighlight } = useContext(ComboboxContext);
 
   return (
@@ -549,12 +522,7 @@ const GroupAction: FC<ComboboxGroupActionProps> = ({
         onClick();
         rehighlight();
       }}
-      {...stylex.props(
-        control.reset,
-        transition.colors,
-        focusRing.offset,
-        styles.groupAction,
-      )}
+      {...stylex.props(control.reset, transition.colors, focusRing.offset, styles.groupAction)}
     >
       {children}
     </button>
@@ -570,19 +538,19 @@ const Highlight: FC<{ text: string }> = ({ text }) => {
     .filter(Boolean)
     .map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
 
-  if (words.length === 0) return text;
+  if (words.length === 0) {
+    return text;
+  }
 
-  return text
-    .split(new RegExp(`(${words.join("|")})`, "gi"))
-    .map((part, index) =>
-      index % 2 === 1 ? (
-        <mark key={index} {...stylex.props(styles.match)}>
-          {part}
-        </mark>
-      ) : (
-        part
-      ),
-    );
+  return text.split(new RegExp(`(${words.join("|")})`, "gi")).map((part, index) =>
+    index % 2 === 1 ? (
+      <mark key={index} {...stylex.props(styles.match)}>
+        {part}
+      </mark>
+    ) : (
+      part
+    ),
+  );
 };
 
 export interface ComboboxItemProps {
@@ -624,7 +592,9 @@ const Item: FC<ComboboxItemProps> = ({
   const key = value ?? title;
 
   useEffect(() => {
-    if (!onRemove) return;
+    if (!onRemove) {
+      return;
+    }
     const map = removers.current;
     map.set(key, onRemove);
     return () => {
@@ -639,7 +609,7 @@ const Item: FC<ComboboxItemProps> = ({
         onSelect?.();
         dialog?.close();
       }}
-      render={href !== undefined ? <Anchor href={href} /> : undefined}
+      render={href === undefined ? undefined : <Anchor href={href} />}
       aria-keyshortcuts={onRemove ? "Delete Shift+Backspace" : undefined}
       {...stylex.props(
         transition.colors,
@@ -648,32 +618,27 @@ const Item: FC<ComboboxItemProps> = ({
         onRemove ? styles.itemRemovable : null,
       )}
     >
-      {Icon ? (
-        <Icon aria-hidden="true" {...stylex.props(styles.itemIcon)} />
-      ) : null}
+      {Icon ? <Icon aria-hidden="true" {...stylex.props(styles.itemIcon)} /> : null}
       <span {...stylex.props(styles.itemText)}>
         <span {...stylex.props(styles.title)}>
           <Highlight text={title} />
         </span>
-        {description !== undefined ? (
+        {description === undefined ? null : (
           <span {...stylex.props(styles.description)}>{description}</span>
-        ) : null}
+        )}
       </span>
-      {meta !== undefined ? (
-        <span {...stylex.props(styles.meta)}>{meta}</span>
-      ) : null}
+      {meta === undefined ? null : <span {...stylex.props(styles.meta)}>{meta}</span>}
     </Autocomplete.Item>
   );
 
-  if (!onRemove) return item;
+  if (!onRemove) {
+    return item;
+  }
 
   // The × is for the pointer, so it's hidden from screen readers and the
   // tab order; the row's keyboard shortcut does the same.
   return (
-    <div
-      role="none"
-      {...stylex.props(styles.removable, stylex.defaultMarker())}
-    >
+    <div role="none" {...stylex.props(styles.removable, stylex.defaultMarker())}>
       {item}
       <button
         type="button"

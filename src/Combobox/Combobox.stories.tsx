@@ -59,7 +59,7 @@ export const Results: Story = {
     const body = within(canvasElement.ownerDocument.body);
     const input = canvas.getByRole("combobox", { name: "Lorem ipsum" });
 
-    await waitFor(() => expect(body.getAllByRole("option")).toHaveLength(3));
+    await waitFor(async () => expect(body.getAllByRole("option")).toHaveLength(3));
     await expect(body.queryByRole("option", { name: /sit amet/ })).toBeNull();
 
     await userEvent.click(input);
@@ -68,6 +68,6 @@ export const Results: Story = {
 
     await userEvent.clear(input);
     await userEvent.type(input, "lorem");
-    await waitFor(() => expect(body.getAllByRole("option")).toHaveLength(3));
+    await waitFor(async () => expect(body.getAllByRole("option")).toHaveLength(3));
   },
 };

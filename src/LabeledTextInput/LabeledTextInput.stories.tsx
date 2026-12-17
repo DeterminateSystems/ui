@@ -31,9 +31,7 @@ export const WithHelp: Story = {
   play: async ({ canvas }) => {
     await expect(
       canvas.getByRole("textbox", { name: "Consectetur adipiscing" }),
-    ).toHaveAccessibleDescription(
-      "Ut enim ad minim veniam, quis nostrud exercitation.",
-    );
+    ).toHaveAccessibleDescription("Ut enim ad minim veniam, quis nostrud exercitation.");
   },
 };
 
@@ -46,9 +44,10 @@ export const WithError: Story = {
     error: "Dolor sit amet, like lorem@example.com.",
   },
   play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole("textbox", { name: "Lorem ipsum" }),
-    ).toHaveAttribute("aria-invalid", "true");
+    await expect(canvas.getByRole("textbox", { name: "Lorem ipsum" })).toHaveAttribute(
+      "aria-invalid",
+      "true",
+    );
   },
 };
 

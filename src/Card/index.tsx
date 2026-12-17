@@ -1,7 +1,6 @@
 "use client";
 
 import * as stylex from "@stylexjs/stylex";
-import { Anchor } from "../Link";
 import {
   Children,
   createContext,
@@ -10,12 +9,14 @@ import {
   useContext,
   type FC,
   type HTMLAttributes,
+  type ReactElement,
   type ReactNode,
 } from "react";
 import type { IconType } from "react-icons";
 import { HiArrowTopRightOnSquare } from "react-icons/hi2";
 
 import Group from "../Group";
+import { Anchor } from "../Link";
 import Stack from "../Stack";
 import { a11y, surface, transition } from "../theme/styles";
 import {
@@ -311,8 +312,7 @@ function hasColumns(children: ReactNode): boolean {
   return Children.toArray(children).some(
     (child) =>
       isValidElement<{ children?: ReactNode }>(child) &&
-      (child.type === Columns ||
-        (child.type === Fragment && hasColumns(child.props.children))),
+      (child.type === Columns || (child.type === Fragment && hasColumns(child.props.children))),
   );
 }
 
@@ -323,7 +323,7 @@ const Card = ({
   external = false,
   children,
   ...rest
-}: CardProps) => {
+}: CardProps): ReactElement => {
   // Columns pad themselves, out to the card's edges.
   const columns = hasColumns(children);
 
@@ -358,13 +358,13 @@ const Header: FC<CardHeaderProps> = ({ end, children, ...rest }) => {
   return (
     <div {...rest} {...stylex.props(usePart())}>
       <Stack gap="xs">
-        {end != null ? (
+        {end === undefined || end === null ? (
+          title
+        ) : (
           <Group gap="sm" align="start" justify="between" wrap={false}>
             {title}
             <div {...stylex.props(styles.headerEnd)}>{end}</div>
           </Group>
-        ) : (
-          title
         )}
         {below}
       </Stack>
@@ -380,11 +380,7 @@ export interface CardTitleProps extends PartProps<HTMLHeadingElement> {
   as?: "h2" | "h3" | "h4" | "p";
 }
 
-const Title: FC<CardTitleProps> = ({
-  as: Element = "h3",
-  children,
-  ...rest
-}) => {
+const Title: FC<CardTitleProps> = ({ as: Element = "h3", children, ...rest }) => {
   const { href, external } = useContext(CardContext);
 
   return (
@@ -400,10 +396,7 @@ const Title: FC<CardTitleProps> = ({
         >
           {children}
           {external ? (
-            <span {...stylex.props(a11y.visuallyHidden)}>
-              {" "}
-              (opens in a new tab)
-            </span>
+            <span {...stylex.props(a11y.visuallyHidden)}> (opens in a new tab)</span>
           ) : null}
         </Anchor>
       )}
@@ -417,9 +410,7 @@ const Description: FC<PartProps<HTMLParagraphElement>> = (props) => (
 );
 
 /** The card's content. */
-const Body: FC<PartProps> = (props) => (
-  <div {...props} {...stylex.props(usePart())} />
-);
+const Body: FC<PartProps> = (props) => <div {...props} {...stylex.props(usePart())} />;
 
 export interface CardFooterProps extends PartProps {
   /** Rule the footer off from what's above it. */
@@ -427,11 +418,7 @@ export interface CardFooterProps extends PartProps {
 }
 
 /** Actions or details, at the bottom, in a row. */
-const Footer: FC<CardFooterProps> = ({
-  divided = false,
-  children,
-  ...rest
-}) => (
+const Footer: FC<CardFooterProps> = ({ divided = false, children, ...rest }) => (
   <div {...rest} {...stylex.props(usePart(), divided && styles.divided)}>
     <Group gap="sm">{children}</Group>
   </div>
@@ -455,19 +442,16 @@ const Corners: FC<CardCornersProps> = ({ start, end, ...rest }) => {
   const trailing =
     end ??
     (href !== undefined && external ? (
-      <HiArrowTopRightOnSquare
-        aria-hidden="true"
-        {...stylex.props(styles.external)}
-      />
+      <HiArrowTopRightOnSquare aria-hidden="true" {...stylex.props(styles.external)} />
     ) : null);
 
   return (
     <div {...rest} {...stylex.props(usePart())}>
       <Group gap="sm" align="start" justify="between" wrap={false}>
         {start}
-        {trailing != null ? (
+        {trailing === undefined || trailing === null ? null : (
           <div {...stylex.props(styles.cornerEnd)}>{trailing}</div>
-        ) : null}
+        )}
       </Group>
     </div>
   );
@@ -524,22 +508,12 @@ export interface CardColumnProps extends PartProps {
  * One of `Card.Columns`: padded, and spacing its parts as a card does. The
  * parts inside it leave the padding to it.
  */
-const Column: FC<CardColumnProps> = ({
-  hideWhenStacked = false,
-  children,
-  ...rest
-}) => {
+const Column: FC<CardColumnProps> = ({ hideWhenStacked = false, children, ...rest }) => {
   const card = useContext(CardContext);
 
   return (
     <CardContext.Provider value={{ ...card, inCard: false }}>
-      <div
-        {...rest}
-        {...stylex.props(
-          styles.column,
-          hideWhenStacked && styles.hiddenStacked,
-        )}
-      >
+      <div {...rest} {...stylex.props(styles.column, hideWhenStacked && styles.hiddenStacked)}>
         <Stack gap="lg">{children}</Stack>
       </div>
     </CardContext.Provider>

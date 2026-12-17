@@ -22,12 +22,7 @@ export interface StackProps extends LayoutProps {
 }
 
 /** A column. */
-const Stack: FC<StackProps> = ({
-  as: Element = "div",
-  gap = "md",
-  align = "stretch",
-  ...rest
-}) => {
+const Stack: FC<StackProps> = ({ as: Element = "div", gap = "md", align = "stretch", ...rest }) => {
   const list = listProps(Element);
   return (
     <Element

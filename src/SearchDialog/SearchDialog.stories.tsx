@@ -1,11 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useEffect, useRef, useState } from "react";
-import {
-  HiDocumentText,
-  HiClock,
-  HiHashtag,
-  HiMagnifyingGlass,
-} from "react-icons/hi2";
+import { HiDocumentText, HiClock, HiHashtag, HiMagnifyingGlass } from "react-icons/hi2";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import Badge from "../Badge";
@@ -56,11 +51,7 @@ export const Empty: Story = {
       label="Lorem ipsum"
       defaultOpen
       trigger={
-        <Button
-          variant="outline"
-          size="sm"
-          icon={<HiMagnifyingGlass aria-hidden="true" />}
-        >
+        <Button variant="outline" size="sm" icon={<HiMagnifyingGlass aria-hidden="true" />}>
           Search{" "}
           <Kbd.Group>
             <Kbd name="command" />
@@ -70,11 +61,7 @@ export const Empty: Story = {
       }
     >
       <Combobox>
-        <Combobox.Input
-          label="Lorem ipsum"
-          placeholder="Lorem ipsum…"
-          closeHint
-        />
+        <Combobox.Input label="Lorem ipsum" placeholder="Lorem ipsum…" closeHint />
         <Combobox.List>
           <Combobox.Group label="Dolor sit">
             <Combobox.Item href="/ut-enim" title="Ut enim" icon={HiClock} />
@@ -115,26 +102,18 @@ export const Empty: Story = {
     const canvas = within(canvasElement);
     const body = within(canvasElement.ownerDocument.body);
     let dialog = await body.findByRole("dialog", { name: "Lorem ipsum" });
-    await waitFor(() =>
-      expect(within(dialog).getByRole("combobox")).toHaveFocus(),
-    );
-    await expect(
-      within(dialog).getByRole("group", { name: "Dolor sit" }),
-    ).toBeVisible();
+    await waitFor(async () => expect(within(dialog).getByRole("combobox")).toHaveFocus());
+    await expect(within(dialog).getByRole("group", { name: "Dolor sit" })).toBeVisible();
 
     await userEvent.keyboard("{Escape}");
-    await waitFor(() => expect(dialog).not.toBeInTheDocument());
+    await waitFor(async () => expect(dialog).not.toBeInTheDocument());
     await expect(canvas.getByRole("button", { name: /Search/ })).toBeVisible();
 
     await userEvent.keyboard("{Meta>}k{/Meta}");
     dialog = await body.findByRole("dialog", { name: "Lorem ipsum" });
-    await waitFor(() =>
-      expect(within(dialog).getByRole("combobox")).toHaveFocus(),
-    );
-    await waitFor(() =>
-      expect(
-        within(dialog).getByRole("group", { name: "Dolor sit" }),
-      ).toBeVisible(),
+    await waitFor(async () => expect(within(dialog).getByRole("combobox")).toHaveFocus());
+    await waitFor(async () =>
+      expect(within(dialog).getByRole("group", { name: "Dolor sit" })).toBeVisible(),
     );
   },
 };
@@ -160,9 +139,7 @@ export const Recent: Story = {
               <Combobox.Group
                 label="Dolor sit"
                 action={
-                  <Combobox.GroupAction onClick={() => setRecent([])}>
-                    Clear
-                  </Combobox.GroupAction>
+                  <Combobox.GroupAction onClick={() => setRecent([])}>Clear</Combobox.GroupAction>
                 }
               >
                 {recent.map((page) => (
@@ -173,9 +150,7 @@ export const Recent: Story = {
                     title={page.title}
                     icon={HiClock}
                     onRemove={() =>
-                      setRecent((pages) =>
-                        pages.filter(({ href }) => href !== page.href),
-                      )
+                      setRecent((pages) => pages.filter(({ href }) => href !== page.href))
                     }
                   />
                 ))}
@@ -190,36 +165,20 @@ export const Recent: Story = {
   play: async ({ canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
     const dialog = await body.findByRole("dialog", { name: "Lorem ipsum" });
-    await waitFor(() =>
-      expect(within(dialog).getByRole("combobox")).toHaveFocus(),
-    );
-    await waitFor(() =>
-      expect(within(dialog).getAllByRole("option")).toHaveLength(3),
-    );
+    await waitFor(async () => expect(within(dialog).getByRole("combobox")).toHaveFocus());
+    await waitFor(async () => expect(within(dialog).getAllByRole("option")).toHaveLength(3));
 
     await userEvent.keyboard("{ArrowDown}{Delete}");
-    await waitFor(() =>
-      expect(within(dialog).getAllByRole("option")).toHaveLength(2),
-    );
+    await waitFor(async () => expect(within(dialog).getAllByRole("option")).toHaveLength(2));
     await waitFor(() => {
-      const active = within(dialog)
-        .getByRole("combobox")
-        .getAttribute("aria-activedescendant");
-      expect(
-        active === null || dialog.ownerDocument.getElementById(active) !== null,
-      ).toBe(true);
+      const active = within(dialog).getByRole("combobox").getAttribute("aria-activedescendant");
+      expect(active === null || dialog.ownerDocument.getElementById(active) !== null).toBe(true);
     });
 
-    await userEvent.click(
-      within(dialog).getByRole("button", { name: "Clear" }),
-    );
-    await expect(
-      await within(dialog).findByText("Nothing recent"),
-    ).toBeVisible();
-    await waitFor(() =>
-      expect(within(dialog).getByRole("combobox")).not.toHaveAttribute(
-        "aria-activedescendant",
-      ),
+    await userEvent.click(within(dialog).getByRole("button", { name: "Clear" }));
+    await expect(await within(dialog).findByText("Nothing recent")).toBeVisible();
+    await waitFor(async () =>
+      expect(within(dialog).getByRole("combobox")).not.toHaveAttribute("aria-activedescendant"),
     );
   },
 };
@@ -228,9 +187,7 @@ export const Recent: Story = {
 export const Results: Story = {
   render: () => {
     const [query, setQuery] = useState("lorem");
-    const [results, setResults] = useState<typeof pages | null>(
-      pages.slice(0, 2),
-    );
+    const [results, setResults] = useState<typeof pages | null>(pages.slice(0, 2));
     const first = useRef(true);
 
     useEffect(() => {
@@ -239,7 +196,9 @@ export const Results: Story = {
         return;
       }
       const words = query.trim().toLowerCase();
-      if (words === "") return setResults([]);
+      if (words === "") {
+        return setResults([]);
+      }
       setResults(null);
       const timer = setTimeout(
         () =>
@@ -261,11 +220,7 @@ export const Results: Story = {
         label="Lorem ipsum"
         defaultOpen
         trigger={
-          <Button
-            variant="outline"
-            size="sm"
-            icon={<HiMagnifyingGlass aria-hidden="true" />}
-          >
+          <Button variant="outline" size="sm" icon={<HiMagnifyingGlass aria-hidden="true" />}>
             Search{" "}
             <Kbd.Group>
               <Kbd name="command" />
@@ -275,18 +230,10 @@ export const Results: Story = {
         }
       >
         <Combobox value={query} onValueChange={setQuery}>
-          <Combobox.Input
-            label="Lorem ipsum"
-            placeholder="Lorem ipsum…"
-            closeHint
-          />
+          <Combobox.Input label="Lorem ipsum" placeholder="Lorem ipsum…" closeHint />
           <Combobox.List
             status={results === null ? "Searching…" : undefined}
-            empty={
-              query.trim() === ""
-                ? undefined
-                : `No results for “${query.trim()}”.`
-            }
+            empty={query.trim() === "" ? undefined : `No results for “${query.trim()}”.`}
           >
             {(results ?? []).flatMap((page) => [
               <Combobox.Item
@@ -336,9 +283,7 @@ export const Results: Story = {
     await expect(
       await within(dialog).findByRole("option", { name: /Ad minim veniam/ }),
     ).toBeVisible();
-    await waitFor(() =>
-      expect(input.getAttribute("aria-activedescendant")).toBeTruthy(),
-    );
+    await waitFor(async () => expect(input.getAttribute("aria-activedescendant")).toBeTruthy());
 
     await userEvent.clear(input);
     await userEvent.type(input, "lorem");
@@ -388,11 +333,7 @@ export const WithMeta: Story = {
       }
     >
       <Combobox items={records.map((entry) => `${entry.id} ${entry.summary}`)}>
-        <Combobox.Input
-          label="Dolor sit amet"
-          placeholder="Dolor sit amet…"
-          closeHint
-        />
+        <Combobox.Input label="Dolor sit amet" placeholder="Dolor sit amet…" closeHint />
         <Combobox.List empty="Nulla pariatur.">
           {(value) => {
             const entry = records.find((item) => value.startsWith(item.id))!;
@@ -423,11 +364,10 @@ export const WithMeta: Story = {
     const input = within(dialog).getByRole("combobox");
 
     await userEvent.type(input, "adipiscing");
-    await waitFor(() =>
-      expect(within(dialog).getAllByRole("option")).toHaveLength(1),
+    await waitFor(async () => expect(within(dialog).getAllByRole("option")).toHaveLength(1));
+    await expect(within(dialog).getByRole("option", { name: /LOREM-0002/ })).toHaveAttribute(
+      "href",
+      "/v/LOREM-0002",
     );
-    await expect(
-      within(dialog).getByRole("option", { name: /LOREM-0002/ }),
-    ).toHaveAttribute("href", "/v/LOREM-0002");
   },
 };
