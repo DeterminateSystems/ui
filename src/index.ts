@@ -35,6 +35,16 @@ export { type CodeBlockProps, default as CodeBlock, type LineRange } from "./Cod
 export { type CodeInlineProps, default as CodeInline } from "./CodeInline";
 export { default as ColorSchemeToggle } from "./ColorSchemeToggle";
 export { type CopyButtonProps, default as CopyButton } from "./CopyButton";
+export {
+  type FooterColumnProps,
+  type FooterColumnsProps,
+  type FooterCopyrightProps,
+  type FooterLinkProps,
+  type FooterLinksProps,
+  type FooterProps,
+  type FooterStackProps,
+  default as Footer,
+} from "./Footer";
 export { type HighlightLanguage, type HighlightProps, default as Highlight } from "./Highlight";
 export { type InlineFormProps, default as InlineForm } from "./InlineForm";
 export {
