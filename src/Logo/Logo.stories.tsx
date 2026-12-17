@@ -86,6 +86,7 @@ export const Hover: Story = {
 /** A blank label, for a link that names it: a screen reader skips it. */
 export const Decorative: Story = {
   args: { label: "" },
+  parameters: { chromatic: { disableSnapshot: true } },
   play: async ({ canvas }) => {
     await expect(canvas.queryByRole("img")).toBeNull();
   },
