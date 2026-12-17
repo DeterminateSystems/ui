@@ -100,6 +100,7 @@ const styles = stylex.create({
   pre: {
     margin: 0,
     overflowX: "auto",
+    containerType: "inline-size",
     paddingBlock: space.sm,
     paddingInline: 0,
     borderRadius: 0,
@@ -149,9 +150,6 @@ const styles = stylex.create({
   fold: {
     display: "flex",
     gridColumn: "1 / -1",
-    alignItems: "center",
-    justifyContent: "center",
-    paddingInline: space.md,
     fontSize: fontSizes.xs,
     color: {
       default: colors.mutedForeground,
@@ -159,6 +157,17 @@ const styles = stylex.create({
     },
     backgroundColor: `color-mix(in srgb, ${colors.border} 40%, transparent)`,
     cursor: "pointer",
+  },
+  // As wide as the well and held in it, so it's centered in view however far the code scrolls.
+  foldLabel: {
+    position: "sticky",
+    insetInlineStart: 0,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    boxSizing: "border-box",
+    width: "100cqi",
+    paddingInline: space.md,
   },
   icon: {
     flexShrink: 0,
@@ -403,11 +412,12 @@ const Section: FC<{
             focusRing.offset,
             focusRing.inset,
             styles.fold,
-            gaps.xs,
           )}
         >
-          <HiChevronUpDown aria-hidden="true" {...stylex.props(styles.icon)} />
-          {label}
+          <span {...stylex.props(styles.foldLabel, gaps.xs)}>
+            <HiChevronUpDown aria-hidden="true" {...stylex.props(styles.icon)} />
+            {label}
+          </span>
         </Collapsible.Trigger>
       )}
       <Collapsible.Panel
