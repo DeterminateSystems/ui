@@ -15,8 +15,7 @@ const meta = {
         value: "Lorem",
         children: (
           <>
-            <strong>Sed do eiusmod.</strong> Ut enim ad minim veniam,
-            Consectetur.
+            <strong>Sed do eiusmod.</strong> Ut enim ad minim veniam, Consectetur.
           </>
         ),
       },
@@ -24,8 +23,7 @@ const meta = {
         value: "Ipsum",
         children: (
           <>
-            <strong>Dolor sit amet.</strong> Quis nostrud, exercitation Tempor
-            incididunt ut labore.
+            <strong>Dolor sit amet.</strong> Quis nostrud, exercitation Tempor incididunt ut labore.
           </>
         ),
       },
@@ -41,14 +39,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   play: async ({ args, canvas, userEvent }) => {
-    await expect(
-      canvas.getByRole("radiogroup", { name: "Lorem ipsum dolor:" }),
-    ).toBeVisible();
+    await expect(canvas.getByRole("radiogroup", { name: "Lorem ipsum dolor:" })).toBeVisible();
 
     await userEvent.click(canvas.getByText("Dolor sit amet."));
-    await expect(
-      canvas.getByRole("radio", { name: /Dolor sit amet/ }),
-    ).toBeChecked();
+    await expect(canvas.getByRole("radio", { name: /Dolor sit amet/ })).toBeChecked();
     await expect(args.onChange).toHaveBeenLastCalledWith({
       target: { name: "orgType", value: "Ipsum" },
       type: "change",
@@ -56,9 +50,7 @@ export const Default: Story = {
 
     // Moving between options isn't a blur.
     await userEvent.keyboard("{ArrowUp}");
-    await expect(
-      canvas.getByRole("radio", { name: /Sed do eiusmod/ }),
-    ).toBeChecked();
+    await expect(canvas.getByRole("radio", { name: /Sed do eiusmod/ })).toBeChecked();
     await expect(args.onBlur).not.toHaveBeenCalled();
 
     // Leaving the group is.

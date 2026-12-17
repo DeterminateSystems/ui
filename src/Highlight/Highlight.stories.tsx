@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import CodeBlock from "../CodeBlock";
-import { withWidth } from "../stories";
 import Stack from "../Stack";
+import { withWidth } from "../stories";
 import Highlight, { type HighlightLanguage } from "./";
 
 const samples: { label: string; lang: HighlightLanguage; code: string }[] = [
@@ -52,8 +52,8 @@ export const Samples: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Stack gap="lg">
-      <CodeBlock title="Shell" lang="shellscript" code={samples[0]!.code} />
-      <CodeBlock title="Shell session" lang="console" code={samples[1]!.code} />
+      <CodeBlock title="Shell" lang="shellscript" code={samples[0].code} />
+      <CodeBlock title="Shell session" lang="console" code={samples[1].code} />
     </Stack>
   ),
 };

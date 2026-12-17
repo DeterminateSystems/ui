@@ -21,7 +21,7 @@ export function themeForScheme(scheme: ColorScheme): string {
   return classesFor(scheme).join(" ");
 }
 
-export function applyTheme(root: Element, scheme: ColorScheme) {
+export function applyTheme(root: Element, scheme: ColorScheme): void {
   const next = classesFor(scheme);
   const previous = classesFor(scheme === "light" ? "dark" : "light");
 

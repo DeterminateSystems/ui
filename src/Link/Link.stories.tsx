@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent } from "storybook/test";
 
-import { Text, withInertLinks } from "../stories";
 import Stack from "../Stack";
+import { Text, withInertLinks } from "../stories";
 import Link, { LinkProvider, type RouterLinkProps } from "./";
 
 const meta = {
@@ -68,7 +68,10 @@ export const NewTab: Story = {
   },
 };
 
-/** To another Determinate site: a click carries the visitor's PostHog id, then the link is clean again. */
+/**
+ * To another Determinate site: a click carries the visitor's PostHog id, then the link is clean
+ * again.
+ */
 export const SiblingSite: Story = {
   args: {
     href: "https://docs.determinate.systems/guides/flakehub-cache",
@@ -95,13 +98,17 @@ export const SiblingSite: Story = {
       "https://docs.determinate.systems/guides/flakehub-cache?phid=visitor-123",
     );
     await userEvent.click(sibling);
-    await new Promise((done) => setTimeout(done, 600));
+    await new Promise((done) => {
+      setTimeout(done, 600);
+    });
     await expect(sibling).toHaveAttribute(
       "href",
       "https://docs.determinate.systems/guides/flakehub-cache",
     );
 
-    await new Promise((done) => setTimeout(done, 600));
+    await new Promise((done) => {
+      setTimeout(done, 600);
+    });
     await userEvent.pointer({ keys: "[MouseMiddle]", target: sibling });
     await expect(sibling.getAttribute("href")).toBe(
       "https://docs.determinate.systems/guides/flakehub-cache?phid=visitor-123",
@@ -143,12 +150,10 @@ export const WithRouter: Story = {
     </LinkProvider>
   ),
   play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole("link", { name: "Lorem ipsum" }),
-    ).toHaveAttribute("data-router");
-    await expect(
-      canvas.getByRole("link", { name: "Dolor sit" }),
-    ).not.toHaveAttribute("data-router");
+    await expect(canvas.getByRole("link", { name: "Lorem ipsum" })).toHaveAttribute("data-router");
+    await expect(canvas.getByRole("link", { name: "Dolor sit" })).not.toHaveAttribute(
+      "data-router",
+    );
   },
 };
 
@@ -169,14 +174,9 @@ export const CustomSiblingHosts: Story = {
   play: async ({ canvas }) => {
     const listed = canvas.getByRole("link", { name: "Lorem ipsum" });
     await userEvent.click(listed);
-    await expect(listed.getAttribute("href")).toBe(
-      "https://nixos.org/download?phid=visitor-123",
-    );
+    await expect(listed.getAttribute("href")).toBe("https://nixos.org/download?phid=visitor-123");
     const unlisted = canvas.getByRole("link", { name: "Dolor sit amet" });
     await userEvent.click(unlisted);
-    await expect(unlisted).toHaveAttribute(
-      "href",
-      "https://docs.determinate.systems/",
-    );
+    await expect(unlisted).toHaveAttribute("href", "https://docs.determinate.systems/");
   },
 };
