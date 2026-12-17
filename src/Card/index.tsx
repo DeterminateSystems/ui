@@ -64,8 +64,8 @@ const styles = stylex.create({
   // wider than the card however long a line inside it.
   card: {
     display: "grid",
-    gridTemplateRows: "minmax(0, 1fr)",
     gridTemplateColumns: "minmax(0, 1fr)",
+    gridTemplateRows: "minmax(0, 1fr)",
     minHeight: 0,
   },
   // A linked card: the title's link is stretched over it (see
