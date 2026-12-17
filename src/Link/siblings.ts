@@ -33,7 +33,7 @@ export function newTabRel(href: string, hosts: readonly string[]): string {
 
 const pending = new WeakMap<
   HTMLAnchorElement,
-  { clean: string; timer: ReturnType<typeof setTimeout> }
+  { clean: string; tagged: string; timer: ReturnType<typeof setTimeout> }
 >();
 
 export function attachVisitor(link: HTMLAnchorElement, id: string, hosts: readonly string[]): void {
@@ -49,7 +49,11 @@ export function attachVisitor(link: HTMLAnchorElement, id: string, hosts: readon
       return;
     }
     const previous = pending.get(link);
-    const clean = previous?.clean ?? link.getAttribute("href");
+    // Still the link it tagged, or a new href to keep.
+    const clean =
+      previous !== undefined && link.href === previous.tagged
+        ? previous.clean
+        : link.getAttribute("href");
     if (clean === null) {
       return;
     }
@@ -65,6 +69,6 @@ export function attachVisitor(link: HTMLAnchorElement, id: string, hosts: readon
         link.setAttribute("href", clean);
       }
     }, 500);
-    pending.set(link, { clean, timer });
+    pending.set(link, { clean, tagged, timer });
   } catch {}
 }
