@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { expect, fn, userEvent, within } from "storybook/test";
 
-import { phoneModes } from "../../.storybook/modes";
+import { desktopModes, phoneModes } from "../../.storybook/modes";
 import Group from "../Group";
 import { withWidth } from "../stories";
 import Pagination from "./";
@@ -37,6 +37,7 @@ type Story = StoryObj<typeof meta>;
  * link, from `href`, so a page can be shared and rendered on the server.
  */
 export const Default: Story = {
+  parameters: { chromatic: { modes: desktopModes } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("link", { name: "Page 4" })).toHaveAttribute(
@@ -79,6 +80,7 @@ export const FewPages: Story = {
 
 /** Without `href`, the pages are buttons, for a list that pages in place. */
 export const Buttons: Story = {
+  parameters: { chromatic: { modes: desktopModes } },
   args: { onPageChange: fn() },
   render: function Render(args) {
     const [page, setPage] = useState(args.page);
@@ -108,6 +110,7 @@ export const Buttons: Story = {
 
 /** With the parts laid out by hand: the range and a choice of how many to a page. */
 export const PerPage: Story = {
+  parameters: { chromatic: { modes: desktopModes } },
   render: function Render(args) {
     const [page, setPage] = useState(args.page);
     const [perPage, setPerPage] = useState(50);
