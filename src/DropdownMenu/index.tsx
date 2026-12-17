@@ -35,6 +35,8 @@ const styles = stylex.create({
     borderStyle: "solid",
     borderColor: colors.border,
     borderRadius: radii.lg,
+    maxHeight: "var(--available-height)",
+    overflowY: "auto",
     backgroundColor: colors.background,
     color: colors.foreground,
     outlineStyle: "none",
