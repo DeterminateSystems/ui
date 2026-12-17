@@ -10,7 +10,7 @@ const meta = {
   component: Logo,
   argTypes: {
     layout: { control: "inline-radio", options: ["horizontal", "vertical"] },
-    size: { control: "inline-radio", options: ["sm", "md", "lg"] },
+    size: { control: "inline-radio", options: ["sm", "md", "lg", "xl"] },
   },
 } satisfies Meta<typeof Logo>;
 
