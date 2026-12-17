@@ -83,6 +83,10 @@ export {
   default as PageLayout,
 } from "./PageLayout";
 export {
+  type SearchButtonProps,
+  default as SearchButton,
+} from "./SearchButton";
+export {
   type TabsLinkProps,
   type TabsListProps,
   type TabsPanelProps,
