@@ -80,6 +80,9 @@ export const Small: Story = { args: { size: "sm" } };
 /** Every other row tinted, and the row under the pointer. */
 export const StripedAndHover: Story = { args: { striped: true, highlightOnHover: true } };
 
+/** No border: rules between the rows alone, on the page. */
+export const Plain: Story = { args: { variant: "plain", highlightOnHover: true } };
+
 /** Rules alone, with no frame: in a card with no padding, the card is the frame. */
 export const InACard: Story = {
   args: { variant: "plain" },
