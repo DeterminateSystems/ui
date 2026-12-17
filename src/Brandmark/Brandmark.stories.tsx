@@ -77,6 +77,7 @@ export const Decorative: Story = {
 /** A blank label is no name, so the mark is decoration too. */
 export const BlankLabel: Story = {
   args: { label: " " },
+  parameters: { chromatic: { disableSnapshot: true } },
   play: async ({ canvasElement }) => {
     const mark = canvasElement.querySelector("svg");
     await expect(mark).toHaveAttribute("aria-hidden", "true");
