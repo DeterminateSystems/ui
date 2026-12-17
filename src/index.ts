@@ -10,6 +10,13 @@ export { type StackProps, default as Stack } from "./Stack";
 export type { Breakpoint, Gap, LayoutElement, Responsive } from "./theme/layout";
 
 // Components
+export {
+  type AvatarGroupProps,
+  type AvatarProps,
+  type AvatarSize,
+  default as Avatar,
+  initialsOf,
+} from "./Avatar";
 export { type BadgeProps, default as Badge } from "./Badge";
 export { type BrandmarkProps, default as Brandmark } from "./Brandmark";
 export { type BusyIconProps, default as BusyIcon } from "./BusyIcon";

@@ -250,6 +250,13 @@ export const sizes = stylex.defineVars({
   logoVerticalMd: step(24),
   logoVerticalLg: step(32),
   input: step(10),
+  /** A person's or an organization's picture, from beside a line of text up to a profile's. */
+  avatarXs: step(5),
+  avatarSm: step(8),
+  avatarMd: step(10),
+  avatarLg: step(14),
+  avatarXl: step(20),
+  avatar2xl: step(40),
   containerSm: "40rem",
   containerMd: "48rem",
   containerLg: "64rem",
