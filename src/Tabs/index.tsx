@@ -322,7 +322,11 @@ const noOrigin = () => null;
  * there's no page to compare with, so every such URL counts.
  */
 function isExternal(href: string, origin: string | null): boolean {
-  const url = href.replace(/^[\u0000-\u0020]+|[\t\n\r]/g, "");
+  let start = 0;
+  while (start < href.length && href.charCodeAt(start) <= 0x20) {
+    start += 1;
+  }
+  const url = href.slice(start).replace(/[\t\n\r]/g, "");
   if (!/^([a-z][a-z\d+.-]*:|\/\/)/i.test(url)) {
     return false;
   }
