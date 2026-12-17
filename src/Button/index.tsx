@@ -372,7 +372,8 @@ const Button: FC<ButtonProps> = ({
   children,
   ...rest
 }) => {
-  const iconOnly = icon != null && children == null;
+  const iconOnly =
+    icon !== undefined && icon !== null && (children === undefined || children === null);
   const look = stylex.props(
     control.reset,
     transition.colors,
