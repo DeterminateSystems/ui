@@ -66,7 +66,7 @@ const styles = stylex.create({
     fontSize: fontSizes.sm,
   },
   // With an icon, the leading padding narrows, so the pair looks centered.
-  smIcon: { paddingInlineStart: space.xxs },
+  smIcon: { paddingInlineStart: `calc(${space.xxs} * 1.5)` },
   mdIcon: { paddingInlineStart: space.xs },
 
   icon: {
