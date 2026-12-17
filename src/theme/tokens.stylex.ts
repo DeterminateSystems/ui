@@ -224,6 +224,14 @@ export const prose = stylex.defineVars({
   h4Above: "1.5em",
   /** Code, a table's cells, a caption: a step down from the text. */
   small: "0.875em",
+  /** A quote's padding, above and below, and beside. */
+  quoteBlock: "0.75em",
+  quoteInline: "1.25em",
+  /** A table cell's padding, above and below, and beside. */
+  cellBlock: "0.5em",
+  cellInline: "0.75em",
+  /** Between a quote or figure and its caption. */
+  caption: "0.5em",
 });
 
 /** Spacing, sizes, and radii are steps of this unit. */

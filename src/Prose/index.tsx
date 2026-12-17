@@ -119,8 +119,8 @@ const styles = stylex.create({
   // A thick rule down its left and a tint behind it.
   quote: {
     marginInline: 0,
-    paddingBlock: "0.75em",
-    paddingInline: "1.25em",
+    paddingBlock: prose.quoteBlock,
+    paddingInline: prose.quoteInline,
     borderInlineStartWidth: 4,
     borderInlineStartStyle: "solid",
     borderInlineStartColor: colors.borderHover,
@@ -133,7 +133,7 @@ const styles = stylex.create({
     marginInline: 0,
   },
   attribution: {
-    marginBlockStart: "0.5em",
+    marginBlockStart: prose.caption,
     color: colors.mutedForeground,
     fontSize: prose.small,
   },
@@ -222,8 +222,8 @@ const styles = stylex.create({
     lineHeight: lineHeights.normal,
   },
   th: {
-    paddingBlock: "0.5em",
-    paddingInline: "0.75em",
+    paddingBlock: prose.cellBlock,
+    paddingInline: prose.cellInline,
     borderBlockEndWidth: 1,
     borderBlockEndStyle: "solid",
     borderBlockEndColor: colors.borderHover,
@@ -232,8 +232,8 @@ const styles = stylex.create({
     verticalAlign: "bottom",
   },
   td: {
-    paddingBlock: "0.5em",
-    paddingInline: "0.75em",
+    paddingBlock: prose.cellBlock,
+    paddingInline: prose.cellInline,
     borderBlockEndWidth: 1,
     borderBlockEndStyle: "solid",
     borderBlockEndColor: colors.border,
@@ -248,7 +248,7 @@ const styles = stylex.create({
     marginInline: 0,
   },
   caption: {
-    marginBlockStart: "0.5em",
+    marginBlockStart: prose.caption,
     color: colors.mutedForeground,
     fontSize: prose.small,
   },
