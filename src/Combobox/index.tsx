@@ -9,6 +9,7 @@ import {
   type ReactNode,
   type RefObject,
   useContext,
+  useEffect,
   useRef,
   useState,
 } from "react";
@@ -19,7 +20,7 @@ import Button, { type ButtonProps } from "../Button";
 import Kbd from "../Kbd";
 import { Anchor } from "../Link";
 import { gaps } from "../theme/layout";
-import { a11y, surface, transition } from "../theme/styles";
+import { a11y, control, focusRing, surface, transition } from "../theme/styles";
 import {
   colors,
   fontSizes,
@@ -53,7 +54,7 @@ const styles = stylex.create({
       ":focus-within": colors.borderHover,
     },
     borderRadius: radii.lg,
-    backgroundColor: colors.control,
+    backgroundColor: colors.background,
   },
   searchIcon: {
     flexShrink: 0,
@@ -153,6 +154,60 @@ const styles = stylex.create({
     outlineStyle: "none",
     userSelect: "none",
   },
+  // Small and quiet, beside a group's label.
+  groupAction: {
+    paddingBlock: space.xxs,
+    paddingInline: space.xs,
+    borderRadius: radii.sm,
+    fontSize: fontSizes.xs,
+    fontWeight: fontWeights.medium,
+    color: {
+      default: colors.mutedForeground,
+      ":hover": colors.foreground,
+    },
+    backgroundColor: {
+      default: "transparent",
+      ":hover": colors.accent,
+    },
+    cursor: "pointer",
+  },
+  // A suggestion that can be taken away: its button sits over the row's end.
+  removable: {
+    position: "relative",
+  },
+  itemRemovable: {
+    paddingInlineEnd: space["2xl"],
+  },
+  remove: {
+    position: "absolute",
+    insetBlockStart: "50%",
+    insetInlineEnd: space.sm,
+    transform: "translateY(-50%)",
+    display: "grid",
+    placeItems: "center",
+    width: space.lg,
+    height: space.lg,
+    borderRadius: radii.sm,
+    color: {
+      default: colors.mutedForeground,
+      ":hover": colors.foreground,
+    },
+    backgroundColor: {
+      default: "transparent",
+      ":hover": colors.accent,
+    },
+    cursor: "pointer",
+    opacity: {
+      default: 0,
+      [stylex.when.ancestor(":hover")]: 1,
+      [stylex.when.siblingBefore(":is([data-highlighted])")]: 1,
+      "@media (pointer: coarse)": 1,
+    },
+  },
+  removeIcon: {
+    width: sizes.iconSm,
+    height: sizes.iconSm,
+  },
   itemIcon: {
     flexShrink: 0,
     width: sizes.iconSm,
@@ -217,6 +272,12 @@ interface ComboboxContextValue {
   inline: boolean;
   filtered: boolean;
   field: RefObject<HTMLDivElement | null>;
+  /** The highlighted item's value. */
+  highlighted: RefObject<string | undefined>;
+  /** What takes each removable item away, by its value. */
+  removers: RefObject<Map<string, () => void>>;
+  /** Drops the highlight of an item just taken away, keeping focus in the input. */
+  rehighlight: () => void;
 }
 
 const ComboboxContext = createContext<ComboboxContextValue>({
@@ -224,6 +285,9 @@ const ComboboxContext = createContext<ComboboxContextValue>({
   inline: false,
   filtered: false,
   field: { current: null },
+  highlighted: { current: undefined },
+  removers: { current: new Map() },
+  rehighlight: () => {},
 });
 
 /** For `SearchDialog`: its list shows in place, and a pick closes it. */
@@ -262,12 +326,33 @@ const Root: FC<ComboboxProps> = ({
   const [own, setOwn] = useState(defaultValue);
   const query = value ?? own;
   const field = useRef<HTMLDivElement>(null);
+  const highlighted = useRef<string | undefined>(undefined);
+  const removers = useRef(new Map<string, () => void>());
+  // Base UI keeps the highlight of an item that's gone, and the input still
+  // points to it; leaving the input and coming back clears it.
+  const rehighlight = () => {
+    highlighted.current = undefined;
+    requestAnimationFrame(() => {
+      const input = field.current?.querySelector("input");
+      if (!input || document.activeElement !== input) return;
+      input.blur();
+      input.focus();
+    });
+  };
   const inline =
     useContext(ComboboxDialogContext) !== null || inlineProp === true;
 
   return (
     <ComboboxContext.Provider
-      value={{ query, inline, filtered: items !== undefined, field }}
+      value={{
+        query,
+        inline,
+        filtered: items !== undefined,
+        field,
+        highlighted,
+        removers,
+        rehighlight,
+      }}
     >
       <Autocomplete.Root
         value={query}
@@ -282,6 +367,9 @@ const Root: FC<ComboboxProps> = ({
         defaultOpen={defaultOpen}
         autoHighlight
         openOnInputClick={!inline}
+        onItemHighlighted={(item) => {
+          highlighted.current = item as string | undefined;
+        }}
       >
         {children}
       </Autocomplete.Root>
@@ -299,7 +387,8 @@ export interface ComboboxInputProps {
 
 /** The search box: an icon, the input, and a button that clears it. */
 const Input: FC<ComboboxInputProps> = ({ label, placeholder, closeHint }) => {
-  const { query, inline, field } = useContext(ComboboxContext);
+  const { query, inline, field, highlighted, removers, rehighlight } =
+    useContext(ComboboxContext);
 
   return (
     <div
@@ -319,6 +408,22 @@ const Input: FC<ComboboxInputProps> = ({ label, placeholder, closeHint }) => {
         placeholder={placeholder}
         autoCorrect="off"
         spellCheck={false}
+        onKeyDown={(event) => {
+          if (
+            event.key !== "Delete" &&
+            !(event.shiftKey && event.key === "Backspace")
+          ) {
+            return;
+          }
+          const value = highlighted.current;
+          const remove =
+            value === undefined ? undefined : removers.current.get(value);
+          if (remove) {
+            event.preventDefault();
+            remove();
+            rehighlight();
+          }
+        }}
         {...stylex.props(styles.input, inline ? styles.inputLarge : null)}
       />
       {query !== "" ? (
@@ -402,20 +507,59 @@ const List: FC<ComboboxListProps> = ({ children, empty, status }) => {
 
 export interface ComboboxGroupProps {
   label: string;
+  /** Opposite the label: a `Combobox.GroupAction` that clears the group, say. */
+  action?: ReactNode;
   children: ReactNode;
 }
 
 /** Suggestions under a label that stays in view as they scroll. */
-const Group: FC<ComboboxGroupProps> = ({ label, children }) => (
+const Group: FC<ComboboxGroupProps> = ({ label, action, children }) => (
   <Autocomplete.Group {...stylex.props(styles.group)}>
-    <div {...stylex.props(styles.groupHeading)}>
+    <div role="none" {...stylex.props(styles.groupHeading)}>
       <Autocomplete.GroupLabel {...stylex.props(styles.groupLabel)}>
         {label}
       </Autocomplete.GroupLabel>
+      {action}
     </div>
     {children}
   </Autocomplete.Group>
 );
+
+export interface ComboboxGroupActionProps {
+  onClick: () => void;
+  /** Its accessible name, when the text alone doesn't say what it acts on. */
+  label?: string;
+  children: ReactNode;
+}
+
+/** A button beside a group's label: "Clear", say. */
+const GroupAction: FC<ComboboxGroupActionProps> = ({
+  onClick,
+  label,
+  children,
+}) => {
+  const { rehighlight } = useContext(ComboboxContext);
+
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onMouseDown={(event) => event.preventDefault()}
+      onClick={() => {
+        onClick();
+        rehighlight();
+      }}
+      {...stylex.props(
+        control.reset,
+        transition.colors,
+        focusRing.offset,
+        styles.groupAction,
+      )}
+    >
+      {children}
+    </button>
+  );
+};
 
 /** The query's words in `text`, each in a `<mark>`. */
 const Highlight: FC<{ text: string }> = ({ text }) => {
@@ -454,6 +598,13 @@ export interface ComboboxItemProps {
   icon?: IconType;
   /** At the end: a badge, say. */
   meta?: ReactNode;
+  /**
+   * Takes it out of the list: a recent page, say. An × on the row's hover
+   * takes it, and Delete or Shift+Backspace from the keyboard.
+   */
+  onRemove?: () => void;
+  /** The ×'s tooltip: "Remove" and the title by default. */
+  removeLabel?: string;
 }
 
 /** One suggestion, with the query's words marked in its title. */
@@ -465,18 +616,37 @@ const Item: FC<ComboboxItemProps> = ({
   description,
   icon: Icon,
   meta,
+  onRemove,
+  removeLabel,
 }) => {
   const dialog = useContext(ComboboxDialogContext);
+  const { removers, rehighlight } = useContext(ComboboxContext);
+  const key = value ?? title;
 
-  return (
+  useEffect(() => {
+    if (!onRemove) return;
+    const map = removers.current;
+    map.set(key, onRemove);
+    return () => {
+      map.delete(key);
+    };
+  }, [removers, key, onRemove]);
+
+  const item = (
     <Autocomplete.Item
-      value={value ?? title}
+      value={key}
       onClick={() => {
         onSelect?.();
         dialog?.close();
       }}
       render={href !== undefined ? <Anchor href={href} /> : undefined}
-      {...stylex.props(transition.colors, styles.item, gaps.sm)}
+      aria-keyshortcuts={onRemove ? "Delete Shift+Backspace" : undefined}
+      {...stylex.props(
+        transition.colors,
+        styles.item,
+        gaps.sm,
+        onRemove ? styles.itemRemovable : null,
+      )}
     >
       {Icon ? (
         <Icon aria-hidden="true" {...stylex.props(styles.itemIcon)} />
@@ -493,6 +663,33 @@ const Item: FC<ComboboxItemProps> = ({
         <span {...stylex.props(styles.meta)}>{meta}</span>
       ) : null}
     </Autocomplete.Item>
+  );
+
+  if (!onRemove) return item;
+
+  // The × is for the pointer, so it's hidden from screen readers and the
+  // tab order; the row's keyboard shortcut does the same.
+  return (
+    <div
+      role="none"
+      {...stylex.props(styles.removable, stylex.defaultMarker())}
+    >
+      {item}
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-hidden="true"
+        title={removeLabel ?? `Remove ${title}`}
+        onMouseDown={(event) => event.preventDefault()}
+        onClick={() => {
+          onRemove();
+          rehighlight();
+        }}
+        {...stylex.props(control.reset, transition.colors, styles.remove)}
+      >
+        <HiXMark {...stylex.props(styles.removeIcon)} />
+      </button>
+    </div>
   );
 };
 
@@ -525,6 +722,7 @@ const Footer: FC<ComboboxFooterProps> = ({ hints = defaultHints }) => (
 );
 
 const Combobox = Object.assign(Root, {
+  GroupAction,
   Input,
   List,
   Group,

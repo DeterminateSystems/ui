@@ -139,6 +139,86 @@ export const Empty: Story = {
   },
 };
 
+/**
+ * Recent pages can go: one with the × on its row, or Delete or
+ * Shift+Backspace on the highlighted one, and all of them with Clear.
+ */
+export const Recent: Story = {
+  render: function Render() {
+    const [recent, setRecent] = useState([
+      { href: "/ut-enim", title: "Ut enim" },
+      { href: "/lorem", title: "Lorem ipsum" },
+      { href: "/duis", title: "Duis aute" },
+    ]);
+
+    return (
+      <SearchDialog label="Lorem ipsum" defaultOpen>
+        <Combobox>
+          <Combobox.Input label="Lorem ipsum" placeholder="Lorem ipsum…" />
+          <Combobox.List empty="Nothing recent">
+            {recent.length > 0 ? (
+              <Combobox.Group
+                label="Dolor sit"
+                action={
+                  <Combobox.GroupAction onClick={() => setRecent([])}>
+                    Clear
+                  </Combobox.GroupAction>
+                }
+              >
+                {recent.map((page) => (
+                  <Combobox.Item
+                    key={page.href}
+                    href={page.href}
+                    value={page.href}
+                    title={page.title}
+                    icon={HiClock}
+                    onRemove={() =>
+                      setRecent((pages) =>
+                        pages.filter(({ href }) => href !== page.href),
+                      )
+                    }
+                  />
+                ))}
+              </Combobox.Group>
+            ) : null}
+          </Combobox.List>
+          <Combobox.Footer />
+        </Combobox>
+      </SearchDialog>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    const dialog = await body.findByRole("dialog", { name: "Lorem ipsum" });
+    await waitFor(() =>
+      expect(within(dialog).getByRole("combobox")).toHaveFocus(),
+    );
+    await waitFor(() =>
+      expect(within(dialog).getAllByRole("option")).toHaveLength(3),
+    );
+
+    await userEvent.keyboard("{ArrowDown}{Delete}");
+    await waitFor(() =>
+      expect(within(dialog).getAllByRole("option")).toHaveLength(2),
+    );
+    await waitFor(() => {
+      const active = within(dialog)
+        .getByRole("combobox")
+        .getAttribute("aria-activedescendant");
+      expect(
+        active === null || dialog.ownerDocument.getElementById(active) !== null,
+      ).toBe(true);
+    });
+
+    await userEvent.click(
+      within(dialog).getByRole("button", { name: "Clear" }),
+    );
+    await expect(
+      await within(dialog).findByText("Nothing recent"),
+    ).toBeVisible();
+  },
+};
+
 /** Pages and their sections, as the results come in. */
 export const Results: Story = {
   render: () => {

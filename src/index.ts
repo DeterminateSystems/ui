@@ -38,6 +38,7 @@ export {
 export { type CodeInlineProps, default as CodeInline } from "./CodeInline";
 export {
   type ComboboxFooterProps,
+  type ComboboxGroupActionProps,
   type ComboboxGroupProps,
   type ComboboxInputProps,
   type ComboboxItemProps,
