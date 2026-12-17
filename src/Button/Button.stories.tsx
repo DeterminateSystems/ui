@@ -27,7 +27,7 @@ const meta = {
       options: ["outline", "primary", "ghost"],
     },
     tone: { control: "inline-radio", options: tones },
-    size: { control: "inline-radio", options: ["sm", "md", "lg"] },
+    size: { control: "inline-radio", options: ["xs", "sm", "md", "lg"] },
     shape: { control: "inline-radio", options: ["pill", "rounded"] },
   },
 } satisfies Meta<typeof Button>;
@@ -53,7 +53,7 @@ export const Gallery: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Stack>
-      {(["sm", "md", "lg"] as const).map((size) => (
+      {(["xs", "sm", "md", "lg"] as const).map((size) => (
         <Group key={size} gap="sm">
           {(["outline", "primary", "ghost"] as const).map((variant) => (
             <Button key={variant} variant={variant} size={size}>
@@ -117,7 +117,7 @@ export const Rounded: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Stack>
-      {(["sm", "md", "lg"] as const).map((size) => (
+      {(["xs", "sm", "md", "lg"] as const).map((size) => (
         <Group key={size} gap="sm">
           {(["outline", "primary", "ghost"] as const).map((variant) => (
             <Button key={variant} variant={variant} size={size} shape="rounded">
@@ -138,7 +138,7 @@ export const IconOnly: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Stack>
-      {(["sm", "md", "lg"] as const).map((size) => (
+      {(["xs", "sm", "md", "lg"] as const).map((size) => (
         <Group key={size} gap="sm">
           {(["outline", "primary", "ghost"] as const).map((variant) => (
             <Button
@@ -154,7 +154,7 @@ export const IconOnly: Story = {
     </Stack>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getAllByRole("button", { name: "Lorem ipsum" })).toHaveLength(9);
+    await expect(canvas.getAllByRole("button", { name: "Lorem ipsum" })).toHaveLength(12);
   },
 };
 
