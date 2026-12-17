@@ -10,7 +10,9 @@ export const ogImageSize = { width: 1200, height: 630 } as const;
 const decode = (base64: string): ArrayBuffer => {
   const binary = atob(base64);
   const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
   return bytes.buffer;
 };
 
@@ -55,8 +57,12 @@ const marks: [points: string, opacity: number][] = [
   [hexagons.magenta, 0.02],
 ];
 
-const titleSize = (title: string) =>
-  title.length <= 34 ? 64 : title.length <= 52 ? 50 : 44;
+const titleSize = (title: string): number => {
+  if (title.length <= 34) {
+    return 64;
+  }
+  return title.length <= 52 ? 50 : 44;
+};
 
 export interface OgImageProps {
   title: string;
@@ -98,12 +104,7 @@ const OgImage: FC<OgImageProps> = ({ title, description, domain }) => {
         style={{ position: "absolute", top: 70, right: 56 }}
       >
         {marks.map(([points, opacity]) => (
-          <polygon
-            key={points}
-            points={points}
-            fill={color.white}
-            fillOpacity={opacity}
-          />
+          <polygon key={points} points={points} fill={color.white} fillOpacity={opacity} />
         ))}
       </svg>
       <svg viewBox={logo.viewBox} width={340} height={88}>
@@ -111,12 +112,7 @@ const OgImage: FC<OgImageProps> = ({ title, description, domain }) => {
           <path key={d} d={d} fill={color.white} />
         ))}
         {logo.mark.map(({ points, opacity }) => (
-          <polygon
-            key={points}
-            points={points}
-            fill={color.white}
-            fillOpacity={opacity}
-          />
+          <polygon key={points} points={points} fill={color.white} fillOpacity={opacity} />
         ))}
       </svg>
       <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>

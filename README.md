@@ -85,10 +85,7 @@ import { colors, space } from "@determinate-systems/ui/tokens.stylex";
 In Next.js, a route handler returns it with `next/og`:
 
 ```tsx
-import OgImage, {
-  ogImageFonts,
-  ogImageSize,
-} from "@determinate-systems/ui/OgImage";
+import OgImage, { ogImageFonts, ogImageSize } from "@determinate-systems/ui/OgImage";
 import { ImageResponse } from "next/og";
 
 export const GET = () =>
@@ -169,7 +166,8 @@ To use your installed Chrome instead, run `PLAYWRIGHT_CHANNEL=chrome npm test`.
 CI runs these checks on every pull request, so run them before you push:
 
 ```shell
-npm run format   # Prettier (npm run format:fix to fix)
+npm run format   # oxfmt (npm run format:fix to fix)
+npm run lint     # oxlint (npm run lint:fix to fix)
 npm run build    # the library and its types
 npm test         # the stories, with axe
 nix develop -c codespell src

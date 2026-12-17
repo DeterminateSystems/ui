@@ -28,18 +28,12 @@ const styles = stylex.create({
 // The brand's one-color mark: the overlaps cut apart with a gap, each piece
 // a flat shade, as in determinatesystems-logo-horizontal-transparent-*.svg.
 const monoPieces: [points: string, opacity: number][] = [
-  [
-    "1492.07,209.17 1129.78,0 781.83,200.89 1144.12,410.06 1144.12,828.4 1492.07,627.52",
-    1,
-  ],
+  ["1492.07,209.17 1129.78,0 781.83,200.89 1144.12,410.06 1144.12,828.4 1492.07,627.52", 1],
   ["1115.5,828.44 1115.5,426.58 767.48,225.66 767.48,627.52", 1],
   ["390.91,844.93 738.9,1045.84 738.9,644.02 390.91,443.11", 0.6],
   ["405.22,418.32 738.86,610.96 738.86,225.7", 0.4],
   ["1101.16,853.21 767.52,660.58 767.52,1045.84", 0.4],
-  [
-    "362.29,861.44 362.29,426.59 0,635.76 0,1070.62 376.6,1288.06 738.9,1078.89",
-    0.2,
-  ],
+  ["362.29,861.44 362.29,426.59 0,635.76 0,1070.62 376.6,1288.06 738.9,1078.89", 0.2],
 ];
 
 export interface BrandmarkProps {
@@ -68,21 +62,14 @@ export interface BrandmarkProps {
 }
 
 /** Determinate's brandmark: three overlapping hexagons. */
-const Brandmark: FC<BrandmarkProps> = ({
-  label,
-  size = "md",
-  mono = false,
-  hover = false,
-}) => {
+const Brandmark: FC<BrandmarkProps> = ({ label, size = "md", mono = false, hover = false }) => {
   // Ids of its own, so a hidden copy elsewhere on the page can't blank it.
   const id = `brandmark-${useId().replace(/[^\w-]/g, "")}`;
 
   return (
     <svg
       viewBox={mono ? "0 0 1492.07 1288.06" : "0 0 5000 4330.17"}
-      {...(label?.trim()
-        ? { role: "img", "aria-label": label }
-        : { "aria-hidden": true })}
+      {...(label?.trim() ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
       {...stylex.props(
         styles.mark,
         styles[size],

@@ -10,8 +10,7 @@ const shared = {
     "Determinate UI",
     "</span>",
   ].join(""),
-  fontBase:
-    '"Work Sans Variable", "Work Sans", ui-sans-serif, system-ui, sans-serif',
+  fontBase: '"Work Sans Variable", "Work Sans", ui-sans-serif, system-ui, sans-serif',
   fontCode: '"Fira Code Variable", "Fira Code", ui-monospace, monospace',
   appBorderRadius: 8,
   inputBorderRadius: 6,

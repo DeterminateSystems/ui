@@ -1,6 +1,5 @@
-import { type ReactNode, useLayoutEffect, useState } from "react";
-
 import * as stylex from "@stylexjs/stylex";
+import { type ReactElement, type ReactNode, useLayoutEffect, useState } from "react";
 
 import Group from "../src/Group";
 import Stack from "../src/Stack";
@@ -44,11 +43,7 @@ function useResolved(value: string): string {
   useLayoutEffect(() => {
     const name = /^var\((--[^),]+)/.exec(value)?.[1];
     setResolved(
-      name
-        ? getComputedStyle(document.documentElement)
-            .getPropertyValue(name)
-            .trim()
-        : value,
+      name ? getComputedStyle(document.documentElement).getPropertyValue(name).trim() : value,
     );
   }, [value]);
   return resolved;
@@ -56,15 +51,7 @@ function useResolved(value: string): string {
 
 const SAMPLE = "Determinate Nix builds the same thing every time";
 
-const Row = ({
-  name,
-  value,
-  children,
-}: {
-  name: string;
-  value: string;
-  children: ReactNode;
-}) => {
+const Row = ({ name, value, children }: { name: string; value: string; children: ReactNode }) => {
   const resolved = useResolved(value);
   return (
     <Group gap="md" align="start">
@@ -79,13 +66,7 @@ const Row = ({
   );
 };
 
-const Section = ({
-  title,
-  children,
-}: {
-  title: string;
-  children: ReactNode;
-}) => (
+const Section = ({ title, children }: { title: string; children: ReactNode }) => (
   <Stack as="section" gap="lg" aria-label={title}>
     <Heading as="h2">{title}</Heading>
     {children}
@@ -107,8 +88,8 @@ const Families = () => (
       </Row>
     ))}
     <Text muted>
-      Components inherit the page's font, and set <code>fonts.mono</code> only
-      for code and code-like text.
+      Components inherit the page's font, and set <code>fonts.mono</code> only for code and
+      code-like text.
     </Text>
   </Section>
 );
@@ -117,9 +98,7 @@ const Sizes = () => (
   <Section title="Sizes">
     {entries(fontSizes).map(([name, value]) => (
       <Row key={name} name={`fontSizes.${name}`} value={value}>
-        <span style={{ fontSize: value, lineHeight: lineHeights.tight }}>
-          {SAMPLE}
-        </span>
+        <span style={{ fontSize: value, lineHeight: lineHeights.tight }}>{SAMPLE}</span>
       </Row>
     ))}
   </Section>
@@ -129,9 +108,7 @@ const Weights = () => (
   <Section title="Weights">
     {entries(fontWeights).map(([name, value]) => (
       <Row key={name} name={`fontWeights.${name}`} value={value}>
-        <span style={{ fontWeight: value, fontSize: fontSizes.xl }}>
-          {SAMPLE}
-        </span>
+        <span style={{ fontWeight: value, fontSize: fontSizes.xl }}>{SAMPLE}</span>
       </Row>
     ))}
   </Section>
@@ -142,15 +119,15 @@ const LineHeights = () => (
     {entries(lineHeights).map(([name, value]) => (
       <Row key={name} name={`lineHeights.${name}`} value={value}>
         <p style={{ margin: 0, lineHeight: value, maxWidth: "32rem" }}>
-          Nix builds each package in isolation, from its inputs alone, so a
-          build on your laptop and one in CI come out the same, byte for byte.
+          Nix builds each package in isolation, from its inputs alone, so a build on your laptop and
+          one in CI come out the same, byte for byte.
         </p>
       </Row>
     ))}
   </Section>
 );
 
-const Typography = () => {
+const Typography = (): ReactElement => {
   const scheme = useToolbarScheme();
 
   return (

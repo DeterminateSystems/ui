@@ -30,7 +30,10 @@ export interface PageLayoutProps {
 
   footer?: ReactNode;
 
-  /** `wide` (90rem, the default), or `narrow` (80rem, stepped), so the content is narrower than the navbar. */
+  /**
+   * `wide` (90rem, the default), or `narrow` (80rem, stepped), so the content is narrower than the
+   * navbar.
+   */
   width?: PageLayoutWidth;
 }
 
@@ -44,12 +47,7 @@ const containers = {
 } as const satisfies Record<PageLayoutWidth, ContainerProps>;
 
 /** A page: header, content, and footer. Sets the page's colors, and leaves the spacing to the page. */
-const PageLayout: FC<PageLayoutProps> = ({
-  header,
-  content,
-  footer,
-  width = "wide",
-}) => (
+const PageLayout: FC<PageLayoutProps> = ({ header, content, footer, width = "wide" }) => (
   <div {...stylex.props(styles.page)}>
     {header}
     <main {...stylex.props(styles.main)}>

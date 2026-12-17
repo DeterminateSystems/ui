@@ -24,33 +24,24 @@ interface SatoriImageProps {
 }
 
 /** What satori draws from `children`: the image a site ships, short of rasterizing it. */
-export const SatoriImage: FC<SatoriImageProps> = ({
-  alt,
-  width,
-  height,
-  fonts,
-  children,
-}) => {
+export const SatoriImage: FC<SatoriImageProps> = ({ alt, width, height, fonts, children }) => {
   const [src, setSrc] = useState<string>();
 
   useEffect(() => {
     let current = true;
-    satori(children, { width, height, fonts }).then((svg) => {
-      if (current)
-        setSrc(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`);
-    });
+    satori(children, { width, height, fonts })
+      .then((svg) => {
+        if (current) {
+          setSrc(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`);
+        }
+      })
+      .catch(() => undefined);
     return () => {
       current = false;
     };
   }, [children, width, height, fonts]);
 
   return src ? (
-    <img
-      src={src}
-      alt={alt}
-      width={width}
-      height={height}
-      {...stylex.props(styles.image)}
-    />
+    <img src={src} alt={alt} width={width} height={height} {...stylex.props(styles.image)} />
   ) : null;
 };
