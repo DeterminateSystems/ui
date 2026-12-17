@@ -41,6 +41,7 @@ export const Empty: Story = {
   play: async ({ canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
     await expect(await body.findByText("Dolor sit amet.")).toBeVisible();
+    await expect(body.getByText("Dolor sit amet.").closest('[role="status"]')).not.toBeNull();
   },
 };
 
@@ -69,5 +70,11 @@ export const Results: Story = {
     await userEvent.clear(input);
     await userEvent.type(input, "lorem");
     await waitFor(async () => expect(body.getAllByRole("option")).toHaveLength(3));
+    await waitFor(async () =>
+      expect(body.getByText("3 results")).toHaveAttribute("role", "status"),
+    );
+
+    await userEvent.type(input, " ipsum");
+    await waitFor(async () => expect(body.getByText("1 result")).toHaveAttribute("role", "status"));
   },
 };

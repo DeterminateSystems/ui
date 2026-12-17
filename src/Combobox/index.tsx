@@ -26,6 +26,7 @@ import {
   fontSizes,
   fontWeights,
   layers,
+  media,
   radii,
   sizes,
   space,
@@ -265,6 +266,10 @@ const styles = stylex.create({
     display: "inline-flex",
     alignItems: "center",
   },
+  // A phone has no Escape key to show.
+  closeHint: {
+    display: { default: "none", [media.sm]: "inline-flex" },
+  },
 });
 
 interface ComboboxContextValue {
@@ -422,7 +427,11 @@ const Input: FC<ComboboxInputProps> = ({ label, placeholder, closeHint }) => {
           )}
         />
       )}
-      {closeHint ? <Kbd name="escape" /> : null}
+      {closeHint ? (
+        <span {...stylex.props(styles.closeHint)}>
+          <Kbd name="escape" />
+        </span>
+      ) : null}
     </div>
   );
 };
@@ -441,7 +450,22 @@ export interface ComboboxListProps {
 
 /** The suggestions: under the input in a dialog, or in a popup below it. */
 const List: FC<ComboboxListProps> = ({ children, empty, status }) => {
-  const { inline, filtered, field } = useContext(ComboboxContext);
+  const { query, inline, filtered, field } = useContext(ComboboxContext);
+  const list = useRef<HTMLDivElement>(null);
+  // The suggestions as rendered, filtered here or matched elsewhere, to read out as they change.
+  const [count, setCount] = useState<number>();
+  useEffect(() => {
+    setCount(list.current ? list.current.querySelectorAll('[role="option"]').length : undefined);
+  });
+  let announcement: ReactNode = status;
+  // None is `empty`'s to say, which reads itself out.
+  if (status === undefined && query.trim() !== "" && count !== undefined) {
+    if (count > 0) {
+      announcement = count === 1 ? "1 result" : `${count} results`;
+    } else if (empty === undefined) {
+      announcement = "No results";
+    }
+  }
   const nothing =
     !filtered && typeof children !== "function" && Children.toArray(children).length === 0;
   const message = <p {...stylex.props(styles.message)}>{empty}</p>;
@@ -454,12 +478,15 @@ const List: FC<ComboboxListProps> = ({ children, empty, status }) => {
   const content = (
     <>
       <Autocomplete.Status {...stylex.props(status ? styles.message : a11y.visuallyHidden)}>
-        {status}
+        {announcement}
       </Autocomplete.Status>
       {status ? null : (
         <>
           {emptyState}
-          <Autocomplete.List {...stylex.props(styles.list, inline ? styles.listInline : null)}>
+          <Autocomplete.List
+            ref={list}
+            {...stylex.props(styles.list, inline ? styles.listInline : null)}
+          >
             {children}
           </Autocomplete.List>
         </>
