@@ -191,6 +191,7 @@ export const Dismissible: Story = {
 /** Closing it hides it, and keeps it hidden. A test, not shown in Storybook. */
 export const Dismissing: Story = {
   tags: ["!dev", "!autodocs"],
+  parameters: { chromatic: { disableSnapshot: true } },
   beforeEach: () => {
     localStorage.removeItem("dismissed:callout-test");
     return () => localStorage.removeItem("dismissed:callout-test");
