@@ -9,7 +9,8 @@ The package ships them uncompiled, and your site compiles them along with its ow
 ## What's in it
 
 - **Layout:** `Stack` (a column), `Group` (a row), `Grid`, and `Container`, spaced on one scale, and `PageLayout`, a page's header, content, and footer, on the page's background, in a wide or a narrow width.
-- **Components:** `Brandmark`, `BusyIcon`, `CodeInline`, `ColorSchemeToggle`, `CopyButton`, `LabeledRadioInput`, `LabeledTextInput`, and `Logo`.
+- **Components:** `Brandmark`, `BusyIcon`, `CodeInline`, `ColorSchemeToggle`, `Combobox`, `CopyButton`, `Kbd`, `LabeledRadioInput`, `LabeledTextInput`, `Link`, `Logo`, and `SearchDialog`.
+- **Links:** `LinkProvider`, set once, sends every link in the library, `Link` and `Button`'s included, through a site's router, and carries the visitor's PostHog id to Determinate's other sites.
 - **Dark mode:** `ColorSchemeToggle` and `ThemeProvider`, from next-themes, and a `<head>` script, `colorSchemeScript`.
 
 Storybook has every component with its options and examples, from atoms up to templates, and pages for the theme's colors and fonts.

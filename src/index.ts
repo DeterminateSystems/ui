@@ -33,6 +33,16 @@ export {
 } from "./Card";
 export { type CodeBlockProps, default as CodeBlock, type LineRange } from "./CodeBlock";
 export { type CodeInlineProps, default as CodeInline } from "./CodeInline";
+export {
+  type ComboboxFooterProps,
+  type ComboboxGroupActionProps,
+  type ComboboxGroupProps,
+  type ComboboxInputProps,
+  type ComboboxItemProps,
+  type ComboboxListProps,
+  type ComboboxProps,
+  default as Combobox,
+} from "./Combobox";
 export { default as ColorSchemeToggle } from "./ColorSchemeToggle";
 export { type CopyButtonProps, default as CopyButton } from "./CopyButton";
 export { type HighlightLanguage, type HighlightProps, default as Highlight } from "./Highlight";
@@ -49,6 +59,17 @@ export {
   type InstallTargetSlug,
   installTargetScript,
 } from "./InstallCTA/script";
+export { type KbdGroupProps, type KbdName, type KbdProps, default as Kbd } from "./Kbd";
+export {
+  type LinkProps,
+  type LinkProviderProps,
+  type RouterLinkProps,
+  default as Link,
+  isSiblingHost,
+  LinkProvider,
+  PHID_PARAM,
+  SIBLING_HOSTS,
+} from "./Link";
 export {
   type LabeledRadioInputProps,
   type RadioInputEvent,
@@ -57,8 +78,19 @@ export {
 } from "./LabeledRadioInput";
 export { type LabeledTextInputProps, default as LabeledTextInput } from "./LabeledTextInput";
 export { type LogoProps, default as Logo } from "./Logo";
+export {
+  type ModalCloseProps,
+  type ModalContentProps,
+  type ModalHeaderProps,
+  type ModalProps,
+  type ModalSize,
+  type ModalTone,
+  type ModalTriggerProps,
+  default as Modal,
+} from "./Modal";
 export { type PageLayoutProps, type PageLayoutWidth, default as PageLayout } from "./PageLayout";
 export { type SearchButtonProps, default as SearchButton } from "./SearchButton";
+export { type SearchDialogProps, default as SearchDialog } from "./SearchDialog";
 export {
   type TabsLinkProps,
   type TabsListProps,

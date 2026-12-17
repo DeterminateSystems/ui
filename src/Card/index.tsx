@@ -16,6 +16,7 @@ import type { IconType } from "react-icons";
 import { HiArrowTopRightOnSquare } from "react-icons/hi2";
 
 import Group from "../Group";
+import { Anchor } from "../Link";
 import Stack from "../Stack";
 import { a11y, surface, transition } from "../theme/styles";
 import {
@@ -65,6 +66,8 @@ const styles = stylex.create({
   card: {
     display: "grid",
     gridTemplateColumns: "minmax(0, 1fr)",
+    gridTemplateRows: "minmax(0, 1fr)",
+    minHeight: 0,
   },
   // A linked card: the title's link is stretched over it (see
   // `titleLink`), and the card answers its hover and focus. Its border
@@ -385,17 +388,17 @@ const Title: FC<CardTitleProps> = ({ as: Element = "h3", children, ...rest }) =>
       {href === undefined ? (
         children
       ) : (
-        <a
+        <Anchor
           href={href}
           data-card-link=""
-          {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+          {...(external && { target: "_blank" })}
           {...stylex.props(styles.titleLink)}
         >
           {children}
           {external ? (
             <span {...stylex.props(a11y.visuallyHidden)}> (opens in a new tab)</span>
           ) : null}
-        </a>
+        </Anchor>
       )}
     </Element>
   );
