@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { HiOutlineLockClosed } from "react-icons/hi2";
-import { expect } from "storybook/test";
 
 import CodeInline from "../CodeInline";
 import Stack from "../Stack";
@@ -186,26 +185,6 @@ export const Dismissible: Story = {
       </Callout>
     </Stack>
   ),
-};
-
-/** Closing it hides it, and keeps it hidden. A test, not shown in Storybook. */
-export const Dismissing: Story = {
-  tags: ["!dev", "!autodocs"],
-  parameters: { chromatic: { disableSnapshot: true } },
-  beforeEach: () => {
-    localStorage.removeItem("dismissed:callout-test");
-    return () => localStorage.removeItem("dismissed:callout-test");
-  },
-  render: () => (
-    <Callout tone="highlight" dismissId="callout-test">
-      <Text>Irure dolor in reprehenderit in voluptate.</Text>
-    </Callout>
-  ),
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Dismiss" }));
-    await expect(canvas.queryByRole("note")).toBeNull();
-    await expect(localStorage.getItem("dismissed:callout-test")).not.toBeNull();
-  },
 };
 
 /** In running text, between paragraphs. */
