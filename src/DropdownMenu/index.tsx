@@ -180,13 +180,15 @@ interface ItemContentProps {
 
 const ItemContent: FC<ItemContentProps> = ({ icon, trailing, children }) => (
   <>
-    {icon === undefined ? null : (
+    {icon === undefined || icon === null ? null : (
       <span aria-hidden="true" {...stylex.props(styles.icon)}>
         {icon}
       </span>
     )}
     <span {...stylex.props(styles.label)}>{children}</span>
-    {trailing === undefined ? null : <span {...stylex.props(styles.trailing)}>{trailing}</span>}
+    {trailing === undefined || trailing === null ? null : (
+      <span {...stylex.props(styles.trailing)}>{trailing}</span>
+    )}
   </>
 );
 
