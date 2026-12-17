@@ -31,6 +31,7 @@ export {
   type CardTitleProps,
   default as Card,
 } from "./Card";
+export { type CloseButtonProps, default as CloseButton } from "./CloseButton";
 export { type CodeBlockProps, default as CodeBlock, type LineRange } from "./CodeBlock";
 export { type CodeInlineProps, default as CodeInline } from "./CodeInline";
 export { default as ColorSchemeToggle } from "./ColorSchemeToggle";
