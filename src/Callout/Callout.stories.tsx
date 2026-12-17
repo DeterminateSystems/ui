@@ -1,20 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect } from "storybook/test";
 import { HiOutlineLockClosed } from "react-icons/hi2";
+import { expect } from "storybook/test";
 
 import CodeInline from "../CodeInline";
 import Stack from "../Stack";
 import { Text, withWidth } from "../stories";
 import Callout from "./";
 
-const tones = [
-  "neutral",
-  "info",
-  "success",
-  "highlight",
-  "warning",
-  "danger",
-] as const;
+const tones = ["neutral", "info", "success", "highlight", "warning", "danger"] as const;
 
 const examples = {
   neutral: ["Lorem ipsum", "Dolor sit amet, consectetur adipiscing elit."],
@@ -105,8 +98,8 @@ export const Featured: Story = {
   render: () => (
     <Callout tone="highlight">
       <Text>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-        tempor incididunt ut labore.
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+        labore.
       </Text>
     </Callout>
   ),
@@ -118,13 +111,11 @@ export const Paragraphs: Story = {
     <Callout tone="info">
       <Callout.Title>Lorem ipsum dolor</Callout.Title>
       <Text>
-        Sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
-        ut labore et dolore magna aliqua, ut enim ad <code>minim-*</code>{" "}
-        veniam.
+        Sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
+        magna aliqua, ut enim ad <code>minim-*</code> veniam.
       </Text>
       <Text>
-        Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
-        consequat.
+        Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
       </Text>
     </Callout>
   ),
@@ -136,8 +127,7 @@ export const WithCode: Story = {
     <Callout tone="success">
       <Callout.Title>Ut enim</Callout.Title>
       <Text>
-        Ad minim veniam with <CodeInline code="--lorem ipsum" />, quis nostrud
-        exercitation ullamco.
+        Ad minim veniam with <CodeInline code="--lorem ipsum" />, quis nostrud exercitation ullamco.
       </Text>
     </Callout>
   ),
@@ -222,8 +212,8 @@ export const InText: Story = {
   render: () => (
     <Stack>
       <Text>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-        tempor incididunt ut labore et dolore magna aliqua.
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+        labore et dolore magna aliqua.
       </Text>
       <Callout tone="warning">
         <Text>

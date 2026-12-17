@@ -6,6 +6,7 @@ import {
   isValidElement,
   type FC,
   type HTMLAttributes,
+  type ReactElement,
   type ReactNode,
 } from "react";
 import type { IconType } from "react-icons";
@@ -24,14 +25,7 @@ import Group from "../Group";
 import useDismissed from "../hooks/useDismissed";
 import Stack from "../Stack";
 import { a11y } from "../theme/styles";
-import {
-  colors,
-  fontWeights,
-  lineHeights,
-  radii,
-  sizes,
-  space,
-} from "../theme/tokens.stylex";
+import { colors, fontWeights, lineHeights, radii, sizes, space } from "../theme/tokens.stylex";
 
 const styles = stylex.create({
   callout: {
@@ -78,8 +72,7 @@ const styles = stylex.create({
   },
 });
 
-export type CalloutTone =
-  "neutral" | "info" | "success" | "highlight" | "warning" | "danger";
+export type CalloutTone = "neutral" | "info" | "success" | "highlight" | "warning" | "danger";
 
 const tones: Record<CalloutTone, { icon: IconType; name: string }> = {
   neutral: { icon: HiOutlinePencilSquare, name: "Note" },
@@ -90,10 +83,7 @@ const tones: Record<CalloutTone, { icon: IconType; name: string }> = {
   danger: { icon: HiOutlineExclamationCircle, name: "Danger" },
 };
 
-export interface CalloutProps extends Omit<
-  HTMLAttributes<HTMLDivElement>,
-  "className" | "style"
-> {
+export interface CalloutProps extends Omit<HTMLAttributes<HTMLDivElement>, "className" | "style"> {
   /** Defaults to `info`. `highlight`, in violet, features something: a new release, a webinar. */
   tone?: CalloutTone;
 
@@ -114,9 +104,11 @@ const Callout = ({
   dismissId,
   children,
   ...rest
-}: CalloutProps) => {
+}: CalloutProps): ReactElement | null => {
   const [dismissed, dismiss] = useDismissed(dismissId);
-  if (dismissed) return null;
+  if (dismissed) {
+    return null;
+  }
 
   const Icon = icon === undefined ? tones[tone].icon : icon;
 
@@ -131,14 +123,12 @@ const Callout = ({
         <div {...stylex.props(styles.content)}>
           <Stack gap="xs">
             {hasTitle(children) ? null : (
-              <span {...stylex.props(a11y.visuallyHidden)}>
-                {tones[tone].name}:{" "}
-              </span>
+              <span {...stylex.props(a11y.visuallyHidden)}>{tones[tone].name}: </span>
             )}
             {children}
           </Stack>
         </div>
-        {dismissId !== undefined ? (
+        {dismissId === undefined ? null : (
           <span {...stylex.props(styles.close)}>
             <Button
               variant="ghost"
@@ -148,16 +138,14 @@ const Callout = ({
               onClick={dismiss}
             />
           </span>
-        ) : null}
+        )}
       </Group>
     </div>
   );
 };
 
 function hasTitle(children: ReactNode): boolean {
-  return Children.toArray(children).some(
-    (child) => isValidElement(child) && child.type === Title,
-  );
+  return Children.toArray(children).some((child) => isValidElement(child) && child.type === Title);
 }
 
 export interface CalloutTitleProps extends Omit<
@@ -168,9 +156,7 @@ export interface CalloutTitleProps extends Omit<
 }
 
 /** The callout's title. */
-const Title: FC<CalloutTitleProps> = (props) => (
-  <p {...props} {...stylex.props(styles.title)} />
-);
+const Title: FC<CalloutTitleProps> = (props) => <p {...props} {...stylex.props(styles.title)} />;
 
 Callout.Title = Title;
 

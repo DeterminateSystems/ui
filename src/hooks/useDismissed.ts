@@ -12,7 +12,9 @@ function storageKey(id: string): string {
 const session = new Set<string>();
 
 function read(id: string | undefined): boolean {
-  if (id === undefined) return false;
+  if (id === undefined) {
+    return false;
+  }
   try {
     return localStorage.getItem(storageKey(id)) !== null;
   } catch {
@@ -29,10 +31,11 @@ function subscribe(onChange: () => void): () => void {
   };
 }
 
-/** Whether `id` has been dismissed, in localStorage, and a function that dismisses it. Without an `id`, never. */
-export default function useDismissed(
-  id: string | undefined,
-): [boolean, () => void] {
+/**
+ * Whether `id` has been dismissed, in localStorage, and a function that dismisses it. Without an
+ * `id`, never.
+ */
+export default function useDismissed(id: string | undefined): [boolean, () => void] {
   const dismissed = useSyncExternalStore(
     subscribe,
     () => read(id),
@@ -40,7 +43,9 @@ export default function useDismissed(
   );
 
   const dismiss = useCallback(() => {
-    if (id === undefined) return;
+    if (id === undefined) {
+      return;
+    }
     try {
       localStorage.setItem(storageKey(id), new Date().toISOString());
     } catch {
