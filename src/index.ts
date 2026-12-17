@@ -36,6 +36,7 @@ export { type CodeInlineProps, default as CodeInline } from "./CodeInline";
 export { default as ColorSchemeToggle } from "./ColorSchemeToggle";
 export { type CopyButtonProps, default as CopyButton } from "./CopyButton";
 export { type HighlightLanguage, type HighlightProps, default as Highlight } from "./Highlight";
+export { type InlineFormProps, default as InlineForm } from "./InlineForm";
 export {
   type InstallCTAProps,
   INSTALL_COMMAND,
