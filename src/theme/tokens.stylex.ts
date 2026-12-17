@@ -74,12 +74,14 @@ export const steps = stylex.defineConsts({
 });
 
 /**
- * What sits over the page, lowest first: a sticky header, then popovers
+ * What sits over the page, lowest first: a panel that opens over the page
+ * and scrolls with it, under the sticky header, then the header, then popovers
  * and menus, then modals, then toasts, which stay above a modal. Every
  * `zIndex` comes from here; a new layer goes in this order, not between
  * numbers picked by hand.
  */
 export const layers = stylex.defineConsts({
+  raised: "20",
   sticky: "30",
   popover: "40",
   modal: "50",

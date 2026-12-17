@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, waitFor, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import Group from "../Group";
 import Stack from "../Stack";
-import { Heading, Sticky, Text, withWidth } from "../stories";
+import { Heading, Sticky, Text, withInertLinks, withWidth } from "../stories";
 import OnThisPage from "./";
 
 const meta = {
@@ -83,5 +83,27 @@ export const WithPage: Story = {
       expect(nav.querySelector('[aria-current="location"]')).not.toBeNull(),
     );
     window.scrollTo(0, 0);
+  },
+};
+
+/**
+ * On a screen too narrow for a column beside the page: folded up above the
+ * content, it opens over the page and closes on following a link.
+ */
+export const Menu: Story = {
+  args: { headings },
+  decorators: [withInertLinks, withWidth("22rem")],
+  render: (args) => <OnThisPage.Menu {...args} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const page = within(canvasElement.ownerDocument.body);
+    const trigger = canvas.getByRole("button", { name: "On this page" });
+    await userEvent.click(trigger);
+    const link = await page.findByRole("link", { name: "Dolor sit amet" });
+    await waitFor(() => expect(link).toBeVisible());
+    await userEvent.click(link);
+    await waitFor(() =>
+      expect(trigger).toHaveAttribute("aria-expanded", "false"),
+    );
   },
 };
