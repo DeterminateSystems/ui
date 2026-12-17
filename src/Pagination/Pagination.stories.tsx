@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import { phoneModes } from "../../.storybook/modes";
 import Group from "../Group";
@@ -141,11 +141,13 @@ export const PerPage: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const body = within(canvasElement.ownerDocument.body);
-    // By keyboard: a click right after the list opens is ignored, as a guard
-    // against picking by accident, so a quick test's click can be lost.
+    // By keyboard, as a keyboard user would, once the list has focus.
     canvas.getByRole("combobox", { name: "Per page" }).focus();
     await userEvent.keyboard("{Enter}");
-    await expect(await body.findByRole("option", { name: "50" })).toHaveFocus();
+    const current = await body.findByRole("option", { name: "50" });
+    await waitFor(async () => {
+      await expect(current).toHaveFocus();
+    });
     await userEvent.keyboard("{ArrowDown}{Enter}");
     await expect(canvas.getByRole("combobox", { name: "Per page" })).toHaveTextContent("100");
     await expect(canvas.getByText("1–100 of 430 lorem ipsum")).toBeVisible();

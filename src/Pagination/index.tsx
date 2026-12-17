@@ -5,6 +5,7 @@ import * as stylex from "@stylexjs/stylex";
 import {
   createContext,
   useContext,
+  useId,
   type FC,
   type MouseEvent,
   type ReactElement,
@@ -464,6 +465,9 @@ export interface PaginationPerPageProps {
 /** A choice of how many rows to a page. */
 const PerPage: FC<PaginationPerPageProps> = ({ options, onChange, label = "Per page" }) => {
   const { perPage } = useContext(PaginationContext);
+  // Named by its label by id: Select.Label doesn't link the trigger in a
+  // production build.
+  const labelId = useId();
 
   return (
     <Select.Root
@@ -476,8 +480,11 @@ const PerPage: FC<PaginationPerPageProps> = ({ options, onChange, label = "Per p
       items={options.map((n) => ({ value: n, label: String(n) }))}
     >
       <Group gap="xs" wrap={false}>
-        <Select.Label {...stylex.props(styles.muted)}>{label}</Select.Label>
+        <span id={labelId} {...stylex.props(styles.muted)}>
+          {label}
+        </span>
         <Select.Trigger
+          aria-labelledby={labelId}
           {...stylex.props(
             control.reset,
             transition.colors,
