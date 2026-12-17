@@ -2,14 +2,7 @@
 
 import { Collapsible } from "@base-ui/react/collapsible";
 import * as stylex from "@stylexjs/stylex";
-import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type FC,
-  type ReactNode,
-} from "react";
+import { useEffect, useMemo, useRef, useState, type FC, type ReactNode } from "react";
 import { HiChevronUpDown, HiOutlineArrowDownTray } from "react-icons/hi2";
 
 import CopyButton from "../CopyButton";
@@ -243,15 +236,14 @@ export interface CodeBlockProps {
 export type LineRange = number | `${number}-${number}`;
 
 /** The line numbers `ranges` cover, of the `count` lines there are. */
-function lineSet(
-  ranges: readonly LineRange[] = [],
-  count: number,
-): Set<number> {
+function lineSet(count: number, ranges: readonly LineRange[] = []): Set<number> {
   const lines = new Set<number>();
   for (const range of ranges) {
     const [from, to = from] = String(range).split("-").map(Number);
-    const last = Math.min(to!, count);
-    for (let line = Math.max(from!, 1); line <= last; line++) lines.add(line);
+    const last = Math.min(to, count);
+    for (let line = Math.max(from, 1); line <= last; line++) {
+      lines.add(line);
+    }
   }
   return lines;
 }
@@ -280,23 +272,20 @@ const CodeBlock: FC<CodeBlockProps> = ({
   copy = true,
   id,
 }) => {
-  const filename =
-    typeof download === "string"
-      ? download
-      : download
-        ? (title?.split("/").pop() ?? "code.txt")
-        : undefined;
+  let filename: string | undefined;
+  if (typeof download === "string") {
+    filename = download;
+  } else if (download) {
+    filename = title?.split("/").pop() ?? "code.txt";
+  }
   const strip = copy || title !== undefined || filename !== undefined;
   const what = frame === "terminal" ? "command" : "code";
   const lines = useHighlightedLines(code, lang);
   const highlighted = useMemo(
-    () => lineSet(highlightLines, lines.length),
+    () => lineSet(lines.length, highlightLines),
     [highlightLines, lines.length],
   );
-  const collapsed = useMemo(
-    () => lineSet(collapse, lines.length),
-    [collapse, lines.length],
-  );
+  const collapsed = useMemo(() => lineSet(lines.length, collapse), [collapse, lines.length]);
 
   const renderLine = (line: ReactNode, index: number) => {
     // Lines in order, and never reordered: the index is the line.
@@ -304,10 +293,7 @@ const CodeBlock: FC<CodeBlockProps> = ({
     const marked = highlighted.has(number);
     const Line = marked ? "mark" : "span";
     return (
-      <Line
-        key={index}
-        {...stylex.props(styles.line, marked && styles.highlighted)}
-      >
+      <Line key={index} {...stylex.props(styles.line, marked && styles.highlighted)}>
         {showLineNumbers ? (
           <span aria-hidden="true" {...stylex.props(styles.number)}>
             {number}
@@ -327,12 +313,12 @@ const CodeBlock: FC<CodeBlockProps> = ({
       continue;
     }
     const start = index;
-    while (index < lines.length && collapsed.has(index + 1)) index++;
+    while (index < lines.length && collapsed.has(index + 1)) {
+      index++;
+    }
     rows.push(
       <Section key={`section-${start}`} count={index - start}>
-        {lines
-          .slice(start, index)
-          .map((line, offset) => renderLine(line, start + offset))}
+        {lines.slice(start, index).map((line, offset) => renderLine(line, start + offset))}
       </Section>,
     );
   }
@@ -343,11 +329,9 @@ const CodeBlock: FC<CodeBlockProps> = ({
         <div {...stylex.props(styles.header)}>
           <Group gap="sm" wrap={false}>
             {frame === "terminal" ? <Dots /> : null}
-            {title !== undefined ? (
-              <span {...stylex.props(styles.title)}>{title}</span>
-            ) : null}
+            {title === undefined ? null : <span {...stylex.props(styles.title)}>{title}</span>}
             <span {...stylex.props(styles.actions, gaps.xxs)}>
-              {filename !== undefined ? (
+              {filename === undefined ? null : (
                 <a
                   href={`data:text/plain;charset=utf-8,${encodeURIComponent(code.toWellFormed())}`}
                   download={filename}
@@ -364,14 +348,10 @@ const CodeBlock: FC<CodeBlockProps> = ({
                     {...stylex.props(styles.downloadIcon)}
                   />
                   <span aria-hidden="true">Download</span>
-                  <span {...stylex.props(a11y.visuallyHidden)}>
-                    Download {filename}
-                  </span>
+                  <span {...stylex.props(a11y.visuallyHidden)}>Download {filename}</span>
                 </a>
-              ) : null}
-              {copy ? (
-                <CopyButton data={code} what={`the ${what}`} showText />
-              ) : null}
+              )}
+              {copy ? <CopyButton data={code} what={`the ${what}`} showText /> : null}
             </span>
           </Group>
         </div>
@@ -383,16 +363,10 @@ const CodeBlock: FC<CodeBlockProps> = ({
       <pre
         tabIndex={0}
         role="region"
-        aria-label={
-          label ?? title ?? (frame === "terminal" ? "Command" : "Code")
-        }
+        aria-label={label ?? title ?? (frame === "terminal" ? "Command" : "Code")}
         {...stylex.props(focusRing.offset, focusRing.inset, styles.pre)}
       >
-        <code
-          {...stylex.props(styles.lines, showLineNumbers && styles.numbered)}
-        >
-          {rows}
-        </code>
+        <code {...stylex.props(styles.lines, showLineNumbers && styles.numbered)}>{rows}</code>
       </pre>
     </div>
   );
@@ -409,7 +383,9 @@ const Section: FC<{
 
   // The row goes once it's opened: keep the reader's place on the lines.
   useEffect(() => {
-    if (open) panel.current?.focus();
+    if (open) {
+      panel.current?.focus();
+    }
   }, [open]);
 
   return (

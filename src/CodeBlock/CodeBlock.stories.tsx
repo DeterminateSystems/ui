@@ -71,9 +71,7 @@ export const HighlightedLines: Story = {
   },
   play: async ({ canvas }) => {
     // Each highlighted line is a `<mark>`, which a screen reader announces.
-    const marks = canvas
-      .getByRole("region", { name: "flake.nix" })
-      .querySelectorAll("mark");
+    const marks = canvas.getByRole("region", { name: "flake.nix" }).querySelectorAll("mark");
     await expect(marks).toHaveLength(6);
   },
 };
@@ -116,9 +114,7 @@ jobs:
       - uses: DeterminateSystems/flakehub-push@main`,
   },
   play: async ({ canvas }) => {
-    const code = within(
-      canvas.getByRole("region", { name: ".github/workflows/flakehub.yml" }),
-    );
+    const code = within(canvas.getByRole("region", { name: ".github/workflows/flakehub.yml" }));
     const fold = code.getByRole("button", { name: "8 collapsed lines" });
     await expect(fold).toHaveAttribute("aria-expanded", "false");
     await expect(code.queryByText("workflow_dispatch")).toBeNull();
@@ -129,17 +125,11 @@ jobs:
 export const CollapsibleSectionOpened: Story = {
   args: CollapsibleSections.args,
   play: async ({ canvas, userEvent }) => {
-    const code = within(
-      canvas.getByRole("region", { name: ".github/workflows/flakehub.yml" }),
-    );
-    await userEvent.click(
-      code.getByRole("button", { name: "8 collapsed lines" }),
-    );
+    const code = within(canvas.getByRole("region", { name: ".github/workflows/flakehub.yml" }));
+    await userEvent.click(code.getByRole("button", { name: "8 collapsed lines" }));
     await expect(code.queryByRole("button")).toBeNull();
     await expect(code.getByText("workflow_dispatch")).toBeVisible();
-    await expect(
-      code.getByText("workflow_dispatch").closest("[tabindex='-1']"),
-    ).toHaveFocus();
+    await expect(code.getByText("workflow_dispatch").closest("[tabindex='-1']")).toHaveFocus();
   },
 };
 

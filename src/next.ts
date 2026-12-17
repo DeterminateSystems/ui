@@ -39,22 +39,18 @@ export interface WithDeterminateUIOptions {
   root?: string;
 }
 
-type WebpackConfig = { plugins?: unknown[] };
+interface WebpackConfig {
+  plugins?: unknown[];
+}
 
 /** The part of the context Next passes its webpack hook that this uses. */
-type WebpackContext = {
+interface WebpackContext {
   webpack: {
-    NormalModuleReplacementPlugin: new (
-      pattern: RegExp,
-      replacement: string,
-    ) => unknown;
+    NormalModuleReplacementPlugin: new (pattern: RegExp, replacement: string) => unknown;
   };
-};
+}
 
-type Webpack = (
-  config: WebpackConfig,
-  context: WebpackContext,
-) => WebpackConfig;
+type Webpack = (config: WebpackConfig, context: WebpackContext) => WebpackConfig;
 
 interface NextConfig {
   transpilePackages?: string[];
@@ -73,9 +69,7 @@ export function withDeterminateUI<Config extends object>(
 ): Config {
   if (typeof nextConfig === "function") {
     return ((...args: unknown[]) => {
-      const returned: unknown = (nextConfig as (...args: unknown[]) => unknown)(
-        ...args,
-      );
+      const returned: unknown = (nextConfig as (...args: unknown[]) => unknown)(...args);
       return returned instanceof Promise
         ? returned.then((config: object) => wire(config, options))
         : wire(returned as object, options);
@@ -93,9 +87,7 @@ function wire<Config extends object>(
   const root = options.root ? path.resolve(options.root) : process.cwd();
   const file = options.configFile
     ? path.resolve(root, options.configFile)
-    : CONFIG_FILES.map((name) => path.join(root, name)).find((candidate) =>
-        existsSync(candidate),
-      );
+    : CONFIG_FILES.map((name) => path.join(root, name)).find((candidate) => existsSync(candidate));
 
   // Turbopack takes a path from the project's root, or a package; webpack
   // an absolute path.
@@ -128,7 +120,7 @@ function wire<Config extends object>(
       ];
       return resolved;
     },
-  } as Config;
+  };
 }
 
 export default withDeterminateUI;

@@ -7,14 +7,7 @@ import Stack from "../Stack";
 import { BRAND_TONES } from "../theme/tones";
 import Button from "./";
 
-const tones = [
-  "neutral",
-  "info",
-  "success",
-  "highlight",
-  "warning",
-  "danger",
-] as const;
+const tones = ["neutral", "info", "success", "highlight", "warning", "danger"] as const;
 const labels = {
   neutral: "Cancel",
   info: "Adipiscing",
@@ -161,9 +154,7 @@ export const IconOnly: Story = {
     </Stack>
   ),
   play: async ({ canvas }) => {
-    await expect(
-      canvas.getAllByRole("button", { name: "Lorem ipsum" }),
-    ).toHaveLength(9);
+    await expect(canvas.getAllByRole("button", { name: "Lorem ipsum" })).toHaveLength(9);
   },
 };
 

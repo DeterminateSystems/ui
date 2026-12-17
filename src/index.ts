@@ -7,12 +7,7 @@ export { type ContainerProps, default as Container } from "./Container";
 export { type GridProps, default as Grid } from "./Grid";
 export { type GroupProps, default as Group } from "./Group";
 export { type StackProps, default as Stack } from "./Stack";
-export type {
-  Breakpoint,
-  Gap,
-  LayoutElement,
-  Responsive,
-} from "./theme/layout";
+export type { Breakpoint, Gap, LayoutElement, Responsive } from "./theme/layout";
 
 // Components
 export { type BadgeProps, default as Badge } from "./Badge";
@@ -30,23 +25,12 @@ export {
   type CardTitleProps,
   default as Card,
 } from "./Card";
-export {
-  type CodeBlockProps,
-  default as CodeBlock,
-  type LineRange,
-} from "./CodeBlock";
+export { type CodeBlockProps, default as CodeBlock, type LineRange } from "./CodeBlock";
 export { type CodeInlineProps, default as CodeInline } from "./CodeInline";
-export {
-  type MdxCodeBlockProps,
-  default as MdxCodeBlock,
-} from "./MdxCodeBlock";
+export { type MdxCodeBlockProps, default as MdxCodeBlock } from "./MdxCodeBlock";
 export { default as ColorSchemeToggle } from "./ColorSchemeToggle";
 export { type CopyButtonProps, default as CopyButton } from "./CopyButton";
-export {
-  type HighlightLanguage,
-  type HighlightProps,
-  default as Highlight,
-} from "./Highlight";
+export { type HighlightLanguage, type HighlightProps, default as Highlight } from "./Highlight";
 export {
   type InstallCTAProps,
   INSTALL_COMMAND,
@@ -66,20 +50,10 @@ export {
   type RadioOptionProps,
   default as LabeledRadioInput,
 } from "./LabeledRadioInput";
-export {
-  type LabeledTextInputProps,
-  default as LabeledTextInput,
-} from "./LabeledTextInput";
+export { type LabeledTextInputProps, default as LabeledTextInput } from "./LabeledTextInput";
 export { type LogoProps, default as Logo } from "./Logo";
-export {
-  type PageLayoutProps,
-  type PageLayoutWidth,
-  default as PageLayout,
-} from "./PageLayout";
-export {
-  type SearchButtonProps,
-  default as SearchButton,
-} from "./SearchButton";
+export { type PageLayoutProps, type PageLayoutWidth, default as PageLayout } from "./PageLayout";
+export { type SearchButtonProps, default as SearchButton } from "./SearchButton";
 export {
   type TabsLinkProps,
   type TabsListProps,

@@ -22,19 +22,16 @@ import {
   NIXOS_GUIDE_PATH,
   parseInstallTarget,
 } from "./types";
-import useInstallTarget, {
-  readStored,
-  rememberedTarget,
-} from "./useInstallTarget";
+import useInstallTarget, { readStored, rememberedTarget } from "./useInstallTarget";
 
 export { InstallTarget, INSTALL_COMMAND, detectInstallTarget } from "./types";
 
-type Panel = {
+interface Panel {
   /** The tab's own short name; the panel's title gives the full one. */
   label: string;
   icon: IconType;
   lead: string;
-};
+}
 
 /** The tabs that open a panel, in order. NixOS is a link, so it isn't one. */
 const panels = {
@@ -57,7 +54,9 @@ const panels = {
 
 type PanelTarget = keyof typeof panels;
 
-const targets = Object.keys(panels) as PanelTarget[];
+const targets = Object.values(InstallTarget).filter(
+  (target): target is PanelTarget => target in panels,
+);
 
 function isPanelTarget(value: InstallTarget | undefined): value is PanelTarget {
   return targets.some((target) => target === value);
@@ -147,7 +146,9 @@ const InstallCard: FC<InstallCardProps> = ({
       value={active}
       onValueChange={(value) => {
         const target = parseInstallTarget(value);
-        if (isPanelTarget(target)) choose(target);
+        if (isPanelTarget(target)) {
+          choose(target);
+        }
       }}
     >
       {targets.map((target) => (
@@ -165,16 +166,8 @@ const InstallCard: FC<InstallCardProps> = ({
                   download
                   size="lg"
                   fullWidth
-                  icon={
-                    <img
-                      src={pkgIcon}
-                      alt=""
-                      {...stylex.props(styles.downloadIcon)}
-                    />
-                  }
-                  endIcon={
-                    <HiArrowDownTray {...stylex.props(styles.downloadArrow)} />
-                  }
+                  icon={<img src={pkgIcon} alt="" {...stylex.props(styles.downloadIcon)} />}
+                  endIcon={<HiArrowDownTray {...stylex.props(styles.downloadArrow)} />}
                 >
                   Download Determinate Nix
                 </Button>
@@ -182,11 +175,7 @@ const InstallCard: FC<InstallCardProps> = ({
             ) : (
               <div {...stylex.props(styles.command)}>
                 {command ?? (
-                  <CodeBlock
-                    code={INSTALL_COMMAND}
-                    lang="shellscript"
-                    label="Install command"
-                  />
+                  <CodeBlock code={INSTALL_COMMAND} lang="shellscript" label="Install command" />
                 )}
               </div>
             )}
@@ -252,7 +241,9 @@ const InstallCTA: FC<InstallCTAProps> = ({ initialTarget, ...props }) => {
   );
 
   useEffect(() => {
-    if (shown !== undefined) return;
+    if (shown !== undefined) {
+      return;
+    }
     setShown(
       readStored(props.storageKey, targets) ??
         headTarget() ??
@@ -272,9 +263,7 @@ const InstallCTA: FC<InstallCTAProps> = ({ initialTarget, ...props }) => {
           // Keyed by target, so the card that stays isn't mounted again.
           <div
             key={target}
-            data-install-cta-target={
-              shown === undefined ? INSTALL_TARGET_SLUGS[target] : undefined
-            }
+            data-install-cta-target={shown === undefined ? INSTALL_TARGET_SLUGS[target] : undefined}
           >
             <InstallCard initialTarget={target} {...props} />
           </div>

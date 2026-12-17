@@ -2,11 +2,7 @@
 
 import { useMemo, type CSSProperties, type FC, type ReactNode } from "react";
 
-import {
-  getHighlighter,
-  type HighlightLanguage,
-  resolveLanguage,
-} from "./highlighter";
+import { getHighlighter, type HighlightLanguage, resolveLanguage } from "./highlighter";
 import theme from "./theme";
 
 export type { HighlightLanguage };
@@ -44,7 +40,9 @@ export function useHighlightedLines(
   lang: HighlightLanguage | undefined,
 ): ReactNode[] {
   return useMemo(() => {
-    if (lang === undefined) return code.split("\n");
+    if (lang === undefined) {
+      return code.split("\n");
+    }
     const shiki = getHighlighter();
     const lines = shiki.codeToTokensBase(code, {
       lang: resolveLanguage(shiki, lang),

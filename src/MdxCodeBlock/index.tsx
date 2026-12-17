@@ -1,15 +1,10 @@
-import {
-  isValidElement,
-  type ComponentProps,
-  type FC,
-  type ReactNode,
-} from "react";
+import { isValidElement, type ComponentProps, type FC, type ReactNode } from "react";
 
 import CodeBlock, { type LineRange } from "../CodeBlock";
 
 export type MdxCodeBlockProps = ComponentProps<"pre">;
 
-type CodeProps = {
+interface CodeProps {
   className?: string;
   children?: ReactNode;
   "data-title"?: string;
@@ -20,7 +15,7 @@ type CodeProps = {
   "data-download"?: string;
   "data-copy"?: string;
   "data-show-line-numbers"?: string | boolean;
-};
+}
 
 /**
  * A Markdown code fence as a `CodeBlock`: MDX's `pre`, with
@@ -30,11 +25,9 @@ type CodeProps = {
  */
 const MdxCodeBlock: FC<MdxCodeBlockProps> = (props) => {
   const code = props.children;
-  if (
-    !isValidElement<CodeProps>(code) ||
-    typeof code.props.children !== "string"
-  )
+  if (!isValidElement<CodeProps>(code) || typeof code.props.children !== "string") {
     return <pre {...props} />;
+  }
 
   const {
     className,
@@ -56,9 +49,7 @@ const MdxCodeBlock: FC<MdxCodeBlockProps> = (props) => {
       title={title}
       label={label}
       frame={frame}
-      showLineNumbers={
-        showLineNumbers !== undefined && showLineNumbers !== false
-      }
+      showLineNumbers={showLineNumbers !== undefined && showLineNumbers !== false}
       highlightLines={highlight?.split(",") as LineRange[] | undefined}
       collapse={collapse?.split(",") as LineRange[] | undefined}
       download={download === "" ? true : download}

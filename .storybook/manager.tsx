@@ -1,18 +1,9 @@
 import { MoonIcon, SunIcon } from "@storybook/icons";
 import React, { useEffect } from "react";
 import { Button } from "storybook/internal/components";
-import {
-  addons,
-  types,
-  useGlobals,
-  useStorybookApi,
-} from "storybook/manager-api";
+import { addons, types, useGlobals, useStorybookApi } from "storybook/manager-api";
 
-import {
-  COLOR_SCHEME_GLOBAL,
-  rememberColorScheme,
-  startingColorScheme,
-} from "./colorScheme";
+import { COLOR_SCHEME_GLOBAL, rememberColorScheme, startingColorScheme } from "./colorScheme";
 import { heading } from "./heading";
 import { themes } from "./themes";
 
@@ -25,8 +16,7 @@ function ColorSchemeToggle() {
   const api = useStorybookApi();
   const scheme: "light" | "dark" =
     globals[COLOR_SCHEME_GLOBAL] === "dark" ||
-    (globals[COLOR_SCHEME_GLOBAL] === undefined &&
-      startingColorScheme() === "dark")
+    (globals[COLOR_SCHEME_GLOBAL] === undefined && startingColorScheme() === "dark")
       ? "dark"
       : "light";
   const next = scheme === "dark" ? "light" : "dark";
@@ -55,13 +45,13 @@ function ColorSchemeToggle() {
 
 /** Titles the tab as the Docs page is headed, `Atom/Button`. */
 new MutationObserver(() => {
-  const docs = new URLSearchParams(location.search)
-    .get("path")
-    ?.startsWith("/docs/");
+  const docs = new URLSearchParams(location.search).get("path")?.startsWith("/docs/");
   const title = docs
     ? heading(document.title).replace(/ - (?:(?! - ).)*⋅ Storybook$/, "")
     : heading(document.title);
-  if (title !== document.title) document.title = title;
+  if (title !== document.title) {
+    document.title = title;
+  }
 }).observe(document.head, {
   childList: true,
   subtree: true,

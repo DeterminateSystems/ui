@@ -31,9 +31,7 @@ export interface DeterminateUIOptions {
   configFile?: string;
 }
 
-export default function determinateUI(
-  options: DeterminateUIOptions = {},
-): Plugin {
+export default function determinateUI(options: DeterminateUIOptions = {}): Plugin {
   let file: string | undefined;
 
   return {
@@ -62,8 +60,12 @@ export default function determinateUI(
     },
 
     load(id) {
-      if (id !== RESOLVED) return undefined;
-      if (file === undefined) return "export default {};";
+      if (id !== RESOLVED) {
+        return undefined;
+      }
+      if (file === undefined) {
+        return "export default {};";
+      }
       return `export { default } from ${JSON.stringify(file)};`;
     },
   };

@@ -27,25 +27,37 @@ export function parseMeta(meta: string): Record<string, string> {
     }
     if (key === "collapse" && braces !== undefined) {
       const lines = ranges(braces);
-      if (lines.length) props.dataCollapse = lines.join(",");
+      if (lines.length) {
+        props.dataCollapse = lines.join(",");
+      }
       continue;
     }
     const value = double ?? single;
-    if (value === undefined) continue;
-    if (key === "title" || key === "filename") props.dataTitle = value;
-    else if (key === "label") props.dataLabel = value;
-    else if (key === "download") props.dataDownload = value;
-    else if (key === "frame" && (value === "terminal" || value === "editor"))
+    if (value === undefined) {
+      continue;
+    }
+    if (key === "title" || key === "filename") {
+      props.dataTitle = value;
+    } else if (key === "label") {
+      props.dataLabel = value;
+    } else if (key === "download") {
+      props.dataDownload = value;
+    } else if (key === "frame" && (value === "terminal" || value === "editor")) {
       props.dataFrame = value;
+    }
   }
   // Settings with values, like `collapse={8-80}`, out of the way first.
   const rest = meta.replace(attribute, "");
-  const lines = [...rest.matchAll(/\{([^}]*)\}/g)].flatMap(([, list]) =>
-    ranges(list!),
-  );
-  if (lines.length) props.dataHighlightLines = lines.join(",");
-  if (/(^|\s)showLineNumbers(\s|$)/.test(rest)) props.dataShowLineNumbers = "";
-  if (/(^|\s)download(\s|$)/.test(rest)) props.dataDownload = "";
+  const lines = [...rest.matchAll(/\{([^}]*)\}/g)].flatMap(([, list]) => ranges(list));
+  if (lines.length) {
+    props.dataHighlightLines = lines.join(",");
+  }
+  if (/(^|\s)showLineNumbers(\s|$)/.test(rest)) {
+    props.dataShowLineNumbers = "";
+  }
+  if (/(^|\s)download(\s|$)/.test(rest)) {
+    props.dataDownload = "";
+  }
   return props;
 }
 
@@ -69,7 +81,7 @@ function walk(node: Node): void {
 }
 
 /** The remark plugin: each code fence's settings, kept for `MdxCodeBlock`. */
-export default function remarkCodeBlocks() {
+export default function remarkCodeBlocks(): typeof walk {
   return walk;
 }
 

@@ -1,31 +1,22 @@
-import type { StorybookConfig } from "@storybook/react-vite";
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
+import type { StorybookConfig } from "@storybook/react-vite";
 import type { InlineConfig } from "vite";
 
 import remarkCodeBlocks from "../src/mdx";
 
 // Storybook's highlighter config, as a site's.
-const siteConfig = fileURLToPath(
-  new URL("./determinate-ui.config.ts", import.meta.url),
-);
+const siteConfig = fileURLToPath(new URL("./determinate-ui.config.ts", import.meta.url));
 
 // The grammars the highlighter and the config import.
 const shikiLangs = [
   ...new Set(
-    [
-      siteConfig,
-      fileURLToPath(
-        new URL("../src/Highlight/highlighter.ts", import.meta.url),
-      ),
-    ]
+    [siteConfig, fileURLToPath(new URL("../src/Highlight/highlighter.ts", import.meta.url))]
       .flatMap((file) => [
-        ...readFileSync(file, "utf8").matchAll(
-          /from "(@shikijs\/langs\/[\w-]+)"/g,
-        ),
+        ...readFileSync(file, "utf8").matchAll(/from "(@shikijs\/langs\/[\w-]+)"/g),
       ])
-      .map((match) => match[1]!),
+      .map((match) => match[1]),
   ),
 ];
 
@@ -37,43 +28,26 @@ const baseUIParts = [
     readdirSync(src, { recursive: true, encoding: "utf8" })
       .filter((file) => /\.tsx?$/.test(file))
       .flatMap((file) => [
-        ...readFileSync(`${src}/${file}`, "utf8").matchAll(
-          /from "(@base-ui\/react\/[\w-]+)"/g,
-        ),
+        ...readFileSync(`${src}/${file}`, "utf8").matchAll(/from "(@base-ui\/react\/[\w-]+)"/g),
       ])
-      .map((match) => match[1]!),
+      .map((match) => match[1]),
   ),
 ];
 
 const config: StorybookConfig = {
-  stories: [
-    "./*.mdx",
-    "../src/**/*.mdx",
-    "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
-  ],
+  stories: ["./*.mdx", "../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
   features: {
     sidebarOnboardingChecklist: false,
   },
   // The tokens, then the levels smallest first, as their names sort.
   storySorts: [
     {
-      order: [
-        "Tokens",
-        "Atoms",
-        "Layout",
-        "Molecules",
-        "Organisms",
-        "Templates",
-      ],
+      order: ["Tokens", "Atoms", "Layout", "Molecules", "Organisms", "Templates"],
     },
   ],
   // Files served as they are: the logo, for the sidebar's brand.
   staticDirs: ["./public"],
-  addons: [
-    "@storybook/addon-a11y",
-    "@storybook/addon-docs",
-    "@storybook/addon-vitest",
-  ],
+  addons: ["@storybook/addon-a11y", "@storybook/addon-docs", "@storybook/addon-vitest"],
   framework: {
     name: "@storybook/react-vite",
     options: {

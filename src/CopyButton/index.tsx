@@ -4,24 +4,13 @@ import { Button as BaseButton } from "@base-ui/react/button";
 import * as stylex from "@stylexjs/stylex";
 import type { FC } from "react";
 import type { IconType } from "react-icons";
-import {
-  HiCheck,
-  HiOutlineExclamationTriangle,
-  HiOutlineSquare2Stack,
-} from "react-icons/hi2";
+import { HiCheck, HiOutlineExclamationTriangle, HiOutlineSquare2Stack } from "react-icons/hi2";
 
 import CopyFailure from "../CopyFailure";
 import useCopy, { type CopyStatus } from "../hooks/useCopy";
 import { gaps } from "../theme/layout";
 import { a11y, control, focusRing, transition } from "../theme/styles";
-import {
-  colors,
-  fontSizes,
-  fontWeights,
-  radii,
-  sizes,
-  space,
-} from "../theme/tokens.stylex";
+import { colors, fontSizes, fontWeights, radii, sizes, space } from "../theme/tokens.stylex";
 
 const styles = stylex.create({
   button: {
@@ -97,11 +86,7 @@ export interface CopyButtonProps {
 }
 
 /** Copies `data`, and announces it, or that it couldn't, without moving focus. */
-const CopyButton: FC<CopyButtonProps> = ({
-  data,
-  what = "the text",
-  showText = false,
-}) => {
+const CopyButton: FC<CopyButtonProps> = ({ data, what = "the text", showText = false }) => {
   const [handleCopy, status, reset] = useCopy(data);
   const Icon = icons[status];
 
@@ -122,10 +107,7 @@ const CopyButton: FC<CopyButtonProps> = ({
             buttons[status],
           )}
         >
-          <Icon
-            aria-hidden="true"
-            {...stylex.props(styles.icon, iconColors[status])}
-          />
+          <Icon aria-hidden="true" {...stylex.props(styles.icon, iconColors[status])} />
           {showText ? <span aria-hidden="true">{labels[status]}</span> : null}
           <span {...stylex.props(a11y.visuallyHidden)}>Copy {what}</span>
         </BaseButton>

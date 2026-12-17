@@ -1,12 +1,8 @@
 import { Button as BaseButton } from "@base-ui/react/button";
 import * as stylex from "@stylexjs/stylex";
-import type {
-  AnchorHTMLAttributes,
-  ButtonHTMLAttributes,
-  FC,
-  ReactNode,
-} from "react";
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, FC, ReactNode } from "react";
 
+import { gaps } from "../theme/layout";
 import { control, focusRing, transition } from "../theme/styles";
 import {
   colors,
@@ -19,7 +15,6 @@ import {
   sizes,
   space,
 } from "../theme/tokens.stylex";
-import { gaps } from "../theme/layout";
 import type { BrandTone } from "../theme/tones";
 
 /*
@@ -377,7 +372,8 @@ const Button: FC<ButtonProps> = ({
   children,
   ...rest
 }) => {
-  const iconOnly = icon != null && children == null;
+  const iconOnly =
+    icon !== undefined && icon !== null && (children === undefined || children === null);
   const look = stylex.props(
     control.reset,
     transition.colors,
@@ -393,9 +389,7 @@ const Button: FC<ButtonProps> = ({
     endIcon ? endIconPaddings[size] : null,
     fullWidth ? styles.fullWidth : null,
     iconOnly ? [styles.iconOnly, squares[size]] : null,
-    iconOnly && variant === "ghost" && tone === "neutral"
-      ? styles.ghostIcon
-      : null,
+    iconOnly && variant === "ghost" && tone === "neutral" ? styles.ghostIcon : null,
   );
   const content = (
     <>

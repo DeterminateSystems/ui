@@ -17,16 +17,7 @@ import theme from "./theme";
   shell, Nix and configuration. A site lists the rest in its config,
   `determinate-ui.config.ts`, and pays only for what it lists.
 */
-const defaults = [
-  shellscript,
-  shellsession,
-  nix,
-  json,
-  jsonc,
-  yaml,
-  toml,
-  diff,
-];
+const defaults = [shellscript, shellsession, nix, json, jsonc, yaml, toml, diff];
 
 /**
  * Names that borrow another language's grammar, once a site lists it:
@@ -82,17 +73,15 @@ let highlighter: HighlighterCore | undefined;
  * WebAssembly one, is what makes that possible.
  */
 export function getHighlighter(): HighlighterCore {
-  if (highlighter) return highlighter;
+  if (highlighter) {
+    return highlighter;
+  }
   const langs = [...defaults, ...(config.languages ?? [])].flat();
-  const named = new Set(
-    langs.flatMap((lang) => [lang.name, ...(lang.aliases ?? [])]),
-  );
+  const named = new Set(langs.flatMap((lang) => [lang.name, ...(lang.aliases ?? [])]));
   highlighter = createHighlighterCoreSync({
     themes: [theme],
     langs,
-    langAlias: Object.fromEntries(
-      Object.entries(borrowed).filter(([alias]) => !named.has(alias)),
-    ),
+    langAlias: Object.fromEntries(Object.entries(borrowed).filter(([alias]) => !named.has(alias))),
     // Forgiving: a grammar pattern the engine can't take is skipped rather
     // than failing the language.
     engine: createJavaScriptRegexEngine({ forgiving: true }),
@@ -106,7 +95,9 @@ export function getHighlighter(): HighlighterCore {
  * still shows.
  */
 export function resolveLanguage(shiki: HighlighterCore, lang: string): string {
-  if (["text", "plaintext", "txt", "plain"].includes(lang)) return lang;
+  if (["text", "plaintext", "txt", "plain"].includes(lang)) {
+    return lang;
+  }
   const name = shiki.resolveLangAlias(lang);
   return shiki.getLoadedLanguages().includes(name) ? lang : "text";
 }

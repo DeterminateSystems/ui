@@ -18,9 +18,7 @@
 */
 :root:not([data-theme-preference="light"], [data-theme-preference="dark"])
   [data-color-scheme-icon]:not([data-color-scheme-icon="system"]),
-:root[data-theme-preference="light"]
-  [data-color-scheme-icon]:not([data-color-scheme-icon="light"]),
-:root[data-theme-preference="dark"]
-  [data-color-scheme-icon]:not([data-color-scheme-icon="dark"]) {
+:root[data-theme-preference="light"] [data-color-scheme-icon]:not([data-color-scheme-icon="light"]),
+:root[data-theme-preference="dark"] [data-color-scheme-icon]:not([data-color-scheme-icon="dark"]) {
   display: none;
 }

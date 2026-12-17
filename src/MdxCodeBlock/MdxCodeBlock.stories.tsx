@@ -3,11 +3,11 @@ import { expect, within } from "storybook/test";
 
 import Stack from "../Stack";
 import { Text, withWidth } from "../stories";
+import MdxCodeBlock from "./";
 import CollapsibleSections from "./fences/collapsible-sections.md";
 import Frames from "./fences/frames.md";
 import HighlightedLines from "./fences/highlighted-lines.md";
 import LineNumbers from "./fences/line-numbers.md";
-import MdxCodeBlock from "./";
 
 /*
   Each story is a Markdown file of code fences, compiled with `remarkCodeBlocks`
@@ -36,12 +36,8 @@ export const FencesWithTitles: Story = {
     </Stack>
   ),
   play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole("region", { name: "flake.nix" }),
-    ).toBeVisible();
-    await expect(
-      canvas.getByRole("region", { name: "Lorem ipsum dolor" }),
-    ).toBeVisible();
+    await expect(canvas.getByRole("region", { name: "flake.nix" })).toBeVisible();
+    await expect(canvas.getByRole("region", { name: "Lorem ipsum dolor" })).toBeVisible();
     await expect(
       canvas.getByRole("link", {
         name: "Download flakehub-publish.yml",
@@ -95,13 +91,9 @@ export const CollapsibleSectionsInFences: Story = {
     </Stack>
   ),
   play: async ({ canvas }) => {
-    const code = within(
-      canvas.getByRole("region", { name: ".github/workflows/flakehub.yml" }),
-    );
+    const code = within(canvas.getByRole("region", { name: ".github/workflows/flakehub.yml" }));
     await expect(code.queryByText("workflow_dispatch")).toBeNull();
-    await expect(
-      code.getByRole("button", { name: "9 collapsed lines" }),
-    ).toBeVisible();
+    await expect(code.getByRole("button", { name: "9 collapsed lines" })).toBeVisible();
   },
 };
 
@@ -116,8 +108,6 @@ export const FenceWithId: Story = {
   ),
   play: async ({ canvasElement, canvas }) => {
     const region = canvas.getByRole("region", { name: "Sit amet consectetur" });
-    await expect(canvasElement.querySelector("#add-to-flake")).toContainElement(
-      region,
-    );
+    await expect(canvasElement.querySelector("#add-to-flake")).toContainElement(region);
   },
 };

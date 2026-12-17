@@ -1,21 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import {
-  desktopModes,
-  phoneModes,
-  tabletModes,
-  wideDesktopModes,
-} from "../../.storybook/modes";
+import { desktopModes, phoneModes, tabletModes, wideDesktopModes } from "../../.storybook/modes";
 import Container from "../Container";
 import Stack from "../Stack";
-import {
-  Heading,
-  Padding,
-  Placeholder,
-  Text,
-  withInertLinks,
-} from "../stories";
+import { Heading, Padding, Placeholder, Text, withInertLinks } from "../stories";
 import PageLayout from "./";
 
 const meta = {
@@ -47,8 +36,8 @@ export const Wide: Story = {
           <Stack gap="lg">
             <Heading size="lg">Lorem ipsum</Heading>
             <Text>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-              eiusmod tempor incididunt ut labore et dolore.
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+              incididunt ut labore et dolore.
             </Text>
           </Stack>
         </Padding>
@@ -89,8 +78,7 @@ export const Narrow: Story = {
           <Stack gap="lg">
             <Heading size="lg">Ut enim ad minim</Heading>
             <Text>
-              Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris
-              nisi ut aliquip.
+              Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.
             </Text>
           </Stack>
         </Padding>
@@ -126,8 +114,8 @@ export const Tablet: Story = {
           <Stack gap="lg">
             <Heading size="lg">Lorem ipsum</Heading>
             <Text>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-              eiusmod tempor incididunt ut labore et dolore.
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+              incididunt ut labore et dolore.
             </Text>
           </Stack>
         </Padding>
@@ -163,8 +151,8 @@ export const Phone: Story = {
           <Stack gap="lg">
             <Heading size="lg">Lorem ipsum</Heading>
             <Text>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-              eiusmod tempor incididunt ut labore et dolore.
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+              incididunt ut labore et dolore.
             </Text>
           </Stack>
         </Padding>
