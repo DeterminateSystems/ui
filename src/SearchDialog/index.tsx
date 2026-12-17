@@ -7,6 +7,7 @@ import {
   type ReactElement,
   type ReactNode,
   useEffect,
+  useRef,
   useState,
 } from "react";
 
@@ -44,6 +45,10 @@ const SearchDialog: FC<SearchDialogProps> = ({
     setOwn(next);
     onOpenChange?.(next);
   };
+  const latest = useRef({ open, setOpen });
+  useEffect(() => {
+    latest.current = { open, setOpen };
+  });
 
   useEffect(() => {
     if (!shortcut) return;
@@ -55,20 +60,16 @@ const SearchDialog: FC<SearchDialogProps> = ({
 
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setOwn((current) => {
-          onOpenChange?.(!current);
-          return !current;
-        });
+        latest.current.setOpen(!latest.current.open);
       } else if (event.key === "/" && !typing && !event.defaultPrevented) {
         event.preventDefault();
-        setOwn(true);
-        onOpenChange?.(true);
+        latest.current.setOpen(true);
       }
     };
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [shortcut, onOpenChange]);
+  }, [shortcut]);
 
   return (
     <Modal open={open} onOpenChange={setOpen}>
