@@ -357,7 +357,7 @@ function arrowOntoTrailing(event: KeyboardEvent<HTMLElement>, direction: TextDir
   const tabs = Array.from(row.querySelectorAll<HTMLElement>('[role="tab"]:not([data-disabled])'));
   const links = Array.from(row.querySelectorAll<HTMLElement>("a[href]:not([role])"));
   const items = [...tabs, ...links];
-  const at = items.indexOf(event.target as HTMLElement);
+  const at = event.target instanceof HTMLElement ? items.indexOf(event.target) : -1;
   const onLink = at >= tabs.length;
   const onLastTab = at === tabs.length - 1;
   if (at < 0 || (!onLink && !onLastTab)) {

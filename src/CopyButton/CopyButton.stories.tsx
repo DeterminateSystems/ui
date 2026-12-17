@@ -27,6 +27,7 @@ export const Copied: Story = {
   },
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Copy the lorem ipsum" }));
+    // oxlint-disable-next-line typescript/unbound-method -- a spy, asserted on, never called
     await expect(navigator.clipboard.writeText).toHaveBeenCalledWith(args.data);
     await waitFor(async () =>
       expect(canvas.getByRole("status")).toHaveTextContent("Copied to the clipboard."),
@@ -82,6 +83,7 @@ export const CouldntCopyClicked: Story = {
     await expect(await screen.findByText("Couldn't copy")).toBeVisible();
 
     await userEvent.click(canvas.getByRole("button", { name: "Copy the dolor sit" }));
+    // oxlint-disable-next-line typescript/unbound-method -- a spy, asserted on, never called
     await expect(navigator.clipboard.writeText).toHaveBeenCalledTimes(2);
     await expect(await screen.findByText("Couldn't copy")).toBeVisible();
   },
