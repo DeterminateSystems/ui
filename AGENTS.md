@@ -86,7 +86,8 @@ The layout components (`Stack`, `Group`, `Grid`, `Container`) sit apart from the
 - **Run all of these before committing:**
 
   ```sh
-  npm run format          # Prettier
+  npm run format          # oxfmt (npm run format:fix to fix)
+  npm run lint            # oxlint (npm run lint:fix to fix)
   npm run build           # library build and types
   npm test                # story tests, with axe, in the dev shell's Chromium
   nix develop -c codespell src

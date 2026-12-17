@@ -18,13 +18,9 @@ const meta = {
     minChildWidth: "12rem",
     children: [
       <Placeholder key="nixpkgs">ipsum/amet</Placeholder>,
-      <Placeholder key="installer">
-        lorem/ipsum, dolor sit amet consectetur
-      </Placeholder>,
+      <Placeholder key="installer">lorem/ipsum, dolor sit amet consectetur</Placeholder>,
       <Placeholder key="fh">lorem/dolor</Placeholder>,
-      <Placeholder key="hardware">
-        adipiscing/elit, sed do eiusmod tempor incididunt
-      </Placeholder>,
+      <Placeholder key="hardware">adipiscing/elit, sed do eiusmod tempor incididunt</Placeholder>,
       <Placeholder key="nix-src">lorem/sit</Placeholder>,
       <Placeholder key="home-manager">consectetur/elit</Placeholder>,
     ],

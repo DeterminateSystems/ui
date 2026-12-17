@@ -59,15 +59,10 @@ type Status = "idle" | "submitting" | "success" | "error";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const checkField = (
-  field: ContactSalesField,
-  value: string,
-): string | undefined => {
+const checkField = (field: ContactSalesField, value: string): string | undefined => {
   const trimmed = value.trim();
   if (!trimmed) {
-    return field.required
-      ? `Please enter your ${field.label.toLowerCase()}`
-      : undefined;
+    return field.required ? `Please enter your ${field.label.toLowerCase()}` : undefined;
   }
   if (field.type === "email" && !EMAIL.test(trimmed)) {
     return "That doesn't look like an email address";
@@ -75,14 +70,13 @@ const checkField = (
   return field.validate?.(trimmed);
 };
 
-const checkAll = (
-  fields: readonly ContactSalesField[],
-  values: ContactSalesValues,
-): Errors => {
+const checkAll = (fields: readonly ContactSalesField[], values: ContactSalesValues): Errors => {
   const errors: Errors = {};
   for (const field of fields) {
     const error = checkField(field, values[field.name] ?? "");
-    if (error) errors[field.name] = error;
+    if (error) {
+      errors[field.name] = error;
+    }
   }
   return errors;
 };
@@ -152,9 +146,7 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
   const isOpen = open ?? ownOpen;
   const [values, setValues] = useState<ContactSalesValues>(() => blank(fields));
   const [errors, setErrors] = useState<Errors>({});
-  const [status, setStatus] = useState<Status>(
-    defaultSent ? "success" : "idle",
-  );
+  const [status, setStatus] = useState<Status>(defaultSent ? "success" : "idle");
   const [failure, setFailure] = useState("");
   const submitting = status === "submitting";
 
@@ -162,7 +154,9 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
   const controls = useRef<Record<string, HTMLElement | null>>({});
 
   const setOpen = (next: boolean) => {
-    if (!next && submitting) return;
+    if (!next && submitting) {
+      return;
+    }
     if (!next) {
       if (status === "success") {
         setValues(blank(fields));
@@ -176,11 +170,15 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (submitting) return;
+    if (submitting) {
+      return;
+    }
     const found = checkAll(fields, values);
     setErrors(found);
     const firstError = fields.find((field) => field.name in found);
-    if (firstError) return controls.current[firstError.name]?.focus();
+    if (firstError) {
+      return controls.current[firstError.name]?.focus();
+    }
 
     const honeypot = new FormData(event.currentTarget).get("website");
     setStatus("submitting");
@@ -193,20 +191,23 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
       setStatus("success");
     } catch (error) {
       setStatus("error");
-      setFailure(
-        error instanceof Error && error.message
-          ? error.message
-          : "Something went wrong.",
-      );
+      setFailure(error instanceof Error && error.message ? error.message : "Something went wrong.");
     }
   };
 
+  let note: ReactNode = null;
+  if (status === "error") {
+    note = (
+      <Alert>
+        {failure} {errorHelp}
+      </Alert>
+    );
+  } else if (smallPrint) {
+    note = <Modal.Note>{smallPrint}</Modal.Note>;
+  }
+
   return (
-    <Modal
-      open={isOpen}
-      onOpenChange={setOpen}
-      disablePointerDismissal={submitting}
-    >
+    <Modal open={isOpen} onOpenChange={setOpen} disablePointerDismissal={submitting}>
       {trigger ? <Modal.Trigger render={trigger} /> : null}
       <Modal.Content size="md" initialFocus={firstField}>
         {status === "success" ? (
@@ -226,7 +227,11 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
             </Modal.Footer>
           </>
         ) : (
-          <Modal.Form onSubmit={submit}>
+          <Modal.Form
+            onSubmit={(event) => {
+              submit(event).catch(() => undefined);
+            }}
+          >
             <Modal.Header>
               <Modal.Title>{title}</Modal.Title>
               <Modal.Description>{description}</Modal.Description>
@@ -243,14 +248,14 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
                   help: field.help,
                   error: errors[field.name],
                   reserveError: canFail(field),
-                  ref: (
-                    element: HTMLInputElement | HTMLTextAreaElement | null,
-                  ) => {
+                  ref: (element: HTMLInputElement | HTMLTextAreaElement | null) => {
                     controls.current[field.name] = element;
-                    if (index === 0) firstField.current = element;
+                    if (index === 0) {
+                      firstField.current = element;
+                    }
                   },
                   onChange: (event: { currentTarget: { value: string } }) => {
-                    const value = event.currentTarget.value;
+                    const { value } = event.currentTarget;
                     setValues((current) => ({
                       ...current,
                       [field.name]: value,
@@ -263,7 +268,9 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
                     }
                   },
                   onBlur: () => {
-                    if (!canFail(field)) return;
+                    if (!canFail(field)) {
+                      return;
+                    }
                     const error = checkField(field, values[field.name] ?? "");
                     setErrors(({ [field.name]: _, ...rest }) =>
                       error ? { ...rest, [field.name]: error } : rest,
@@ -273,21 +280,11 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
                 return field.type === "textarea" ? (
                   <LabeledTextArea key={field.name} {...shared} />
                 ) : (
-                  <LabeledTextInput
-                    key={field.name}
-                    {...shared}
-                    type={field.type}
-                  />
+                  <LabeledTextInput key={field.name} {...shared} type={field.type} />
                 );
               })}
               <Honeypot />
-              {status === "error" ? (
-                <Alert>
-                  {failure} {errorHelp}
-                </Alert>
-              ) : smallPrint ? (
-                <Modal.Note>{smallPrint}</Modal.Note>
-              ) : null}
+              {note}
             </Modal.Body>
             <Modal.Footer>
               <Button

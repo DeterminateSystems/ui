@@ -90,27 +90,24 @@ export interface FieldTextProps {
 export const hasError = (error: ReactNode): boolean =>
   error !== undefined && error !== null && error !== false && error !== "";
 
-export const FieldText: FC<FieldTextProps> = ({
-  help,
-  error,
-  reserveError,
-}) => (
-  <>
-    {hasError(error) ? (
-      // The form library decides, not the browser's validation.
-      <Field.Error
-        match
-        {...stylex.props(styles.error, reserveError ? styles.reserved : null)}
-      >
+export const FieldText: FC<FieldTextProps> = ({ help, error, reserveError }) => {
+  let errorLine: ReactNode = null;
+  if (hasError(error)) {
+    // The form library decides, not the browser's validation.
+    errorLine = (
+      <Field.Error match {...stylex.props(styles.error, reserveError ? styles.reserved : null)}>
         {error}
       </Field.Error>
-    ) : reserveError ? (
-      <p aria-hidden="true" {...stylex.props(styles.error, styles.reserved)} />
-    ) : null}
-    {help !== undefined ? (
-      <Field.Description {...stylex.props(styles.help)}>
-        {help}
-      </Field.Description>
-    ) : null}
-  </>
-);
+    );
+  } else if (reserveError) {
+    errorLine = <p aria-hidden="true" {...stylex.props(styles.error, styles.reserved)} />;
+  }
+  return (
+    <>
+      {errorLine}
+      {help === undefined ? null : (
+        <Field.Description {...stylex.props(styles.help)}>{help}</Field.Description>
+      )}
+    </>
+  );
+};

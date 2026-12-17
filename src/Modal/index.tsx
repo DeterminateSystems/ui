@@ -180,10 +180,7 @@ export type ModalProps = PropsWithChildren<
  */
 const Modal: FC<ModalProps> = (props) => <Dialog.Root {...props} />;
 
-export type ModalTriggerProps = Pick<
-  ComponentProps<typeof Dialog.Trigger>,
-  "render" | "children"
->;
+export type ModalTriggerProps = Pick<ComponentProps<typeof Dialog.Trigger>, "render" | "children">;
 
 /** Opens the modal. Pass your button as `render`: `render={<Button>…</Button>}`. */
 const Trigger: FC<ModalTriggerProps> = (props) => <Dialog.Trigger {...props} />;
@@ -193,7 +190,10 @@ export interface ModalContentProps {
   size?: ModalSize;
   /** `center` (the default), or `top` for the upper part of the window. */
   placement?: "center" | "top";
-  /** Takes focus as it opens, however it was opened: a form's first field, or `true` for the first control. */
+  /**
+   * Takes focus as it opens, however it was opened: a form's first field, or `true` for the first
+   * control.
+   */
   initialFocus?: RefObject<HTMLElement | null> | boolean;
   /** `none` for contents that run to its edges, as a search's list does. */
   padding?: "base" | "none";
@@ -215,17 +215,11 @@ const Content: FC<PropsWithChildren<ModalContentProps>> = ({
   return (
     <Dialog.Portal>
       <Dialog.Backdrop {...stylex.props(styles.backdrop)} />
-      <Dialog.Viewport
-        {...stylex.props(
-          styles.viewport,
-          placement === "top" ? styles.top : null,
-        )}
-      >
+      <Dialog.Viewport {...stylex.props(styles.viewport, placement === "top" ? styles.top : null)}>
         <Dialog.Popup
           ref={popup}
           initialFocus={
-            initialFocus ??
-            ((openType) => (openType === "keyboard" ? true : popup.current))
+            initialFocus ?? ((openType) => (openType === "keyboard" ? true : popup.current))
           }
           {...stylex.props(styles.popup, widths[size])}
         >
@@ -235,14 +229,7 @@ const Content: FC<PropsWithChildren<ModalContentProps>> = ({
           {closeButton ? (
             <div {...stylex.props(styles.close)}>
               <Dialog.Close
-                render={
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    icon={<HiXMark />}
-                    aria-label="Close"
-                  />
-                }
+                render={<Button variant="ghost" size="sm" icon={<HiXMark />} aria-label="Close" />}
               />
             </div>
           ) : null}
@@ -281,18 +268,14 @@ const Header: FC<PropsWithChildren<ModalHeaderProps>> = ({
 
 /** Names the modal, for screen readers too. */
 const Title: FC<PropsWithChildren> = ({ children }) => (
-  <Dialog.Title
-    {...stylex.props(styles.title, titleSizes[useContext(SizeContext)])}
-  >
+  <Dialog.Title {...stylex.props(styles.title, titleSizes[useContext(SizeContext)])}>
     {children}
   </Dialog.Title>
 );
 
 /** A line under the title, which screen readers read with it. */
 const Description: FC<PropsWithChildren> = ({ children }) => (
-  <Dialog.Description {...stylex.props(styles.description)}>
-    {children}
-  </Dialog.Description>
+  <Dialog.Description {...stylex.props(styles.description)}>{children}</Dialog.Description>
 );
 
 /** What the modal holds, spaced as paragraphs. It scrolls when it's taller than the screen. */
@@ -316,12 +299,12 @@ const Footer: FC<PropsWithChildren> = ({ children }) => (
   </div>
 );
 
-export type ModalFormProps = Omit<
-  ComponentPropsWithRef<"form">,
-  "className" | "style"
->;
+export type ModalFormProps = Omit<ComponentPropsWithRef<"form">, "className" | "style">;
 
-/** A form around the body and footer, so a footer button submits it. ⌘↵ or Ctrl+↵ submits from any field. */
+/**
+ * A form around the body and footer, so a footer button submits it. ⌘↵ or Ctrl+↵ submits from any
+ * field.
+ */
 const Form: FC<ModalFormProps> = ({ onKeyDown, ...props }) => {
   const submitShortcut = (event: KeyboardEvent<HTMLFormElement>) => {
     onKeyDown?.(event);
@@ -331,20 +314,10 @@ const Form: FC<ModalFormProps> = ({ onKeyDown, ...props }) => {
     }
   };
 
-  return (
-    <form
-      noValidate
-      {...props}
-      onKeyDown={submitShortcut}
-      {...stylex.props(styles.form)}
-    />
-  );
+  return <form noValidate {...props} onKeyDown={submitShortcut} {...stylex.props(styles.form)} />;
 };
 
-export type ModalCloseProps = Pick<
-  ComponentProps<typeof Dialog.Close>,
-  "render" | "children"
->;
+export type ModalCloseProps = Pick<ComponentProps<typeof Dialog.Close>, "render" | "children">;
 
 /** Closes the modal: a footer's Cancel, say. Pass your button as `render`. */
 const Close: FC<ModalCloseProps> = (props) => <Dialog.Close {...props} />;

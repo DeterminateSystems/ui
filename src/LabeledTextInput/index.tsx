@@ -53,11 +53,7 @@ const LabeledTextInput: FC<LabeledTextInputProps> = ({
           disabled ? textControl.disabled : null,
         )}
       />
-      <FieldText
-        help={help}
-        error={invalid ? error : undefined}
-        reserveError={reserveError}
-      />
+      <FieldText help={help} error={invalid ? error : undefined} reserveError={reserveError} />
     </Field.Root>
   );
 };

@@ -9,9 +9,13 @@ const meta = {
   component: ContactSalesModal,
   args: {
     trigger: <Button variant="primary">Contact sales</Button>,
-    onSubmit: fn(() => new Promise<void>((done) => setTimeout(done, 400))),
-    smallPrint:
-      "We'll only use this to get back to you. This form is protected by reCAPTCHA.",
+    onSubmit: fn(
+      async () =>
+        new Promise<void>((done) => {
+          setTimeout(done, 400);
+        }),
+    ),
+    smallPrint: "We'll only use this to get back to you. This form is protected by reCAPTCHA.",
   },
   argTypes: { trigger: { control: false } },
 } satisfies Meta<typeof ContactSalesModal>;
@@ -22,13 +26,9 @@ type Story = StoryObj<typeof meta>;
 /** Opened from its trigger, with the first field focused. */
 export const Default: Story = {
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Contact sales" }),
-    );
+    await userEvent.click(canvas.getByRole("button", { name: "Contact sales" }));
     await screen.findByRole("dialog");
-    await waitFor(() =>
-      expect(screen.getByRole("textbox", { name: "Name" })).toHaveFocus(),
-    );
+    await waitFor(async () => expect(screen.getByRole("textbox", { name: "Name" })).toHaveFocus());
   },
 };
 
@@ -36,12 +36,8 @@ export const Default: Story = {
 export const Success: Story = {
   args: { open: true, trigger: undefined, defaultSent: true },
   play: async () => {
-    await expect(
-      await screen.findByText("Thanks, we'll be in touch!"),
-    ).toBeVisible();
-    await waitFor(() =>
-      expect(screen.getByRole("button", { name: "Done" })).toHaveFocus(),
-    );
+    await expect(await screen.findByText("Thanks, we'll be in touch!")).toBeVisible();
+    await waitFor(async () => expect(screen.getByRole("button", { name: "Done" })).toHaveFocus());
   },
 };
 
@@ -50,24 +46,23 @@ export const Open: Story = {
   args: { open: true, trigger: undefined },
 };
 
-/** Sent without a name or email: each says what's missing, in room kept for it, and the first takes focus. */
+/**
+ * Sent without a name or email: each says what's missing, in room kept for it, and the first takes
+ * focus.
+ */
 export const Invalid: Story = {
   play: async ({ args, canvas, userEvent }) => {
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Contact sales" }),
-    );
+    await userEvent.click(canvas.getByRole("button", { name: "Contact sales" }));
     const email = await screen.findByRole("textbox", { name: "Work email" });
     const dialog = screen.getByRole("dialog");
-    await waitFor(() => expect(dialog).toBeVisible());
+    await waitFor(async () => expect(dialog).toBeVisible());
     const height = dialog.offsetHeight;
     await userEvent.type(email, "ada@");
     await userEvent.click(screen.getByRole("button", { name: "Send" }));
     const name = screen.getByRole("textbox", { name: "Name" });
     await expect(name).toHaveAttribute("aria-invalid", "true");
     await expect(name).toHaveFocus();
-    await expect(
-      screen.getByText("That doesn't look like an email address"),
-    ).toBeVisible();
+    await expect(screen.getByText("That doesn't look like an email address")).toBeVisible();
     await expect(args.onSubmit).not.toHaveBeenCalled();
     await expect(Math.abs(dialog.offsetHeight - height)).toBeLessThanOrEqual(1);
   },
@@ -76,24 +71,17 @@ export const Invalid: Story = {
 /** The send failed: its message, and another way to reach us, in the small print's place. */
 export const Failure: Story = {
   args: {
-    onSubmit: fn(() =>
-      Promise.reject(new Error("We couldn't reach our server.")),
-    ),
+    onSubmit: fn(async () => Promise.reject(new Error("We couldn't reach our server."))),
     errorHelp: "Try again, or email sales@determinate.systems.",
   },
   play: async ({ args, canvas, userEvent }) => {
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Contact sales" }),
-    );
+    await userEvent.click(canvas.getByRole("button", { name: "Contact sales" }));
     const name = await screen.findByRole("textbox", { name: "Name" });
     const dialog = screen.getByRole("dialog");
-    await waitFor(() => expect(dialog).toBeVisible());
+    await waitFor(async () => expect(dialog).toBeVisible());
     const height = dialog.offsetHeight;
     await userEvent.type(name, "Ada");
-    await userEvent.type(
-      screen.getByRole("textbox", { name: "Work email" }),
-      "ada@example.com",
-    );
+    await userEvent.type(screen.getByRole("textbox", { name: "Work email" }), "ada@example.com");
     await userEvent.click(screen.getByRole("button", { name: "Send" }));
     await expect(await screen.findByRole("alert")).toHaveTextContent(
       "We couldn't reach our server. Try again, or email sales@determinate.systems.",
@@ -120,14 +108,8 @@ export const CustomFields: Story = {
     ],
   },
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Contact sales" }),
-    );
-    await expect(
-      await screen.findByRole("textbox", { name: "Role" }),
-    ).toBeRequired();
-    await expect(
-      screen.queryByRole("textbox", { name: "Company" }),
-    ).not.toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Contact sales" }));
+    await expect(await screen.findByRole("textbox", { name: "Role" })).toBeRequired();
+    await expect(screen.queryByRole("textbox", { name: "Company" })).not.toBeInTheDocument();
   },
 };

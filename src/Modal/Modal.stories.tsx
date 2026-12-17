@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, screen, waitFor } from "storybook/test";
-
 import { HiOutlineTrash } from "react-icons/hi2";
+import { expect, screen, waitFor } from "storybook/test";
 
 import Button from "../Button";
 import { Text } from "../stories";
@@ -46,36 +45,31 @@ export const LongContent: Story = {
       <Modal.Content size="lg">
         <Modal.Header>
           <Modal.Title>Ut enim ad minim</Modal.Title>
-          <Modal.Description>
-            Veniam, quis nostrud exercitation ullamco laboris.
-          </Modal.Description>
+          <Modal.Description>Veniam, quis nostrud exercitation ullamco laboris.</Modal.Description>
         </Modal.Header>
         <Modal.Body>
           <Text size="sm">
-            Lorem ipsum dolor sit amet, <code>consectetur</code> adipiscing
-            elit, sed do eiusmod tempor incididunt ut labore et dolore magna
-            aliqua.
+            Lorem ipsum dolor sit amet, <code>consectetur</code> adipiscing elit, sed do eiusmod
+            tempor incididunt ut labore et dolore magna aliqua.
           </Text>
           <Text size="sm">
-            Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris
-            nisi ut aliquip ex ea commodo consequat.
+            Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
+            commodo consequat.
           </Text>
           <Text size="sm">
-            Duis aute irure dolor in reprehenderit in voluptate velit esse
-            cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-            cupidatat non proident.
+            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat
+            nulla pariatur. Excepteur sint occaecat cupidatat non proident.
           </Text>
           <Text size="sm">
-            Sunt in culpa qui officia <code>deserunt mollit</code> anim id est
-            laborum.
+            Sunt in culpa qui officia <code>deserunt mollit</code> anim id est laborum.
           </Text>
           <Text size="sm">
-            Sed ut perspiciatis unde omnis iste natus error sit voluptatem
-            accusantium doloremque laudantium.
+            Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque
+            laudantium.
           </Text>
           <Text size="sm">
-            Totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et
-            quasi architecto beatae vitae dicta sunt explicabo.
+            Totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto
+            beatae vitae dicta sunt explicabo.
           </Text>
         </Modal.Body>
         <Modal.Footer>
@@ -96,10 +90,8 @@ export const DefaultOpen: Story = {
   args: { defaultOpen: true },
   tags: ["!autodocs"],
   play: async () => {
-    await waitFor(() =>
-      expect(
-        screen.getByRole("dialog", { name: "Dolor sit amet?" }),
-      ).toBeVisible(),
+    await waitFor(async () =>
+      expect(screen.getByRole("dialog", { name: "Dolor sit amet?" })).toBeVisible(),
     );
   },
 };
@@ -131,10 +123,8 @@ export const Top: Story = {
     const dialog = await screen.findByRole("dialog", {
       name: "Nemo enim ipsam",
     });
-    await waitFor(() => expect(dialog).toBeVisible());
-    await expect(dialog.getBoundingClientRect().top).toBeLessThan(
-      window.innerHeight / 4,
-    );
+    await waitFor(async () => expect(dialog).toBeVisible());
+    await expect(dialog.getBoundingClientRect().top).toBeLessThan(window.innerHeight / 4);
   },
 };
 
@@ -145,13 +135,16 @@ export const LongContentOpen: Story = {
   args: { defaultOpen: true },
   tags: ["!autodocs"],
   play: async () => {
-    await waitFor(() =>
-      expect(
-        screen.getByRole("dialog", { name: "Ut enim ad minim" }),
-      ).toBeVisible(),
+    await waitFor(async () =>
+      expect(screen.getByRole("dialog", { name: "Ut enim ad minim" })).toBeVisible(),
     );
   },
 };
+
+const queryDialog = (): HTMLElement | null =>
+  screen.queryByRole("dialog", { name: "Dolor sit amet?" });
+const dialogClosed = async (): Promise<void> =>
+  waitFor(async () => expect(queryDialog()).not.toBeInTheDocument());
 
 /**
  * Opened from the keyboard, focus goes to Cancel; with a click, to the
@@ -164,33 +157,25 @@ export const Keyboard: Story = {
   parameters: { chromatic: { disableSnapshot: true } },
   play: async ({ canvas, userEvent }) => {
     const trigger = canvas.getByRole("button", { name: "Lorem ipsum" });
-    const dialog = () =>
-      screen.queryByRole("dialog", { name: "Dolor sit amet?" });
-    const closed = () =>
-      waitFor(() => expect(dialog()).not.toBeInTheDocument());
 
     trigger.focus();
     await userEvent.keyboard("{Enter}");
-    await waitFor(() =>
-      expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus(),
-    );
-    await expect(dialog()).toHaveAccessibleDescription(
+    await waitFor(async () => expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus());
+    await expect(queryDialog()).toHaveAccessibleDescription(
       "Consectetur adipiscing elit, sed do eiusmod tempor incididunt.",
     );
     await userEvent.keyboard("{Escape}");
-    await closed();
+    await dialogClosed();
     await expect(trigger).toHaveFocus();
 
     await userEvent.click(trigger);
-    await waitFor(() => expect(dialog()).toHaveFocus());
+    await waitFor(async () => expect(queryDialog()).toHaveFocus());
     await userEvent.click(screen.getByRole("button", { name: "Close" }));
-    await closed();
+    await dialogClosed();
 
     await userEvent.click(trigger);
-    await userEvent.click(
-      await screen.findByRole("button", { name: "Cancel" }),
-    );
-    await closed();
+    await userEvent.click(await screen.findByRole("button", { name: "Cancel" }));
+    await dialogClosed();
     await expect(trigger).toHaveFocus();
   },
 };

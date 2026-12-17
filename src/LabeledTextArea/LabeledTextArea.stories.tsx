@@ -31,18 +31,19 @@ export const WithPlaceholder: Story = {
 export const WithHelp: Story = {
   args: { help: "Sed do eiusmod tempor." },
   play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole("textbox", { name: "Lorem ipsum?" }),
-    ).toHaveAccessibleDescription("Sed do eiusmod tempor.");
+    await expect(canvas.getByRole("textbox", { name: "Lorem ipsum?" })).toHaveAccessibleDescription(
+      "Sed do eiusmod tempor.",
+    );
   },
 };
 
 export const WithError: Story = {
   args: { error: "Incididunt ut labore et dolore." },
   play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole("textbox", { name: "Lorem ipsum?" }),
-    ).toHaveAttribute("aria-invalid", "true");
+    await expect(canvas.getByRole("textbox", { name: "Lorem ipsum?" })).toHaveAttribute(
+      "aria-invalid",
+      "true",
+    );
   },
 };
 

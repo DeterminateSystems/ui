@@ -8,13 +8,7 @@ import {
 } from "react-icons/hi2";
 
 import Group from "../Group";
-import {
-  colors,
-  fontSizes,
-  fontWeights,
-  lineHeights,
-  sizes,
-} from "../theme/tokens.stylex";
+import { colors, fontSizes, fontWeights, lineHeights, sizes } from "../theme/tokens.stylex";
 
 const styles = stylex.create({
   text: {
@@ -52,20 +46,14 @@ export interface AlertProps {
 }
 
 /** A short message in a tone's color, read out as it appears: a form's failure, say. */
-const Alert: FC<PropsWithChildren<AlertProps>> = ({
-  tone = "danger",
-  children,
-}) => {
+const Alert: FC<PropsWithChildren<AlertProps>> = ({ tone = "danger", children }) => {
   const Icon = icons[tone];
   const urgent = tone === "danger" || tone === "warning";
 
   return (
     <Group gap="xs" align="start" wrap={false}>
       <Icon aria-hidden="true" {...stylex.props(styles.icon, tones[tone])} />
-      <p
-        role={urgent ? "alert" : "status"}
-        {...stylex.props(styles.text, tones[tone])}
-      >
+      <p role={urgent ? "alert" : "status"} {...stylex.props(styles.text, tones[tone])}>
         {children}
       </p>
     </Group>

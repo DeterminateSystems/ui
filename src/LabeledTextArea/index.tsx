@@ -54,11 +54,7 @@ const LabeledTextArea: FC<LabeledTextAreaProps> = ({
           />
         }
       />
-      <FieldText
-        help={help}
-        error={invalid ? error : undefined}
-        reserveError={reserveError}
-      />
+      <FieldText help={help} error={invalid ? error : undefined} reserveError={reserveError} />
     </Field.Root>
   );
 };

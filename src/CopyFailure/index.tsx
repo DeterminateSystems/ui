@@ -6,14 +6,7 @@ import { useRef, type FC, type PropsWithChildren } from "react";
 import { HiOutlineExclamationTriangle } from "react-icons/hi2";
 
 import Group from "../Group";
-import {
-  colors,
-  fontSizes,
-  fontWeights,
-  radii,
-  sizes,
-  space,
-} from "../theme/tokens.stylex";
+import { colors, fontSizes, fontWeights, radii, sizes, space } from "../theme/tokens.stylex";
 
 const styles = stylex.create({
   anchor: {
@@ -46,10 +39,7 @@ const styles = stylex.create({
 const CopyFailureMessage: FC = () => (
   <div {...stylex.props(styles.message)}>
     <Group gap="xs">
-      <HiOutlineExclamationTriangle
-        aria-hidden="true"
-        {...stylex.props(styles.icon)}
-      />
+      <HiOutlineExclamationTriangle aria-hidden="true" {...stylex.props(styles.icon)} />
       Couldn't copy
     </Group>
   </div>
@@ -63,18 +53,11 @@ export interface CopyFailureProps {
 }
 
 /** Says a copy failed, floating over what it wraps, without moving it or focus. */
-const CopyFailure: FC<PropsWithChildren<CopyFailureProps>> = ({
-  open,
-  onClose,
-  children,
-}) => {
+const CopyFailure: FC<PropsWithChildren<CopyFailureProps>> = ({ open, onClose, children }) => {
   const anchor = useRef<HTMLSpanElement>(null);
 
   return (
-    <Popover.Root
-      open={open}
-      onOpenChange={(next) => (next ? undefined : onClose())}
-    >
+    <Popover.Root open={open} onOpenChange={(next) => (next ? undefined : onClose())}>
       <span ref={anchor} {...stylex.props(styles.anchor)}>
         {children}
       </span>
@@ -83,15 +66,9 @@ const CopyFailure: FC<PropsWithChildren<CopyFailureProps>> = ({
           anchor={anchor}
           side="bottom"
           {...stylex.props(styles.positioner)}
-          sideOffset={({ anchor, positioner }) =>
-            -(anchor.height + positioner.height) / 2
-          }
+          sideOffset={({ anchor, positioner }) => -(anchor.height + positioner.height) / 2}
         >
-          <Popover.Popup
-            aria-label="Couldn't copy"
-            initialFocus={false}
-            finalFocus={false}
-          >
+          <Popover.Popup aria-label="Couldn't copy" initialFocus={false} finalFocus={false}>
             <CopyFailureMessage />
           </Popover.Popup>
         </Popover.Positioner>

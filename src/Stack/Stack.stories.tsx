@@ -20,12 +20,9 @@ const meta = {
   args: {
     children: [
       <Placeholder key="install">Lorem ipsum dolor</Placeholder>,
-      <Placeholder key="login">
-        Sit amet, consectetur adipiscing elit.
-      </Placeholder>,
+      <Placeholder key="login">Sit amet, consectetur adipiscing elit.</Placeholder>,
       <Placeholder key="publish">
-        Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut
-        enim.
+        Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim.
       </Placeholder>,
     ],
   },

@@ -1,21 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { HiExclamationTriangle, HiSparkles } from "react-icons/hi2";
 
-import { Heading, Text } from "../stories";
 import Card from "../Card";
 import Group from "../Group";
 import Stack from "../Stack";
+import { Heading, Text } from "../stories";
 import { BRAND_TONES } from "../theme/tones";
 import Badge from "./";
 
-const tones = [
-  "neutral",
-  "info",
-  "success",
-  "highlight",
-  "warning",
-  "danger",
-] as const;
+const tones = ["neutral", "info", "success", "highlight", "warning", "danger"] as const;
 const labels = {
   neutral: "v3.8.2",
   info: "Lorem ipsum",
@@ -125,9 +118,7 @@ export const InContext: Story = {
               New
             </Badge>
           </Card.Title>
-          <Card.Description>
-            Consectetur adipiscing elit, sed do eiusmod.
-          </Card.Description>
+          <Card.Description>Consectetur adipiscing elit, sed do eiusmod.</Card.Description>
         </Card.Header>
       </Card>
     </Stack>

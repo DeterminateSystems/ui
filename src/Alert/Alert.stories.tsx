@@ -20,9 +20,7 @@ type Story = StoryObj<typeof meta>;
 /** A failure, read out as it appears. */
 export const Default: Story = {
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("alert")).toHaveTextContent(
-      "Lorem ipsum dolor sit amet.",
-    );
+    await expect(canvas.getByRole("alert")).toHaveTextContent("Lorem ipsum dolor sit amet.");
   },
 };
 
