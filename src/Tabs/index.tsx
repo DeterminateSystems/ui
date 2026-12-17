@@ -1,18 +1,15 @@
 "use client";
 
-import {
-  type TextDirection,
-  useDirection,
-} from "@base-ui/react/direction-provider";
+import { type TextDirection, useDirection } from "@base-ui/react/direction-provider";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import * as stylex from "@stylexjs/stylex";
-import { Anchor } from "../Link";
 import {
   createContext,
   useContext,
   type FC,
   type KeyboardEvent,
   type PropsWithChildren,
+  type ReactElement,
   type ReactNode,
   useSyncExternalStore,
 } from "react";
@@ -20,17 +17,10 @@ import type { IconType } from "react-icons";
 import { HiArrowUpRight } from "react-icons/hi2";
 
 import Group from "../Group";
+import { Anchor } from "../Link";
 import { gaps } from "../theme/layout";
 import { control, focusRing, surface, transition } from "../theme/styles";
-import {
-  colors,
-  fontSizes,
-  fontWeights,
-  media,
-  radii,
-  sizes,
-  space,
-} from "../theme/tokens.stylex";
+import { colors, fontSizes, fontWeights, media, radii, sizes, space } from "../theme/tokens.stylex";
 
 /*
   Tabs, in parts, the way shadcn and Mantine build them:
@@ -210,14 +200,16 @@ const Tabs = ({
   onValueChange,
   variant = "card",
   children,
-}: PropsWithChildren<TabsProps>) => (
+}: PropsWithChildren<TabsProps>): ReactElement => (
   <TabsContext.Provider value={{ variant }}>
     <BaseTabs.Root
       value={value}
       defaultValue={defaultValue}
       // Base UI reports `null` when the open tab goes away.
       onValueChange={(next: unknown) => {
-        if (typeof next === "string") onValueChange?.(next);
+        if (typeof next === "string") {
+          onValueChange?.(next);
+        }
       }}
       {...stylex.props(roots[variant])}
     >
@@ -254,9 +246,7 @@ const List: FC<PropsWithChildren<TabsListProps>> = ({
 
   return (
     <div
-      onKeyDown={
-        trailing ? (event) => arrowOntoTrailing(event, direction) : undefined
-      }
+      onKeyDown={trailing ? (event) => arrowOntoTrailing(event, direction) : undefined}
       {...stylex.props(lists[variant][placement])}
     >
       {/* The row: the tablist, then anything after it that isn't a tab. */}
@@ -287,11 +277,7 @@ export interface TabsTabProps {
   icon?: IconType;
 }
 
-const Tab: FC<PropsWithChildren<TabsTabProps>> = ({
-  value,
-  icon: Icon,
-  children,
-}) => (
+const Tab: FC<PropsWithChildren<TabsTabProps>> = ({ value, icon: Icon, children }) => (
   <BaseTabs.Tab
     value={value}
     // Base UI gives the open state as the tab renders.
@@ -313,11 +299,7 @@ export interface TabsLinkProps {
  * arrow after the label says it leaves the site; a path on the same site
  * gets none.
  */
-const Link: FC<PropsWithChildren<TabsLinkProps>> = ({
-  href,
-  icon: Icon,
-  children,
-}) => {
+const Link: FC<PropsWithChildren<TabsLinkProps>> = ({ href, icon: Icon, children }) => {
   const origin = useSyncExternalStore(noChange, pageOrigin, noOrigin);
 
   return (
@@ -342,8 +324,12 @@ const noOrigin = () => null;
  */
 function isExternal(href: string, origin: string | null): boolean {
   const url = href.replace(/^[\u0000-\u0020]+|[\t\n\r]/g, "");
-  if (!/^([a-z][a-z\d+.-]*:|\/\/)/i.test(url)) return false;
-  if (origin === null) return true;
+  if (!/^([a-z][a-z\d+.-]*:|\/\/)/i.test(url)) {
+    return false;
+  }
+  if (origin === null) {
+    return true;
+  }
   try {
     return new URL(url, origin).origin !== origin;
   } catch {
@@ -357,31 +343,28 @@ function isExternal(href: string, origin: string | null): boolean {
  * back to the last tab. The links stay outside the tablist, since they
  * aren't tabs, and Tab reaches them too. Base UI moves between the tabs.
  */
-function arrowOntoTrailing(
-  event: KeyboardEvent<HTMLElement>,
-  direction: TextDirection,
-) {
+function arrowOntoTrailing(event: KeyboardEvent<HTMLElement>, direction: TextDirection) {
   const [forward, back] =
-    direction === "rtl"
-      ? ["ArrowLeft", "ArrowRight"]
-      : ["ArrowRight", "ArrowLeft"];
-  if (event.key !== forward && event.key !== back) return;
+    direction === "rtl" ? ["ArrowLeft", "ArrowRight"] : ["ArrowRight", "ArrowLeft"];
+  if (event.key !== forward && event.key !== back) {
+    return;
+  }
 
   const row = event.currentTarget;
-  const tabs = Array.from(
-    row.querySelectorAll<HTMLElement>('[role="tab"]:not([data-disabled])'),
-  );
-  const links = Array.from(
-    row.querySelectorAll<HTMLElement>("a[href]:not([role])"),
-  );
+  const tabs = Array.from(row.querySelectorAll<HTMLElement>('[role="tab"]:not([data-disabled])'));
+  const links = Array.from(row.querySelectorAll<HTMLElement>("a[href]:not([role])"));
   const items = [...tabs, ...links];
   const at = items.indexOf(event.target as HTMLElement);
   const onLink = at >= tabs.length;
   const onLastTab = at === tabs.length - 1;
-  if (at < 0 || (!onLink && !onLastTab)) return;
+  if (at < 0 || (!onLink && !onLastTab)) {
+    return;
+  }
 
   const next = items[at + (event.key === forward ? 1 : -1)];
-  if (!next || (onLastTab && event.key === back)) return;
+  if (!next || (onLastTab && event.key === back)) {
+    return;
+  }
 
   event.preventDefault();
   next.focus();

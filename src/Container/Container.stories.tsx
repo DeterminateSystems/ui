@@ -12,9 +12,7 @@ const meta = {
     size: { control: "inline-radio", options: ["sm", "md", "lg", "xl", "2xl"] },
   },
   args: {
-    children: (
-      <Placeholder>Lorem ipsum, centered at the container's width</Placeholder>
-    ),
+    children: <Placeholder>Lorem ipsum, centered at the container's width</Placeholder>,
   },
 } satisfies Meta<typeof Container>;
 
@@ -31,8 +29,8 @@ export const Prose: Story = {
       <Stack>
         <Heading size="lg">Lorem ipsum dolor</Heading>
         <Text>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-          eiusmod tempor incididunt ut labore et dolore magna aliqua.
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
+          ut labore et dolore magna aliqua.
         </Text>
       </Stack>
     ),

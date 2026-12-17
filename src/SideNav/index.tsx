@@ -18,14 +18,7 @@ import { HiChevronRight } from "react-icons/hi2";
 import { Anchor } from "../Link";
 import Stack from "../Stack";
 import { control, focusRing, navRow, transition } from "../theme/styles";
-import {
-  colors,
-  fontSizes,
-  motion,
-  radii,
-  sizes,
-  space,
-} from "../theme/tokens.stylex";
+import { colors, fontSizes, motion, radii, sizes, space } from "../theme/tokens.stylex";
 
 const styles = stylex.create({
   root: {
@@ -135,19 +128,15 @@ const styles = stylex.create({
   },
 });
 
-type Saved = {
+interface Saved {
   initial: () => Set<string> | null;
   save: (key: string, open: boolean) => void;
-};
+}
 
 function read(storageKey: string): Set<string> | null {
   try {
-    const value: unknown = JSON.parse(
-      localStorage.getItem(storageKey) ?? "null",
-    );
-    return Array.isArray(value)
-      ? new Set(value.filter((v) => typeof v === "string"))
-      : null;
+    const value: unknown = JSON.parse(localStorage.getItem(storageKey) ?? "null");
+    return Array.isArray(value) ? new Set(value.filter((v) => typeof v === "string")) : null;
   } catch {
     return null;
   }
@@ -157,13 +146,18 @@ function useSaved(storageKey: string): Saved {
   const initial = useRef<Set<string> | null>(undefined);
   return {
     initial: () => {
-      if (initial.current === undefined) initial.current = read(storageKey);
+      if (initial.current === undefined) {
+        initial.current = read(storageKey);
+      }
       return initial.current;
     },
     save: (key, open) => {
       const keys = read(storageKey) ?? new Set();
-      if (open) keys.add(key);
-      else keys.delete(key);
+      if (open) {
+        keys.add(key);
+      } else {
+        keys.delete(key);
+      }
       try {
         localStorage.setItem(storageKey, JSON.stringify([...keys]));
       } catch {
@@ -205,18 +199,10 @@ export interface SideNavProps {
 }
 
 /** A site's pages, in sections that open and close: a docs sidebar. */
-const Root: FC<SideNavProps> = ({
-  label = "Docs",
-  storageKey = "sidebar-open",
-  children,
-}) => (
+const Root: FC<SideNavProps> = ({ label = "Docs", storageKey = "sidebar-open", children }) => (
   <SavedContext.Provider value={useSaved(storageKey)}>
     <script dangerouslySetInnerHTML={{ __html: hideScript }} />
-    <nav
-      aria-label={label}
-      data-sidenav={storageKey}
-      {...stylex.props(styles.root)}
-    >
+    <nav aria-label={label} data-sidenav={storageKey} {...stylex.props(styles.root)}>
       <Stack as="ul" gap="none">
         {children}
       </Stack>
@@ -265,7 +251,10 @@ export interface SideNavSectionProps {
   href?: string;
   /** The section's own page is the current one. */
   active?: boolean;
-  /** The current page is in it, however deep. Worked out from `children` by default: pass it when they're wrapped in components of your own. */
+  /**
+   * The current page is in it, however deep. Worked out from `children` by default: pass it when
+   * they're wrapped in components of your own.
+   */
   holdsCurrent?: boolean;
   /** Open on a first visit, before any is saved. A section holding the current page is always open. */
   defaultOpen?: boolean;
@@ -291,10 +280,14 @@ const Section: FC<SideNavSectionProps> = ({
   const [restored, setRestored] = useState(false);
 
   useLayoutEffect(() => {
-    if (saved === null) return;
+    if (saved === null) {
+      return;
+    }
     const keys = saved.initial();
     const next = current || (keys === null ? open : keys.has(key));
-    if (current || keys === null) saved.save(key, next);
+    if (current || keys === null) {
+      saved.save(key, next);
+    }
     setOpen(next);
     const frame = requestAnimationFrame(() => setRestored(true));
     return () => cancelAnimationFrame(frame);
@@ -304,9 +297,7 @@ const Section: FC<SideNavSectionProps> = ({
     setOpen(next);
     saved?.save(key, next);
   };
-  const caret = (
-    <HiChevronRight aria-hidden="true" {...stylex.props(styles.caret)} />
-  );
+  const caret = <HiChevronRight aria-hidden="true" {...stylex.props(styles.caret)} />;
 
   return (
     <li>
@@ -316,13 +307,25 @@ const Section: FC<SideNavSectionProps> = ({
         data-sidenav-section={key}
         data-sidenav-current={current ? "" : undefined}
       >
-        {href !== undefined ? (
-          <div
+        {href === undefined ? (
+          <Collapsible.Trigger
+            suppressHydrationWarning
             {...stylex.props(
-              styles.sectionRow,
-              active ? styles.currentRow : null,
+              control.reset,
+              transition.colors,
+              focusRing.inset,
+              navRow.base,
+              styles.row,
+              styles.toggle,
+              nested ? null : styles.title,
+              stylex.defaultMarker(),
             )}
           >
+            {title}
+            {caret}
+          </Collapsible.Trigger>
+        ) : (
+          <div {...stylex.props(styles.sectionRow, active ? styles.currentRow : null)}>
             <Anchor
               href={href}
               aria-current={active ? "page" : undefined}
@@ -352,23 +355,6 @@ const Section: FC<SideNavSectionProps> = ({
               {caret}
             </Collapsible.Trigger>
           </div>
-        ) : (
-          <Collapsible.Trigger
-            suppressHydrationWarning
-            {...stylex.props(
-              control.reset,
-              transition.colors,
-              focusRing.inset,
-              navRow.base,
-              styles.row,
-              styles.toggle,
-              nested ? null : styles.title,
-              stylex.defaultMarker(),
-            )}
-          >
-            {title}
-            {caret}
-          </Collapsible.Trigger>
         )}
         <Collapsible.Panel
           hiddenUntilFound

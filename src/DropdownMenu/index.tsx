@@ -116,12 +116,7 @@ export interface DropdownMenuProps {
 }
 
 /** A dropdown of actions and links, like an account menu. */
-const DropdownMenu: FC<DropdownMenuProps> = ({
-  defaultOpen,
-  open,
-  onOpenChange,
-  children,
-}) => (
+const DropdownMenu: FC<DropdownMenuProps> = ({ defaultOpen, open, onOpenChange, children }) => (
   <BaseMenu.Root
     defaultOpen={defaultOpen}
     open={open}
@@ -146,12 +141,7 @@ const Trigger: FC<DropdownMenuTriggerProps> = ({ label, render, children }) => (
     aria-label={label}
     render={render}
     {...(render === undefined
-      ? stylex.props(
-          control.reset,
-          transition.colors,
-          focusRing.offset,
-          styles.trigger,
-        )
+      ? stylex.props(control.reset, transition.colors, focusRing.offset, styles.trigger)
       : {})}
   >
     {children}
@@ -174,9 +164,7 @@ const Content: FC<DropdownMenuContentProps> = ({ align = "end", children }) => (
       collisionPadding={8}
       {...stylex.props(styles.positioner)}
     >
-      <BaseMenu.Popup {...stylex.props(styles.popup)}>
-        {children}
-      </BaseMenu.Popup>
+      <BaseMenu.Popup {...stylex.props(styles.popup)}>{children}</BaseMenu.Popup>
     </BaseMenu.Positioner>
   </BaseMenu.Portal>
 );
@@ -191,15 +179,13 @@ interface ItemContentProps {
 
 const ItemContent: FC<ItemContentProps> = ({ icon, trailing, children }) => (
   <>
-    {icon !== undefined ? (
+    {icon === undefined ? null : (
       <span aria-hidden="true" {...stylex.props(styles.icon)}>
         {icon}
       </span>
-    ) : null}
+    )}
     <span {...stylex.props(styles.label)}>{children}</span>
-    {trailing !== undefined ? (
-      <span {...stylex.props(styles.trailing)}>{trailing}</span>
-    ) : null}
+    {trailing === undefined ? null : <span {...stylex.props(styles.trailing)}>{trailing}</span>}
   </>
 );
 
@@ -224,19 +210,13 @@ export interface DropdownMenuLinkItemProps extends ItemContentProps {
 
 /** A link in the menu. */
 const LinkItem: FC<DropdownMenuLinkItemProps> = ({ href, ...content }) => (
-  <BaseMenu.LinkItem
-    render={<Anchor href={href} />}
-    closeOnClick
-    {...itemStyles()}
-  >
+  <BaseMenu.LinkItem render={<Anchor href={href} />} closeOnClick {...itemStyles()}>
     <ItemContent {...content} />
   </BaseMenu.LinkItem>
 );
 
 /** A rule between groups of items. */
-const Separator: FC = () => (
-  <BaseMenu.Separator {...stylex.props(styles.separator)} />
-);
+const Separator: FC = () => <BaseMenu.Separator {...stylex.props(styles.separator)} />;
 
 export interface DropdownMenuGroupProps {
   /** Its heading, which screen readers hear too. */
@@ -247,11 +227,9 @@ export interface DropdownMenuGroupProps {
 /** Items that belong together, under a heading. */
 const Group: FC<DropdownMenuGroupProps> = ({ label, children }) => (
   <BaseMenu.Group>
-    {label !== undefined ? (
-      <BaseMenu.GroupLabel {...stylex.props(styles.groupLabel)}>
-        {label}
-      </BaseMenu.GroupLabel>
-    ) : null}
+    {label === undefined ? null : (
+      <BaseMenu.GroupLabel {...stylex.props(styles.groupLabel)}>{label}</BaseMenu.GroupLabel>
+    )}
     {children}
   </BaseMenu.Group>
 );

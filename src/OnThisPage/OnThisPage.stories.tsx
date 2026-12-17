@@ -34,12 +34,11 @@ export const Default: Story = {
   decorators: [withWidth("14rem")],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(
-      canvas.getByRole("navigation", { name: "On this page" }),
-    ).toBeVisible();
-    await expect(
-      canvas.getByRole("link", { name: "Dolor sit amet" }),
-    ).toHaveAttribute("href", "#dolor");
+    await expect(canvas.getByRole("navigation", { name: "On this page" })).toBeVisible();
+    await expect(canvas.getByRole("link", { name: "Dolor sit amet" })).toHaveAttribute(
+      "href",
+      "#dolor",
+    );
   },
 };
 
@@ -76,10 +75,8 @@ export const WithPage: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const nav = canvas.getByRole("navigation", { name: "On this page" });
-    canvasElement.ownerDocument
-      .getElementById("sed")
-      ?.scrollIntoView({ block: "start" });
-    await waitFor(() =>
+    canvasElement.ownerDocument.getElementById("sed")?.scrollIntoView({ block: "start" });
+    await waitFor(async () =>
       expect(nav.querySelector('[aria-current="location"]')).not.toBeNull(),
     );
     window.scrollTo(0, 0);

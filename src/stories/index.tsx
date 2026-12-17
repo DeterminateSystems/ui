@@ -5,7 +5,6 @@ import { HiCheck } from "react-icons/hi2";
 
 import Group from "../Group";
 import Stack from "../Stack";
-
 import {
   colors,
   fontSizes,
@@ -67,10 +66,9 @@ const styles = stylex.create({
   },
 });
 
-export const Width: FC<{ max: string; children: ReactNode }> = ({
-  max,
-  children,
-}) => <div {...stylex.props(styles.width(max))}>{children}</div>;
+export const Width: FC<{ max: string; children: ReactNode }> = ({ max, children }) => (
+  <div {...stylex.props(styles.width(max))}>{children}</div>
+);
 
 export const withWidth =
   (max: string): Decorator =>
@@ -116,9 +114,7 @@ interface TextProps {
 }
 
 export const Text: FC<TextProps> = ({ size = "base", muted, children }) => (
-  <p {...stylex.props(styles.text, styles[size], muted && styles.muted)}>
-    {children}
-  </p>
+  <p {...stylex.props(styles.text, styles[size], muted && styles.muted)}>{children}</p>
 );
 
 interface HeadingProps {
@@ -136,12 +132,7 @@ const headingSizes = stylex.create({
   lg: { fontSize: fontSizes.xxl },
 });
 
-export const Heading: FC<HeadingProps> = ({
-  as: Element = "h2",
-  size = "md",
-  id,
-  children,
-}) => (
+export const Heading: FC<HeadingProps> = ({ as: Element = "h2", size = "md", id, children }) => (
   <Element id={id} {...stylex.props(styles.heading, headingSizes[size])}>
     {children}
   </Element>
@@ -157,9 +148,7 @@ const paddings = stylex.create({
 export const Padding: FC<{
   block: "sm" | "lg" | "xl";
   children: ReactNode;
-}> = ({ block, children }) => (
-  <div {...stylex.props(paddings[block])}>{children}</div>
-);
+}> = ({ block, children }) => <div {...stylex.props(paddings[block])}>{children}</div>;
 
 /** Stays in view as the page scrolls past it: a sidebar beside the content. */
 export const Sticky: FC<{ children: ReactNode }> = ({ children }) => (

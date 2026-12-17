@@ -36,7 +36,10 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** The logo, the links, a call to action that moves into the menu on a phone, then the color scheme, then a sign-in button. */
+/**
+ * The logo, the links, a call to action that moves into the menu on a phone, then the color scheme,
+ * then a sign-in button.
+ */
 export const Default: Story = {
   globals: { viewport: { value: "desktop" } },
   parameters: { chromatic: { modes: desktopModes } },
@@ -69,8 +72,8 @@ export const Default: Story = {
           <Stack gap="md">
             <Heading size="lg">Lorem ipsum</Heading>
             <Text>
-              Quis nostrud exercitation for installing Lorem ipsum, building
-              with flakes, and running Nix across your organization.
+              Quis nostrud exercitation for installing Lorem ipsum, building with flakes, and
+              running Nix across your organization.
             </Text>
           </Stack>
         </Padding>
@@ -97,16 +100,10 @@ export const WithMenu: Story = {
             >
               Lorem ipsum
             </Navbar.MenuLink>
-            <Navbar.MenuLink
-              href="/flakehub"
-              description="Sed do eiusmod tempor"
-            >
+            <Navbar.MenuLink href="/flakehub" description="Sed do eiusmod tempor">
               Labore
             </Navbar.MenuLink>
-            <Navbar.MenuLink
-              href="/secure-packages"
-              description="Ut enim ad minim veniam"
-            >
+            <Navbar.MenuLink href="/secure-packages" description="Ut enim ad minim veniam">
               Magna aliqua
             </Navbar.MenuLink>
           </Navbar.Menu>
@@ -124,10 +121,7 @@ export const WithMenu: Story = {
         <Padding block="xl">
           <Stack gap="md">
             <Heading size="lg">Lorem ipsum</Heading>
-            <Text>
-              Nix for teams, with flakes and the parallel evaluator on from the
-              start.
-            </Text>
+            <Text>Nix for teams, with flakes and the parallel evaluator on from the start.</Text>
           </Stack>
         </Padding>
       </Container>
@@ -138,12 +132,11 @@ export const WithMenu: Story = {
     const trigger = canvas.getByRole("button", { name: "Elit" });
     trigger.focus();
     await userEvent.keyboard("{Enter}");
-    await waitFor(() =>
-      expect(body.getByRole("link", { name: /^Labore/ })).toBeVisible(),
+    await waitFor(async () => expect(body.getByRole("link", { name: /^Labore/ })).toBeVisible());
+    await expect(body.getByRole("link", { name: /^Lorem ipsum/ })).toHaveAttribute(
+      "aria-current",
+      "page",
     );
-    await expect(
-      body.getByRole("link", { name: /^Lorem ipsum/ }),
-    ).toHaveAttribute("aria-current", "page");
     await userEvent.keyboard("{Escape}");
   },
 };
@@ -166,11 +159,7 @@ export const Megamenu: Story = {
               >
                 Lorem ipsum
               </Navbar.MenuLink>
-              <Navbar.MenuLink
-                href="/flakehub"
-                icon={HiCube}
-                description="Sed do eiusmod tempor"
-              >
+              <Navbar.MenuLink href="/flakehub" icon={HiCube} description="Sed do eiusmod tempor">
                 Labore
               </Navbar.MenuLink>
               <Navbar.MenuLink
@@ -205,11 +194,7 @@ export const Megamenu: Story = {
               >
                 Ipsum
               </Navbar.MenuLink>
-              <Navbar.MenuLink
-                href="/careers"
-                icon={HiBriefcase}
-                description="In voluptate velit"
-              >
+              <Navbar.MenuLink href="/careers" icon={HiBriefcase} description="In voluptate velit">
                 Laboris
               </Navbar.MenuLink>
             </Navbar.MenuSection>
@@ -239,9 +224,7 @@ export const Megamenu: Story = {
     const body = within(canvasElement.ownerDocument.body);
     canvas.getByRole("button", { name: "Elit" }).focus();
     await userEvent.keyboard("{Enter}");
-    await waitFor(() =>
-      expect(body.getByRole("list", { name: "Incididunt" })).toBeVisible(),
-    );
+    await waitFor(async () => expect(body.getByRole("list", { name: "Incididunt" })).toBeVisible());
     await expect(body.getByRole("link", { name: /^Laboris/ })).toBeVisible();
     await userEvent.keyboard("{Escape}");
   },
@@ -270,10 +253,7 @@ export const SignedIn: Story = {
             </DropdownMenu.Trigger>
             <DropdownMenu.Content>
               <DropdownMenu.Group label="Lorem ipsum">
-                <DropdownMenu.LinkItem
-                  href="/dashboard"
-                  icon={<HiSquares2X2 />}
-                >
+                <DropdownMenu.LinkItem href="/dashboard" icon={<HiSquares2X2 />}>
                   Lorem
                 </DropdownMenu.LinkItem>
                 <DropdownMenu.LinkItem href="/settings" icon={<HiCog6Tooth />}>
@@ -281,10 +261,7 @@ export const SignedIn: Story = {
                 </DropdownMenu.LinkItem>
               </DropdownMenu.Group>
               <DropdownMenu.Separator />
-              <DropdownMenu.LinkItem
-                href="/logout"
-                icon={<HiArrowRightOnRectangle />}
-              >
+              <DropdownMenu.LinkItem href="/logout" icon={<HiArrowRightOnRectangle />}>
                 Sit amet
               </DropdownMenu.LinkItem>
             </DropdownMenu.Content>
@@ -295,9 +272,7 @@ export const SignedIn: Story = {
         <Padding block="xl">
           <Stack gap="md">
             <Heading size="lg">Lorem</Heading>
-            <Text>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-            </Text>
+            <Text>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Text>
           </Stack>
         </Padding>
       </Container>
@@ -305,7 +280,10 @@ export const SignedIn: Story = {
   ),
 };
 
-/** On a phone: the logo and the color scheme stay, and the menu button opens the links and the call to action over the page. */
+/**
+ * On a phone: the logo and the color scheme stay, and the menu button opens the links and the call
+ * to action over the page.
+ */
 export const Phone: Story = {
   globals: { viewport: { value: "mobile1" } },
   parameters: { chromatic: { modes: phoneModes } },
@@ -313,9 +291,7 @@ export const Phone: Story = {
   play: async ({ canvas, userEvent }) => {
     await expect(canvas.queryByRole("link", { name: "Dolor" })).toBeNull();
     await userEvent.click(canvas.getByRole("button", { name: "Menu" }));
-    await waitFor(() =>
-      expect(canvas.getByRole("link", { name: "Dolor" })).toBeVisible(),
-    );
+    await waitFor(async () => expect(canvas.getByRole("link", { name: "Dolor" })).toBeVisible());
     await expect(canvas.getByRole("link", { name: "Lorem" })).toHaveAttribute(
       "aria-current",
       "page",
@@ -355,17 +331,14 @@ export const NarrowPage: Story = {
         <Padding block="xl">
           <Stack gap="lg">
             <Heading size="lg">Lorem ipsum dolor sit</Heading>
-            <Text>
-              Ipsum publish flakes, share private ones, and manage who can see
-              them.
-            </Text>
+            <Text>Ipsum publish flakes, share private ones, and manage who can see them.</Text>
           </Stack>
         </Padding>
       }
     />
   ),
   play: async ({ canvas }) => {
-    const brand = canvas.getAllByRole("link")[0];
+    const [brand] = canvas.getAllByRole("link");
     const heading = canvas.getByRole("heading", {
       name: "Lorem ipsum dolor sit",
     });

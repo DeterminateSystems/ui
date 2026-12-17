@@ -3,14 +3,7 @@
 import { Collapsible } from "@base-ui/react/collapsible";
 import { NavigationMenu } from "@base-ui/react/navigation-menu";
 import * as stylex from "@stylexjs/stylex";
-import {
-  createContext,
-  useContext,
-  useId,
-  useState,
-  type FC,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useId, useState, type FC, type ReactNode } from "react";
 import type { IconType } from "react-icons";
 import { HiBars3, HiChevronDown, HiXMark } from "react-icons/hi2";
 
@@ -206,11 +199,7 @@ export interface NavbarProps {
 }
 
 /** The bar across the top of a site's pages, sticky as they scroll. */
-const Navbar: FC<NavbarProps> = ({
-  label = "Main",
-  menuLabel = "Menu",
-  children,
-}) => {
+const Navbar: FC<NavbarProps> = ({ label = "Main", menuLabel = "Menu", children }) => {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   const MenuIcon = open ? HiXMark : HiBars3;
@@ -227,12 +216,7 @@ const Navbar: FC<NavbarProps> = ({
               <div {...stylex.props(styles.narrow)}>
                 <Collapsible.Trigger
                   render={
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      icon={<MenuIcon />}
-                      aria-label={menuLabel}
-                    />
+                    <Button variant="ghost" size="sm" icon={<MenuIcon />} aria-label={menuLabel} />
                   }
                 />
               </div>
@@ -243,9 +227,7 @@ const Navbar: FC<NavbarProps> = ({
           <Container size="2xl">
             <div {...stylex.props(styles.panelBody)}>
               <Stack gap="md">
-                <NavbarContext.Provider
-                  value={{ place: "panel", label, close }}
-                >
+                <NavbarContext.Provider value={{ place: "panel", label, close }}>
                   {children}
                 </NavbarContext.Provider>
               </Stack>
@@ -268,18 +250,15 @@ export interface NavbarBrandProps {
 /** The site's logo, at the start: the way home. */
 const Brand: FC<NavbarBrandProps> = ({ href, label, children }) => {
   const { place } = useContext(NavbarContext);
-  if (place === "panel") return null;
+  if (place === "panel") {
+    return null;
+  }
 
   return (
     <Anchor
       href={href}
       aria-label={label}
-      {...stylex.props(
-        focusRing.offset,
-        styles.brand,
-        gaps.sm,
-        stylex.defaultMarker(),
-      )}
+      {...stylex.props(focusRing.offset, styles.brand, gaps.sm, stylex.defaultMarker())}
     >
       {children ?? (
         <>
@@ -321,9 +300,7 @@ const Links: FC<NavbarLinksProps> = ({ children }) => {
       closeDelay={250}
       {...stylex.props(styles.wide)}
     >
-      <NavigationMenu.List {...stylex.props(styles.list, gaps.xxs)}>
-        {children}
-      </NavigationMenu.List>
+      <NavigationMenu.List {...stylex.props(styles.list, gaps.xxs)}>{children}</NavigationMenu.List>
       <NavigationMenu.Portal>
         <NavigationMenu.Positioner
           side="bottom"
@@ -367,9 +344,7 @@ const Link: FC<NavbarLinkProps> = ({ href, active, children }) => {
             styles.rowTall,
           )}
         >
-          <span {...stylex.props(active ? styles.current : null)}>
-            {children}
-          </span>
+          <span {...stylex.props(active ? styles.current : null)}>{children}</span>
         </Anchor>
       </li>
     );
@@ -424,13 +399,7 @@ const Menu: FC<NavbarMenuProps> = ({ label, active, columns, children }) => {
     <NavigationMenu.Item>
       <NavigationMenu.Trigger
         data-active={active ? "" : undefined}
-        {...stylex.props(
-          control.reset,
-          transition.colors,
-          focusRing.offset,
-          styles.item,
-          gaps.xxs,
-        )}
+        {...stylex.props(control.reset, transition.colors, focusRing.offset, styles.item, gaps.xxs)}
       >
         {label}
         <NavigationMenu.Icon {...stylex.props(styles.chevron)}>
@@ -480,11 +449,7 @@ const MenuSection: FC<NavbarMenuSectionProps> = ({ title, children }) => {
         <p id={id} {...stylex.props(styles.panelHeading)}>
           {title}
         </p>
-        <Stack
-          as="ul"
-          gap={place === "panel" ? "xxs" : "none"}
-          aria-labelledby={id}
-        >
+        <Stack as="ul" gap={place === "panel" ? "xxs" : "none"} aria-labelledby={id}>
           {children}
         </Stack>
       </Stack>
@@ -493,20 +458,14 @@ const MenuSection: FC<NavbarMenuSectionProps> = ({ title, children }) => {
 };
 
 /** A link in a `Navbar.Menu`. */
-const MenuLink: FC<NavbarMenuLinkProps> = ({
-  href,
-  active,
-  description,
-  icon: Icon,
-  children,
-}) => {
+const MenuLink: FC<NavbarMenuLinkProps> = ({ href, active, description, icon: Icon, children }) => {
   const { place, close } = useContext(NavbarContext);
   const text = (
     <>
       <span {...stylex.props(active ? styles.current : null)}>{children}</span>
-      {description !== undefined ? (
+      {description === undefined ? null : (
         <span {...stylex.props(styles.description)}>{description}</span>
-      ) : null}
+      )}
     </>
   );
   const content = Icon ? (
@@ -545,12 +504,7 @@ const MenuLink: FC<NavbarMenuLinkProps> = ({
         render={<Anchor href={href} />}
         active={active}
         closeOnClick
-        {...stylex.props(
-          transition.colors,
-          focusRing.inset,
-          navRow.base,
-          styles.row,
-        )}
+        {...stylex.props(transition.colors, focusRing.inset, navRow.base, styles.row)}
       >
         {content}
       </NavigationMenu.Link>

@@ -20,9 +20,7 @@ type Story = StoryObj<typeof meta>;
 /** On its own, named for a screen reader. */
 export const Default: Story = {
   play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole("img", { name: "Determinate Systems" }),
-    ).toBeVisible();
+    await expect(canvas.getByRole("img", { name: "Determinate Systems" })).toBeVisible();
   },
 };
 

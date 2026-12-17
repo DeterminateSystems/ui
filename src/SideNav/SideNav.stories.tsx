@@ -51,31 +51,23 @@ export const Default: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(
-      canvas.getByRole("link", { name: "Tempor incididunt" }),
-    ).toHaveAttribute("aria-current", "page");
+    await expect(canvas.getByRole("link", { name: "Tempor incididunt" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
 
     const caret = canvas.getByRole("button", { name: "Magna aliqua pages" });
     await expect(caret).toHaveAttribute("aria-expanded", "false");
     await userEvent.click(caret);
     await expect(caret).toHaveAttribute("aria-expanded", "true");
-    await expect(
-      await canvas.findByRole("link", { name: "Ut enim ad minim" }),
-    ).toBeVisible();
+    await expect(await canvas.findByRole("link", { name: "Ut enim ad minim" })).toBeVisible();
 
     const row = canvas.getByRole("button", { name: "Exercitation" });
     await userEvent.click(row);
     await expect(row).toHaveAttribute("aria-expanded", "true");
 
-    await expect(
-      JSON.parse(localStorage.getItem("sidebar-open") ?? "[]"),
-    ).toEqual(
-      expect.arrayContaining([
-        "/dolor",
-        "Adipiscing elit",
-        "/magna",
-        "Exercitation",
-      ]),
+    await expect(JSON.parse(localStorage.getItem("sidebar-open") ?? "[]")).toEqual(
+      expect.arrayContaining(["/dolor", "Adipiscing elit", "/magna", "Exercitation"]),
     );
   },
 };
@@ -91,14 +83,17 @@ export const Saved: Story = {
   render: Default.render,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(
-      canvas.getByRole("button", { name: "Magna aliqua pages" }),
-    ).toHaveAttribute("aria-expanded", "true");
-    await expect(
-      canvas.getByRole("button", { name: "Dolor sit pages" }),
-    ).toHaveAttribute("aria-expanded", "true");
-    await expect(
-      canvas.getByRole("button", { name: "Exercitation" }),
-    ).toHaveAttribute("aria-expanded", "false");
+    await expect(canvas.getByRole("button", { name: "Magna aliqua pages" })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+    await expect(canvas.getByRole("button", { name: "Dolor sit pages" })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+    await expect(canvas.getByRole("button", { name: "Exercitation" })).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
   },
 };

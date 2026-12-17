@@ -45,13 +45,7 @@ export const LinkProvider: FC<PropsWithChildren<LinkProviderProps>> = ({
 );
 
 /** An unstyled link with `LinkProvider`'s behavior. */
-export const Anchor: FC<RouterLinkProps> = ({
-  href,
-  rel,
-  onClick,
-  onAuxClick,
-  ...props
-}) => {
+export const Anchor: FC<RouterLinkProps> = ({ href, rel, onClick, onAuxClick, ...props }) => {
   const {
     component: RouterLink,
     visitorId,
@@ -59,15 +53,14 @@ export const Anchor: FC<RouterLinkProps> = ({
   } = useContext(LinkContext);
   const newTab = props.target === "_blank";
   const routed =
-    RouterLink !== undefined &&
-    !hasOrigin(href) &&
-    !newTab &&
-    props.download === undefined;
+    RouterLink !== undefined && !hasOrigin(href) && !newTab && props.download === undefined;
   const Element: ElementType<RouterLinkProps> = routed ? RouterLink : "a";
 
   const attach = (link: HTMLAnchorElement) => {
     const id = visitorId?.();
-    if (id) attachVisitor(link, id, siblingHosts);
+    if (id) {
+      attachVisitor(link, id, siblingHosts);
+    }
   };
   const click = (event: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(event);
@@ -76,7 +69,9 @@ export const Anchor: FC<RouterLinkProps> = ({
   // A middle click opens a new tab without a `click`.
   const auxClick = (event: MouseEvent<HTMLAnchorElement>) => {
     onAuxClick?.(event);
-    if (event.button === 1) attach(event.currentTarget);
+    if (event.button === 1) {
+      attach(event.currentTarget);
+    }
   };
 
   return (
@@ -136,10 +131,7 @@ const Link: FC<LinkProps> = ({ underline = "always", children, ...props }) => (
     {props.target === "_blank" ? (
       <>
         <HiArrowUpRight aria-hidden="true" {...stylex.props(styles.arrow)} />
-        <span {...stylex.props(a11y.visuallyHidden)}>
-          {" "}
-          (opens in a new tab)
-        </span>
+        <span {...stylex.props(a11y.visuallyHidden)}> (opens in a new tab)</span>
       </>
     ) : null}
   </Anchor>

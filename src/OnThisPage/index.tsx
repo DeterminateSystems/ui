@@ -5,15 +5,7 @@ import { useEffect, useState, type FC, type ReactNode } from "react";
 
 import Stack from "../Stack";
 import { focusRing, transition } from "../theme/styles";
-import {
-  colors,
-  fontSizes,
-  fontWeights,
-  radii,
-  scale,
-  sizes,
-  space,
-} from "../theme/tokens.stylex";
+import { colors, fontSizes, fontWeights, radii, scale, sizes, space } from "../theme/tokens.stylex";
 
 const styles = stylex.create({
   heading: {
@@ -85,7 +77,10 @@ export interface OnThisPageProps {
   label?: string;
 }
 
-/** The last heading scrolled up past the page's `scroll-padding-top`, or the last of all at the bottom. */
+/**
+ * The last heading scrolled up past the page's `scroll-padding-top`, or the last of all at the
+ * bottom.
+ */
 function useCurrentHeading(ids: readonly string[]): string | undefined {
   const [current, setCurrent] = useState<string>();
   const key = ids.join(" ");
@@ -95,28 +90,33 @@ function useCurrentHeading(ids: readonly string[]): string | undefined {
       .split(" ")
       .map((id) => document.getElementById(id))
       .filter((heading) => heading !== null);
-    if (headings.length === 0) return;
+    if (headings.length === 0) {
+      return;
+    }
 
     let scheduled = false;
     const update = () => {
       scheduled = false;
       const root = document.documentElement;
       const top = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
-      const atBottom =
-        window.innerHeight + window.scrollY >= root.scrollHeight - 1;
+      const atBottom = window.innerHeight + window.scrollY >= root.scrollHeight - 1;
       let found: HTMLElement | undefined;
       if (atBottom) {
         found = headings.at(-1);
       } else {
         for (const heading of headings) {
-          if (heading.getBoundingClientRect().top > top + 1) break;
+          if (heading.getBoundingClientRect().top > top + 1) {
+            break;
+          }
           found = heading;
         }
       }
       setCurrent(found?.id);
     };
     const schedule = () => {
-      if (scheduled) return;
+      if (scheduled) {
+        return;
+      }
       scheduled = true;
       requestAnimationFrame(update);
     };
@@ -137,27 +137,17 @@ function useCurrentHeading(ids: readonly string[]): string | undefined {
  * A page's table of contents: its sections and the ones under them, the one
  * being read marked as you scroll.
  */
-const OnThisPage: FC<OnThisPageProps> = ({
-  headings,
-  label = "On this page",
-}) => {
+const OnThisPage: FC<OnThisPageProps> = ({ headings, label = "On this page" }) => {
   const current = useCurrentHeading(headings.map((heading) => heading.id));
-  if (headings.length === 0) return null;
+  if (headings.length === 0) {
+    return null;
+  }
 
   return (
     <nav aria-label={label}>
       <p {...stylex.props(styles.heading)}>
-        <svg
-          viewBox="0 0 16 16"
-          aria-hidden="true"
-          {...stylex.props(styles.icon)}
-        >
-          <g
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          >
+        <svg viewBox="0 0 16 16" aria-hidden="true" {...stylex.props(styles.icon)}>
+          <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
             <path d="M6 4h7M6 8h7M6 12h7" />
           </g>
           <g fill="currentColor">
@@ -180,9 +170,7 @@ const OnThisPage: FC<OnThisPageProps> = ({
                 styles.link,
                 heading.level === 3 ? styles.sub : null,
                 heading.id === current ? styles.current : null,
-                heading.id === current && heading.level === 3
-                  ? styles.currentSub
-                  : null,
+                heading.id === current && heading.level === 3 ? styles.currentSub : null,
               )}
             >
               {heading.title}

@@ -51,10 +51,7 @@ export const Account: Story = {
           Dolor
         </DropdownMenu.LinkItem>
         <DropdownMenu.Separator />
-        <DropdownMenu.LinkItem
-          href="/logout"
-          icon={<HiArrowRightOnRectangle />}
-        >
+        <DropdownMenu.LinkItem href="/logout" icon={<HiArrowRightOnRectangle />}>
           Sit amet
         </DropdownMenu.LinkItem>
       </DropdownMenu.Content>
@@ -71,13 +68,14 @@ export const Account: Story = {
         .getAllByRole("menuitem")
         .map((item) => item.textContent),
     ).toEqual(["Lorem", "IpsumLorem", "Dolor", "Sit amet"]);
-    await expect(
-      within(menu).getByRole("menuitem", { name: "Dolor" }),
-    ).toHaveAttribute("href", "/settings");
+    await expect(within(menu).getByRole("menuitem", { name: "Dolor" })).toHaveAttribute(
+      "href",
+      "/settings",
+    );
 
     await userEvent.keyboard("{ArrowDown}");
     await userEvent.keyboard("{Escape}");
-    await waitFor(() => expect(body.queryByRole("menu")).toBeNull());
+    await waitFor(async () => expect(body.queryByRole("menu")).toBeNull());
     await expect(canvas.getByRole("button", { name: "Account" })).toHaveFocus();
   },
 };
@@ -96,10 +94,7 @@ export const FromAvatar: Story = {
           </DropdownMenu.LinkItem>
         </DropdownMenu.Group>
         <DropdownMenu.Separator />
-        <DropdownMenu.LinkItem
-          href="/logout"
-          icon={<HiArrowRightOnRectangle />}
-        >
+        <DropdownMenu.LinkItem href="/logout" icon={<HiArrowRightOnRectangle />}>
           Sit amet
         </DropdownMenu.LinkItem>
       </DropdownMenu.Content>
