@@ -72,8 +72,7 @@ The layout components (`Stack`, `Group`, `Grid`, `Container`) sit apart from the
   - Build specific components from general ones. For example, `PageLayout` puts its content in a `Container` and a `Stack`. It isn't a one-off.
   - Before writing new markup or styles, check whether an existing component or shared style already does the job.
 - **Icons are [Heroicons](https://heroicons.com),** from `react-icons/hi2`. Brand logos, which Heroicons doesn't have, come from Font Awesome (`fa6`) or Simple Icons (`si`).
-- **An icon button is a `Button`** with an `icon` and no label, named with `aria-label`: a close, a menu, a clear. Don't style a square button by hand.
-- **Keep a hover's tint tight around an icon.** The area that tints on hover should hug the icon, a step of padding around it, not a big square. Use the smallest `Button` size that still leaves a comfortable target: `xs` for an icon alone in a tight place, like a button inside a field. A close or dismiss is a `CloseButton`, which already is.
+- **An icon button is a `Button`** with an `icon` and no label, named with `aria-label`: a menu, a clear. A close or dismiss is a `CloseButton`. Don't style a square button by hand.
 - **Render conditionally with a ternary,** `{footer ? <footer>{footer}</footer> : null}`, not `&&`, as [React's docs](https://react.dev/learn/conditional-rendering) recommend: `{count && …}` renders a stray `0` when `count` is 0.
 - Each component lives in `src/<Name>/index.tsx`, with its stories in `src/<Name>/<Name>.stories.tsx`. Export it, and its prop types, from `src/index.ts`.
 - **Sites render in the browser today, and may use server components later.** Start a component with `"use client"` when it uses hooks or event handlers, or passes a function to a Base UI part. Leave it off otherwise.
