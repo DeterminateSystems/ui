@@ -180,13 +180,17 @@ const hideScript =
 const restoreScript =
   '(function(){var n=document.currentScript.previousElementSibling,k;try{k=JSON.parse(localStorage.getItem(n.dataset.sidenav));if(Array.isArray(k))n.querySelectorAll("[data-sidenav-section]").forEach(function(s){var o=s.hasAttribute("data-sidenav-current")||k.indexOf(s.dataset.sidenavSection)>=0,p=s.querySelector("[data-sidenav-panel]");s.querySelector("[aria-expanded]").setAttribute("aria-expanded",o);p.removeAttribute("data-starting-style");if(o){p.removeAttribute("hidden");p.removeAttribute("data-closed");p.setAttribute("data-open","")}else{p.setAttribute("hidden","until-found");p.removeAttribute("data-open");p.setAttribute("data-closed","")}})}catch(e){}var h=document.getElementById("sidenav-pending");if(h)h.remove()})()';
 
-/** Whether `children` hold the current page, however deep. */
+/** Whether `children` hold the current page, however deep, a section's `holdsCurrent` included. */
 function holdsActive(children: ReactNode): boolean {
-  return Children.toArray(children).some(
-    (child) =>
-      isValidElement<{ active?: boolean; children?: ReactNode }>(child) &&
-      (child.props.active === true || holdsActive(child.props.children)),
-  );
+  return Children.toArray(children).some((child) => {
+    if (
+      !isValidElement<{ active?: boolean; holdsCurrent?: boolean; children?: ReactNode }>(child)
+    ) {
+      return false;
+    }
+    const { active, holdsCurrent, children: inner } = child.props;
+    return active === true || (holdsCurrent ?? holdsActive(inner));
+  });
 }
 
 export interface SideNavProps {
