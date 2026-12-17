@@ -349,7 +349,7 @@ const CodeBlock: FC<CodeBlockProps> = ({
             <span {...stylex.props(styles.actions, gaps.xxs)}>
               {filename !== undefined ? (
                 <a
-                  href={`data:text/plain;charset=utf-8,${encodeURIComponent(code)}`}
+                  href={`data:text/plain;charset=utf-8,${encodeURIComponent(code.toWellFormed())}`}
                   download={filename}
                   {...stylex.props(
                     transition.colors,
