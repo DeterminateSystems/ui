@@ -14,6 +14,7 @@ import {
 import type { IconType } from "react-icons";
 import { HiBars3, HiChevronDown, HiXMark } from "react-icons/hi2";
 
+import Brandmark from "../Brandmark";
 import Button from "../Button";
 import Container from "../Container";
 import Grid from "../Grid";
@@ -67,6 +68,12 @@ const styles = stylex.create({
   },
   narrow: {
     display: { default: "inline-flex", [media.lg]: "none" },
+  },
+  phone: {
+    display: { default: "inline-flex", [media.sm]: "none" },
+  },
+  notPhone: {
+    display: { default: "none", [media.sm]: "inline-flex" },
   },
   list: {
     display: "flex",
@@ -222,7 +229,7 @@ const Navbar: FC<NavbarProps> = ({
                   render={
                     <Button
                       variant="ghost"
-                      size="md"
+                      size="sm"
                       icon={<MenuIcon />}
                       aria-label={menuLabel}
                     />
@@ -254,7 +261,7 @@ export interface NavbarBrandProps {
   href: string;
   /** Its name, when the brand is only a picture: "Determinate Systems, home". */
   label?: string;
-  /** Our `Logo` by default; or a `Brandmark` and the site's name. */
+  /** Our `Logo` by default, only its `Brandmark` on a phone; or a `Brandmark` and the site's name. */
   children?: ReactNode;
 }
 
@@ -274,7 +281,16 @@ const Brand: FC<NavbarBrandProps> = ({ href, label, children }) => {
         stylex.defaultMarker(),
       )}
     >
-      {children ?? <Logo size="lg" hover />}
+      {children ?? (
+        <>
+          <span {...stylex.props(styles.phone)}>
+            <Brandmark label="Determinate Systems" size="lg" hover />
+          </span>
+          <span {...stylex.props(styles.notPhone)}>
+            <Logo size="lg" hover />
+          </span>
+        </>
+      )}
     </Anchor>
   );
 };
