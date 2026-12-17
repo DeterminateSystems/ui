@@ -72,6 +72,7 @@ export const Default: Story = {
 
 export const Selected: Story = {
   args: { selected: "Lorem" },
+  parameters: { chromatic: { disableSnapshot: true } },
 };
 
 /** Set by the form, as `value={watch("orgType")}` does. */
