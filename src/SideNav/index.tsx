@@ -10,6 +10,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type FC,
   type ReactNode,
 } from "react";
@@ -186,6 +187,16 @@ const hideScript =
 const restoreScript =
   '(function(){var n=document.currentScript.previousElementSibling,k;try{k=JSON.parse(localStorage.getItem(n.dataset.sidenav));if(Array.isArray(k))n.querySelectorAll("[data-sidenav-section]").forEach(function(s){var o=s.hasAttribute("data-sidenav-current")||k.indexOf(s.dataset.sidenavSection)>=0,p=s.querySelector("[data-sidenav-panel]");s.querySelector("[aria-expanded]").setAttribute("aria-expanded",o);p.removeAttribute("data-starting-style");if(o){p.removeAttribute("hidden");p.removeAttribute("data-closed");p.setAttribute("data-open","")}else{p.setAttribute("hidden","until-found");p.removeAttribute("data-open");p.setAttribute("data-closed","")}})}catch(e){}var h=document.getElementById("sidenav-pending");if(h)h.remove()})()';
 
+const noop = () => () => {};
+
+/** Whether this render is the server's, or hydrating it: the only time its scripts run. */
+const useServerRender = () =>
+  useSyncExternalStore(
+    noop,
+    () => false,
+    () => true,
+  );
+
 /** Whether `children` hold the current page, however deep. */
 function holdsActive(children: ReactNode): boolean {
   return Children.toArray(children).some(
@@ -209,21 +220,30 @@ const Root: FC<SideNavProps> = ({
   label = "Docs",
   storageKey = "sidebar-open",
   children,
-}) => (
-  <SavedContext.Provider value={useSaved(storageKey)}>
-    <script dangerouslySetInnerHTML={{ __html: hideScript }} />
-    <nav
-      aria-label={label}
-      data-sidenav={storageKey}
-      {...stylex.props(styles.root)}
-    >
-      <Stack as="ul" gap="none">
-        {children}
-      </Stack>
-    </nav>
-    <script dangerouslySetInnerHTML={{ __html: restoreScript }} />
-  </SavedContext.Provider>
-);
+}) => {
+  const saved = useSaved(storageKey);
+  const server = useServerRender();
+
+  return (
+    <SavedContext.Provider value={saved}>
+      {server ? (
+        <script dangerouslySetInnerHTML={{ __html: hideScript }} />
+      ) : null}
+      <nav
+        aria-label={label}
+        data-sidenav={storageKey}
+        {...stylex.props(styles.root)}
+      >
+        <Stack as="ul" gap="none">
+          {children}
+        </Stack>
+      </nav>
+      {server ? (
+        <script dangerouslySetInnerHTML={{ __html: restoreScript }} />
+      ) : null}
+    </SavedContext.Provider>
+  );
+};
 
 export interface SideNavLinkProps {
   href: string;
