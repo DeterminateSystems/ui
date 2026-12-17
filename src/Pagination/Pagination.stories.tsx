@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { expect, fn, userEvent, within } from "storybook/test";
 
-import { desktopModes, phoneModes } from "../../.storybook/modes";
+import { phoneModes } from "../../.storybook/modes";
 import Group from "../Group";
 import { withWidth } from "../stories";
 import Pagination from "./";
@@ -37,23 +37,22 @@ type Story = StoryObj<typeof meta>;
  * link, from `href`, so a page can be shared and rendered on the server.
  */
 export const Default: Story = {
-  parameters: { chromatic: { modes: desktopModes } },
+  // By previous and next, and the current page by `aria-current`, so the
+  // test holds on a phone too, where the numbers give way to "4 / 9".
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole("link", { name: "Page 4" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+    const current = () => canvasElement.querySelector('[aria-current="page"]');
+    await expect(current()).toHaveTextContent("Page 4");
     await expect(canvas.getByText("151–200 of 430")).toBeVisible();
 
     await userEvent.click(canvas.getByRole("link", { name: "Next page" }));
-    await expect(canvas.getByRole("link", { name: "Page 5" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+    await expect(current()).toHaveTextContent("Page 5");
     await expect(canvas.getByText("201–250 of 430")).toBeVisible();
 
-    await userEvent.click(canvas.getByRole("link", { name: "Page 9" }));
+    for (const _ of [6, 7, 8, 9]) {
+      await userEvent.click(canvas.getByRole("link", { name: "Next page" }));
+    }
+    await expect(current()).toHaveTextContent("Page 9");
     await expect(canvas.getByRole("button", { name: "Next page" })).toBeDisabled();
   },
 };
@@ -80,7 +79,6 @@ export const FewPages: Story = {
 
 /** Without `href`, the pages are buttons, for a list that pages in place. */
 export const Buttons: Story = {
-  parameters: { chromatic: { modes: desktopModes } },
   args: { onPageChange: fn() },
   render: function Render(args) {
     const [page, setPage] = useState(args.page);
@@ -99,18 +97,14 @@ export const Buttons: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.queryByRole("link")).toBeNull();
-    await userEvent.click(canvas.getByRole("button", { name: "Page 5" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Next page" }));
     await expect(args.onPageChange).toHaveBeenCalledWith(5, expect.anything());
-    await expect(canvas.getByRole("button", { name: "Page 5" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+    await expect(canvasElement.querySelector('[aria-current="page"]')).toHaveTextContent("Page 5");
   },
 };
 
 /** With the parts laid out by hand: the range and a choice of how many to a page. */
 export const PerPage: Story = {
-  parameters: { chromatic: { modes: desktopModes } },
   render: function Render(args) {
     const [page, setPage] = useState(args.page);
     const [perPage, setPerPage] = useState(50);
@@ -151,10 +145,7 @@ export const PerPage: Story = {
     await userEvent.click(await body.findByRole("option", { name: "100" }));
     await expect(canvas.getByRole("combobox", { name: "Per page" })).toHaveTextContent("100");
     await expect(canvas.getByText("1–100 of 430 lorem ipsum")).toBeVisible();
-    await expect(canvas.getByRole("link", { name: "Page 1" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+    await expect(canvasElement.querySelector('[aria-current="page"]')).toHaveTextContent("Page 1");
   },
 };
 
