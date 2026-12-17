@@ -10,6 +10,7 @@ export { type StackProps, default as Stack } from "./Stack";
 export type { Breakpoint, Gap, LayoutElement, Responsive } from "./theme/layout";
 
 // Components
+export { type AlertProps, type AlertTone, default as Alert } from "./Alert";
 export { type BadgeProps, default as Badge } from "./Badge";
 export { type BrandmarkProps, default as Brandmark } from "./Brandmark";
 export { type BusyIconProps, default as BusyIcon } from "./BusyIcon";
@@ -26,6 +27,13 @@ export {
   default as Card,
 } from "./Card";
 export { type CodeBlockProps, default as CodeBlock, type LineRange } from "./CodeBlock";
+export {
+  type ContactSalesField,
+  type ContactSalesModalProps,
+  type ContactSalesValues,
+  contactSalesFields,
+  default as ContactSalesModal,
+} from "./ContactSalesModal";
 export { type CodeInlineProps, default as CodeInline } from "./CodeInline";
 export { default as ColorSchemeToggle } from "./ColorSchemeToggle";
 export { type CopyButtonProps, default as CopyButton } from "./CopyButton";
@@ -43,6 +51,17 @@ export {
   type InstallTargetSlug,
   installTargetScript,
 } from "./InstallCTA/script";
+export { type HoneypotProps, default as Honeypot } from "./Honeypot";
+export {
+  type LinkProps,
+  type LinkProviderProps,
+  type RouterLinkProps,
+  default as Link,
+  isSiblingHost,
+  LinkProvider,
+  PHID_PARAM,
+  SIBLING_HOSTS,
+} from "./Link";
 export {
   type LabeledRadioInputProps,
   type RadioInputEvent,
@@ -51,6 +70,18 @@ export {
 } from "./LabeledRadioInput";
 export { type LabeledTextInputProps, default as LabeledTextInput } from "./LabeledTextInput";
 export { type LogoProps, default as Logo } from "./Logo";
+export { type LabeledTextAreaProps, default as LabeledTextArea } from "./LabeledTextArea";
+export {
+  type ModalCloseProps,
+  type ModalContentProps,
+  type ModalFormProps,
+  type ModalHeaderProps,
+  type ModalProps,
+  type ModalSize,
+  type ModalTone,
+  type ModalTriggerProps,
+  default as Modal,
+} from "./Modal";
 export { type PageLayoutProps, type PageLayoutWidth, default as PageLayout } from "./PageLayout";
 export { type SearchButtonProps, default as SearchButton } from "./SearchButton";
 export {

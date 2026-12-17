@@ -92,6 +92,8 @@ export const colors = stylex.defineVars({
   /** A well, like inline code. */
   muted: `light-dark(${palette.gray50}, ${palette.darkSurface2})`,
   mutedForeground: `light-dark(${palette.gray600}, ${palette.grayLight})`,
+  /** An empty field's hint: a step quieter than muted text. */
+  placeholder: "light-dark(#8a8a9c, #6f6f86)",
   /**
    * A hovered quiet control. Translucent, so it shows on whatever is behind
    * the control, a well or a tinted footer as much as the page: about
@@ -144,6 +146,9 @@ export const colors = stylex.defineVars({
   skyBlueSolid: brand.skyBlue,
   oceanBlueSolid: brand.oceanBlue,
   onBright: palette.gray900,
+
+  /** Dims the page behind a modal. */
+  overlay: "light-dark(rgb(19 19 26 / 40%), rgb(0 0 0 / 60%))",
 
   /** A terminal window's controls. */
   windowClose: "#ff5f57",
@@ -250,11 +255,15 @@ export const sizes = stylex.defineVars({
   logoVerticalMd: step(24),
   logoVerticalLg: step(32),
   input: step(10),
+  textArea: step(24),
   containerSm: "40rem",
   containerMd: "48rem",
   containerLg: "64rem",
   containerXl: "80rem",
   container2xl: "90rem",
+  modalSm: "24rem",
+  modalMd: "30rem",
+  modalLg: "36rem",
   cardMax: "48rem",
 });
 
