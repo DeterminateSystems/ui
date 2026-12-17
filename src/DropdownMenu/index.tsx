@@ -56,7 +56,6 @@ const styles = stylex.create({
       default: "pointer",
       ":is([data-disabled])": "default",
     },
-    outlineStyle: "none",
     userSelect: "none",
     opacity: {
       default: 1,
@@ -191,7 +190,8 @@ const ItemContent: FC<ItemContentProps> = ({ icon, trailing, children }) => (
   </>
 );
 
-const itemStyles = () => stylex.props(transition.colors, styles.item, gaps.sm);
+const itemStyles = () =>
+  stylex.props(transition.colors, focusRing.offset, focusRing.inset, styles.item, gaps.sm);
 
 export interface DropdownMenuItemProps extends ItemContentProps {
   /** What it does. The menu closes after. */
