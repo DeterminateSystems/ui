@@ -205,36 +205,39 @@ const Navbar: FC<NavbarProps> = ({ label = "Main", menuLabel = "Menu", children 
   const MenuIcon = open ? HiXMark : HiBars3;
 
   return (
-    <Collapsible.Root open={open} onOpenChange={setOpen}>
-      <header {...stylex.props(styles.header)}>
+    <Collapsible.Root
+      open={open}
+      onOpenChange={setOpen}
+      render={<header />}
+      {...stylex.props(styles.header)}
+    >
+      <Container size="2xl">
+        <div {...stylex.props(styles.bar)}>
+          <Group gap="md" wrap={false}>
+            <NavbarContext.Provider value={{ place: "bar", label, close }}>
+              {children}
+            </NavbarContext.Provider>
+            <div {...stylex.props(styles.narrow)}>
+              <Collapsible.Trigger
+                render={
+                  <Button variant="ghost" size="sm" icon={<MenuIcon />} aria-label={menuLabel} />
+                }
+              />
+            </div>
+          </Group>
+        </div>
+      </Container>
+      <Collapsible.Panel {...stylex.props(styles.panel)}>
         <Container size="2xl">
-          <div {...stylex.props(styles.bar)}>
-            <Group gap="md" wrap={false}>
-              <NavbarContext.Provider value={{ place: "bar", label, close }}>
+          <div {...stylex.props(styles.panelBody)}>
+            <Stack gap="md">
+              <NavbarContext.Provider value={{ place: "panel", label, close }}>
                 {children}
               </NavbarContext.Provider>
-              <div {...stylex.props(styles.narrow)}>
-                <Collapsible.Trigger
-                  render={
-                    <Button variant="ghost" size="sm" icon={<MenuIcon />} aria-label={menuLabel} />
-                  }
-                />
-              </div>
-            </Group>
+            </Stack>
           </div>
         </Container>
-        <Collapsible.Panel {...stylex.props(styles.panel)}>
-          <Container size="2xl">
-            <div {...stylex.props(styles.panelBody)}>
-              <Stack gap="md">
-                <NavbarContext.Provider value={{ place: "panel", label, close }}>
-                  {children}
-                </NavbarContext.Provider>
-              </Stack>
-            </div>
-          </Container>
-        </Collapsible.Panel>
-      </header>
+      </Collapsible.Panel>
     </Collapsible.Root>
   );
 };
