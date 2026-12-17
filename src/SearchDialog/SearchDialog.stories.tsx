@@ -216,6 +216,11 @@ export const Recent: Story = {
     await expect(
       await within(dialog).findByText("Nothing recent"),
     ).toBeVisible();
+    await waitFor(() =>
+      expect(within(dialog).getByRole("combobox")).not.toHaveAttribute(
+        "aria-activedescendant",
+      ),
+    );
   },
 };
 
