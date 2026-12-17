@@ -11,6 +11,9 @@ const meta = {
   args: { children: null },
   parameters: { controls: { disable: true } },
   decorators: [withWidth("16rem")],
+  beforeEach: () => {
+    localStorage.removeItem("sidebar-open");
+  },
 } satisfies Meta<typeof SideNav>;
 
 export default meta;
@@ -63,5 +66,39 @@ export const Default: Story = {
     const row = canvas.getByRole("button", { name: "Exercitation" });
     await userEvent.click(row);
     await expect(row).toHaveAttribute("aria-expanded", "true");
+
+    await expect(
+      JSON.parse(localStorage.getItem("sidebar-open") ?? "[]"),
+    ).toEqual(
+      expect.arrayContaining([
+        "/dolor",
+        "Adipiscing elit",
+        "/magna",
+        "Exercitation",
+      ]),
+    );
+  },
+};
+
+/**
+ * The sections a reader opened on an earlier visit, kept in `localStorage`,
+ * open again. The ones around the current page open regardless.
+ */
+export const Saved: Story = {
+  beforeEach: () => {
+    localStorage.setItem("sidebar-open", JSON.stringify(["/magna"]));
+  },
+  render: Default.render,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(
+      canvas.getByRole("button", { name: "Magna aliqua pages" }),
+    ).toHaveAttribute("aria-expanded", "true");
+    await expect(
+      canvas.getByRole("button", { name: "Dolor sit pages" }),
+    ).toHaveAttribute("aria-expanded", "true");
+    await expect(
+      canvas.getByRole("button", { name: "Exercitation" }),
+    ).toHaveAttribute("aria-expanded", "false");
   },
 };

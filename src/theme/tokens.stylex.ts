@@ -186,6 +186,8 @@ export const fonts = stylex.defineVars({
 export const fontSizes = stylex.defineVars({
   xs: "0.75rem",
   sm: "0.875rem",
+  /** A docs sidebar's rows. */
+  md: "0.9375rem",
   base: "1rem",
   lg: "1.125rem",
   xl: "1.25rem",
