@@ -297,6 +297,9 @@ export const Phone: Story = {
       "page",
     );
     await expect(canvas.getByRole("link", { name: "Sit amet" })).toBeVisible();
+
+    await userEvent.click(canvas.getByRole("link", { name: "Sit amet" }));
+    await waitFor(async () => expect(canvas.queryByRole("link", { name: "Dolor" })).toBeNull());
   },
 };
 

@@ -524,10 +524,21 @@ export interface NavbarActionsProps {
 
 /** Things to do, at the end of the bar. */
 const Actions: FC<NavbarActionsProps> = ({ collapse = false, children }) => {
-  const { place } = useContext(NavbarContext);
+  const { place, close } = useContext(NavbarContext);
 
   if (place === "panel") {
-    return collapse ? <Group gap="sm">{children}</Group> : null;
+    // A link followed from the panel closes it, as `Navbar.Link` does.
+    return collapse ? (
+      <div
+        onClick={(event) => {
+          if (event.target instanceof Element && event.target.closest("a[href]")) {
+            close();
+          }
+        }}
+      >
+        <Group gap="sm">{children}</Group>
+      </div>
+    ) : null;
   }
 
   return collapse ? (
