@@ -68,6 +68,12 @@ export {
 } from "./LabeledTextInput";
 export { type LogoProps, default as Logo } from "./Logo";
 export {
+  type OgImageProps,
+  default as OgImage,
+  ogImageFonts,
+  ogImageSize,
+} from "./OgImage";
+export {
   type PageLayoutProps,
   type PageLayoutWidth,
   default as PageLayout,

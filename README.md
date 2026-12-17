@@ -9,7 +9,7 @@ The package ships them uncompiled, and your site compiles them along with its ow
 ## What's in it
 
 - **Layout:** `Stack` (a column), `Group` (a row), `Grid`, and `Container`, spaced on one scale, and `PageLayout`, a page's header, content, and footer, on the page's background, in a wide or a narrow width.
-- **Components:** `Brandmark`, `BusyIcon`, `CodeInline`, `ColorSchemeToggle`, `CopyButton`, `LabeledRadioInput`, `LabeledTextInput`, and `Logo`.
+- **Components:** `Brandmark`, `BusyIcon`, `CodeInline`, `ColorSchemeToggle`, `CopyButton`, `LabeledRadioInput`, `LabeledTextInput`, `Logo`, and `OgImage`, a share card.
 - **Dark mode:** `ColorSchemeToggle` and `ThemeProvider`, from next-themes, and a `<head>` script, `colorSchemeScript`.
 
 Storybook has every component with its options and examples, from atoms up to templates, and pages for the theme's colors and fonts.
@@ -78,6 +78,31 @@ Your own StyleX styles can use the theme's tokens:
 ```tsx
 import { colors, space } from "@determinate-systems/ui/tokens.stylex";
 ```
+
+### Share images
+
+`OgImage` is a page's Open Graph card, for satori to draw, with its fonts and size beside it.
+In Next.js, a route handler returns it with `next/og`:
+
+```tsx
+import OgImage, {
+  ogImageFonts,
+  ogImageSize,
+} from "@determinate-systems/ui/OgImage";
+import { ImageResponse } from "next/og";
+
+export const GET = () =>
+  new ImageResponse(
+    <OgImage
+      title="Lorem ipsum dolor"
+      description="Consectetur adipiscing elit."
+      domain="example.com"
+    />,
+    { ...ogImageSize, fonts: ogImageFonts },
+  );
+```
+
+It needs no StyleX, assets, or fonts of the site's own.
 
 ### Dark mode
 
