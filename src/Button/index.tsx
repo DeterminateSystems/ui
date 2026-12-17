@@ -131,6 +131,35 @@ const styles = stylex.create({
     display: "inline-flex",
     flexShrink: 0,
   },
+
+  // An icon alone: a square with rounded corners, the glyph sized to it.
+  iconOnly: {
+    flexShrink: 0,
+    paddingInline: 0,
+    borderRadius: radii.md,
+  },
+  smSquare: {
+    width: sizes.controlSm,
+    height: sizes.controlSm,
+    fontSize: sizes.iconSm,
+  },
+  mdSquare: {
+    width: sizes.control,
+    height: sizes.control,
+    fontSize: sizes.iconMd,
+  },
+  lgSquare: {
+    width: sizes.input,
+    height: sizes.input,
+    fontSize: sizes.iconLg,
+  },
+  // A ghost icon is quieter until it's pointed at.
+  ghostIcon: {
+    color: {
+      default: colors.mutedForeground,
+      ":hover:not(:disabled, [data-disabled])": colors.foreground,
+    },
+  },
 });
 
 /*
@@ -283,7 +312,8 @@ interface CommonProps {
   endIcon?: ReactNode;
   /** Fill the width of what it's in, wrapping the label if it must. */
   fullWidth?: boolean;
-  children: ReactNode;
+  /** The label. Leave it out for an icon alone, and name it with `aria-label`. */
+  children?: ReactNode;
 }
 
 export type ButtonProps = CommonProps &
@@ -325,10 +355,16 @@ const endIconPaddings = {
   md: styles.mdEndIcon,
   lg: styles.lgEndIcon,
 } as const;
+const squares = {
+  sm: styles.smSquare,
+  md: styles.mdSquare,
+  lg: styles.lgSquare,
+} as const;
 
 /**
  * A button, or with `href` a link that looks like one: a download, say,
- * or a page's call to action.
+ * or a page's call to action. With an `icon` and no label, a square icon
+ * button: a close, a menu.
  */
 const Button: FC<ButtonProps> = ({
   variant = "outline",
@@ -341,6 +377,7 @@ const Button: FC<ButtonProps> = ({
   children,
   ...rest
 }) => {
+  const iconOnly = icon != null && children == null;
   const look = stylex.props(
     control.reset,
     transition.colors,
@@ -352,9 +389,13 @@ const Button: FC<ButtonProps> = ({
     styles[size],
     gaps[iconGaps[size]],
     corners[shape][size],
-    icon ? iconPaddings[size] : null,
+    icon && !iconOnly ? iconPaddings[size] : null,
     endIcon ? endIconPaddings[size] : null,
     fullWidth ? styles.fullWidth : null,
+    iconOnly ? [styles.iconOnly, squares[size]] : null,
+    iconOnly && variant === "ghost" && tone === "neutral"
+      ? styles.ghostIcon
+      : null,
   );
   const content = (
     <>

@@ -13,6 +13,7 @@ import {
   rememberColorScheme,
   startingColorScheme,
 } from "./colorScheme";
+import { heading } from "./heading";
 import { themes } from "./themes";
 
 // Open in the right scheme, not on a white sidebar.
@@ -51,6 +52,21 @@ function ColorSchemeToggle() {
     </Button>
   );
 }
+
+/** Titles the tab as the Docs page is headed, `Atom/Button`. */
+new MutationObserver(() => {
+  const docs = new URLSearchParams(location.search)
+    .get("path")
+    ?.startsWith("/docs/");
+  const title = docs
+    ? heading(document.title).replace(/ - (?:(?! - ).)*⋅ Storybook$/, "")
+    : heading(document.title);
+  if (title !== document.title) document.title = title;
+}).observe(document.head, {
+  childList: true,
+  subtree: true,
+  characterData: true,
+});
 
 addons.register("determinate/color-scheme", () => {
   addons.add("determinate/color-scheme/tool", {
