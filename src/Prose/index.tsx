@@ -1,6 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
 import {
-  Children,
   isValidElement,
   type AriaAttributes,
   type ComponentProps,
@@ -503,10 +502,14 @@ const Code: FC<ProsePartProps> = (props) => {
 const Pre: FC<ProsePartProps> = (props) => {
   const [attributes] = own(props);
   const child = props.children;
-  const text =
-    isValidElement<{ children?: ReactNode }>(child) && typeof child.props.children === "string"
-      ? child.props.children.replace(/\n$/, "")
-      : child;
+  let text: ReactNode = child;
+  if (
+    isValidElement<{ children?: ReactNode }>(child) &&
+    (child.type === Code || child.type === "code")
+  ) {
+    const inner = child.props.children;
+    text = typeof inner === "string" ? inner.replace(/\n$/, "") : inner;
+  }
   return (
     <pre {...attributes} {...stylex.props(styles.flow, styles.pre)}>
       <code>{text}</code>
