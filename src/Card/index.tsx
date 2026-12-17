@@ -60,9 +60,11 @@ import {
   edges.
 */
 const styles = stylex.create({
-  // A grid of one, so the Stack inside fills the card's height.
+  // A grid of one, so the Stack inside fills the card's height, and no
+  // wider than the card however long a line inside it.
   card: {
     display: "grid",
+    gridTemplateColumns: "minmax(0, 1fr)",
     gridTemplateRows: "minmax(0, 1fr)",
     minHeight: 0,
   },
