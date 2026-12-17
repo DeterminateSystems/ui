@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
-import { Children, Fragment, type FC, type ReactNode } from "react";
+import { Children, Fragment, type FC, type HTMLAttributes, type ReactNode } from "react";
 
 import { a11y } from "../theme/styles";
 import { colors, fontWeights, radii } from "../theme/tokens.stylex";
@@ -61,26 +61,35 @@ const named = {
 
 export type KbdName = keyof typeof named;
 
-export type KbdProps =
-  | {
-      /** A key drawn as its symbol, such as `command` for ⌘. */
-      name: KbdName;
-      children?: never;
-    }
-  | {
-      name?: never;
-      /** The key's label, such as `K` or `Ctrl`. */
-      children: ReactNode;
-    };
+/** A `<kbd>`'s own attributes, such as `id` and `aria-label`. */
+type KbdAttributes = Omit<HTMLAttributes<HTMLElement>, "children" | "className" | "style">;
+
+export type KbdProps = KbdAttributes &
+  (
+    | {
+        /** A key drawn as its symbol, such as `command` for ⌘. */
+        name: KbdName;
+        children?: never;
+      }
+    | {
+        name?: never;
+        /** The key's label, such as `K` or `Ctrl`. */
+        children: ReactNode;
+      }
+  );
 
 /** A key on the keyboard. */
-const Root: FC<KbdProps> = ({ name, children }) => {
+const Root: FC<KbdProps> = ({ name, children, ...rest }) => {
   if (name === undefined) {
-    return <kbd {...stylex.props(styles.key)}>{children}</kbd>;
+    return (
+      <kbd {...rest} {...stylex.props(styles.key)}>
+        {children}
+      </kbd>
+    );
   }
   const [symbol, label] = named[name];
   return (
-    <kbd title={label} {...stylex.props(styles.key)}>
+    <kbd title={label} {...rest} {...stylex.props(styles.key)}>
       <span aria-hidden="true">{symbol}</span>
       <span {...stylex.props(a11y.visuallyHidden)}>{label}</span>
     </kbd>
