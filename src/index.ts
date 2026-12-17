@@ -15,6 +15,12 @@ export { type BrandmarkProps, default as Brandmark } from "./Brandmark";
 export { type BusyIconProps, default as BusyIcon } from "./BusyIcon";
 export { type ButtonProps, default as Button } from "./Button";
 export {
+  type CalloutProps,
+  type CalloutTitleProps,
+  type CalloutTone,
+  default as Callout,
+} from "./Callout";
+export {
   type CardColumnProps,
   type CardColumnsProps,
   type CardCornersProps,
