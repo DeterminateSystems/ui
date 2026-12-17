@@ -7,6 +7,7 @@ import {
   createContext,
   isValidElement,
   useContext,
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -296,6 +297,16 @@ const Section: FC<SideNavSectionProps> = ({
     const frame = requestAnimationFrame(() => setRestored(true));
     return () => cancelAnimationFrame(frame);
   }, []);
+
+  // A page change that makes it current, after it's mounted, opens it.
+  const wasCurrent = useRef(current);
+  useEffect(() => {
+    if (current && !wasCurrent.current) {
+      setOpen(true);
+      saved?.save(key, true);
+    }
+    wasCurrent.current = current;
+  }, [current]);
 
   const toggle = (next: boolean) => {
     setOpen(next);
