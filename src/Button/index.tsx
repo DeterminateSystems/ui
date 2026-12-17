@@ -2,6 +2,7 @@ import { Button as BaseButton } from "@base-ui/react/button";
 import * as stylex from "@stylexjs/stylex";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, FC, ReactNode } from "react";
 
+import { Anchor } from "../Link";
 import { gaps } from "../theme/layout";
 import { control, focusRing, transition } from "../theme/styles";
 import {
@@ -411,9 +412,9 @@ const Button: FC<ButtonProps> = ({
   if (rest.href !== undefined) {
     const anchor = rest as AnchorHTMLAttributes<HTMLAnchorElement>;
     return (
-      <a {...anchor} {...look}>
+      <Anchor {...anchor} href={rest.href} {...look}>
         {content}
-      </a>
+      </Anchor>
     );
   }
 

@@ -45,6 +45,13 @@ const styles = stylex.create({
     lineHeight: lineHeights.tight,
   },
 
+  sticky: {
+    position: "sticky",
+    insetBlockStart: space.lg,
+    alignSelf: "start",
+    flexShrink: 0,
+  },
+
   box: {
     paddingBlock: space.sm,
     paddingInline: space.md,
@@ -71,13 +78,26 @@ export const withWidth =
     </Width>
   );
 
-/** Stops external links from navigating the preview away. */
+const heights = stylex.create({
+  min: (min: string) => ({ minHeight: min }),
+});
+
+/** Room below the story, for a menu that opens down. */
+export const withHeight =
+  (min: string): Decorator =>
+  (Story) => (
+    <div {...stylex.props(heights.min(min))}>
+      <Story />
+    </div>
+  );
+
+/** Stops links off the story from navigating the preview away. */
 export const withInertLinks: Decorator = (Story) => (
   <div
     onClickCapture={(event) => {
       if (
         event.target instanceof Element &&
-        event.target.closest("a[href^='http']:not([download])")
+        event.target.closest("a[href]:not([href^='#']):not([download])")
       ) {
         event.preventDefault();
       }
@@ -99,18 +119,23 @@ export const Text: FC<TextProps> = ({ size = "base", muted, children }) => (
 
 interface HeadingProps {
   as?: "h2" | "h3" | "h4";
-  size?: "sm" | "md" | "lg";
+  /** `sub` is a heading under an `lg` one, as Prose sets an `h3` under an `h2`. */
+  size?: "sm" | "md" | "sub" | "lg";
+  id?: string;
   children: ReactNode;
 }
 
 const headingSizes = stylex.create({
   sm: { fontSize: fontSizes.sm },
   md: {},
+  sub: { fontSize: fontSizes.xl },
   lg: { fontSize: fontSizes.xxl },
 });
 
-export const Heading: FC<HeadingProps> = ({ as: Element = "h2", size = "md", children }) => (
-  <Element {...stylex.props(styles.heading, headingSizes[size])}>{children}</Element>
+export const Heading: FC<HeadingProps> = ({ as: Element = "h2", size = "md", id, children }) => (
+  <Element id={id} {...stylex.props(styles.heading, headingSizes[size])}>
+    {children}
+  </Element>
 );
 
 const paddings = stylex.create({
@@ -124,6 +149,11 @@ export const Padding: FC<{
   block: "sm" | "lg" | "xl";
   children: ReactNode;
 }> = ({ block, children }) => <div {...stylex.props(paddings[block])}>{children}</div>;
+
+/** Stays in view as the page scrolls past it: a sidebar beside the content. */
+export const Sticky: FC<{ children: ReactNode }> = ({ children }) => (
+  <div {...stylex.props(styles.sticky)}>{children}</div>
+);
 
 export const Placeholder: FC<{ children: ReactNode }> = ({ children }) => (
   <div {...stylex.props(styles.box)}>{children}</div>

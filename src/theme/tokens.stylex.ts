@@ -92,6 +92,9 @@ export const colors = stylex.defineVars({
   /** A well, like inline code. */
   muted: `light-dark(${palette.gray50}, ${palette.darkSurface2})`,
   mutedForeground: `light-dark(${palette.gray600}, ${palette.grayLight})`,
+  /** Neutral grays for an outline's levels: its sections, then what's under them. */
+  softForeground: "light-dark(#333333, #e4e4e7)",
+  faintForeground: "light-dark(#666666, #b3b3b3)",
   /**
    * A hovered quiet control. Translucent, so it shows on whatever is behind
    * the control, a well or a tinted footer as much as the page: about
@@ -125,6 +128,9 @@ export const colors = stylex.defineVars({
   highlightSolid: "#5b45ab",
   warningSolid: "#834d00",
   dangerSolid: "#b0242a",
+
+  /** The brand's mark on what's current: magenta, gold in the dark. */
+  mark: `light-dark(${brand.magenta}, ${brand.yellow})`,
 
   // Brand tones as text, darkened or lightened to 4.5:1 on the surfaces.
   red: "light-dark(#c9254d, #ee4770)",
@@ -180,6 +186,8 @@ export const fonts = stylex.defineVars({
 export const fontSizes = stylex.defineVars({
   xs: "0.75rem",
   sm: "0.875rem",
+  /** A docs sidebar's rows. */
+  md: "0.9375rem",
   base: "1rem",
   lg: "1.125rem",
   xl: "1.25rem",
@@ -256,6 +264,10 @@ export const sizes = stylex.defineVars({
   containerXl: "80rem",
   container2xl: "90rem",
   cardMax: "48rem",
+  /** The navbar's height, as security.determinate.systems' is. */
+  navbar: step(18),
+  /** How narrow a menu may get: wide enough for "Settings", and a badge. */
+  menuMin: step(48),
 });
 
 export const radii = stylex.defineVars({

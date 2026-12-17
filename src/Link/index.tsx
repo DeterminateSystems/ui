@@ -1,0 +1,140 @@
+"use client";
+
+import * as stylex from "@stylexjs/stylex";
+import {
+  createContext,
+  useContext,
+  type ComponentPropsWithRef,
+  type ElementType,
+  type FC,
+  type MouseEvent,
+  type PropsWithChildren,
+} from "react";
+import { HiArrowUpRight } from "react-icons/hi2";
+
+import { a11y, focusRing, transition } from "../theme/styles";
+import { colors } from "../theme/tokens.stylex";
+import { attachVisitor, hasOrigin, newTabRel, SIBLING_HOSTS } from "./siblings";
+
+export { isSiblingHost, PHID_PARAM, SIBLING_HOSTS } from "./siblings";
+
+/** The props a site's router link gets. */
+export type RouterLinkProps = ComponentPropsWithRef<"a"> & { href: string };
+
+export interface LinkProviderProps {
+  /** The site's router link, for its own paths. */
+  component?: ElementType<RouterLinkProps>;
+  /** The visitor's PostHog id, added to links to sibling sites. */
+  visitorId?: () => string | null | undefined;
+  /** Defaults to `SIBLING_HOSTS`. */
+  siblingHosts?: readonly string[];
+}
+
+const LinkContext = createContext<LinkProviderProps>({});
+
+/** Routing and PostHog for every link in the library. */
+export const LinkProvider: FC<PropsWithChildren<LinkProviderProps>> = ({
+  component,
+  visitorId,
+  siblingHosts,
+  children,
+}) => (
+  <LinkContext.Provider value={{ component, visitorId, siblingHosts }}>
+    {children}
+  </LinkContext.Provider>
+);
+
+/** An unstyled link with `LinkProvider`'s behavior. */
+export const Anchor: FC<RouterLinkProps> = ({ href, rel, onClick, onAuxClick, ...props }) => {
+  const {
+    component: RouterLink,
+    visitorId,
+    siblingHosts = SIBLING_HOSTS,
+  } = useContext(LinkContext);
+  const newTab = props.target === "_blank";
+  const routed =
+    RouterLink !== undefined && !hasOrigin(href) && !newTab && props.download === undefined;
+  const Element: ElementType<RouterLinkProps> = routed ? RouterLink : "a";
+
+  const attach = (link: HTMLAnchorElement) => {
+    const id = visitorId?.();
+    if (id) {
+      attachVisitor(link, id, siblingHosts);
+    }
+  };
+  const click = (event: MouseEvent<HTMLAnchorElement>) => {
+    onClick?.(event);
+    attach(event.currentTarget);
+  };
+  // A middle click opens a new tab without a `click`.
+  const auxClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    onAuxClick?.(event);
+    if (event.button === 1) {
+      attach(event.currentTarget);
+    }
+  };
+
+  return (
+    <Element
+      {...props}
+      href={href}
+      rel={rel ?? (newTab ? newTabRel(href, siblingHosts) : undefined)}
+      onClick={click}
+      onAuxClick={auxClick}
+    />
+  );
+};
+
+const styles = stylex.create({
+  link: {
+    color: {
+      default: colors.foreground,
+      ":hover": colors.mutedForeground,
+    },
+    textDecorationLine: "underline",
+    textDecorationThickness: "from-font",
+    textUnderlineOffset: "0.125em",
+    textDecorationColor: "currentColor",
+  },
+  hover: {
+    textDecorationColor: {
+      default: "transparent",
+      ":hover": "currentColor",
+    },
+  },
+  arrow: {
+    display: "inline-block",
+    width: "0.75em",
+    height: "0.75em",
+    marginInlineStart: "0.125em",
+    color: colors.mutedForeground,
+  },
+});
+
+export type LinkProps = Omit<RouterLinkProps, "className" | "style"> & {
+  /** Defaults to `always`; `hover` is for lists of links. */
+  underline?: "always" | "hover";
+};
+
+/** A link in running text. */
+const Link: FC<LinkProps> = ({ underline = "always", children, ...props }) => (
+  <Anchor
+    {...props}
+    {...stylex.props(
+      transition.colors,
+      focusRing.offset,
+      styles.link,
+      underline === "hover" ? styles.hover : null,
+    )}
+  >
+    {children}
+    {props.target === "_blank" ? (
+      <>
+        <HiArrowUpRight aria-hidden="true" {...stylex.props(styles.arrow)} />
+        <span {...stylex.props(a11y.visuallyHidden)}> (opens in a new tab)</span>
+      </>
+    ) : null}
+  </Anchor>
+);
+
+export default Link;
