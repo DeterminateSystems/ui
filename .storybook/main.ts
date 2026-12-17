@@ -27,6 +27,7 @@ const config: StorybookConfig = {
     "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
   ],
   features: {
+    backgrounds: false,
     sidebarOnboardingChecklist: false,
   },
   // The tokens, then the levels smallest first, as their names sort.
