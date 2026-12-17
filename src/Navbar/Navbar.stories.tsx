@@ -300,6 +300,19 @@ export const Phone: Story = {
 
     await userEvent.click(canvas.getByRole("link", { name: "Sit amet" }));
     await waitFor(async () => expect(canvas.queryByRole("link", { name: "Dolor" })).toBeNull());
+
+    const menu = canvas.getByRole("button", { name: "Menu" });
+    await userEvent.click(menu);
+    await waitFor(async () => expect(canvas.getByRole("link", { name: "Dolor" })).toBeVisible());
+    canvas.getByRole("link", { name: "Dolor" }).focus();
+    await userEvent.keyboard("{Escape}");
+    await waitFor(async () => expect(canvas.queryByRole("link", { name: "Dolor" })).toBeNull());
+    await expect(menu).toHaveFocus();
+
+    await userEvent.click(menu);
+    await waitFor(async () => expect(canvas.getByRole("link", { name: "Dolor" })).toBeVisible());
+    window.dispatchEvent(new PopStateEvent("popstate"));
+    await waitFor(async () => expect(canvas.queryByRole("link", { name: "Dolor" })).toBeNull());
   },
 };
 

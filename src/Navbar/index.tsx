@@ -3,7 +3,16 @@
 import { Collapsible } from "@base-ui/react/collapsible";
 import { NavigationMenu } from "@base-ui/react/navigation-menu";
 import * as stylex from "@stylexjs/stylex";
-import { createContext, useContext, useId, useState, type FC, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type FC,
+  type ReactNode,
+} from "react";
 import type { IconType } from "react-icons";
 import { HiBars3, HiChevronDown, HiXMark } from "react-icons/hi2";
 
@@ -203,6 +212,32 @@ const Navbar: FC<NavbarProps> = ({ label = "Main", menuLabel = "Menu", children 
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   const MenuIcon = open ? HiXMark : HiBars3;
+  const trigger = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+
+  // Escape closes it, as does going back or forward, which no link here sees.
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") {
+        return;
+      }
+      const inside = panel.current?.contains(document.activeElement) ?? false;
+      setOpen(false);
+      if (inside) {
+        trigger.current?.focus();
+      }
+    };
+    const onPopState = () => setOpen(false);
+    document.addEventListener("keydown", onKeyDown);
+    window.addEventListener("popstate", onPopState);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("popstate", onPopState);
+    };
+  }, [open]);
 
   return (
     <Collapsible.Root
@@ -219,6 +254,7 @@ const Navbar: FC<NavbarProps> = ({ label = "Main", menuLabel = "Menu", children 
             </NavbarContext.Provider>
             <div {...stylex.props(styles.narrow)}>
               <Collapsible.Trigger
+                ref={trigger}
                 render={
                   <Button variant="ghost" size="sm" icon={<MenuIcon />} aria-label={menuLabel} />
                 }
@@ -227,7 +263,7 @@ const Navbar: FC<NavbarProps> = ({ label = "Main", menuLabel = "Menu", children 
           </Group>
         </div>
       </Container>
-      <Collapsible.Panel {...stylex.props(styles.panel)}>
+      <Collapsible.Panel ref={panel} {...stylex.props(styles.panel)}>
         <Container size="2xl">
           <div {...stylex.props(styles.panelBody)}>
             <Stack gap="md">
@@ -516,7 +552,7 @@ const MenuLink: FC<NavbarMenuLinkProps> = ({ href, active, description, icon: Ic
 };
 
 export interface NavbarActionsProps {
-  /** Moves into the phone's menu, below `lg`. */
+  /** Moves into the phone's menu, below `lg`, which closes when one is pressed. */
   collapse?: boolean;
   /** Buttons, `ColorSchemeToggle`, a `DropdownMenu`. */
   children: ReactNode;
@@ -527,11 +563,12 @@ const Actions: FC<NavbarActionsProps> = ({ collapse = false, children }) => {
   const { place, close } = useContext(NavbarContext);
 
   if (place === "panel") {
-    // A link followed from the panel closes it, as `Navbar.Link` does.
+    // A link followed, or a button pressed, closes the panel: a call to
+    // action that opens a dialog shouldn't leave it open behind.
     return collapse ? (
       <div
         onClick={(event) => {
-          if (event.target instanceof Element && event.target.closest("a[href]")) {
+          if (event.target instanceof Element && event.target.closest("a[href], button")) {
             close();
           }
         }}
