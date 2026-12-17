@@ -136,26 +136,16 @@ const BusyIcon: FC<BusyIconProps> = ({
   completeLabel = "Done",
 }) => (
   <span role="status" {...stylex.props(styles.root, wrappers[size])}>
-    <svg
-      viewBox="0 0 104 104"
-      aria-hidden="true"
-      {...stylex.props(styles.icon, styles[size])}
-    >
+    <svg viewBox="0 0 104 104" aria-hidden="true" {...stylex.props(styles.icon, styles[size])}>
       <g transform="translate(0.054 6.194)">
         {FACETS.map((facet) => (
           // A new animation's name starts it, so `complete` restarts them.
-          <path
-            key={facet.d}
-            d={facet.d}
-            {...stylex.props(complete ? facet.done : facet.busy)}
-          />
+          <path key={facet.d} d={facet.d} {...stylex.props(complete ? facet.done : facet.busy)} />
         ))}
       </g>
     </svg>
     {/* Text, not an attribute: a status announces changed text. */}
-    <span {...stylex.props(a11y.visuallyHidden)}>
-      {complete ? completeLabel : label}
-    </span>
+    <span {...stylex.props(a11y.visuallyHidden)}>{complete ? completeLabel : label}</span>
   </span>
 );
 

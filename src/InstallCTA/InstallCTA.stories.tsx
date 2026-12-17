@@ -10,8 +10,7 @@ const meta = {
   title: "Organisms/InstallCTA",
   component: InstallCTA,
   decorators: [withInertLinks, withWidth("48rem")],
-  beforeEach: () => () =>
-    document.documentElement.removeAttribute("data-install-target"),
+  beforeEach: () => () => document.documentElement.removeAttribute("data-install-target"),
   argTypes: {
     initialTarget: {
       control: "select",
@@ -91,13 +90,10 @@ export const HeadTarget: Story = {
   beforeEach: () => {
     document.documentElement.setAttribute("data-install-target", "linux");
     localStorage.removeItem("install-cta-story");
-    return () =>
-      document.documentElement.removeAttribute("data-install-target");
+    return () => document.documentElement.removeAttribute("data-install-target");
   },
   play: async ({ canvas }) => {
-    await expect(
-      await canvas.findByRole("tab", { name: "Linux", selected: true }),
-    ).toBeVisible();
+    await expect(await canvas.findByRole("tab", { name: "Linux", selected: true })).toBeVisible();
   },
 };
 
@@ -115,9 +111,7 @@ export const StoredOverHead: Story = {
     };
   },
   play: async ({ canvas }) => {
-    await expect(
-      await canvas.findByRole("tab", { name: "WSL", selected: true }),
-    ).toBeVisible();
+    await expect(await canvas.findByRole("tab", { name: "WSL", selected: true })).toBeVisible();
   },
 };
 
@@ -135,12 +129,7 @@ export const ChoosingSetsBoth: Story = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("tab", { name: "WSL" }));
 
-    await expect(localStorage.getItem("install-cta-story")).toBe(
-      InstallTarget.WSL,
-    );
-    await expect(document.documentElement).toHaveAttribute(
-      "data-install-target",
-      "wsl",
-    );
+    await expect(localStorage.getItem("install-cta-story")).toBe(InstallTarget.WSL);
+    await expect(document.documentElement).toHaveAttribute("data-install-target", "wsl");
   },
 };

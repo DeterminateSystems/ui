@@ -2,7 +2,15 @@
   "name": "@determinate-systems/ui",
   "version": "1.0.0",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DeterminateSystems/ui.git"
+  },
+  "files": [
+    "lib/"
+  ],
   "sideEffects": false,
+  "types": "./lib/index.d.ts",
   "exports": {
     ".": "./lib/index.js",
     "./color-scheme": "./lib/color-scheme.js",
@@ -12,26 +20,30 @@
     "./package.json": "./package.json",
     "./*": "./lib/*/index.js"
   },
-  "types": "./lib/index.d.ts",
-  "files": [
-    "lib/"
-  ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/DeterminateSystems/ui.git"
-  },
   "scripts": {
     "build": "rollup -c rollup.config.mjs",
     "watch": "rollup -w -c rollup.config.mjs",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "prepack": "npm run build",
-    "format": "prettier --check .",
-    "format:fix": "prettier --write .",
+    "format": "oxfmt --check",
+    "format:fix": "oxfmt",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
     "chromatic": "chromatic --exit-zero-on-changes",
     "test": "vitest run --project=storybook"
   },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@shikijs/core": "^4.6.1",
+    "@shikijs/engine-javascript": "^4.6.1",
+    "@shikijs/langs": "^4.6.1",
+    "@stylexjs/stylex": "^0.19.2",
+    "next-themes": "^0.4.6",
+    "react-icons": "^5.7.0"
+  },
   "devDependencies": {
+    "@determinate-systems/oxlint-config": "^1.0.0",
     "@rollup/plugin-typescript": "^12.4.0",
     "@storybook/addon-a11y": "^11.0.5",
     "@storybook/addon-docs": "^11.0.5",
@@ -45,8 +57,10 @@
     "@vitest/coverage-v8": "^5.1.2",
     "chromatic": "^18.19.1",
     "lightningcss": "^1.33.0",
+    "oxfmt": "^0.72.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "playwright": "1.64.1",
-    "prettier": "^3.10.2",
     "rollup": "^4.70.2",
     "storybook": "^11.0.5",
     "tslib": "^2.9.1",
@@ -55,15 +69,6 @@
   },
   "peerDependencies": {
     "react": "^19.1.0"
-  },
-  "dependencies": {
-    "@base-ui/react": "^1.9.0",
-    "@shikijs/core": "^4.6.1",
-    "@shikijs/engine-javascript": "^4.6.1",
-    "@shikijs/langs": "^4.6.1",
-    "@stylexjs/stylex": "^0.19.2",
-    "next-themes": "^0.4.6",
-    "react-icons": "^5.7.0"
   },
   "browserslist": [
     "chrome >= 123",

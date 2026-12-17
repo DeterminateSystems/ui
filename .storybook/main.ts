@@ -1,7 +1,7 @@
-import type { StorybookConfig } from "@storybook/react-vite";
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
+import type { StorybookConfig } from "@storybook/react-vite";
 import type { InlineConfig } from "vite";
 
 // Pre-bundle every Base UI part, the grammars, and next-themes. Bundling one late reloads the page, which
@@ -12,43 +12,26 @@ const baseUIParts = [
     readdirSync(src, { recursive: true, encoding: "utf8" })
       .filter((file) => /\.tsx?$/.test(file))
       .flatMap((file) => [
-        ...readFileSync(`${src}/${file}`, "utf8").matchAll(
-          /from "(@base-ui\/react\/[\w-]+)"/g,
-        ),
+        ...readFileSync(`${src}/${file}`, "utf8").matchAll(/from "(@base-ui\/react\/[\w-]+)"/g),
       ])
-      .map((match) => match[1]!),
+      .map((match) => match[1]),
   ),
 ];
 
 const config: StorybookConfig = {
-  stories: [
-    "./*.mdx",
-    "../src/**/*.mdx",
-    "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
-  ],
+  stories: ["./*.mdx", "../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
   features: {
     sidebarOnboardingChecklist: false,
   },
   // The tokens, then the levels smallest first, as their names sort.
   storySorts: [
     {
-      order: [
-        "Tokens",
-        "Atoms",
-        "Layout",
-        "Molecules",
-        "Organisms",
-        "Templates",
-      ],
+      order: ["Tokens", "Atoms", "Layout", "Molecules", "Organisms", "Templates"],
     },
   ],
   // Files served as they are: the logo, for the sidebar's brand.
   staticDirs: ["./public"],
-  addons: [
-    "@storybook/addon-a11y",
-    "@storybook/addon-docs",
-    "@storybook/addon-vitest",
-  ],
+  addons: ["@storybook/addon-a11y", "@storybook/addon-docs", "@storybook/addon-vitest"],
   framework: {
     name: "@storybook/react-vite",
     options: {

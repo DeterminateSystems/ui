@@ -125,9 +125,9 @@ export const KeyboardNavigation: Story = {
     await expect(install).toHaveFocus();
     // The panel the open tab names: Base UI can keep the last one mounted
     // for a moment as it switches.
-    await expect(
-      canvas.getByRole("tabpanel", { name: "Ipsum" }),
-    ).toHaveTextContent("Sed do eiusmod tempor incididunt.");
+    await expect(canvas.getByRole("tabpanel", { name: "Ipsum" })).toHaveTextContent(
+      "Sed do eiusmod tempor incididunt.",
+    );
 
     await userEvent.keyboard("{End}");
     await expect(canvas.getByRole("tab", { name: "Dolor" })).toHaveAttribute(
