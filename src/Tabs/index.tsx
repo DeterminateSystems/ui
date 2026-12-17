@@ -322,7 +322,11 @@ const noOrigin = () => null;
  * there's no page to compare with, so every such URL counts.
  */
 function isExternal(href: string, origin: string | null): boolean {
-  const url = href.replace(/^[\u0000-\u0020]+|[\t\n\r]/g, "");
+  let start = 0;
+  while (start < href.length && href.charCodeAt(start) <= 0x20) {
+    start += 1;
+  }
+  const url = href.slice(start).replace(/[\t\n\r]/g, "");
   if (!/^([a-z][a-z\d+.-]*:|\/\/)/i.test(url)) {
     return false;
   }
@@ -353,7 +357,7 @@ function arrowOntoTrailing(event: KeyboardEvent<HTMLElement>, direction: TextDir
   const tabs = Array.from(row.querySelectorAll<HTMLElement>('[role="tab"]:not([data-disabled])'));
   const links = Array.from(row.querySelectorAll<HTMLElement>("a[href]:not([role])"));
   const items = [...tabs, ...links];
-  const at = items.indexOf(event.target as HTMLElement);
+  const at = event.target instanceof HTMLElement ? items.indexOf(event.target) : -1;
   const onLink = at >= tabs.length;
   const onLastTab = at === tabs.length - 1;
   if (at < 0 || (!onLink && !onLastTab)) {
