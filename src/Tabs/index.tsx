@@ -17,6 +17,7 @@ import type { IconType } from "react-icons";
 import { HiArrowUpRight } from "react-icons/hi2";
 
 import Group from "../Group";
+import { Anchor } from "../Link";
 import { gaps } from "../theme/layout";
 import { control, focusRing, surface, transition } from "../theme/styles";
 import { colors, fontSizes, fontWeights, media, radii, sizes, space } from "../theme/tokens.stylex";
@@ -124,10 +125,14 @@ const styles = stylex.create({
     height: sizes.iconSm,
   },
   // A link's arrow: it leaves the site.
+  // Small, faint, and raised, like a footnote's mark: there, not loud.
   arrow: {
     flexShrink: 0,
-    width: sizes.iconXs,
-    height: sizes.iconXs,
+    alignSelf: "flex-start",
+    width: "0.7em",
+    height: "0.7em",
+    marginBlockStart: "0.15em",
+    opacity: 0.55,
   },
 
   panelCard: {
@@ -302,13 +307,13 @@ const Link: FC<PropsWithChildren<TabsLinkProps>> = ({ href, icon: Icon, children
   const origin = useSyncExternalStore(noChange, pageOrigin, noOrigin);
 
   return (
-    <a href={href} {...tabStyles()}>
+    <Anchor href={href} {...tabStyles()}>
       {Icon ? <Icon aria-hidden="true" {...stylex.props(styles.icon)} /> : null}
       {children}
       {isExternal(href, origin) ? (
         <HiArrowUpRight aria-hidden="true" {...stylex.props(styles.arrow)} />
       ) : null}
-    </a>
+    </Anchor>
   );
 };
 
