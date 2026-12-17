@@ -11,7 +11,7 @@ import {
   HiShieldCheck,
   HiSquares2X2,
 } from "react-icons/hi2";
-import { expect, waitFor, within } from "storybook/test";
+import { expect, fn, waitFor, within } from "storybook/test";
 
 import { desktopModes, phoneModes, wideDesktopModes } from "../../.storybook/modes";
 import Avatar from "../Avatar";
@@ -313,6 +313,56 @@ export const Phone: Story = {
     await waitFor(async () => expect(canvas.getByRole("link", { name: "Dolor" })).toBeVisible());
     window.dispatchEvent(new PopStateEvent("popstate"));
     await waitFor(async () => expect(canvas.queryByRole("link", { name: "Dolor" })).toBeNull());
+  },
+};
+
+const requestDemo = fn();
+
+/**
+ * On a phone, a call to action that's a button, such as one that opens a dialog: pressing it in
+ * the menu closes the menu first. Escape closes it too, back on the menu button.
+ */
+export const PhoneButtonAction: Story = {
+  globals: { viewport: { value: "mobile1" } },
+  parameters: { chromatic: { modes: phoneModes } },
+  render: () => (
+    <Navbar>
+      <Navbar.Brand href="/" />
+      <Navbar.Links>
+        <Navbar.Link href="/dashboard" active>
+          Lorem
+        </Navbar.Link>
+        <Navbar.Menu label="Ipsum">
+          <Navbar.MenuLink href="/ipsum">All ipsum</Navbar.MenuLink>
+          <Navbar.MenuLink href="/ipsum/dolor">Dolor</Navbar.MenuLink>
+          <Navbar.MenuLink href="/ipsum/sit">Sit amet</Navbar.MenuLink>
+        </Navbar.Menu>
+      </Navbar.Links>
+      <Navbar.Actions collapse>
+        <Button size="sm" variant="primary" onClick={requestDemo}>
+          Consectetur
+        </Button>
+      </Navbar.Actions>
+      <Navbar.Actions>
+        <ColorSchemeToggle />
+      </Navbar.Actions>
+    </Navbar>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    requestDemo.mockClear();
+    const menu = canvas.getByRole("button", { name: "Menu" });
+
+    await userEvent.click(menu);
+    await userEvent.click(await canvas.findByRole("button", { name: "Consectetur" }));
+    await expect(requestDemo).toHaveBeenCalledOnce();
+    await waitFor(async () => expect(canvas.queryByRole("link", { name: "Dolor" })).toBeNull());
+
+    await userEvent.click(menu);
+    await waitFor(async () =>
+      expect(canvas.getByRole("link", { name: "All ipsum" })).toBeVisible(),
+    );
+    await userEvent.keyboard("{Escape}");
+    await waitFor(async () => expect(canvas.queryByRole("link", { name: "All ipsum" })).toBeNull());
   },
 };
 
