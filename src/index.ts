@@ -104,6 +104,10 @@ export {
   proseComponents,
 } from "./Prose";
 export {
+  type SearchButtonProps,
+  default as SearchButton,
+} from "./SearchButton";
+export {
   type TabsLinkProps,
   type TabsListProps,
   type TabsPanelProps,
