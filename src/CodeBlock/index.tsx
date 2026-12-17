@@ -136,6 +136,7 @@ const styles = stylex.create({
     display: "grid",
     gridColumn: "1 / -1",
     gridTemplateColumns: "subgrid",
+    alignItems: "baseline",
     // An empty line keeps its height.
     minHeight: "1lh",
     paddingInline: space.md,
@@ -175,6 +176,7 @@ const styles = stylex.create({
   panel: { outlineStyle: "none" },
   // Not selected or copied with the code, and not read out.
   number: {
+    fontSize: fontSizes.sm,
     textAlign: "end",
     userSelect: "none",
     color: colors.mutedForeground,
