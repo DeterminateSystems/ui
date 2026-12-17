@@ -11,16 +11,11 @@
       } catch (e) {}
     }
     if (!scheme) {
-      scheme = matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
+      scheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     }
     var root = document.documentElement;
     root.style.colorScheme = scheme;
-    root.style.setProperty(
-      "--sb-page",
-      scheme === "dark" ? "#0b0b10" : "#ffffff",
-    );
+    root.style.setProperty("--sb-page", scheme === "dark" ? "#0b0b10" : "#ffffff");
   })();
 </script>
 <style>

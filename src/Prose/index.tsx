@@ -5,9 +5,9 @@ import {
   type AriaAttributes,
   type ComponentProps,
   type FC,
+  type ReactElement,
   type ReactNode,
 } from "react";
-
 import { HiArrowUpRight, HiArrowUturnLeft } from "react-icons/hi2";
 
 import Kbd from "../Kbd";
@@ -263,13 +263,7 @@ const sizes = stylex.create({
   md: { fontSize: fontSizes.base, lineHeight: "1.75" },
   lg: { fontSize: fontSizes.xl, lineHeight: "1.8" },
   // From each breakpoint up, in `mediaSteps`' ranges, which don't overlap.
-  fontSizeAt: (
-    base: string,
-    sm: string,
-    md: string,
-    lg: string,
-    xl: string,
-  ) => ({
+  fontSizeAt: (base: string, sm: string, md: string, lg: string, xl: string) => ({
     fontSize: {
       default: base,
       [mediaSteps.sm]: sm,
@@ -278,13 +272,7 @@ const sizes = stylex.create({
       [mediaSteps.xl]: xl,
     },
   }),
-  lineHeightAt: (
-    base: string,
-    sm: string,
-    md: string,
-    lg: string,
-    xl: string,
-  ) => ({
+  lineHeightAt: (base: string, sm: string, md: string, lg: string, xl: string) => ({
     lineHeight: {
       default: base,
       [mediaSteps.sm]: sm,
@@ -300,18 +288,14 @@ export type ProseSize = keyof typeof scale;
 const BREAKPOINTS: readonly Breakpoint[] = ["sm", "md", "lg", "xl"];
 
 function sizeStyle(size: Responsive<ProseSize>) {
-  if (typeof size === "string") return sizes[size];
+  if (typeof size === "string") {
+    return sizes[size];
+  }
   let current = size.base;
-  const at = [
-    current,
-    ...BREAKPOINTS.map((breakpoint) => (current = size[breakpoint] ?? current)),
-  ];
+  const at = [current, ...BREAKPOINTS.map((breakpoint) => (current = size[breakpoint] ?? current))];
   const [base, sm, md, lg, xl] = at.map((step) => scale[step][0]);
   const [lBase, lSm, lMd, lLg, lXl] = at.map((step) => scale[step][1]);
-  return [
-    sizes.fontSizeAt(base!, sm!, md!, lg!, xl!),
-    sizes.lineHeightAt(lBase!, lSm!, lMd!, lLg!, lXl!),
-  ];
+  return [sizes.fontSizeAt(base, sm, md, lg, xl), sizes.lineHeightAt(lBase, lSm, lMd, lLg, lXl)];
 }
 
 export interface ProseProps {
@@ -344,9 +328,11 @@ export interface ProsePartProps extends AriaAttributes {
 
 const own = ({ id, className, children: _, ...rest }: ProsePartProps) => {
   const attributes: Record<string, unknown> = { id };
-  for (const [key, value] of Object.entries(rest))
-    if (key.startsWith("data-") || key.startsWith("aria-"))
+  for (const [key, value] of Object.entries(rest)) {
+    if (key.startsWith("data-") || key.startsWith("aria-")) {
       attributes[key] = value;
+    }
+  }
   const hidden = className?.split(/\s+/).includes("sr-only") ?? false;
   return [attributes, hidden ? a11y.visuallyHidden : null] as const;
 };
@@ -364,13 +350,7 @@ const heading =
     return (
       <Tag
         {...attributes}
-        {...stylex.props(
-          stylex.defaultMarker(),
-          styles.flow,
-          styles.heading,
-          level,
-          hidden,
-        )}
+        {...stylex.props(stylex.defaultMarker(), styles.flow, styles.heading, level, hidden)}
       >
         {props.children}
         {props.id !== undefined && hidden === null ? (
@@ -416,12 +396,7 @@ export type ProseLinkProps = Omit<ComponentProps<"a">, "style">;
  * remark-gfm's footnote links are quieter: a reference is underlined only
  * when pointed at, and a link back is an arrow, named by its `aria-label`.
  */
-const Link: FC<ProseLinkProps> = ({
-  className: _,
-  children,
-  href = "",
-  ...props
-}) => {
+const Link: FC<ProseLinkProps> = ({ className: _, children, href = "", ...props }) => {
   const external = props.target === "_blank";
   const data = props as Record<string, unknown>;
   const reference = data["data-footnote-ref"] !== undefined;
@@ -437,21 +412,11 @@ const Link: FC<ProseLinkProps> = ({
         reference || back ? styles.quiet : null,
       )}
     >
-      {back ? (
-        <HiArrowUturnLeft aria-hidden="true" {...stylex.props(styles.back)} />
-      ) : (
-        children
-      )}
+      {back ? <HiArrowUturnLeft aria-hidden="true" {...stylex.props(styles.back)} /> : children}
       {external ? (
         <>
-          <HiArrowUpRight
-            aria-hidden="true"
-            {...stylex.props(styles.external)}
-          />
-          <span {...stylex.props(a11y.visuallyHidden)}>
-            {" "}
-            (opens in a new tab)
-          </span>
+          <HiArrowUpRight aria-hidden="true" {...stylex.props(styles.external)} />
+          <span {...stylex.props(a11y.visuallyHidden)}> (opens in a new tab)</span>
         </>
       ) : null}
     </Anchor>
@@ -476,10 +441,7 @@ const List: FC<ProseListProps> = ({ ordered = false, start, ...props }) => {
       {props.children}
     </ol>
   ) : (
-    <ul
-      {...attributes}
-      {...stylex.props(styles.flow, styles.list, styles.bullets, hidden)}
-    >
+    <ul {...attributes} {...stylex.props(styles.flow, styles.list, styles.bullets, hidden)}>
       {props.children}
     </ul>
   );
@@ -509,15 +471,10 @@ const Blockquote: FC<ProseBlockquoteProps> = ({ attribution, ...props }) => {
       <blockquote {...attributes} {...stylex.props(styles.quoted)}>
         {props.children}
       </blockquote>
-      <figcaption {...stylex.props(styles.attribution)}>
-        {attribution}
-      </figcaption>
+      <figcaption {...stylex.props(styles.attribution)}>{attribution}</figcaption>
     </figure>
   ) : (
-    <blockquote
-      {...attributes}
-      {...stylex.props(styles.flow, styles.quote, hidden)}
-    >
+    <blockquote {...attributes} {...stylex.props(styles.flow, styles.quote, hidden)}>
       {props.children}
     </blockquote>
   );
@@ -543,8 +500,7 @@ const Pre: FC<ProsePartProps> = (props) => {
   const [attributes] = own(props);
   const child = Children.only(props.children);
   const text =
-    isValidElement<{ children?: ReactNode }>(child) &&
-    typeof child.props.children === "string"
+    isValidElement<{ children?: ReactNode }>(child) && typeof child.props.children === "string"
       ? child.props.children.replace(/\n$/, "")
       : props.children;
   return (
@@ -592,11 +548,7 @@ const Section: FC<ProsePartProps> = (props) => {
   return (
     <section
       {...attributes}
-      {...stylex.props(
-        styles.flow,
-        footnotes ? styles.footnotes : null,
-        hidden,
-      )}
+      {...stylex.props(styles.flow, footnotes ? styles.footnotes : null, hidden)}
     >
       {props.children}
     </section>
@@ -635,13 +587,7 @@ const alignOf = ({ align, style }: ProseCellProps) => {
   return value !== undefined && value in aligns ? aligns[value as Align] : null;
 };
 
-const Th: FC<ProseCellProps> = ({
-  align,
-  style,
-  colSpan,
-  rowSpan,
-  ...props
-}) => {
+const Th: FC<ProseCellProps> = ({ align, style, colSpan, rowSpan, ...props }) => {
   const [attributes] = own(props);
   return (
     <th
@@ -655,13 +601,7 @@ const Th: FC<ProseCellProps> = ({
   );
 };
 
-const Td: FC<ProseCellProps> = ({
-  align,
-  style,
-  colSpan,
-  rowSpan,
-  ...props
-}) => {
+const Td: FC<ProseCellProps> = ({ align, style, colSpan, rowSpan, ...props }) => {
   const [attributes] = own(props);
   return (
     <td
@@ -675,10 +615,7 @@ const Td: FC<ProseCellProps> = ({
   );
 };
 
-export type ProseImageProps = Omit<
-  ComponentProps<"img">,
-  "className" | "style"
->;
+export type ProseImageProps = Omit<ComponentProps<"img">, "className" | "style">;
 
 const Image: FC<ProseImageProps> = ({ alt = "", ...props }) => (
   <img alt={alt} {...props} {...stylex.props(styles.img)} />
@@ -692,9 +629,7 @@ export interface ProseFigureProps {
 const Figure: FC<ProseFigureProps> = ({ caption, children }) => (
   <figure {...stylex.props(styles.flow, styles.figure)}>
     {children}
-    {caption ? (
-      <figcaption {...stylex.props(styles.caption)}>{caption}</figcaption>
-    ) : null}
+    {caption ? <figcaption {...stylex.props(styles.caption)}>{caption}</figcaption> : null}
   </figure>
 );
 
@@ -716,10 +651,8 @@ export const proseComponents = {
   h6: H6,
   p: P,
   a: Link,
-  ul: (props: ProsePartProps) => <List {...props} />,
-  ol: (props: ProsePartProps & { start?: number }) => (
-    <List ordered {...props} />
-  ),
+  ul: (props: ProsePartProps): ReactElement => <List {...props} />,
+  ol: (props: ProsePartProps & { start?: number }): ReactElement => <List ordered {...props} />,
   li: Item,
   blockquote: Blockquote,
   hr: Rule,

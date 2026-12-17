@@ -1,23 +1,19 @@
-import * as stylex from "@stylexjs/stylex";
-import type React from "react";
-
+import { DocsContainer, type DocsContainerProps } from "@storybook/addon-docs/blocks";
 import type { Preview, StoryContext } from "@storybook/react-vite";
+import * as stylex from "@stylexjs/stylex";
 
 import "../src/styles/reset.css";
 import "../src/styles/color-scheme.css";
-import { applyTheme, themeForScheme } from "../src/theme";
-import type { ColorScheme } from "../src/color-scheme";
+import type React from "react";
 import { MINIMAL_VIEWPORTS } from "storybook/viewport";
-import {
-  DocsContainer,
-  type DocsContainerProps,
-} from "@storybook/addon-docs/blocks";
 
+import type { ColorScheme } from "../src/color-scheme";
+import { applyTheme, themeForScheme } from "../src/theme";
 import { COLOR_SCHEME_GLOBAL, startingColorScheme } from "./colorScheme";
 import { DocsPage } from "./DocsPage";
+import { allModes } from "./modes";
 import { themes } from "./themes";
 import { useToolbarScheme } from "./useToolbarScheme";
-import { allModes } from "./modes";
 
 const styles = stylex.create({
   wrapper: {
@@ -118,10 +114,7 @@ const Wrapper: React.FC<
     bleed && styles.bleed,
   );
   return (
-    <div
-      {...props}
-      className={scheme ? `${className} ${themeForScheme(scheme)}` : className}
-    >
+    <div {...props} className={scheme ? `${className} ${themeForScheme(scheme)}` : className}>
       {children}
     </div>
   );
@@ -133,35 +126,26 @@ function withColorScheme(Story: React.FC, context: StoryContext) {
   if (!manageColorScheme) {
     // Leave the scheme to `data-theme`, as on a site.
     const root = document.documentElement;
-    root.classList.remove(
-      ...`${themeForScheme("light")} ${themeForScheme("dark")}`.split(" "),
-    );
+    root.classList.remove(...`${themeForScheme("light")} ${themeForScheme("dark")}`.split(" "));
     root.style.removeProperty("color-scheme");
     root.style.setProperty(
       "--sb-page",
       `light-dark(${themes.light.appContentBg}, ${themes.dark.appContentBg})`,
     );
     return (
-      <Wrapper
-        fill={context.viewMode === "story"}
-        bleed={context.parameters.bleed === true}
-      >
+      <Wrapper fill={context.viewMode === "story"} bleed={context.parameters.bleed === true}>
         <Story />
       </Wrapper>
     );
   }
 
-  const scheme: ColorScheme =
-    context.globals[COLOR_SCHEME_GLOBAL] === "dark" ? "dark" : "light";
+  const scheme: ColorScheme = context.globals[COLOR_SCHEME_GLOBAL] === "dark" ? "dark" : "light";
 
   // The page behind the story too, so nothing flashes between stories.
   applyTheme(document.documentElement, scheme);
   // Drop preview-head.html's guess, which would outrank the class.
   document.documentElement.style.removeProperty("color-scheme");
-  document.documentElement.style.setProperty(
-    "--sb-page",
-    themes[scheme].appContentBg,
-  );
+  document.documentElement.style.setProperty("--sb-page", themes[scheme].appContentBg);
 
   return (
     <Wrapper

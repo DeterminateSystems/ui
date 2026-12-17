@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import InstallCTA from "../InstallCTA";
 import { InstallTarget } from "../install-target";
+import InstallCTA from "../InstallCTA";
 import { withInertLinks, withWidth } from "../stories";
 import Prose from "./";
 
@@ -30,17 +30,15 @@ export const DocsPage: Story = {
         <Prose.Link href="/lorem/ipsum">
           <Prose.Strong>quis nostrud</Prose.Strong>
         </Prose.Link>
-        , exercitation ullamco laboris nisi ut aliquip{" "}
-        <Prose.Code>ex-ea-commodo</Prose.Code> consequat.
+        , exercitation ullamco laboris nisi ut aliquip <Prose.Code>ex-ea-commodo</Prose.Code>{" "}
+        consequat.
       </Prose.P>
       <Prose.H2 id="install">Lorem ipsum dolor</Prose.H2>
       <Prose.P>
-        Duis aute irure dolor in{" "}
-        <Prose.Link href="/lorem/reprehenderit">reprehenderit</Prose.Link>, in
-        voluptate velit esse cillum <Prose.Code>dolore</Prose.Code> eu fugiat
-        nulla pariatur. Excepteur sint occaecat{" "}
-        <Prose.Link href="/lorem/cupidatat">cupidatat non proident</Prose.Link>{" "}
-        sunt in culpa.
+        Duis aute irure dolor in <Prose.Link href="/lorem/reprehenderit">reprehenderit</Prose.Link>,
+        in voluptate velit esse cillum <Prose.Code>dolore</Prose.Code> eu fugiat nulla pariatur.
+        Excepteur sint occaecat{" "}
+        <Prose.Link href="/lorem/cupidatat">cupidatat non proident</Prose.Link> sunt in culpa.
       </Prose.P>
       <Prose.Pre>
         <code>{"lorem ipsum --dolor sit amet\n"}</code>
@@ -55,8 +53,7 @@ export const DocsPage: Story = {
           <Prose.Code>dolor sit</Prose.Code> accusantium doloremque laudantium.
         </Prose.Item>
         <Prose.Item>
-          <Prose.Link href="/lorem/totam">Totam rem</Prose.Link> aperiam, eaque
-          ipsa quae:
+          <Prose.Link href="/lorem/totam">Totam rem</Prose.Link> aperiam, eaque ipsa quae:
           <Prose.List>
             <Prose.Item>
               <Prose.Code>ab illo</Prose.Code> inventore veritatis.
@@ -92,14 +89,14 @@ export const DocsPage: Story = {
       </Prose.Table>
       <Prose.Blockquote>
         <Prose.P>
-          Press <Prose.Kbd>Ctrl</Prose.Kbd> <Prose.Kbd>C</Prose.Kbd> sed quia
-          consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.
+          Press <Prose.Kbd>Ctrl</Prose.Kbd> <Prose.Kbd>C</Prose.Kbd> sed quia consequuntur magni
+          dolores eos qui ratione voluptatem sequi nesciunt.
         </Prose.P>
       </Prose.Blockquote>
       <Prose.H4 id="uninstall">Neque porro</Prose.H4>
       <Prose.P>
-        Quisquam est <Prose.Code>qui dolorem</Prose.Code>. Ipsum quia dolor sit
-        amet, consectetur, adipisci velit.
+        Quisquam est <Prose.Code>qui dolorem</Prose.Code>. Ipsum quia dolor sit amet, consectetur,
+        adipisci velit.
       </Prose.P>
     </Prose>
   ),
@@ -125,15 +122,14 @@ export const WithInstallCTA: Story = {
     <Prose {...args}>
       <Prose.H2 id="get-started">Lorem ipsum</Prose.H2>
       <Prose.P>
-        Dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-        incididunt ut labore et dolore magna aliqua.
+        Dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
+        dolore magna aliqua.
       </Prose.P>
       <Prose.Block>
         <InstallCTA initialTarget={InstallTarget.MacOS} />
       </Prose.Block>
       <Prose.P>
-        Ut enim ad minim veniam, quis nostrud{" "}
-        <Prose.Code>exercitation</Prose.Code>.
+        Ut enim ad minim veniam, quis nostrud <Prose.Code>exercitation</Prose.Code>.
       </Prose.P>
     </Prose>
   ),
@@ -217,12 +213,13 @@ export const Footnotes: Story = {
     const label = canvas.getByRole("heading", { name: "Footnotes" });
     await expect(label.querySelector("a")).toBeNull();
     await expect(label.getBoundingClientRect().height).toBeLessThanOrEqual(1);
-    await expect(
-      canvasElement.querySelector("#user-content-fn-1"),
-    ).toHaveTextContent("Sed do eiusmod.");
-    await expect(
-      canvas.getByRole("link", { name: "Back to reference 2" }),
-    ).toHaveAttribute("href", "#user-content-fnref-2");
+    await expect(canvasElement.querySelector("#user-content-fn-1")).toHaveTextContent(
+      "Sed do eiusmod.",
+    );
+    await expect(canvas.getByRole("link", { name: "Back to reference 2" })).toHaveAttribute(
+      "href",
+      "#user-content-fnref-2",
+    );
   },
 };
 
@@ -240,8 +237,7 @@ export const ExternalLinks: Story = {
         <Prose.Link href="https://example.com" target="_blank">
           dolor sit amet
         </Prose.Link>{" "}
-        consectetur, or <Prose.Link href="#">adipiscing elit</Prose.Link> sed do
-        eiusmod.
+        consectetur, or <Prose.Link href="#">adipiscing elit</Prose.Link> sed do eiusmod.
       </Prose.P>
     </Prose>
   ),
@@ -252,9 +248,7 @@ export const ExternalLinks: Story = {
     await expect(external).toHaveAttribute("rel", "noopener noreferrer");
     await expect(external.querySelector("svg")).not.toBeNull();
     await expect(
-      canvas
-        .getByRole("link", { name: "adipiscing elit" })
-        .querySelector("svg"),
+      canvas.getByRole("link", { name: "adipiscing elit" }).querySelector("svg"),
     ).toBeNull();
   },
 };
@@ -272,19 +266,17 @@ export const BlogPost: Story = {
     <Prose {...args}>
       <Prose.P>
         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do{" "}
-        <Prose.Code>eiusmod</Prose.Code> tempor incididunt ut labore et dolore
-        magna aliqua. Ut enim ad <Prose.Link href="#">minim veniam</Prose.Link>,
-        quis nostrud exercitation ullamco laboris nisi ut aliquip.
+        <Prose.Code>eiusmod</Prose.Code> tempor incididunt ut labore et dolore magna aliqua. Ut enim
+        ad <Prose.Link href="#">minim veniam</Prose.Link>, quis nostrud exercitation ullamco laboris
+        nisi ut aliquip.
       </Prose.P>
       <Prose.H2 id="why">Duis aute irure</Prose.H2>
       <Prose.P>
-        Dolor in <em>reprehenderit</em> in voluptate velit esse cillum dolore{" "}
-        <em>eu fugiat</em> nulla pariatur. Excepteur sint occaecat cupidatat.
+        Dolor in <em>reprehenderit</em> in voluptate velit esse cillum dolore <em>eu fugiat</em>{" "}
+        nulla pariatur. Excepteur sint occaecat cupidatat.
       </Prose.P>
       <Prose.Blockquote attribution="Lorem ipsum">
-        <Prose.P>
-          Non proident, sunt in culpa qui officia deserunt mollit anim.
-        </Prose.P>
+        <Prose.P>Non proident, sunt in culpa qui officia deserunt mollit anim.</Prose.P>
       </Prose.Blockquote>
       <Prose.H2 id="how">Sed ut perspiciatis</Prose.H2>
       <Prose.P>Unde omnis iste:</Prose.P>
@@ -295,11 +287,7 @@ export const BlogPost: Story = {
       </Prose.List>
       <Prose.Rule />
       <Prose.P>
-        Eaque ipsa?{" "}
-        <Prose.Link href="mailto:lorem@example.com">
-          lorem@example.com
-        </Prose.Link>
-        .
+        Eaque ipsa? <Prose.Link href="mailto:lorem@example.com">lorem@example.com</Prose.Link>.
       </Prose.P>
     </Prose>
   ),
@@ -313,9 +301,8 @@ export const Readme: Story = {
     <Prose {...args}>
       <Prose.H1 id="readme-lorem-ipsum">Lorem Ipsum</Prose.H1>
       <Prose.P>
-        Dolor sit amet, <Prose.Code>consectetur</Prose.Code>: adipiscing elit,
-        sed do eiusmod tempor incididunt ut labore et{" "}
-        <Prose.Code>dolore</Prose.Code> magna aliqua.
+        Dolor sit amet, <Prose.Code>consectetur</Prose.Code>: adipiscing elit, sed do eiusmod tempor
+        incididunt ut labore et <Prose.Code>dolore</Prose.Code> magna aliqua.
       </Prose.P>
       <Prose.H2 id="readme-usage">Ut enim</Prose.H2>
       <Prose.Pre>

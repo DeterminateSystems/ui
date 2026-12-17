@@ -75,8 +75,9 @@ export type KbdProps =
 
 /** A key on the keyboard. */
 const Root: FC<KbdProps> = ({ name, children }) => {
-  if (name === undefined)
+  if (name === undefined) {
     return <kbd {...stylex.props(styles.key)}>{children}</kbd>;
+  }
   const [symbol, label] = named[name];
   return (
     <kbd title={label} {...stylex.props(styles.key)}>
