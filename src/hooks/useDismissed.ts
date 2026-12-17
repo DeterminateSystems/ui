@@ -8,17 +8,20 @@ function storageKey(id: string): string {
   return `dismissed:${id}`;
 }
 
-// For when storage is off: dismissed until the page reloads.
+// For when storage can't be written: dismissed until the page reloads.
 const session = new Set<string>();
 
 function read(id: string | undefined): boolean {
   if (id === undefined) {
     return false;
   }
+  if (session.has(id)) {
+    return true;
+  }
   try {
     return localStorage.getItem(storageKey(id)) !== null;
   } catch {
-    return session.has(id);
+    return false;
   }
 }
 
