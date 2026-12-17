@@ -56,6 +56,7 @@ export const CouldntCopy: Story = {
   name: "Couldn't copy",
   args: { showText: true, what: "the dolor sit" },
   tags: ["!autodocs"],
+  parameters: { chromatic: { disableSnapshot: true } },
   beforeEach: () => {
     const writeText = spyOn(navigator.clipboard, "writeText").mockRejectedValue(
       new DOMException("Denied", "NotAllowedError"),

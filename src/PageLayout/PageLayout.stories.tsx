@@ -1,7 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { desktopModes, phoneModes, tabletModes } from "../../.storybook/modes";
+import {
+  desktopModes,
+  phoneModes,
+  tabletModes,
+  wideDesktopModes,
+} from "../../.storybook/modes";
 import Container from "../Container";
 import Stack from "../Stack";
 import {
@@ -68,7 +73,7 @@ export const Wide: Story = {
 /** The content narrower than the navbar, on a screen wide enough to show it. */
 export const Narrow: Story = {
   globals: { viewport: { value: "wideDesktop" } },
-  parameters: { chromatic: { modes: desktopModes } },
+  parameters: { chromatic: { modes: wideDesktopModes } },
   render: () => (
     <PageLayout
       width="narrow"
