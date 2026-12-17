@@ -123,7 +123,8 @@ export const Text: FC<TextProps> = ({ size = "base", muted, children }) => (
 
 interface HeadingProps {
   as?: "h2" | "h3" | "h4";
-  size?: "sm" | "md" | "lg";
+  /** `sub` is a heading under an `lg` one, as Prose sets an `h3` under an `h2`. */
+  size?: "sm" | "md" | "sub" | "lg";
   id?: string;
   children: ReactNode;
 }
@@ -131,6 +132,7 @@ interface HeadingProps {
 const headingSizes = stylex.create({
   sm: { fontSize: fontSizes.sm },
   md: {},
+  sub: { fontSize: fontSizes.xl },
   lg: { fontSize: fontSizes.xxl },
 });
 

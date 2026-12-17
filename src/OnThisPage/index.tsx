@@ -2,16 +2,15 @@
 
 import * as stylex from "@stylexjs/stylex";
 import { useEffect, useState, type FC, type ReactNode } from "react";
-import { HiOutlineBars3BottomLeft } from "react-icons/hi2";
 
 import Stack from "../Stack";
-import { gaps } from "../theme/layout";
 import { focusRing, transition } from "../theme/styles";
 import {
   colors,
   fontSizes,
   fontWeights,
-  lineHeights,
+  radii,
+  scale,
   sizes,
   space,
 } from "../theme/tokens.stylex";
@@ -20,52 +19,53 @@ const styles = stylex.create({
   heading: {
     display: "flex",
     alignItems: "center",
+    gap: `calc(${scale.unit} * 1.5)`,
     margin: 0,
-    marginBlockEnd: space.sm,
+    marginBlockEnd: space.md,
     fontSize: fontSizes.xs,
+    lineHeight: "1rem",
     fontWeight: fontWeights.semibold,
-    letterSpacing: "0.04em",
-    textTransform: "uppercase",
-    color: colors.mutedForeground,
+    color: colors.faintForeground,
   },
   icon: {
-    width: sizes.iconSm,
-    height: sizes.iconSm,
-  },
-  // A rule down the side, which the current heading's mark sits on.
-  list: {
-    borderInlineStartWidth: 1,
-    borderInlineStartStyle: "solid",
-    borderInlineStartColor: colors.border,
+    flexShrink: 0,
+    width: sizes.iconXs,
+    height: sizes.iconXs,
   },
   link: {
     position: "relative",
     display: "block",
-    paddingBlock: space.xxs,
-    paddingInlineStart: space.sm,
+    paddingBlock: `calc(${scale.unit} * 0.5)`,
     fontSize: fontSizes.sm,
-    lineHeight: lineHeights.normal,
+    lineHeight: "1.25rem",
     textDecoration: "none",
     color: {
-      default: colors.mutedForeground,
+      default: colors.softForeground,
       ":hover": colors.foreground,
     },
   },
   sub: {
-    paddingInlineStart: space.lg,
+    paddingInlineStart: space.sm,
+    color: {
+      default: colors.faintForeground,
+      ":hover": colors.foreground,
+    },
   },
-  // The heading being read: in the text's color, marked on the rule.
+  // The heading being read: bolder, without reflowing.
   current: {
     color: colors.foreground,
-    fontWeight: fontWeights.medium,
+    WebkitTextStroke: "0.03em currentColor",
+  },
+  // And, under a section, marked beside it.
+  currentSub: {
     "::before": {
       content: '""',
       position: "absolute",
       insetBlock: space.xxs,
-      insetInlineStart: -1,
+      insetInlineStart: 0,
       width: 2,
-      borderRadius: 1,
-      backgroundColor: colors.foreground,
+      borderRadius: radii.full,
+      backgroundColor: colors.mark,
     },
   },
 });
@@ -146,34 +146,50 @@ const OnThisPage: FC<OnThisPageProps> = ({
 
   return (
     <nav aria-label={label}>
-      <p {...stylex.props(styles.heading, gaps.xs)}>
-        <HiOutlineBars3BottomLeft
+      <p {...stylex.props(styles.heading)}>
+        <svg
+          viewBox="0 0 16 16"
           aria-hidden="true"
           {...stylex.props(styles.icon)}
-        />
+        >
+          <g
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          >
+            <path d="M6 4h7M6 8h7M6 12h7" />
+          </g>
+          <g fill="currentColor">
+            <circle cx="2.75" cy="4" r="1" />
+            <circle cx="2.75" cy="8" r="1" />
+            <circle cx="2.75" cy="12" r="1" />
+          </g>
+        </svg>
         {label}
       </p>
-      <div {...stylex.props(styles.list)}>
-        <Stack as="ul" gap="none">
-          {headings.map((heading) => (
-            <li key={heading.id}>
-              <a
-                href={`#${heading.id}`}
-                aria-current={heading.id === current ? "location" : undefined}
-                {...stylex.props(
-                  transition.colors,
-                  focusRing.inset,
-                  styles.link,
-                  heading.level === 3 ? styles.sub : null,
-                  heading.id === current ? styles.current : null,
-                )}
-              >
-                {heading.title}
-              </a>
-            </li>
-          ))}
-        </Stack>
-      </div>
+      <Stack as="ul" gap="xxs">
+        {headings.map((heading) => (
+          <li key={heading.id}>
+            <a
+              href={`#${heading.id}`}
+              aria-current={heading.id === current ? "location" : undefined}
+              {...stylex.props(
+                transition.colors,
+                focusRing.inset,
+                styles.link,
+                heading.level === 3 ? styles.sub : null,
+                heading.id === current ? styles.current : null,
+                heading.id === current && heading.level === 3
+                  ? styles.currentSub
+                  : null,
+              )}
+            >
+              {heading.title}
+            </a>
+          </li>
+        ))}
+      </Stack>
     </nav>
   );
 };

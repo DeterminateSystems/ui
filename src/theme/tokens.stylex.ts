@@ -92,6 +92,9 @@ export const colors = stylex.defineVars({
   /** A well, like inline code. */
   muted: `light-dark(${palette.gray50}, ${palette.darkSurface2})`,
   mutedForeground: `light-dark(${palette.gray600}, ${palette.grayLight})`,
+  /** Neutral grays for an outline's levels: its sections, then what's under them. */
+  softForeground: "light-dark(#333333, #e4e4e7)",
+  faintForeground: "light-dark(#666666, #b3b3b3)",
   /**
    * A hovered quiet control. Translucent, so it shows on whatever is behind
    * the control, a well or a tinted footer as much as the page: about
@@ -125,6 +128,9 @@ export const colors = stylex.defineVars({
   highlightSolid: "#5b45ab",
   warningSolid: "#834d00",
   dangerSolid: "#b0242a",
+
+  /** The brand's mark on what's current: magenta, gold in the dark. */
+  mark: `light-dark(${brand.magenta}, ${brand.yellow})`,
 
   // Brand tones as text, darkened or lightened to 4.5:1 on the surfaces.
   red: "light-dark(#c9254d, #ee4770)",

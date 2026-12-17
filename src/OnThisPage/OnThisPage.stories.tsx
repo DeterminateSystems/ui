@@ -43,17 +43,22 @@ export const Default: Story = {
   },
 };
 
-/** Beside a page: the section being read is marked as you scroll. */
+/**
+ * Beside a page, as in our docs: the page opens with text, its sections are
+ * `h2`s and the ones under them `h3`s. The section being read is marked as
+ * you scroll.
+ */
 export const WithPage: Story = {
   render: () => (
-    <Group gap="xl" align="start" wrap={false}>
-      <Stack gap="lg">
+    <Group gap="4xl" align="start" wrap={false}>
+      <Stack gap="2xl">
+        <Text>{paragraph}</Text>
         {headings.map((heading) => (
           <Stack key={heading.id} gap="md">
             <Heading
               id={heading.id}
               as={heading.level === 2 ? "h2" : "h3"}
-              size={heading.level === 2 ? "lg" : "md"}
+              size={heading.level === 2 ? "lg" : "sub"}
             >
               {heading.title}
             </Heading>
