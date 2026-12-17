@@ -99,9 +99,13 @@ const styles = stylex.create({
     textDecorationColor: "currentColor",
   },
   list: {
-    // A list in an item is that item's first element: it keeps a step
-    // below the item's text.
-    marginBlockStart: { default: prose.flow, ":first-child": prose.item },
+    // A list that's an item's first element keeps a step below the
+    // item's text; a first list anywhere else has none.
+    marginBlockStart: {
+      default: prose.flow,
+      ":first-child": 0,
+      ":is(li > :first-child)": prose.item,
+    },
     paddingInlineStart: prose.indent,
   },
   // The reset takes markers off; prose puts them back.
