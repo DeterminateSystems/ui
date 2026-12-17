@@ -87,6 +87,7 @@ export const KeyboardNavigation: Story = {
 export const HeadTarget: Story = {
   args: { storageKey: "install-cta-story" },
   tags: ["!dev", "!autodocs"],
+  parameters: { chromatic: { disableSnapshot: true } },
   beforeEach: () => {
     document.documentElement.setAttribute("data-install-target", "linux");
     localStorage.removeItem("install-cta-story");
@@ -104,6 +105,7 @@ export const HeadTarget: Story = {
 export const StoredOverHead: Story = {
   args: { storageKey: "install-cta-story" },
   tags: ["!dev", "!autodocs"],
+  parameters: { chromatic: { disableSnapshot: true } },
   beforeEach: () => {
     document.documentElement.setAttribute("data-install-target", "linux");
     localStorage.setItem("install-cta-story", InstallTarget.WSL);
