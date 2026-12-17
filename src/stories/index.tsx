@@ -91,13 +91,13 @@ export const withHeight =
     </div>
   );
 
-/** Stops external links from navigating the preview away. */
+/** Stops links off the story from navigating the preview away. */
 export const withInertLinks: Decorator = (Story) => (
   <div
     onClickCapture={(event) => {
       if (
         event.target instanceof Element &&
-        event.target.closest("a[href^='http']:not([download])")
+        event.target.closest("a[href]:not([href^='#']):not([download])")
       ) {
         event.preventDefault();
       }
