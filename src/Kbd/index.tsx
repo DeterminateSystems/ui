@@ -19,8 +19,6 @@ const styles = stylex.create({
     borderWidth: 1,
     borderStyle: "solid",
     borderColor: colors.border,
-    // A keycap's depth, from its border rather than a shadow.
-    borderBottomWidth: 2,
     borderRadius: radii.sm,
     backgroundColor: colors.muted,
     color: colors.foreground,
