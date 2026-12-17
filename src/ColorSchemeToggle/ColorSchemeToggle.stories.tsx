@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, within } from "storybook/test";
-
 import { ThemeProvider } from "next-themes";
+import { expect, userEvent, within } from "storybook/test";
 
 import ColorSchemeToggle from "./";
 
@@ -40,10 +39,16 @@ export const Default: Story = {
     const inline = root.style.colorScheme;
     localStorage.removeItem("theme");
     return () => {
-      if (stored === null) localStorage.removeItem("theme");
-      else localStorage.setItem("theme", stored);
-      if (attribute === null) root.removeAttribute("data-theme");
-      else root.setAttribute("data-theme", attribute);
+      if (stored === null) {
+        localStorage.removeItem("theme");
+      } else {
+        localStorage.setItem("theme", stored);
+      }
+      if (attribute === null) {
+        root.removeAttribute("data-theme");
+      } else {
+        root.setAttribute("data-theme", attribute);
+      }
       root.style.colorScheme = inline;
     };
   },
@@ -51,33 +56,26 @@ export const Default: Story = {
     const canvas = within(canvasElement);
     const root = document.documentElement;
     const toggle = () => canvas.getByRole("button", { name: /^Color scheme/ });
-    const system = matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
+    const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     const order = ["system", "dark", "light"] as const;
     // Where the toggle is: the toolbar's scheme, unless Chromatic reran the
     // story without remounting it.
     const label = toggle().getAttribute("aria-label") ?? "";
-    const start = order.findIndex((setting) =>
-      label.startsWith(`Color scheme: ${setting}.`),
-    );
+    const start = order.findIndex((setting) => label.startsWith(`Color scheme: ${setting}.`));
     await expect(start).toBeGreaterThanOrEqual(0);
 
     // Round the cycle, back to where it started.
     for (let step = 0; step <= order.length; step++) {
-      const current = order[(start + step) % order.length]!;
-      const next = order[(start + step + 1) % order.length]!;
-      await expect(toggle()).toHaveAccessibleName(
-        `Color scheme: ${current}. Switch to ${next}.`,
-      );
+      const current = order[(start + step) % order.length];
+      const next = order[(start + step + 1) % order.length];
+      await expect(toggle()).toHaveAccessibleName(`Color scheme: ${current}. Switch to ${next}.`);
       // Checked after a click, which sets it: a rerun can leave it unset.
       if (step > 0) {
-        await expect(root).toHaveAttribute(
-          "data-theme",
-          current === "system" ? system : current,
-        );
+        await expect(root).toHaveAttribute("data-theme", current === "system" ? system : current);
       }
-      if (step < order.length) await userEvent.click(toggle());
+      if (step < order.length) {
+        await userEvent.click(toggle());
+      }
     }
     await expect(localStorage.getItem("theme")).toBe(order[start]);
   },

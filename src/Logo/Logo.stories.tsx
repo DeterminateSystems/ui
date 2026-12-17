@@ -20,9 +20,7 @@ type Story = StoryObj<typeof meta>;
 /** The horizontal logo in color, named for a screen reader. */
 export const Default: Story = {
   play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole("img", { name: "Determinate Systems" }),
-    ).toBeVisible();
+    await expect(canvas.getByRole("img", { name: "Determinate Systems" })).toBeVisible();
   },
 };
 
@@ -53,21 +51,9 @@ export const Sizes: Story = {
         <Logo size="lg" label="Determinate Systems, large" />
       </Group>
       <Group gap="xl" align="end">
-        <Logo
-          layout="vertical"
-          size="sm"
-          label="Determinate Systems, small vertical"
-        />
-        <Logo
-          layout="vertical"
-          size="md"
-          label="Determinate Systems, medium vertical"
-        />
-        <Logo
-          layout="vertical"
-          size="lg"
-          label="Determinate Systems, large vertical"
-        />
+        <Logo layout="vertical" size="sm" label="Determinate Systems, small vertical" />
+        <Logo layout="vertical" size="md" label="Determinate Systems, medium vertical" />
+        <Logo layout="vertical" size="lg" label="Determinate Systems, large vertical" />
       </Group>
     </Stack>
   ),

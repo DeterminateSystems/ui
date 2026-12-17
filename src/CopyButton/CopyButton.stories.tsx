@@ -22,25 +22,16 @@ export const Copied: Story = {
   parameters: { chromatic: { disableSnapshot: true } },
   // The test browser has no clipboard access.
   beforeEach: () => {
-    const writeText = spyOn(
-      navigator.clipboard,
-      "writeText",
-    ).mockResolvedValue();
+    const writeText = spyOn(navigator.clipboard, "writeText").mockResolvedValue();
     return () => writeText.mockRestore();
   },
   play: async ({ args, canvas, userEvent }) => {
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Copy the lorem ipsum" }),
-    );
+    await userEvent.click(canvas.getByRole("button", { name: "Copy the lorem ipsum" }));
     await expect(navigator.clipboard.writeText).toHaveBeenCalledWith(args.data);
-    await waitFor(() =>
-      expect(canvas.getByRole("status")).toHaveTextContent(
-        "Copied to the clipboard.",
-      ),
+    await waitFor(async () =>
+      expect(canvas.getByRole("status")).toHaveTextContent("Copied to the clipboard."),
     );
-    await expect(
-      canvas.getByRole("button", { name: "Copy the lorem ipsum" }),
-    ).toBeVisible();
+    await expect(canvas.getByRole("button", { name: "Copy the lorem ipsum" })).toBeVisible();
   },
 };
 
@@ -84,19 +75,13 @@ export const CouldntCopyClicked: Story = {
     };
   },
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Copy the dolor sit" }),
-    );
-    await waitFor(() =>
-      expect(canvas.getByRole("status")).toHaveTextContent(
-        "Couldn't copy to the clipboard.",
-      ),
+    await userEvent.click(canvas.getByRole("button", { name: "Copy the dolor sit" }));
+    await waitFor(async () =>
+      expect(canvas.getByRole("status")).toHaveTextContent("Couldn't copy to the clipboard."),
     );
     await expect(await screen.findByText("Couldn't copy")).toBeVisible();
 
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Copy the dolor sit" }),
-    );
+    await userEvent.click(canvas.getByRole("button", { name: "Copy the dolor sit" }));
     await expect(navigator.clipboard.writeText).toHaveBeenCalledTimes(2);
     await expect(await screen.findByText("Couldn't copy")).toBeVisible();
   },
