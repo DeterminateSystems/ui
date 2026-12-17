@@ -20,6 +20,7 @@ import ColorSchemeToggle from "../ColorSchemeToggle";
 import Container from "../Container";
 import DropdownMenu from "../DropdownMenu";
 import PageLayout from "../PageLayout";
+import SideNav from "../SideNav";
 import Stack from "../Stack";
 import { Heading, Padding, Text, withInertLinks } from "../stories";
 import Navbar from "./";
@@ -321,6 +322,46 @@ export const Phone: Story = {
       "page",
     );
     await expect(canvas.getByRole("link", { name: "Sit amet" })).toBeVisible();
+  },
+};
+
+/**
+ * A docs site on a phone: its sidebar goes in the menu, with `Navbar.Panel`,
+ * and following a link in it closes the menu.
+ */
+export const PhoneWithSideNav: Story = {
+  globals: { viewport: { value: "mobile1" } },
+  parameters: { chromatic: { modes: phoneModes } },
+  render: () => (
+    <Navbar>
+      <Navbar.Brand href="/" />
+      <Navbar.Actions>
+        <ColorSchemeToggle />
+      </Navbar.Actions>
+      <Navbar.Panel>
+        <SideNav>
+          <SideNav.Link href="/">Lorem ipsum</SideNav.Link>
+          <SideNav.Section title="Dolor sit" href="/dolor">
+            <SideNav.Link href="/dolor/amet">Amet consectetur</SideNav.Link>
+            <SideNav.Link href="/dolor/tempor" active>
+              Tempor incididunt
+            </SideNav.Link>
+          </SideNav.Section>
+          <SideNav.Section title="Magna aliqua" href="/magna">
+            <SideNav.Link href="/magna/enim">Ut enim ad minim</SideNav.Link>
+          </SideNav.Section>
+          <SideNav.Link href="/commodo">Ex ea commodo</SideNav.Link>
+        </SideNav>
+      </Navbar.Panel>
+    </Navbar>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const menu = canvas.getByRole("button", { name: "Menu" });
+    await userEvent.click(menu);
+    const link = await canvas.findByRole("link", { name: "Amet consectetur" });
+    await waitFor(() => expect(link).toBeVisible());
+    await userEvent.click(link);
+    await waitFor(() => expect(menu).toHaveAttribute("aria-expanded", "false"));
   },
 };
 

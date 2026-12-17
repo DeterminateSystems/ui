@@ -9,6 +9,7 @@ import {
   useId,
   useState,
   type FC,
+  type MouseEvent,
   type ReactNode,
 } from "react";
 import type { IconType } from "react-icons";
@@ -201,7 +202,7 @@ export interface NavbarProps {
   label?: string;
   /** The phone's menu button's name: "Menu" by default. */
   menuLabel?: string;
-  /** `Navbar.Brand`, `Navbar.Links` and `Navbar.Actions`. */
+  /** `Navbar.Brand`, `Navbar.Links`, `Navbar.Actions` and `Navbar.Panel`. */
   children: ReactNode;
 }
 
@@ -216,43 +217,43 @@ const Navbar: FC<NavbarProps> = ({
   const MenuIcon = open ? HiXMark : HiBars3;
 
   return (
-    <Collapsible.Root open={open} onOpenChange={setOpen}>
-      <header {...stylex.props(styles.header)}>
+    <Collapsible.Root
+      open={open}
+      onOpenChange={setOpen}
+      render={<header {...stylex.props(styles.header)} />}
+    >
+      <Container size="2xl">
+        <div {...stylex.props(styles.bar)}>
+          <Group gap="md" wrap={false}>
+            <NavbarContext.Provider value={{ place: "bar", label, close }}>
+              {children}
+            </NavbarContext.Provider>
+            <div {...stylex.props(styles.narrow)}>
+              <Collapsible.Trigger
+                render={
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    icon={<MenuIcon />}
+                    aria-label={menuLabel}
+                  />
+                }
+              />
+            </div>
+          </Group>
+        </div>
+      </Container>
+      <Collapsible.Panel {...stylex.props(styles.panel)}>
         <Container size="2xl">
-          <div {...stylex.props(styles.bar)}>
-            <Group gap="md" wrap={false}>
-              <NavbarContext.Provider value={{ place: "bar", label, close }}>
+          <div {...stylex.props(styles.panelBody)}>
+            <Stack gap="md">
+              <NavbarContext.Provider value={{ place: "panel", label, close }}>
                 {children}
               </NavbarContext.Provider>
-              <div {...stylex.props(styles.narrow)}>
-                <Collapsible.Trigger
-                  render={
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      icon={<MenuIcon />}
-                      aria-label={menuLabel}
-                    />
-                  }
-                />
-              </div>
-            </Group>
+            </Stack>
           </div>
         </Container>
-        <Collapsible.Panel {...stylex.props(styles.panel)}>
-          <Container size="2xl">
-            <div {...stylex.props(styles.panelBody)}>
-              <Stack gap="md">
-                <NavbarContext.Provider
-                  value={{ place: "panel", label, close }}
-                >
-                  {children}
-                </NavbarContext.Provider>
-              </Stack>
-            </div>
-          </Container>
-        </Collapsible.Panel>
-      </header>
+      </Collapsible.Panel>
     </Collapsible.Root>
   );
 };
@@ -558,6 +559,23 @@ const MenuLink: FC<NavbarMenuLinkProps> = ({
   );
 };
 
+export interface NavbarPanelProps {
+  /** What the phone's menu holds besides the links, such as a docs `SideNav`. */
+  children: ReactNode;
+}
+
+/** More in the phone's menu, and nothing in the bar. The menu closes on following a link in it. */
+const Panel: FC<NavbarPanelProps> = ({ children }) => {
+  const { place, close } = useContext(NavbarContext);
+  if (place !== "panel") return null;
+
+  const closeOnLink = (event: MouseEvent) => {
+    if ((event.target as Element).closest("a")) close();
+  };
+
+  return <div onClick={closeOnLink}>{children}</div>;
+};
+
 export interface NavbarActionsProps {
   /** Moves into the phone's menu, below `lg`. */
   collapse?: boolean;
@@ -588,6 +606,7 @@ const Actions: FC<NavbarActionsProps> = ({ collapse = false, children }) => {
 
 export default Object.assign(Navbar, {
   Brand,
+  Panel,
   Links,
   Link,
   Menu,

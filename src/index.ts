@@ -95,11 +95,13 @@ export {
   type NavbarMenuLinkProps,
   type NavbarMenuProps,
   type NavbarMenuSectionProps,
+  type NavbarPanelProps,
   type NavbarProps,
   default as Navbar,
 } from "./Navbar";
 export {
   type OnThisPageHeading,
+  type OnThisPageMenuProps,
   type OnThisPageProps,
   default as OnThisPage,
 } from "./OnThisPage";
