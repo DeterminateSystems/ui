@@ -112,7 +112,12 @@ const Callout = ({
   const Icon = icon === undefined ? tones[tone].icon : icon;
 
   return (
-    <div role="note" {...rest} {...stylex.props(styles.callout, styles[tone])}>
+    <div
+      role="note"
+      data-dismiss-id={dismissId}
+      {...rest}
+      {...stylex.props(styles.callout, styles[tone])}
+    >
       <Group gap="sm" align="start" wrap={false}>
         {Icon ? (
           <span aria-hidden="true" {...stylex.props(styles.icon)}>
