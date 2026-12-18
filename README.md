@@ -9,7 +9,7 @@ The package ships them uncompiled, and your site compiles them along with its ow
 ## What's in it
 
 - **Layout:** `Stack` (a column), `Group` (a row), `Grid`, and `Container`, spaced on one scale, and `PageLayout`, a page's header, content, and footer, on the page's background, in a wide or a narrow width.
-- **Components:** `Brandmark`, `BusyIcon`, `CodeInline`, `ColorSchemeToggle`, `CopyButton`, `LabeledRadioInput`, `LabeledTextInput`, and `Logo`.
+- **Components:** `Brandmark`, `BusyIcon`, `CodeInline`, `ColorSchemeToggle`, `CopyButton`, `LabeledRadioInput`, `LabeledTextInput`, `Logo`, and `Tooltip`.
 - **Dark mode:** `ColorSchemeToggle` and `ThemeProvider`, from next-themes, and a `<head>` script, `colorSchemeScript`.
 
 Storybook has every component with its options and examples, from atoms up to templates, and pages for the theme's colors and fonts.
@@ -121,6 +121,10 @@ Put this script in your `index.html`'s `<head>`, so the page has the right schem
 ```
 
 It's exported as a string, `colorSchemeScript`, from the same place, if your build can inline it.
+
+### Tooltips
+
+Around a group of tooltips, like a toolbar's, put a `Tooltip.Provider`: once one has shown, the next shows at once as the pointer moves on.
 
 ## Development
 
