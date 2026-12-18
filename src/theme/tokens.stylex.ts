@@ -75,7 +75,8 @@ export const steps = stylex.defineConsts({
 
 /**
  * What sits over the page, lowest first: a sticky header, then popovers
- * and menus, then modals, then toasts, which stay above a modal. Every
+ * and menus, then modals, then tooltips, which can point at something in a
+ * modal, then toasts, which stay above them all. Every
  * `zIndex` comes from here; a new layer goes in this order, not between
  * numbers picked by hand.
  */
@@ -83,7 +84,8 @@ export const layers = stylex.defineConsts({
   sticky: "30",
   popover: "40",
   modal: "50",
-  toast: "60",
+  tooltip: "60",
+  toast: "70",
 });
 
 export const colors = stylex.defineVars({
@@ -149,6 +151,10 @@ export const colors = stylex.defineVars({
   windowClose: "#ff5f57",
   windowMinimize: "#febc2e",
   windowZoom: "#28c840",
+
+  /** A tooltip: dark in either scheme, a raised surface in dark rather than white. */
+  tooltip: `light-dark(${palette.gray900}, ${palette.darkSurface3})`,
+  tooltipBorder: `light-dark(transparent, ${palette.darkBorderStrong})`,
 
   /** The focus outline. */
   ring: brand.oceanBlue,
