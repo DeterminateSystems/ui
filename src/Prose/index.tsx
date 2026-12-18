@@ -113,7 +113,13 @@ const styles = stylex.create({
   numbers: { listStyleType: "decimal" },
   item: {
     scrollMarginTop: "6rem",
-    marginBlockStart: { default: prose.item, ":first-child": 0 },
+    // A loose list's item, which holds paragraphs, stands off the one
+    // before as far as a paragraph does; a tight list's are closer.
+    marginBlockStart: {
+      default: prose.item,
+      ":not(:first-child):has(> p)": prose.flow,
+      ":first-child": 0,
+    },
     paddingInlineStart: "0.25em",
     "::marker": { color: prose.marker },
   },
