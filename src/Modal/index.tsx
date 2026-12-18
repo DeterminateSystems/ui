@@ -5,7 +5,9 @@ import * as stylex from "@stylexjs/stylex";
 import {
   createContext,
   useContext,
+  useLayoutEffect,
   useRef,
+  useState,
   type ComponentProps,
   type FC,
   type PropsWithChildren,
@@ -18,6 +20,7 @@ import Button from "../Button";
 import Card from "../Card";
 import Group from "../Group";
 import Stack from "../Stack";
+import { focusRing } from "../theme/styles";
 import {
   colors,
   fontSizes,
@@ -268,12 +271,39 @@ const Description: FC<PropsWithChildren> = ({ children }) => (
   <Dialog.Description {...stylex.props(styles.description)}>{children}</Dialog.Description>
 );
 
-/** What the modal holds, spaced as paragraphs. It scrolls when it's taller than the screen. */
-const Body: FC<PropsWithChildren> = ({ children }) => (
-  <div {...stylex.props(styles.body)}>
-    <Stack gap="md">{children}</Stack>
-  </div>
-);
+/**
+ * What the modal holds, spaced as paragraphs. Taller than the screen, it scrolls, and takes focus
+ * so a keyboard can scroll it.
+ */
+const Body: FC<PropsWithChildren> = ({ children }) => {
+  const body = useRef<HTMLDivElement>(null);
+  const [scrolls, setScrolls] = useState(false);
+
+  useLayoutEffect(() => {
+    const element = body.current;
+    if (!element) {
+      return;
+    }
+    const measure = (): void => setScrolls(element.scrollHeight > element.clientHeight);
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    if (element.firstElementChild) {
+      observer.observe(element.firstElementChild);
+    }
+    measure();
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={body}
+      tabIndex={scrolls ? 0 : undefined}
+      {...stylex.props(focusRing.offset, focusRing.inset, styles.body)}
+    >
+      <Stack gap="md">{children}</Stack>
+    </div>
+  );
+};
 
 /** The actions, at the end: the one to take last. */
 const Footer: FC<PropsWithChildren> = ({ children }) => (
