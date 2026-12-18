@@ -128,9 +128,11 @@ const styles = stylex.create({
     margin: 0,
     color: colors.mutedForeground,
   },
+  // Set apart from the text, as a choice and not more of the message.
   action: {
     flexShrink: 0,
     alignSelf: "center",
+    marginInlineStart: space.sm,
   },
 });
 
