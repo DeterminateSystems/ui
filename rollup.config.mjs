@@ -89,6 +89,8 @@ export default defineConfig({
     "theme/tokens.stylex": "src/theme/tokens.stylex.ts",
     // The install target's head script, free of React too.
     "install-target": "src/install-target.ts",
+    // The dismissals' head script, free of React too.
+    dismissed: "src/dismissed.ts",
   },
   // The site's bundler tree-shakes. Ours would leave StyleX calls unbound.
   treeshake: false,
