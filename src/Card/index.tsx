@@ -66,6 +66,8 @@ const styles = stylex.create({
   card: {
     display: "grid",
     gridTemplateColumns: "minmax(0, 1fr)",
+    gridTemplateRows: "minmax(0, 1fr)",
+    minHeight: 0,
   },
   // A linked card: the title's link is stretched over it (see
   // `titleLink`), and the card answers its hover and focus. Its border
