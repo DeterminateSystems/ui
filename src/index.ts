@@ -58,6 +58,14 @@ export {
 export { type LabeledTextInputProps, default as LabeledTextInput } from "./LabeledTextInput";
 export { type LogoProps, default as Logo } from "./Logo";
 export { type PageLayoutProps, type PageLayoutWidth, default as PageLayout } from "./PageLayout";
+export {
+  type PaginationPagesProps,
+  type PaginationPerPageProps,
+  type PaginationProps,
+  type PaginationRangeProps,
+  default as Pagination,
+  pageItems,
+} from "./Pagination";
 export { type SearchButtonProps, default as SearchButton } from "./SearchButton";
 export {
   type TabsLinkProps,
