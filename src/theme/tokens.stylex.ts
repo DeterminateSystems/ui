@@ -256,6 +256,7 @@ export const sizes = stylex.defineVars({
   containerXl: "80rem",
   container2xl: "90rem",
   cardMax: "48rem",
+  toast: "22.5rem",
 });
 
 export const radii = stylex.defineVars({

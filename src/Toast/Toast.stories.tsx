@@ -1,0 +1,179 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, userEvent, within } from "storybook/test";
+
+import Button from "../Button";
+import Group from "../Group";
+import Toaster, { toast } from "./";
+
+const meta = {
+  title: "Molecules/Toast",
+  component: Toaster,
+  tags: ["!autodocs"],
+  beforeEach: () => {
+    toast.dismiss();
+  },
+  decorators: [
+    (Story) => (
+      <>
+        <Story />
+        <Toaster />
+      </>
+    ),
+  ],
+} satisfies Meta<typeof Toaster>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+const wait = async (ms: number): Promise<void> =>
+  new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
+
+/** Each tone, with its icon. */
+export const Tones: Story = {
+  render: () => (
+    <Group gap="sm">
+      <Button onClick={() => toast("Lorem ipsum dolor")}>Neutral</Button>
+      <Button onClick={() => toast.info("Sit amet, consectetur adipiscing elit")}>Info</Button>
+      <Button
+        onClick={() =>
+          toast.success("Sed do eiusmod", {
+            description: "Tempor incididunt ut labore et dolore",
+          })
+        }
+      >
+        Success
+      </Button>
+      <Button onClick={() => toast.warning("Ut enim ad minim veniam")}>Warning</Button>
+      <Button
+        onClick={() =>
+          toast.danger("Quis nostrud exercitation", {
+            description: "Ullamco laboris nisi ut aliquip ex ea commodo.",
+          })
+        }
+      >
+        Danger
+      </Button>
+    </Group>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Success" }));
+    const page = within(canvasElement.ownerDocument.body);
+    await expect(await page.findByText("Sed do eiusmod")).toBeVisible();
+    await expect(page.getByText("Tempor incididunt ut labore et dolore")).toBeVisible();
+    await userEvent.click(await page.findByRole("button", { name: "Dismiss" }));
+  },
+};
+
+/** A loading toast that becomes a success or a danger one when its promise settles. */
+export const Promise_: Story = {
+  name: "Promise",
+  render: () => (
+    <Group gap="sm">
+      <Button
+        onClick={() => {
+          toast
+            .promise(
+              wait(1500).then(() => "consequat"),
+              {
+                loading: "Duis aute irure…",
+                success: (name) => `Dolor ${name}`,
+                error: "In reprehenderit in voluptate",
+              },
+            )
+            .catch(() => undefined);
+        }}
+      >
+        Succeeds
+      </Button>
+      <Button
+        onClick={() => {
+          toast
+            .promise(
+              wait(1500).then(async () => Promise.reject(new Error("offline"))),
+              {
+                loading: "Velit esse cillum…",
+                success: "Dolore eu fugiat",
+                error: (error) =>
+                  `Nulla pariatur: ${error instanceof Error ? error.message : "unknown error"}`,
+              },
+            )
+            .catch(() => undefined);
+        }}
+      >
+        Fails
+      </Button>
+    </Group>
+  ),
+};
+
+/** An action, such as undo. Clicking it closes the toast. */
+export const Action: Story = {
+  render: () => (
+    <Button
+      onClick={() =>
+        toast("Excepteur sint occaecat", {
+          description: "Cupidatat non proident, sunt in culpa.",
+          action: {
+            label: "Undo",
+            onClick: () => toast.success("Qui officia deserunt"),
+          },
+        })
+      }
+    >
+      Lorem ipsum
+    </Button>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Lorem ipsum" }));
+    const page = within(canvasElement.ownerDocument.body);
+    await userEvent.click(await page.findByRole("button", { name: "Undo" }));
+    await expect(await page.findByText("Qui officia deserunt")).toBeVisible();
+    toast.dismiss();
+  },
+};
+
+/** Several at once stack at the top center; hover or focus spreads them out. */
+export const Stack: Story = {
+  render: () => (
+    <Button
+      onClick={() => {
+        toast.success("Sed do eiusmod");
+        toast.info("Mollit anim id est");
+        toast("Lorem ipsum dolor");
+      }}
+    >
+      Show three
+    </Button>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Show three" }));
+    const page = within(canvasElement.ownerDocument.body);
+    const newest = await page.findByText("Lorem ipsum dolor");
+    // Toasts sit at the top center, the newest nearest the top.
+    await expect(newest.getBoundingClientRect().top).toBeLessThan(200);
+    toast.dismiss();
+  },
+};
+
+/** How long a toast stays: `short`, `normal`, `long`, or `persistent` until it's closed. */
+export const Durations: Story = {
+  render: () => (
+    <Group gap="sm">
+      <Button onClick={() => toast("Laborum", { duration: "short" })}>Short</Button>
+      <Button onClick={() => toast("Lorem ipsum dolor")}>Normal</Button>
+      <Button onClick={() => toast("Sed ut perspiciatis", { duration: "long" })}>Long</Button>
+      <Button
+        onClick={() =>
+          toast.warning("Ut enim ad minim veniam", {
+            duration: "persistent",
+            description: "Unde omnis iste natus error sit voluptatem.",
+          })
+        }
+      >
+        Persistent
+      </Button>
+    </Group>
+  ),
+};
