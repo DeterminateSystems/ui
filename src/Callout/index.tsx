@@ -25,7 +25,15 @@ import Group from "../Group";
 import useDismissed from "../hooks/useDismissed";
 import Stack from "../Stack";
 import { a11y } from "../theme/styles";
-import { colors, fontWeights, lineHeights, radii, sizes, space } from "../theme/tokens.stylex";
+import {
+  colors,
+  fontWeights,
+  lineHeights,
+  prose,
+  radii,
+  sizes,
+  space,
+} from "../theme/tokens.stylex";
 
 const styles = stylex.create({
   callout: {
@@ -59,7 +67,7 @@ const styles = stylex.create({
   content: {
     flexGrow: 1,
     minWidth: 0,
-    color: colors.foreground,
+    color: prose.text,
   },
   close: {
     display: "flex",
@@ -68,6 +76,7 @@ const styles = stylex.create({
   },
   title: {
     margin: 0,
+    color: colors.foreground,
     fontWeight: fontWeights.semibold,
   },
 });

@@ -1,5 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
 import {
+  Children,
   isValidElement,
   type AriaAttributes,
   type ComponentProps,
@@ -34,7 +35,7 @@ import {
 
 const styles = stylex.create({
   root: {
-    color: colors.foreground,
+    color: prose.text,
     overflowWrap: "break-word",
   },
   flow: {
@@ -112,9 +113,15 @@ const styles = stylex.create({
   numbers: { listStyleType: "decimal" },
   item: {
     scrollMarginTop: "6rem",
-    marginBlockStart: { default: prose.item, ":first-child": 0 },
+    // A loose list's item, which holds paragraphs, stands off the one
+    // before as far as a paragraph does; a tight list's are closer.
+    marginBlockStart: {
+      default: prose.item,
+      ":not(:first-child):has(> p)": prose.flow,
+      ":first-child": 0,
+    },
     paddingInlineStart: "0.25em",
-    "::marker": { color: colors.mutedForeground },
+    "::marker": { color: prose.marker },
   },
   // A thick rule down its left and a tint behind it.
   quote: {
@@ -155,6 +162,14 @@ const styles = stylex.create({
     fontFamily: fonts.mono,
     fontSize: fontSizes.inlineCode,
     overflowWrap: "anywhere",
+  },
+  // Code that's a link's text: the link's own type, set in the code face, so
+  // the link's underline runs under it rather than through a box.
+  linkedCode: {
+    paddingInline: 0,
+    borderColor: "transparent",
+    backgroundColor: "transparent",
+    fontWeight: fontWeights.semibold,
   },
   pre: {
     overflowX: "auto",
@@ -252,6 +267,18 @@ const styles = stylex.create({
     color: colors.mutedForeground,
     fontSize: prose.small,
   },
+});
+
+/*
+  A list's markers, through `prose.marker`, so a list sets its items' without
+  reaching into them: bullets faint, as decoration, and numbers, which are
+  read, muted. A list inside another sets its own.
+*/
+const bulletMarkers = stylex.createTheme(prose, {
+  marker: "light-dark(#d0d0da, #41415a)",
+});
+const numberMarkers = stylex.createTheme(prose, {
+  marker: "light-dark(#55556a, #b5b5c4)",
 });
 
 /** Each size's font size and line height. */
@@ -398,6 +425,7 @@ export type ProseLinkProps = Omit<ComponentProps<"a">, "style">;
  * says so to screen readers.
  * remark-gfm's footnote links are quieter: a reference is underlined only
  * when pointed at, and a link back is an arrow, named by its `aria-label`.
+ * Code as a link's text drops its box, so the underline runs under it.
  */
 const Link: FC<ProseLinkProps> = ({ className: _, children, href = "", ...props }) => {
   const external = props.target === "_blank";
@@ -415,7 +443,19 @@ const Link: FC<ProseLinkProps> = ({ className: _, children, href = "", ...props 
         reference || back ? styles.quiet : null,
       )}
     >
-      {back ? <HiArrowUturnLeft aria-hidden="true" {...stylex.props(styles.back)} /> : children}
+      {back ? (
+        <HiArrowUturnLeft aria-hidden="true" {...stylex.props(styles.back)} />
+      ) : (
+        Children.map(children, (child) =>
+          isValidElement<ProsePartProps>(child) && child.type === Code ? (
+            <code {...own(child.props)[0]} {...stylex.props(styles.code, styles.linkedCode)}>
+              {child.props.children}
+            </code>
+          ) : (
+            child
+          ),
+        )
+      )}
       {external ? (
         <>
           <HiArrowUpRight aria-hidden="true" {...stylex.props(styles.external)} />
@@ -439,12 +479,15 @@ const List: FC<ProseListProps> = ({ ordered = false, start, ...props }) => {
     <ol
       start={start}
       {...attributes}
-      {...stylex.props(styles.flow, styles.list, styles.numbers, hidden)}
+      {...stylex.props(styles.flow, styles.list, styles.numbers, numberMarkers, hidden)}
     >
       {props.children}
     </ol>
   ) : (
-    <ul {...attributes} {...stylex.props(styles.flow, styles.list, styles.bullets, hidden)}>
+    <ul
+      {...attributes}
+      {...stylex.props(styles.flow, styles.list, styles.bullets, bulletMarkers, hidden)}
+    >
       {props.children}
     </ul>
   );
