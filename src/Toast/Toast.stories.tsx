@@ -192,4 +192,17 @@ export const Durations: Story = {
       </Button>
     </Group>
   ),
+  play: async ({ canvas, canvasElement }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    await userEvent.click(canvas.getByRole("button", { name: "Persistent" }));
+    const persistent = await page.findByText("Ut enim ad minim veniam", { selector: "h2" });
+    for (const name of ["Short", "Normal", "Long"]) {
+      await userEvent.click(canvas.getByRole("button", { name }));
+    }
+    // Past the limit, the oldest that times out closes, and the persistent one stays.
+    await waitFor(async () => expect(page.queryByText("Laborum", { selector: "h2" })).toBeNull());
+    await expect(persistent.closest("[data-limited]")).toBeNull();
+    await expect(persistent).toBeInTheDocument();
+    toast.dismiss();
+  },
 };

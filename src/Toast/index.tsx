@@ -2,7 +2,7 @@
 
 import { Toast as BaseToast } from "@base-ui/react/toast";
 import * as stylex from "@stylexjs/stylex";
-import type { FC, ReactNode } from "react";
+import { useLayoutEffect, type FC, type ReactNode } from "react";
 import type { IconType } from "react-icons";
 import {
   HiOutlineCheckCircle,
@@ -320,22 +320,42 @@ const Item: FC<{ toast: BaseToast.Root.ToastObject<ToastData> }> = ({ toast: ite
   );
 };
 
-const List: FC = () => {
-  const { toasts } = BaseToast.useToastManager<ToastData>();
+/** Whether a toast stays until it's closed: a persistent one, or one still loading. */
+const stays = (item: BaseToast.Root.ToastObject<ToastData>): boolean =>
+  item.timeout === 0 || item.type === "loading";
+
+/**
+ * Past the limit, closes the oldest toasts that would time out; ones that stay are never pushed
+ * out.
+ */
+const List: FC<{ limit: number }> = ({ limit }) => {
+  const { toasts, close } = BaseToast.useToastManager<ToastData>();
+
+  useLayoutEffect(() => {
+    const open = toasts.filter((item) => item.transitionStatus !== "ending");
+    const extra = open.length - limit;
+    if (extra > 0) {
+      open
+        .filter((item) => !stays(item))
+        .slice(-extra)
+        .forEach((item) => close(item.id));
+    }
+  }, [toasts, limit, close]);
+
   return toasts.map((item) => <Item key={item.id} toast={item} />);
 };
 
 export interface ToasterProps {
-  /** How many toasts show at once. Defaults to 3. */
+  /** How many toasts show at once. Defaults to 3. Persistent ones stay even past it. */
   limit?: number;
 }
 
 /** Where toasts appear, at the top center: once per page. */
 const Toaster: FC<ToasterProps> = ({ limit = 3 }) => (
-  <BaseToast.Provider toastManager={manager} limit={limit}>
+  <BaseToast.Provider toastManager={manager} limit={Number.MAX_SAFE_INTEGER}>
     <BaseToast.Portal>
       <BaseToast.Viewport {...stylex.props(styles.viewport, place.viewport)}>
-        <List />
+        <List limit={limit} />
       </BaseToast.Viewport>
     </BaseToast.Portal>
   </BaseToast.Provider>
