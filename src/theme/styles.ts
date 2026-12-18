@@ -7,7 +7,8 @@ import { colors, motion, radii } from "./tokens.stylex";
 /** Not the outline: focus should show at once. */
 export const transition = stylex.create({
   colors: {
-    transitionProperty: "color, background-color, border-color, opacity, fill, stroke",
+    transitionProperty:
+      "color, background-color, border-color, text-decoration-color, opacity, fill, stroke",
     transitionTimingFunction: motion.easing,
     transitionDuration: motion.duration,
   },
