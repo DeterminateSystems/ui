@@ -57,6 +57,7 @@ export {
 } from "./LabeledRadioInput";
 export { type LabeledTextInputProps, default as LabeledTextInput } from "./LabeledTextInput";
 export { type LogoProps, default as Logo } from "./Logo";
+export { type PaneNavItemProps, type PaneNavProps, default as PaneNav } from "./PaneNav";
 export { type PageLayoutProps, type PageLayoutWidth, default as PageLayout } from "./PageLayout";
 export { type SearchButtonProps, default as SearchButton } from "./SearchButton";
 export {
