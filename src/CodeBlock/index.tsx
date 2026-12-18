@@ -1,13 +1,25 @@
 "use client";
 
+import { Collapsible } from "@base-ui/react/collapsible";
 import * as stylex from "@stylexjs/stylex";
-import { useMemo, type FC } from "react";
+import { useEffect, useMemo, useRef, useState, type FC, type ReactNode } from "react";
+import { HiChevronUpDown, HiOutlineArrowDownTray } from "react-icons/hi2";
 
 import CopyButton from "../CopyButton";
 import Group from "../Group";
 import { type HighlightLanguage, useHighlightedLines } from "../Highlight";
-import { focusRing } from "../theme/styles";
-import { colors, fontSizes, fonts, lineHeights, radii, sizes, space } from "../theme/tokens.stylex";
+import { gaps } from "../theme/layout";
+import { a11y, control, focusRing, transition } from "../theme/styles";
+import {
+  colors,
+  fontSizes,
+  fontWeights,
+  fonts,
+  lineHeights,
+  radii,
+  sizes,
+  space,
+} from "../theme/tokens.stylex";
 
 /*
   Laid out like security.determinate.systems' code block (`NixInput` there):
@@ -15,9 +27,6 @@ import { colors, fontSizes, fonts, lineHeights, radii, sizes, space } from "../t
   window's three dots, so it reads as one at a glance; an editor's names
   the file. The copy button sits in the strip, always visible, rather than
   appearing on hover: it's often the point of the block.
-
-  It matches the frames the Expressive Code themes draw (expressive-code.ts),
-  so code looks the same on a site that uses either.
 */
 const styles = stylex.create({
   well: {
@@ -26,7 +35,7 @@ const styles = stylex.create({
     borderStyle: "solid",
     borderColor: colors.border,
     borderRadius: radii.lg,
-    backgroundColor: colors.muted,
+    backgroundColor: colors.codeWell,
   },
   header: {
     paddingBlock: space.xxs,
@@ -51,17 +60,54 @@ const styles = stylex.create({
     whiteSpace: "nowrap",
     fontFamily: fonts.mono,
     fontSize: fontSizes.xs,
-    color: colors.mutedForeground,
+    // A step past muted toward the text, either way.
+    color: `color-mix(in oklab, ${colors.mutedForeground}, ${colors.foreground} 30%)`,
   },
-  // At the strip's end, with or without a title before it.
-  copy: { display: "flex", marginInlineStart: "auto" },
+  // A button's height, with or without one, so the strip doesn't shrink.
+  actions: {
+    display: "flex",
+    minHeight: sizes.controlSm,
+    marginInlineStart: "auto",
+  },
+  // As `CopyButton` looks beside it.
+  download: {
+    display: "inline-flex",
+    alignItems: "center",
+    flexShrink: 0,
+    minHeight: sizes.controlSm,
+    paddingInline: space.xs,
+    borderRadius: radii.sm,
+    backgroundColor: {
+      default: "transparent",
+      ":hover": colors.accent,
+    },
+    color: {
+      default: colors.mutedForeground,
+      ":hover": colors.foreground,
+    },
+    fontSize: fontSizes.xs,
+    fontWeight: fontWeights.medium,
+    textDecoration: "none",
+  },
+  downloadIcon: {
+    flexShrink: 0,
+    width: sizes.iconXs,
+    height: sizes.iconXs,
+  },
   // Scrolls rather than wraps: a command broken mid-URL reads as two.
   // The lines pad themselves, so a highlighted one is tinted edge to edge.
+  // Its own, whatever a site's prose gives a `<pre>`: the well is the frame.
   pre: {
     margin: 0,
     overflowX: "auto",
+    containerType: "inline-size",
     paddingBlock: space.sm,
-    fontSize: fontSizes.sm,
+    paddingInline: 0,
+    borderRadius: 0,
+    backgroundColor: "transparent",
+    fontWeight: "normal",
+    // In step with the text around it, as in `Prose`, but never under 13px.
+    fontSize: `max(0.8125rem, 0.875em)`,
     lineHeight: lineHeights.relaxed,
     color: colors.foreground,
   },
@@ -84,6 +130,7 @@ const styles = stylex.create({
     display: "grid",
     gridColumn: "1 / -1",
     gridTemplateColumns: "subgrid",
+    alignItems: "baseline",
     // An empty line keeps its height.
     minHeight: "1lh",
     paddingInline: space.md,
@@ -94,8 +141,44 @@ const styles = stylex.create({
     backgroundColor: `color-mix(in srgb, ${colors.oceanBlue} 14%, transparent)`,
     backgroundImage: `linear-gradient(to right, ${colors.oceanBlue} 0 2px, transparent 2px)`,
   },
+  // A folded run of lines: a row that opens it, and then the lines alone.
+  section: {
+    display: "grid",
+    gridColumn: "1 / -1",
+    gridTemplateColumns: "subgrid",
+  },
+  fold: {
+    display: "flex",
+    gridColumn: "1 / -1",
+    fontSize: fontSizes.xs,
+    color: {
+      default: colors.mutedForeground,
+      ":hover": colors.foreground,
+    },
+    backgroundColor: `color-mix(in srgb, ${colors.border} 40%, transparent)`,
+    cursor: "pointer",
+  },
+  // As wide as the well and held in it, so it's centered in view however far the code scrolls.
+  foldLabel: {
+    position: "sticky",
+    insetInlineStart: 0,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    boxSizing: "border-box",
+    width: "100cqi",
+    paddingInline: space.md,
+  },
+  icon: {
+    flexShrink: 0,
+    width: sizes.iconSm,
+    height: sizes.iconSm,
+  },
+  // Focused when opened, to keep the reader's place: not a control.
+  panel: { outlineStyle: "none" },
   // Not selected or copied with the code, and not read out.
   number: {
+    fontSize: fontSizes.sm,
     textAlign: "end",
     userSelect: "none",
     color: colors.mutedForeground,
@@ -135,6 +218,27 @@ export interface CodeBlockProps {
    * `[2, "5-7"]`. A screen reader hears them as highlighted.
    */
   highlightLines?: readonly LineRange[];
+
+  /**
+   * Lines to fold away, numbered from 1, as `highlightLines`: each run
+   * becomes a row that opens it. Copying still copies every line.
+   */
+  collapse?: readonly LineRange[];
+
+  /**
+   * A link beside Copy that saves the code as a file: named for the title
+   * (its last part, for a path) with `true`, or as the string given.
+   */
+  download?: boolean | string;
+
+  /**
+   * The copy button: on by default. Without it, a title or `download`, the
+   * strip goes too, and it's a plain block.
+   */
+  copy?: boolean;
+
+  /** The block's own, as a link's target: on the whole block, title and all. */
+  id?: string;
 }
 
 /** A line, or a range of them: `3`, or `"5-7"`. */
@@ -172,25 +276,95 @@ const CodeBlock: FC<CodeBlockProps> = ({
   label,
   showLineNumbers = false,
   highlightLines,
+  collapse,
+  download = false,
+  copy = true,
+  id,
 }) => {
+  let filename: string | undefined;
+  if (typeof download === "string") {
+    filename = download;
+  } else if (download) {
+    filename = title?.split("/").pop() ?? "code.txt";
+  }
+  const strip = copy || title !== undefined || filename !== undefined;
   const what = frame === "terminal" ? "command" : "code";
   const lines = useHighlightedLines(code, lang);
   const highlighted = useMemo(
     () => lineSet(lines.length, highlightLines),
     [highlightLines, lines.length],
   );
+  const collapsed = useMemo(() => lineSet(lines.length, collapse), [collapse, lines.length]);
+
+  const renderLine = (line: ReactNode, index: number) => {
+    // Lines in order, and never reordered: the index is the line.
+    const number = index + 1;
+    const marked = highlighted.has(number);
+    const Line = marked ? "mark" : "span";
+    return (
+      <Line key={index} {...stylex.props(styles.line, marked && styles.highlighted)}>
+        {showLineNumbers ? (
+          <span aria-hidden="true" {...stylex.props(styles.number)}>
+            {number}
+          </span>
+        ) : null}
+        <span>{line}</span>
+      </Line>
+    );
+  };
+
+  // Each run of folded lines as one section, the rest line by line.
+  const rows: ReactNode[] = [];
+  for (let index = 0; index < lines.length;) {
+    if (!collapsed.has(index + 1)) {
+      rows.push(renderLine(lines[index], index));
+      index++;
+      continue;
+    }
+    const start = index;
+    while (index < lines.length && collapsed.has(index + 1)) {
+      index++;
+    }
+    rows.push(
+      <Section key={`section-${start}`} count={index - start}>
+        {lines.slice(start, index).map((line, offset) => renderLine(line, start + offset))}
+      </Section>,
+    );
+  }
 
   return (
-    <div {...stylex.props(styles.well)}>
-      <div {...stylex.props(styles.header)}>
-        <Group gap="sm" wrap={false}>
-          {frame === "terminal" ? <Dots /> : null}
-          {title === undefined ? null : <span {...stylex.props(styles.title)}>{title}</span>}
-          <span {...stylex.props(styles.copy)}>
-            <CopyButton data={code} what={`the ${what}`} showText />
-          </span>
-        </Group>
-      </div>
+    <div id={id} {...stylex.props(styles.well)}>
+      {strip ? (
+        <div {...stylex.props(styles.header)}>
+          <Group gap="sm" wrap={false}>
+            {frame === "terminal" ? <Dots /> : null}
+            {title === undefined ? null : <span {...stylex.props(styles.title)}>{title}</span>}
+            <span {...stylex.props(styles.actions, gaps.xxs)}>
+              {filename === undefined ? null : (
+                <a
+                  href={`data:text/plain;charset=utf-8,${encodeURIComponent(code.toWellFormed())}`}
+                  download={filename}
+                  {...stylex.props(
+                    transition.colors,
+                    focusRing.offset,
+                    focusRing.inset,
+                    styles.download,
+                    gaps.xs,
+                  )}
+                >
+                  <HiOutlineArrowDownTray
+                    aria-hidden="true"
+                    {...stylex.props(styles.downloadIcon)}
+                  />
+                  <span aria-hidden="true">Download</span>
+                  <span {...stylex.props(a11y.visuallyHidden)}>Download {filename}</span>
+                </a>
+              )}
+              {copy ? <CopyButton data={code} what={`the ${what}`} showText /> : null}
+            </span>
+          </Group>
+        </div>
+      ) : null}
       {/*
         Focusable, so a keyboard can scroll code wider than the well; named,
         so a screen reader says what it landed on.
@@ -201,26 +375,60 @@ const CodeBlock: FC<CodeBlockProps> = ({
         aria-label={label ?? title ?? (frame === "terminal" ? "Command" : "Code")}
         {...stylex.props(focusRing.offset, focusRing.inset, styles.pre)}
       >
-        <code {...stylex.props(styles.lines, showLineNumbers && styles.numbered)}>
-          {lines.map((line, index) => {
-            // Lines in order, and never reordered: the index is the line.
-            const number = index + 1;
-            const marked = highlighted.has(number);
-            const Line = marked ? "mark" : "span";
-            return (
-              <Line key={index} {...stylex.props(styles.line, marked && styles.highlighted)}>
-                {showLineNumbers ? (
-                  <span aria-hidden="true" {...stylex.props(styles.number)}>
-                    {number}
-                  </span>
-                ) : null}
-                <span>{line}</span>
-              </Line>
-            );
-          })}
-        </code>
+        <code {...stylex.props(styles.lines, showLineNumbers && styles.numbered)}>{rows}</code>
       </pre>
     </div>
+  );
+};
+
+/** Folded lines: a row that says how many, and shows them when clicked. */
+const Section: FC<{
+  count: number;
+  children: ReactNode;
+}> = ({ count, children }) => {
+  const [open, setOpen] = useState(false);
+  const panel = useRef<HTMLDivElement>(null);
+  const label = `${count} collapsed ${count === 1 ? "line" : "lines"}`;
+
+  // The row goes once it's opened: keep the reader's place on the lines.
+  useEffect(() => {
+    if (open) {
+      panel.current?.focus();
+    }
+  }, [open]);
+
+  return (
+    <Collapsible.Root
+      open={open}
+      onOpenChange={setOpen}
+      render={<span />}
+      {...stylex.props(styles.section)}
+    >
+      {open ? null : (
+        <Collapsible.Trigger
+          {...stylex.props(
+            control.reset,
+            transition.colors,
+            focusRing.offset,
+            focusRing.inset,
+            styles.fold,
+          )}
+        >
+          <span {...stylex.props(styles.foldLabel, gaps.xs)}>
+            <HiChevronUpDown aria-hidden="true" {...stylex.props(styles.icon)} />
+            {label}
+          </span>
+        </Collapsible.Trigger>
+      )}
+      <Collapsible.Panel
+        ref={panel}
+        tabIndex={-1}
+        render={<span />}
+        {...stylex.props(styles.section, styles.panel)}
+      >
+        {children}
+      </Collapsible.Panel>
+    </Collapsible.Root>
   );
 };
 
