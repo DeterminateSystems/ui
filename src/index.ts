@@ -11,6 +11,7 @@ export type { Breakpoint, Gap, LayoutElement, Responsive } from "./theme/layout"
 
 // Components
 export { type BadgeProps, default as Badge } from "./Badge";
+export { type BarChartProps, type BarDatum, default as BarChart } from "./BarChart";
 export { type BrandmarkProps, default as Brandmark } from "./Brandmark";
 export { type BusyIconProps, default as BusyIcon } from "./BusyIcon";
 export { type ButtonProps, default as Button } from "./Button";
@@ -57,6 +58,13 @@ export {
 } from "./LabeledRadioInput";
 export { type LabeledTextInputProps, default as LabeledTextInput } from "./LabeledTextInput";
 export { type LogoProps, default as Logo } from "./Logo";
+export {
+  type ChartDatum,
+  type PieChartProps,
+  default as PieChart,
+  formatShare,
+  SERIES,
+} from "./PieChart";
 export { type PageLayoutProps, type PageLayoutWidth, default as PageLayout } from "./PageLayout";
 export { type SearchButtonProps, default as SearchButton } from "./SearchButton";
 export {

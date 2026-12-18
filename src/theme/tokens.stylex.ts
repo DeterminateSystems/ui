@@ -154,6 +154,20 @@ export const colors = stylex.defineVars({
   ring: brand.oceanBlue,
 });
 
+/**
+ * A chart's series, in a fixed order, never cycled: the brand's hues,
+ * stepped for each scheme and checked for color-blind separation against
+ * the page. Past six, fold the rest into "Other".
+ */
+export const chart = stylex.defineVars({
+  series1: "light-dark(#086bb5, #438fc7)",
+  series2: "light-dark(#ea741f, #ea741f)",
+  series3: "light-dark(#8b2cbf, #9a4fd0)",
+  series4: "light-dark(#1e9fd9, #1e9fd9)",
+  series5: "light-dark(#cd1e88, #da56a6)",
+  series6: "light-dark(#c98a0b, #c98a0b)",
+});
+
 /** Code's colors, 4.5:1 or better on the code well (`colors.muted`). */
 export const syntax = stylex.defineVars({
   plain: `light-dark(${palette.gray900}, ${palette.white})`,
