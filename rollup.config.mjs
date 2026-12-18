@@ -140,6 +140,8 @@ export default defineConfig({
     ts({
       declaration: true,
       declarationDir: "lib",
+      // Declarations as `lib/index.d.ts`, not `lib/src/`, with config files at the repo's root.
+      rootDir: "src",
       exclude: ["lib/**/*", "**/*.stories.ts", "**/*.stories.tsx", "src/stories/**"],
       noEmitOnError: true,
     }),
