@@ -11,6 +11,11 @@ export type { Breakpoint, Gap, LayoutElement, Responsive } from "./theme/layout"
 
 // Components
 export { type BadgeProps, default as Badge } from "./Badge";
+export {
+  type BreadcrumbItemProps,
+  type BreadcrumbsProps,
+  default as Breadcrumbs,
+} from "./Breadcrumbs";
 export { type BrandmarkProps, default as Brandmark } from "./Brandmark";
 export { type BusyIconProps, default as BusyIcon } from "./BusyIcon";
 export { type ButtonProps, default as Button } from "./Button";
