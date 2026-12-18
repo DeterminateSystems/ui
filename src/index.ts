@@ -60,6 +60,15 @@ export { type LogoProps, default as Logo } from "./Logo";
 export { type PageLayoutProps, type PageLayoutWidth, default as PageLayout } from "./PageLayout";
 export { type SearchButtonProps, default as SearchButton } from "./SearchButton";
 export {
+  type TableCellProps,
+  type TableColumnHeaderProps,
+  type TableEmptyProps,
+  type TableProps,
+  type TableRowHeaderProps,
+  type TableSort,
+  default as Table,
+} from "./Table";
+export {
   type TabsLinkProps,
   type TabsListProps,
   type TabsPanelProps,
