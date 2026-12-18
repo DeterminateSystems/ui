@@ -111,6 +111,11 @@ const Callout = ({
   }
 
   const Icon = icon === undefined ? tones[tone].icon : icon;
+  // The title over the rest, a step apart; the rest is a plain block, so
+  // prose spaces its own parts, and its first sits level with the icon.
+  const parts = Children.toArray(children);
+  const titles = parts.filter(isTitle);
+  const body = parts.filter((part) => !isTitle(part));
 
   return (
     <div role="note" {...rest} {...stylex.props(styles.callout, styles[tone])}>
@@ -120,13 +125,22 @@ const Callout = ({
             <Icon {...stylex.props(styles.glyph)} />
           </span>
         ) : null}
+        {/*
+          Read first, but out of the content, so the content's first child is
+          its own: a paragraph from prose keeps no space above it.
+        */}
+        {titles.length > 0 ? null : (
+          <span {...stylex.props(a11y.visuallyHidden)}>{tones[tone].name}: </span>
+        )}
         <div {...stylex.props(styles.content)}>
-          <Stack gap="xs">
-            {hasTitle(children) ? null : (
-              <span {...stylex.props(a11y.visuallyHidden)}>{tones[tone].name}: </span>
-            )}
-            {children}
-          </Stack>
+          {titles.length > 0 ? (
+            <Stack gap="xs">
+              {titles}
+              <div>{body}</div>
+            </Stack>
+          ) : (
+            body
+          )}
         </div>
         {dismissId === undefined ? null : (
           <span {...stylex.props(styles.close)}>
@@ -144,8 +158,8 @@ const Callout = ({
   );
 };
 
-function hasTitle(children: ReactNode): boolean {
-  return Children.toArray(children).some((child) => isValidElement(child) && child.type === Title);
+function isTitle(child: ReactNode): boolean {
+  return isValidElement(child) && child.type === Title;
 }
 
 export interface CalloutTitleProps extends Omit<
