@@ -82,15 +82,15 @@ const styles = stylex.create({
   // The close button's place, in the corner.
   close: {
     position: "absolute",
-    top: { default: space.md, [media.sm]: space.lg },
-    insetInlineEnd: { default: space.md, [media.sm]: space.lg },
+    top: space.lg,
+    insetInlineEnd: space.md,
   },
 
   // A card part's side padding, the end clear of the close button.
   header: {
     flexShrink: 0,
-    paddingInlineStart: { default: space.lg, [media.sm]: space.xl },
-    paddingInlineEnd: space["4xl"],
+    paddingInlineStart: space.lg,
+    paddingInlineEnd: space["3xl"],
   },
   icon: {
     display: "flex",
@@ -121,13 +121,13 @@ const styles = stylex.create({
     flexGrow: 1,
     minHeight: 0,
     overflowY: "auto",
-    paddingInline: { default: space.lg, [media.sm]: space.xl },
+    paddingInline: space.lg,
     fontSize: fontSizes.sm,
     lineHeight: lineHeights.normal,
   },
   footer: {
     flexShrink: 0,
-    paddingInline: { default: space.lg, [media.sm]: space.xl },
+    paddingInline: space.lg,
   },
   // The form wraps the body and the footer without boxing them.
   form: { display: "contents" },
@@ -224,12 +224,12 @@ const Content: FC<PropsWithChildren<ModalContentProps>> = ({
           {...stylex.props(styles.popup, widths[size])}
         >
           <SizeContext value={size}>
-            <Card padding={padding}>{children}</Card>
+            <Card padding={padding === "none" ? "none" : "sm"}>{children}</Card>
           </SizeContext>
           {closeButton ? (
             <div {...stylex.props(styles.close)}>
               <Dialog.Close
-                render={<Button variant="ghost" size="sm" icon={<HiXMark />} aria-label="Close" />}
+                render={<Button variant="ghost" size="xs" icon={<HiXMark />} aria-label="Close" />}
               />
             </div>
           ) : null}
@@ -254,7 +254,7 @@ const Header: FC<PropsWithChildren<ModalHeaderProps>> = ({
 }) => (
   <div {...stylex.props(styles.header)}>
     {Icon ? (
-      <Group gap="sm" align="start" wrap={false}>
+      <Group gap="md" align="start" wrap={false}>
         <span {...stylex.props(styles.icon, tones[tone])}>
           <Icon aria-hidden="true" {...stylex.props(styles.iconGlyph)} />
         </span>

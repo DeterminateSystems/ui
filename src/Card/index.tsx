@@ -113,6 +113,10 @@ const styles = stylex.create({
       [media.sm]: space.xl,
     },
   },
+  // In a compact card.
+  partSm: {
+    paddingInline: space.lg,
+  },
   // Ruled off from the body, the rule running the card's full width.
   divided: {
     paddingTop: {
@@ -256,6 +260,7 @@ type PartProps<E extends HTMLElement = HTMLDivElement> = Omit<
  */
 interface CardState {
   inCard: boolean;
+  padding?: CardProps["padding"];
   href?: string;
   external: boolean;
 }
@@ -273,24 +278,29 @@ const paddings = stylex.create({
       [media.sm]: space.xl,
     },
   },
+  sm: {
+    paddingBlock: space.lg,
+  },
   none: {},
 });
 
-const gaps = { base: "lg", none: "none" } as const;
+const gaps = { base: "lg", sm: "md", none: "none" } as const;
 
 /** A part's side padding, in a card. */
 function usePart() {
-  return useContext(CardContext).inCard && styles.part;
+  const { inCard, padding } = useContext(CardContext);
+  return inCard && (padding === "sm" ? styles.partSm : styles.part);
 }
 
 export interface CardProps extends PartProps {
   /**
+   * `sm` tightens it, as a modal's is.
    * `none` drops the card's padding and the space between its parts, for
    * contents that run to its edges: an image, a table, a list with rules.
    * The corners still clip them. The parts keep their side padding, so an
    * image can sit edge to edge above a `Card.Header`.
    */
-  padding?: "base" | "none";
+  padding?: "base" | "sm" | "none";
 
   /**
    * Makes the card a link to here. The `Card.Title` is the link, so a
@@ -328,7 +338,7 @@ const Card = ({
   const columns = hasColumns(children);
 
   return (
-    <CardContext.Provider value={{ inCard: true, href, external }}>
+    <CardContext.Provider value={{ inCard: true, padding, href, external }}>
       <div
         {...rest}
         {...stylex.props(
