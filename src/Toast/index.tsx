@@ -245,7 +245,6 @@ export const toast = Object.assign(
         }),
         error: (error: unknown) => ({
           title: message(messages.error, error),
-          type: "danger",
           priority: "high",
         }),
       }),
@@ -260,8 +259,16 @@ function isTone(type: string | undefined): type is ToastTone {
   return TONES.some((tone) => tone === type);
 }
 
+/** A toast's tone, from its type: a failed promise's is `error`, which Base UI sets. */
+function toneOf(type: string | undefined): ToastTone {
+  if (type === "error") {
+    return "danger";
+  }
+  return isTone(type) ? type : "neutral";
+}
+
 const Item: FC<{ toast: BaseToast.Root.ToastObject<ToastData> }> = ({ toast: item }) => {
-  const tone = isTone(item.type) ? item.type : "neutral";
+  const tone = toneOf(item.type);
   const Icon = icons[tone];
   let mark: ReactNode = null;
   if (tone === "loading") {

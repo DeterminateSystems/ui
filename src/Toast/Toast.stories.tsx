@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import Button from "../Button";
 import Group from "../Group";
@@ -107,6 +107,21 @@ export const Promise_: Story = {
       </Button>
     </Group>
   ),
+  play: async ({ canvas, canvasElement }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Fails" }));
+    const page = within(canvasElement.ownerDocument.body);
+    const title = await page.findByText(
+      "Nulla pariatur: offline",
+      { selector: "h2" },
+      { timeout: 4000 },
+    );
+    // A failure has the danger icon, before its text.
+    await expect(title.parentElement?.previousElementSibling?.querySelector("svg")).toBeInstanceOf(
+      SVGElement,
+    );
+    toast.dismiss();
+    await waitFor(async () => expect(title).not.toBeInTheDocument());
+  },
 };
 
 /** An action, such as undo. Clicking it closes the toast. */
