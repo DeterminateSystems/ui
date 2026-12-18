@@ -57,6 +57,13 @@ export {
 } from "./LabeledRadioInput";
 export { type LabeledTextInputProps, default as LabeledTextInput } from "./LabeledTextInput";
 export { type LogoProps, default as Logo } from "./Logo";
+export {
+  type ChartDatum,
+  type PieChartProps,
+  default as PieChart,
+  formatShare,
+  SERIES,
+} from "./PieChart";
 export { type PageLayoutProps, type PageLayoutWidth, default as PageLayout } from "./PageLayout";
 export { type SearchButtonProps, default as SearchButton } from "./SearchButton";
 export {
