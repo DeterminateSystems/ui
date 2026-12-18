@@ -20,6 +20,7 @@ const meta = {
     tone: { control: "inline-radio", options: ["neutral", "info", "success", "warning", "danger"] },
     icon: { control: false },
     value: { control: "number" },
+    variant: { control: "inline-radio", options: ["card", "plain"] },
   },
   decorators: [
     withInertLinks,
@@ -95,6 +96,39 @@ export const Dashboard: Story = {
     await expect(links[0]).toHaveAccessibleName(/Lorem ipsum dolor.*946/);
     await expect(canvas.getByText("12.5K")).toBeVisible();
     await expect(within(links[1]).getByText(/Down/)).toBeInTheDocument();
+  },
+};
+
+/**
+ * `plain`: no frame, set straight into a page, a row of them under a
+ * heading, say. As links, their labels firm up on hover.
+ */
+export const PlainRow: Story = {
+  parameters: { maxWidth: "64rem" },
+  render: () => (
+    <Stat.Group>
+      <Stat
+        variant="plain"
+        label="Lorem ipsum dolor"
+        value={946}
+        tone="success"
+        delta={{ value: 12, unit: "%", label: "vs last sit" }}
+        href="/lorem"
+      />
+      <Stat
+        variant="plain"
+        label="Consectetur adipiscing"
+        value={37}
+        tone="warning"
+        delta={{ value: -8, label: "since amet", good: "down" }}
+        href="/consectetur"
+      />
+      <Stat variant="plain" label="Sed do eiusmod" value={3.2} suffix="days" tone="info" />
+      <Stat variant="plain" label="Tempor incididunt" value={12_480} compact />
+    </Stat.Group>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getAllByRole("link")).toHaveLength(2);
   },
 };
 

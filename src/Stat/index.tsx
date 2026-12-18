@@ -22,11 +22,13 @@ const styles = stylex.create({
     flexDirection: "column",
     boxSizing: "border-box",
     height: "100%",
+    textDecoration: "none",
+  },
+  card: {
     padding: {
       default: space.md,
       [media.sm]: space.lg,
     },
-    textDecoration: "none",
   },
   // A link, the whole card: its border firms up and its fill steps down, as
   // a linked card's do, and the arrow in its corner moves.
@@ -40,6 +42,22 @@ const styles = stylex.create({
     backgroundColor: {
       default: "transparent",
       ":hover": colors.muted,
+    },
+  },
+  // A plain one's link: no frame to firm up, so its label does.
+  plainLink: {
+    color: "inherit",
+    borderRadius: radii.md,
+  },
+  // The arrow beside the label, not at the far end, where it would sit by
+  // the next stat's label.
+  plainTop: {
+    justifyContent: "flex-start",
+  },
+  plainLabel: {
+    color: {
+      default: colors.mutedForeground,
+      ":is(a:hover *)": colors.foreground,
     },
   },
   top: {
@@ -87,7 +105,6 @@ const styles = stylex.create({
     fontWeight: fontWeights.semibold,
     lineHeight: 1,
     letterSpacing: "-0.02em",
-    fontVariantNumeric: "tabular-nums",
   },
   suffix: {
     marginInlineStart: space.xxs,
@@ -160,6 +177,8 @@ export interface StatProps extends Omit<HTMLAttributes<HTMLElement>, "className"
   description?: ReactNode;
   /** Makes the whole card a link to what it counts. */
   href?: string;
+  /** `card` (the default), framed, or `plain`, set straight into the page. */
+  variant?: "card" | "plain";
 }
 
 function format(value: number, compact: boolean): string {
@@ -212,12 +231,16 @@ const Stat = ({
   delta,
   description,
   href,
+  variant = "card",
   ...rest
 }: StatProps): ReactElement => {
+  const card = variant === "card";
   const body = (
     <>
-      <div {...stylex.props(styles.top, gaps.sm)}>
-        <p {...stylex.props(styles.label)}>{label}</p>
+      <div {...stylex.props(styles.top, gaps.sm, !card && styles.plainTop)}>
+        <p {...stylex.props(styles.label, !card && href !== undefined && styles.plainLabel)}>
+          {label}
+        </p>
         {icon === undefined ? null : (
           <span
             aria-hidden="true"
@@ -246,7 +269,7 @@ const Stat = ({
   // The whole card is the link, with a box of its own, so a tool that finds
   // links by their boxes finds it.
   return href === undefined ? (
-    <div {...rest} {...stylex.props(surface.outline, styles.root)}>
+    <div {...rest} {...stylex.props(card && surface.outline, styles.root, card && styles.card)}>
       {body}
     </div>
   ) : (
@@ -254,11 +277,11 @@ const Stat = ({
       href={href}
       {...rest}
       {...stylex.props(
-        surface.outline,
+        card && surface.outline,
         transition.colors,
         focusRing.offset,
         styles.root,
-        styles.link,
+        card ? [styles.card, styles.link] : styles.plainLink,
       )}
     >
       {body}
