@@ -36,8 +36,12 @@ export const DocsPage: Story = {
       <Prose.H2 id="install">Lorem ipsum dolor</Prose.H2>
       <Prose.P>
         Duis aute irure dolor in <Prose.Link href="/lorem/reprehenderit">reprehenderit</Prose.Link>,
-        in voluptate velit esse cillum <Prose.Code>dolore</Prose.Code> eu fugiat nulla pariatur.
-        Excepteur sint occaecat{" "}
+        in voluptate velit esse cillum <Prose.Code>dolore</Prose.Code> eu fugiat nulla pariatur,
+        with the{" "}
+        <Prose.Link href="/lorem/fugiat">
+          <Prose.Code>fugiat --nulla</Prose.Code>
+        </Prose.Link>{" "}
+        command. Excepteur sint occaecat{" "}
         <Prose.Link href="/lorem/cupidatat">cupidatat non proident</Prose.Link> sunt in culpa.
       </Prose.P>
       <Prose.Pre>

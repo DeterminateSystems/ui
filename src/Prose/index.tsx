@@ -1,5 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
 import {
+  Children,
   isValidElement,
   type AriaAttributes,
   type ComponentProps,
@@ -34,7 +35,7 @@ import {
 
 const styles = stylex.create({
   root: {
-    color: colors.foreground,
+    color: prose.text,
     overflowWrap: "break-word",
   },
   flow: {
@@ -155,6 +156,14 @@ const styles = stylex.create({
     fontFamily: fonts.mono,
     fontSize: fontSizes.inlineCode,
     overflowWrap: "anywhere",
+  },
+  // Code that's a link's text: the link's own type, set in the code face, so
+  // the link's underline runs under it rather than through a box.
+  linkedCode: {
+    paddingInline: 0,
+    borderColor: "transparent",
+    backgroundColor: "transparent",
+    fontWeight: fontWeights.semibold,
   },
   pre: {
     overflowX: "auto",
@@ -398,6 +407,7 @@ export type ProseLinkProps = Omit<ComponentProps<"a">, "style">;
  * says so to screen readers.
  * remark-gfm's footnote links are quieter: a reference is underlined only
  * when pointed at, and a link back is an arrow, named by its `aria-label`.
+ * Code as a link's text drops its box, so the underline runs under it.
  */
 const Link: FC<ProseLinkProps> = ({ className: _, children, href = "", ...props }) => {
   const external = props.target === "_blank";
@@ -415,7 +425,19 @@ const Link: FC<ProseLinkProps> = ({ className: _, children, href = "", ...props 
         reference || back ? styles.quiet : null,
       )}
     >
-      {back ? <HiArrowUturnLeft aria-hidden="true" {...stylex.props(styles.back)} /> : children}
+      {back ? (
+        <HiArrowUturnLeft aria-hidden="true" {...stylex.props(styles.back)} />
+      ) : (
+        Children.map(children, (child) =>
+          isValidElement<ProsePartProps>(child) && child.type === Code ? (
+            <code {...own(child.props)[0]} {...stylex.props(styles.code, styles.linkedCode)}>
+              {child.props.children}
+            </code>
+          ) : (
+            child
+          ),
+        )
+      )}
       {external ? (
         <>
           <HiArrowUpRight aria-hidden="true" {...stylex.props(styles.external)} />
