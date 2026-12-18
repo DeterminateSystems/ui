@@ -9,6 +9,7 @@ const meta = {
   title: "Molecules/Toast",
   component: Toaster,
   tags: ["!autodocs"],
+  parameters: { centered: true },
   beforeEach: () => {
     toast.dismiss();
   },
