@@ -115,6 +115,7 @@ export default defineConfig({
       "@shikijs/core",
       "@shikijs/engine-javascript",
       "@shikijs/langs",
+      "@tanstack/charts",
     ].some((dep) => id === dep || id.startsWith(`${dep}/`)),
   onwarn(warning, warn) {
     if (warning.code !== "MODULE_LEVEL_DIRECTIVE") {
