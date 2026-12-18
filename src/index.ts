@@ -35,7 +35,18 @@ export { type CodeBlockProps, default as CodeBlock, type LineRange } from "./Cod
 export { type CodeInlineProps, default as CodeInline } from "./CodeInline";
 export { default as ColorSchemeToggle } from "./ColorSchemeToggle";
 export { type CopyButtonProps, default as CopyButton } from "./CopyButton";
+export {
+  type FooterColumnProps,
+  type FooterColumnsProps,
+  type FooterCopyrightProps,
+  type FooterLinkProps,
+  type FooterLinksProps,
+  type FooterProps,
+  type FooterStackProps,
+  default as Footer,
+} from "./Footer";
 export { type HighlightLanguage, type HighlightProps, default as Highlight } from "./Highlight";
+export { type InlineFormProps, default as InlineForm } from "./InlineForm";
 export {
   type InstallCTAProps,
   INSTALL_COMMAND,
@@ -59,6 +70,7 @@ export { type LabeledTextInputProps, default as LabeledTextInput } from "./Label
 export { type LogoProps, default as Logo } from "./Logo";
 export { type PageLayoutProps, type PageLayoutWidth, default as PageLayout } from "./PageLayout";
 export { type SearchButtonProps, default as SearchButton } from "./SearchButton";
+export { type SocialLinkProps, type SocialLinksProps, default as SocialLinks } from "./SocialLinks";
 export {
   type TabsLinkProps,
   type TabsListProps,

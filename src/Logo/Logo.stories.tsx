@@ -10,7 +10,7 @@ const meta = {
   component: Logo,
   argTypes: {
     layout: { control: "inline-radio", options: ["horizontal", "vertical"] },
-    size: { control: "inline-radio", options: ["sm", "md", "lg"] },
+    size: { control: "inline-radio", options: ["sm", "md", "lg", "xl"] },
   },
 } satisfies Meta<typeof Logo>;
 
@@ -40,7 +40,7 @@ export const Mono: Story = {
   ),
 };
 
-/** Horizontal at 24, 32 and 44 pixels tall; vertical at 64, 96 and 128. */
+/** Horizontal at 24, 32, 44 and 56 pixels tall; vertical at 64, 96, 128 and 160. */
 export const Sizes: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
@@ -49,14 +49,21 @@ export const Sizes: Story = {
         <Logo size="sm" label="Determinate Systems, small" />
         <Logo size="md" label="Determinate Systems, medium" />
         <Logo size="lg" label="Determinate Systems, large" />
+        <Logo size="xl" label="Determinate Systems, extra large" />
       </Group>
       <Group gap="xl" align="end">
         <Logo layout="vertical" size="sm" label="Determinate Systems, small vertical" />
         <Logo layout="vertical" size="md" label="Determinate Systems, medium vertical" />
         <Logo layout="vertical" size="lg" label="Determinate Systems, large vertical" />
+        <Logo layout="vertical" size="xl" label="Determinate Systems, extra large vertical" />
       </Group>
     </Stack>
   ),
+};
+
+/** A size from each breakpoint up: larger on a phone, smaller on a wide screen. */
+export const Responsive: Story = {
+  args: { size: { base: "xl", lg: "md" } },
 };
 
 /** Brightens on hover, for a logo in a link. Hover it to see. */
