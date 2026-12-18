@@ -214,6 +214,12 @@ export const prose = stylex.defineVars({
    * bold text and links keep, so they stand out of it. 4.5:1 or better.
    */
   text: "light-dark(#3d3d50, #d4d4de)",
+  /**
+   * A list item's marker: a numbered list's numbers, which are read, in
+   * muted text's color; a bulleted list sets its bullets fainter, as
+   * decoration (see `Prose`).
+   */
+  marker: "light-dark(#55556a, #b5b5c4)",
   /** Between paragraphs, lists, tables and blocks. */
   flow: "1.25em",
   /** Between a list's items. */

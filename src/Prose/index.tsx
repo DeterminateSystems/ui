@@ -115,7 +115,7 @@ const styles = stylex.create({
     scrollMarginTop: "6rem",
     marginBlockStart: { default: prose.item, ":first-child": 0 },
     paddingInlineStart: "0.25em",
-    "::marker": { color: colors.mutedForeground },
+    "::marker": { color: prose.marker },
   },
   // A thick rule down its left and a tint behind it.
   quote: {
@@ -261,6 +261,18 @@ const styles = stylex.create({
     color: colors.mutedForeground,
     fontSize: prose.small,
   },
+});
+
+/*
+  A list's markers, through `prose.marker`, so a list sets its items' without
+  reaching into them: bullets faint, as decoration, and numbers, which are
+  read, muted. A list inside another sets its own.
+*/
+const bulletMarkers = stylex.createTheme(prose, {
+  marker: "light-dark(#d0d0da, #41415a)",
+});
+const numberMarkers = stylex.createTheme(prose, {
+  marker: "light-dark(#55556a, #b5b5c4)",
 });
 
 /** Each size's font size and line height. */
@@ -461,12 +473,15 @@ const List: FC<ProseListProps> = ({ ordered = false, start, ...props }) => {
     <ol
       start={start}
       {...attributes}
-      {...stylex.props(styles.flow, styles.list, styles.numbers, hidden)}
+      {...stylex.props(styles.flow, styles.list, styles.numbers, numberMarkers, hidden)}
     >
       {props.children}
     </ol>
   ) : (
-    <ul {...attributes} {...stylex.props(styles.flow, styles.list, styles.bullets, hidden)}>
+    <ul
+      {...attributes}
+      {...stylex.props(styles.flow, styles.list, styles.bullets, bulletMarkers, hidden)}
+    >
       {props.children}
     </ul>
   );
