@@ -16,6 +16,7 @@ import type { IconType } from "react-icons";
 import { HiArrowTopRightOnSquare } from "react-icons/hi2";
 
 import Group from "../Group";
+import { Anchor } from "../Link";
 import Stack from "../Stack";
 import { a11y, surface, transition } from "../theme/styles";
 import {
@@ -385,17 +386,17 @@ const Title: FC<CardTitleProps> = ({ as: Element = "h3", children, ...rest }) =>
       {href === undefined ? (
         children
       ) : (
-        <a
+        <Anchor
           href={href}
           data-card-link=""
-          {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+          {...(external && { target: "_blank" })}
           {...stylex.props(styles.titleLink)}
         >
           {children}
           {external ? (
             <span {...stylex.props(a11y.visuallyHidden)}> (opens in a new tab)</span>
           ) : null}
-        </a>
+        </Anchor>
       )}
     </Element>
   );

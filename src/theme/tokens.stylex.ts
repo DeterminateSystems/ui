@@ -204,6 +204,39 @@ export const lineHeights = stylex.defineVars({
   relaxed: "1.625",
 });
 
+/**
+ * Long-form text's own scale, for `Prose`: in `em`, so it follows the size
+ * the text is set at. Each heading's space above is in its own `em`.
+ */
+export const prose = stylex.defineVars({
+  /** Between paragraphs, lists, tables and blocks. */
+  flow: "1.25em",
+  /** Between a list's items. */
+  item: "0.5em",
+  /** A list's indent. */
+  indent: "1.5em",
+  h1: "1.875em",
+  h2: "1.5em",
+  h3: "1.25em",
+  h4: "1em",
+  /** Space above, as twice the flow (48px at 16px). */
+  h2Above: "2em",
+  /** 32px at 16px. */
+  h3Above: "1.6em",
+  /** 24px at 16px. */
+  h4Above: "1.5em",
+  /** Code, a table's cells, a caption: a step down from the text. */
+  small: "0.875em",
+  /** A quote's padding, above and below, and beside. */
+  quoteBlock: "0.75em",
+  quoteInline: "1.25em",
+  /** A table cell's padding, above and below, and beside. */
+  cellBlock: "0.5em",
+  cellInline: "0.75em",
+  /** Between a quote or figure and its caption. */
+  caption: "0.5em",
+});
+
 /** Spacing, sizes, and radii are steps of this unit. */
 export const scale = stylex.defineVars({
   unit: "0.25rem",

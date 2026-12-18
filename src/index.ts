@@ -50,6 +50,17 @@ export {
   type InstallTargetSlug,
   installTargetScript,
 } from "./InstallCTA/script";
+export { type KbdGroupProps, type KbdName, type KbdProps, default as Kbd } from "./Kbd";
+export {
+  type LinkProps,
+  type LinkProviderProps,
+  type RouterLinkProps,
+  default as Link,
+  isSiblingHost,
+  LinkProvider,
+  PHID_PARAM,
+  SIBLING_HOSTS,
+} from "./Link";
 export {
   type LabeledRadioInputProps,
   type RadioInputEvent,
@@ -59,6 +70,21 @@ export {
 export { type LabeledTextInputProps, default as LabeledTextInput } from "./LabeledTextInput";
 export { type LogoProps, default as Logo } from "./Logo";
 export { type PageLayoutProps, type PageLayoutWidth, default as PageLayout } from "./PageLayout";
+export {
+  type ProseBlockquoteProps,
+  type ProseCellProps,
+  type ProseFigureProps,
+  type ProseHeadingProps,
+  type ProseImageProps,
+  type ProseLinkProps,
+  type ProseListProps,
+  type ProsePartProps,
+  type ProsePProps,
+  type ProseProps,
+  type ProseSize,
+  default as Prose,
+  proseComponents,
+} from "./Prose";
 export { type SearchButtonProps, default as SearchButton } from "./SearchButton";
 export {
   type TabsLinkProps,
