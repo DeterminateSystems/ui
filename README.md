@@ -9,7 +9,7 @@ The package ships them uncompiled, and your site compiles them along with its ow
 ## What's in it
 
 - **Layout:** `Stack` (a column), `Group` (a row), `Grid`, and `Container`, spaced on one scale, and `PageLayout`, a page's header, content, and footer, on the page's background, in a wide or a narrow width.
-- **Components:** `Brandmark`, `BusyIcon`, `CodeInline`, `ColorSchemeToggle`, `CopyButton`, `LabeledRadioInput`, `LabeledTextInput`, and `Logo`.
+- **Components:** `Brandmark`, `BusyIcon`, `CodeInline`, `ColorSchemeToggle`, `CopyButton`, `LabeledRadioInput`, `LabeledTextInput`, `Logo`, and `Timestamp`.
 - **Dark mode:** `ColorSchemeToggle` and `ThemeProvider`, from next-themes, and a `<head>` script, `colorSchemeScript`.
 
 Storybook has every component with its options and examples, from atoms up to templates, and pages for the theme's colors and fonts.
@@ -121,6 +121,11 @@ Put this script in your `index.html`'s `<head>`, so the page has the right schem
 ```
 
 It's exported as a string, `colorSchemeScript`, from the same place, if your build can inline it.
+
+### Times
+
+`Timestamp` says a time as a person would, in the reader's time or UTC, as they choose.
+On a page rendered on the server, keep the choice and the reader's zone in a cookie with `onZoneChange`, and pass them back as `zone` and `timeZone`, so the page arrives in the reader's time rather than switching to it after it loads.
 
 ## Development
 
