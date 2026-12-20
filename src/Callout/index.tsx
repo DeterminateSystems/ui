@@ -25,7 +25,16 @@ import Group from "../Group";
 import useDismissed from "../hooks/useDismissed";
 import Stack from "../Stack";
 import { a11y } from "../theme/styles";
-import { colors, fontWeights, lineHeights, radii, sizes, space } from "../theme/tokens.stylex";
+import {
+  colors,
+  fontSizes,
+  fontWeights,
+  lineHeights,
+  prose,
+  radii,
+  sizes,
+  space,
+} from "../theme/tokens.stylex";
 
 const styles = stylex.create({
   callout: {
@@ -36,6 +45,7 @@ const styles = stylex.create({
     borderColor: "color-mix(in srgb, currentColor 50%, transparent)",
     borderRadius: radii.lg,
     backgroundColor: "color-mix(in srgb, currentColor 4%, transparent)",
+    fontSize: fontSizes.base,
     lineHeight: lineHeights.relaxed,
   },
 
@@ -70,6 +80,14 @@ const styles = stylex.create({
     margin: 0,
     fontWeight: fontWeights.semibold,
   },
+});
+
+/** Prose's spacing, off inside a callout, which spaces its own content. */
+const ownRhythm = stylex.createTheme(prose, {
+  flow: "0",
+  h2Above: "0",
+  h3Above: "0",
+  h4Above: "0",
 });
 
 export type CalloutTone = "neutral" | "info" | "success" | "highlight" | "warning" | "danger";
@@ -111,8 +129,6 @@ const Callout = ({
   }
 
   const Icon = icon === undefined ? tones[tone].icon : icon;
-  // The title over the rest, a step apart; the rest is a plain block, so
-  // prose spaces its own parts, and its first sits level with the icon.
   const parts = Children.toArray(children);
   const titles = parts.filter(isTitle);
   const body = parts.filter((part) => !isTitle(part));
@@ -125,21 +141,17 @@ const Callout = ({
             <Icon {...stylex.props(styles.glyph)} />
           </span>
         ) : null}
-        {/*
-          Read first, but out of the content, so the content's first child is
-          its own: a paragraph from prose keeps no space above it.
-        */}
         {titles.length > 0 ? null : (
           <span {...stylex.props(a11y.visuallyHidden)}>{tones[tone].name}: </span>
         )}
-        <div {...stylex.props(styles.content)}>
+        <div {...stylex.props(styles.content, ownRhythm)}>
           {titles.length > 0 ? (
             <Stack gap="xs">
               {titles}
-              <div>{body}</div>
+              <Stack gap="sm">{body}</Stack>
             </Stack>
           ) : (
-            body
+            <Stack gap="sm">{body}</Stack>
           )}
         </div>
         {dismissId === undefined ? null : (
