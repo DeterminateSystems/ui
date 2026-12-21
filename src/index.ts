@@ -86,6 +86,7 @@ export {
   proseComponents,
 } from "./Prose";
 export { type SearchButtonProps, default as SearchButton } from "./SearchButton";
+export { type SwitchIcon, type SwitchProps, type SwitchSize, default as Switch } from "./Switch";
 export {
   type TabsLinkProps,
   type TabsListProps,
