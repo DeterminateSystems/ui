@@ -245,19 +245,44 @@ export const scale = stylex.defineVars({
 /** `step(4)` is 1rem. */
 const step = (n: number) => `calc(${scale.unit} * ${n})`;
 
+/** Each `space` token's count of steps, for the tokens worked out from them. */
+const spaceSteps = {
+  xxs: 1,
+  xs: 2,
+  sm: 3,
+  md: 4,
+  lg: 6,
+  xl: 8,
+  "2xl": 10,
+  "3xl": 12,
+  "4xl": 16,
+  "5xl": 20,
+  "6xl": 24,
+} as const;
+
 export const space = stylex.defineVars({
-  xxs: step(1),
-  xs: step(2),
-  sm: step(3),
-  md: step(4),
-  lg: step(6),
-  xl: step(8),
-  "2xl": step(10),
-  "3xl": step(12),
-  "4xl": step(16),
-  "5xl": step(20),
-  "6xl": step(24),
+  xxs: step(spaceSteps.xxs),
+  xs: step(spaceSteps.xs),
+  sm: step(spaceSteps.sm),
+  md: step(spaceSteps.md),
+  lg: step(spaceSteps.lg),
+  xl: step(spaceSteps.xl),
+  "2xl": step(spaceSteps["2xl"]),
+  "3xl": step(spaceSteps["3xl"]),
+  "4xl": step(spaceSteps["4xl"]),
+  "5xl": step(spaceSteps["5xl"]),
+  "6xl": step(spaceSteps["6xl"]),
 });
+
+/** The count of steps in each size that other tokens are worked out from. */
+const sizeSteps = {
+  switchWidthSm: 7,
+  switchHeightSm: 4,
+  switchWidthMd: 9,
+  switchHeightMd: 5,
+  switchWidthLg: 11,
+  switchHeightLg: 6,
+} as const;
 
 export const sizes = stylex.defineVars({
   control: step(9),
@@ -287,13 +312,17 @@ export const sizes = stylex.defineVars({
   logoVerticalLg: step(32),
   input: step(10),
   /** A switch's track, its width then its height, and the gap around its thumb. */
-  switchWidthSm: step(7),
-  switchHeightSm: step(4),
-  switchWidthMd: step(9),
-  switchHeightMd: step(5),
-  switchWidthLg: step(11),
-  switchHeightLg: step(6),
+  switchWidthSm: step(sizeSteps.switchWidthSm),
+  switchHeightSm: step(sizeSteps.switchHeightSm),
+  switchWidthMd: step(sizeSteps.switchWidthMd),
+  switchHeightMd: step(sizeSteps.switchHeightMd),
+  switchWidthLg: step(sizeSteps.switchWidthLg),
+  switchHeightLg: step(sizeSteps.switchHeightLg),
   switchInset: step(0.5),
+  /** How far a switch's thumb moves: the track's width less its height. */
+  switchTravelSm: step(sizeSteps.switchWidthSm - sizeSteps.switchHeightSm),
+  switchTravelMd: step(sizeSteps.switchWidthMd - sizeSteps.switchHeightMd),
+  switchTravelLg: step(sizeSteps.switchWidthLg - sizeSteps.switchHeightLg),
   /** Around a thumb with an icon in it, so the icon has room. */
   switchInsetTight: step(0.25),
   containerSm: "40rem",

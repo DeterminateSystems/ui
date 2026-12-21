@@ -55,10 +55,12 @@ const styles = stylex.create({
     flexShrink: 0,
     alignItems: "center",
     justifyContent: "center",
+    height: "100%",
+    aspectRatio: 1,
     borderRadius: radii.full,
     backgroundColor: colors.mutedForeground,
     color: colors.background,
-    transitionProperty: "transform, background-color, color",
+    transitionProperty: "margin-inline-start, background-color, color",
     transitionDuration: motion.duration,
     transitionTimingFunction: motion.easing,
   },
@@ -74,9 +76,6 @@ const styles = stylex.create({
     cursor: "pointer",
   },
 });
-
-/** The thumb, inside the border and the inset. */
-const thumbSize = (height: string, inset: string) => `calc(${height} - 2px - 2 * ${inset})`;
 
 const tracks = stylex.create({
   sm: {
@@ -97,41 +96,11 @@ const tracks = stylex.create({
   },
 });
 
-const thumbs = stylex.create({
-  sm: {
-    width: thumbSize(sizes.switchHeightSm, sizes.switchInset),
-    height: thumbSize(sizes.switchHeightSm, sizes.switchInset),
-  },
-  md: {
-    width: thumbSize(sizes.switchHeightMd, sizes.switchInset),
-    height: thumbSize(sizes.switchHeightMd, sizes.switchInset),
-  },
-  lg: {
-    width: thumbSize(sizes.switchHeightLg, sizes.switchInset),
-    height: thumbSize(sizes.switchHeightLg, sizes.switchInset),
-  },
-});
-
-/** A thumb with an icon, on the tighter inset. */
-const iconThumbs = stylex.create({
-  sm: {
-    width: thumbSize(sizes.switchHeightSm, sizes.switchInsetTight),
-    height: thumbSize(sizes.switchHeightSm, sizes.switchInsetTight),
-  },
-  md: {
-    width: thumbSize(sizes.switchHeightMd, sizes.switchInsetTight),
-    height: thumbSize(sizes.switchHeightMd, sizes.switchInsetTight),
-  },
-  lg: {
-    width: thumbSize(sizes.switchHeightLg, sizes.switchInsetTight),
-    height: thumbSize(sizes.switchHeightLg, sizes.switchInsetTight),
-  },
-});
-
+/** Moves the thumb to the end, which flips with the text's direction. */
 const thumbsOn = stylex.create({
-  sm: { transform: `translateX(calc(${sizes.switchWidthSm} - ${sizes.switchHeightSm}))` },
-  md: { transform: `translateX(calc(${sizes.switchWidthMd} - ${sizes.switchHeightMd}))` },
-  lg: { transform: `translateX(calc(${sizes.switchWidthLg} - ${sizes.switchHeightLg}))` },
+  sm: { marginInlineStart: sizes.switchTravelSm },
+  md: { marginInlineStart: sizes.switchTravelMd },
+  lg: { marginInlineStart: sizes.switchTravelLg },
 });
 
 export type SwitchSize = keyof typeof tracks;
@@ -235,7 +204,6 @@ const Switch: FC<SwitchProps> = ({
               {...props}
               {...stylex.props(
                 styles.thumb,
-                icon === undefined ? thumbs[size] : iconThumbs[size],
                 state.checked && styles.thumbChecked,
                 state.checked && thumbsOn[size],
               )}
