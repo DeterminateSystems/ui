@@ -35,10 +35,10 @@ function subscribe(onChange: () => void): () => void {
 }
 
 /**
- * Whether `id` has been dismissed, in localStorage, and a function that dismisses it. Without an
- * `id`, never.
+ * Whether `id` has been dismissed, in localStorage, a function that dismisses it, and one that
+ * undoes that. Without an `id`, never.
  */
-export default function useDismissed(id: string | undefined): [boolean, () => void] {
+export default function useDismissed(id: string | undefined): [boolean, () => void, () => void] {
   const dismissed = useSyncExternalStore(
     subscribe,
     () => read(id),
@@ -57,5 +57,18 @@ export default function useDismissed(id: string | undefined): [boolean, () => vo
     window.dispatchEvent(new Event(EVENT));
   }, [id]);
 
-  return [dismissed, dismiss];
+  const restore = useCallback(() => {
+    if (id === undefined) {
+      return;
+    }
+    session.delete(id);
+    try {
+      localStorage.removeItem(storageKey(id));
+    } catch {
+      // Already only in the session.
+    }
+    window.dispatchEvent(new Event(EVENT));
+  }, [id]);
+
+  return [dismissed, dismiss, restore];
 }
