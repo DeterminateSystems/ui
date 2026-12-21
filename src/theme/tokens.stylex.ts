@@ -291,7 +291,11 @@ export const sizes = stylex.defineVars({
   switchHeightSm: step(4),
   switchWidthMd: step(9),
   switchHeightMd: step(5),
+  switchWidthLg: step(11),
+  switchHeightLg: step(6),
   switchInset: step(0.5),
+  /** Around a thumb with an icon in it, so the icon has room. */
+  switchInsetTight: step(0.25),
   containerSm: "40rem",
   containerMd: "48rem",
   containerLg: "64rem",

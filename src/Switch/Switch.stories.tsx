@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { HiMiniCheck, HiMiniLockClosed, HiMiniMoon, HiMiniSun, HiMiniXMark } from "react-icons/hi2";
 import { expect, fn } from "storybook/test";
 
 import Stack from "../Stack";
@@ -10,7 +11,7 @@ const meta = {
   component: Switch,
   args: { label: "Lorem ipsum", onCheckedChange: fn() },
   argTypes: {
-    size: { control: "inline-radio", options: ["sm", "md"] },
+    size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     labelPosition: { control: "inline-radio", options: ["end", "start"] },
   },
   decorators: [withWidth("24rem")],
@@ -50,7 +51,7 @@ export const WithHelp: Story = {
   },
 };
 
-/** `sm`, beside the default `md`. */
+/** `sm`, the default `md`, and `lg`. */
 export const Sizes: Story = {
   render: (args) => (
     <Stack gap="md">
@@ -61,8 +62,43 @@ export const Sizes: Story = {
         label="Dolor sit amet"
         defaultChecked
       />
+      <Switch onCheckedChange={args.onCheckedChange} size="lg" label="Consectetur" defaultChecked />
     </Stack>
   ),
+};
+
+/** An icon in the thumb: one for each state, or one for both. */
+export const WithIcon: Story = {
+  render: (args) => (
+    <Stack gap="md">
+      <Switch
+        onCheckedChange={args.onCheckedChange}
+        icon={{ on: HiMiniCheck, off: HiMiniXMark }}
+        label="Lorem ipsum"
+        defaultChecked
+      />
+      <Switch
+        onCheckedChange={args.onCheckedChange}
+        size="lg"
+        icon={{ on: HiMiniMoon, off: HiMiniSun }}
+        label="Dolor sit amet"
+      />
+      <Switch
+        onCheckedChange={args.onCheckedChange}
+        size="lg"
+        icon={HiMiniLockClosed}
+        label="Consectetur"
+        defaultChecked
+      />
+    </Stack>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const control = canvas.getByRole("switch", { name: "Dolor sit amet" });
+    await userEvent.click(control);
+    await expect(control).toBeChecked();
+    // The icons are decoration: the name stays the label's.
+    await expect(control).toHaveAccessibleName("Dolor sit amet");
+  },
 };
 
 /** Settings rows: the label first, the switch at the far end. */
