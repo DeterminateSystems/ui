@@ -53,7 +53,7 @@ const styles = stylex.create({
       content: '""',
       position: "absolute",
       insetInline: space.sm,
-      insetBlockEnd: `calc(-1 * ${space.xs})`,
+      insetBlockEnd: space["-xs"],
       height: 2,
       borderRadius: radii.full,
       backgroundColor: {
