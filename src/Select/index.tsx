@@ -178,7 +178,7 @@ const styles = stylex.create({
   separator: {
     height: 1,
     marginBlock: space.xxs,
-    marginInline: `calc(-1 * ${space.xxs})`,
+    marginInline: space["-xxs"],
     borderWidth: 0,
     backgroundColor: colors.border,
   },
