@@ -112,7 +112,7 @@ const styles = stylex.create({
     outlineStyle: "solid",
     outlineColor: colors.background,
     marginInlineStart: {
-      default: `calc(-1 * ${space.xs})`,
+      default: space["-xs"],
       ":first-child": 0,
     },
   },
