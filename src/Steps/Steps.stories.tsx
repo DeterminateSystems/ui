@@ -151,8 +151,10 @@ export const DismissedBeforePaint: Story = {
     await expect(content).not.toBeVisible();
     await expect(canvas.getByRole("heading", { name: "Ipsum dolor sit amet" })).toBeVisible();
 
+    await expect(document.getElementById("dismissed-steps")).toBeNull();
+    await expect(content.closest("[data-dismissed-step]")).toHaveAttribute("hidden", "until-found");
+
     await userEvent.click(canvas.getByRole("button", { name: "Show step" }));
     await expect(content).toBeVisible();
-    await expect(document.getElementById("dismissed-steps")).toBeNull();
   },
 };

@@ -27,11 +27,6 @@ function read(id: string | undefined): boolean {
   }
 }
 
-/** Drops `dismissedStepsScript`'s styles: once React runs, it hides dismissed steps itself. */
-function unhide(): void {
-  document.getElementById("dismissed-steps")?.remove();
-}
-
 function subscribe(onChange: () => void): () => void {
   window.addEventListener("storage", onChange);
   window.addEventListener(EVENT, onChange);
@@ -69,7 +64,6 @@ export default function useDismissed(id: string | undefined): [boolean, () => vo
       return;
     }
     session.delete(id);
-    unhide();
     try {
       localStorage.removeItem(storageKey(id));
     } catch {

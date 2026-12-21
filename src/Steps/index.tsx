@@ -7,6 +7,7 @@ import {
   createContext,
   isValidElement,
   useContext,
+  useEffect,
   type FC,
   type ReactNode,
 } from "react";
@@ -110,6 +111,11 @@ export interface StepProps {
 const Step: FC<StepProps> = ({ title, id, dismissId, children }) => {
   const level = useContext(LevelContext);
   const [dismissed, dismiss, restore] = useDismissed(dismissId);
+  useEffect(() => {
+    if (dismissed) {
+      document.getElementById("dismissed-steps")?.remove();
+    }
+  }, [dismissed]);
   const Heading = level === "h2" ? Prose.H2 : Prose.H3;
   const heading = <Heading id={id}>{title}</Heading>;
 
