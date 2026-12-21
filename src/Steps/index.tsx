@@ -93,22 +93,14 @@ export type StepsLevel = keyof typeof markers;
 
 const LevelContext = createContext<StepsLevel>("h3");
 
-/** Hides a dismissed step's content as the page is parsed, before React reads localStorage. */
-const cloakScript = `(function () {
-  var panel = document.currentScript.previousElementSibling;
-  try {
-    if (localStorage.getItem("dismissed:" + panel.dataset.dismissId) !== null) panel.hidden = true;
-  } catch (e) {}
-})();`;
-
 export interface StepProps {
   /** What the step does: "Install Determinate". */
   title: ReactNode;
   /** The title's `id`, to link to it. */
   id?: string;
   /**
-   * Lets a reader hide the step's content but not its title, kept hidden in localStorage by this
-   * ID.
+   * Lets a reader hide the step's content, kept in localStorage by this ID: see
+   * `dismissedStepsScript`.
    */
   dismissId?: string;
   children?: ReactNode;
@@ -147,13 +139,11 @@ const Step: FC<StepProps> = ({ title, id, dismissId, children }) => {
           </Group>
           <Collapsible.Panel
             hiddenUntilFound
-            data-dismiss-id={dismissId}
-            suppressHydrationWarning
+            data-dismissed-step={dismissId}
             {...stylex.props(dismissed ? null : styles.panel)}
           >
             {children}
           </Collapsible.Panel>
-          <script dangerouslySetInnerHTML={{ __html: cloakScript }} />
         </Collapsible.Root>
       )}
       <span aria-hidden="true" {...stylex.props(styles.line, styles.marker, markers[level])}>

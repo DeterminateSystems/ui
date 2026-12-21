@@ -3,6 +3,7 @@ import { expect, within } from "storybook/test";
 
 import Callout from "../Callout";
 import CodeBlock from "../CodeBlock";
+import { dismissedStepsScript } from "../dismissed-steps";
 import Prose from "../Prose";
 import { withWidth } from "../stories";
 import Steps from "./";
@@ -126,5 +127,34 @@ export const Dismissible: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Show step" }));
     await expect(content).toBeVisible();
     await expect(localStorage.getItem("dismissed:steps-story-ipsum")).toBeNull();
+  },
+};
+
+/** With `dismissedStepsScript` in the `<head>`, a dismissed step is hidden from the first paint. */
+export const DismissedBeforePaint: Story = {
+  ...Dismissible,
+  tags: ["!dev", "!autodocs"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  beforeEach: () => {
+    localStorage.setItem("dismissed:steps-story-ipsum", "");
+    const script = document.createElement("script");
+    script.textContent = dismissedStepsScript;
+    document.head.append(script);
+    return () => {
+      localStorage.removeItem("dismissed:steps-story-ipsum");
+      script.remove();
+      document.querySelectorAll("style[data-dismissed-steps]").forEach((style) => style.remove());
+    };
+  },
+  play: async ({ canvas, userEvent }) => {
+    const content = canvas.getByText(/Ut enim ad minim veniam/);
+    await expect(content).not.toBeVisible();
+    await expect(canvas.getByRole("heading", { name: "Ipsum dolor sit amet" })).toBeVisible();
+
+    await userEvent.click(canvas.getByRole("button", { name: "Show step" }));
+    await expect(content).toBeVisible();
+    await expect(
+      document.querySelector<HTMLStyleElement>("style[data-dismissed-steps]")?.sheet?.cssRules,
+    ).toHaveLength(0);
   },
 };

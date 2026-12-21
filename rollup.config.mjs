@@ -86,6 +86,8 @@ export default defineConfig({
     index: "src/index.ts",
     // The head script, and `ThemeProvider` without every component.
     "color-scheme": "src/color-scheme.ts",
+    // The dismissals' head script, free of React too.
+    "dismissed-steps": "src/dismissed-steps.ts",
     "theme/tokens.stylex": "src/theme/tokens.stylex.ts",
     // The install target's head script, free of React too.
     "install-target": "src/install-target.ts",

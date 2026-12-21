@@ -2,10 +2,12 @@
 
 import { useCallback, useSyncExternalStore } from "react";
 
+import { DISMISSED_PREFIX } from "../dismissed-steps";
+
 const EVENT = "determinate-ui:dismiss";
 
 function storageKey(id: string): string {
-  return `dismissed:${id}`;
+  return `${DISMISSED_PREFIX}${id}`;
 }
 
 // For when storage can't be written: dismissed until the page reloads.
@@ -22,6 +24,23 @@ function read(id: string | undefined): boolean {
     return localStorage.getItem(storageKey(id)) !== null;
   } catch {
     return false;
+  }
+}
+
+/**
+ * Drops `dismissedStepsScript`'s rule for `id`, which would otherwise hide it until the page
+ * reloads.
+ */
+function unhide(id: string): void {
+  const selector = `[data-dismissed-step="${CSS.escape(id)}"]`;
+  for (const style of document.querySelectorAll<HTMLStyleElement>("style[data-dismissed-steps]")) {
+    const rules = style.sheet?.cssRules ?? [];
+    for (let i = rules.length - 1; i >= 0; i--) {
+      const rule = rules[i];
+      if (rule instanceof CSSStyleRule && rule.selectorText === selector) {
+        style.sheet?.deleteRule(i);
+      }
+    }
   }
 }
 
@@ -62,10 +81,11 @@ export default function useDismissed(id: string | undefined): [boolean, () => vo
       return;
     }
     session.delete(id);
+    unhide(id);
     try {
       localStorage.removeItem(storageKey(id));
     } catch {
-      // Already only in the session.
+      // Nothing kept to remove.
     }
     window.dispatchEvent(new Event(EVENT));
   }, [id]);
