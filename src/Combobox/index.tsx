@@ -116,7 +116,7 @@ const styles = stylex.create({
   },
   groupHeading: {
     position: "sticky",
-    insetBlockStart: `calc(-1 * ${space.xs})`,
+    insetBlockStart: space["-xs"],
     zIndex: 1,
     display: "flex",
     alignItems: "center",
