@@ -143,7 +143,7 @@ export const DismissedBeforePaint: Story = {
     return () => {
       localStorage.removeItem("dismissed:steps-story-ipsum");
       script.remove();
-      document.querySelectorAll("style[data-dismissed-steps]").forEach((style) => style.remove());
+      document.getElementById("dismissed-steps")?.remove();
     };
   },
   play: async ({ canvas, userEvent }) => {
@@ -153,8 +153,6 @@ export const DismissedBeforePaint: Story = {
 
     await userEvent.click(canvas.getByRole("button", { name: "Show step" }));
     await expect(content).toBeVisible();
-    await expect(
-      document.querySelector<HTMLStyleElement>("style[data-dismissed-steps]")?.sheet?.cssRules,
-    ).toHaveLength(0);
+    await expect(document.getElementById("dismissed-steps")).toBeNull();
   },
 };

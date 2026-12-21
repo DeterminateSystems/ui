@@ -27,21 +27,9 @@ function read(id: string | undefined): boolean {
   }
 }
 
-/**
- * Drops `dismissedStepsScript`'s rule for `id`, which would otherwise hide it until the page
- * reloads.
- */
-function unhide(id: string): void {
-  const selector = `[data-dismissed-step="${CSS.escape(id)}"]`;
-  for (const style of document.querySelectorAll<HTMLStyleElement>("style[data-dismissed-steps]")) {
-    const rules = style.sheet?.cssRules ?? [];
-    for (let i = rules.length - 1; i >= 0; i--) {
-      const rule = rules[i];
-      if (rule instanceof CSSStyleRule && rule.selectorText === selector) {
-        style.sheet?.deleteRule(i);
-      }
-    }
-  }
+/** Drops `dismissedStepsScript`'s styles: once React runs, it hides dismissed steps itself. */
+function unhide(): void {
+  document.getElementById("dismissed-steps")?.remove();
 }
 
 function subscribe(onChange: () => void): () => void {
@@ -81,7 +69,7 @@ export default function useDismissed(id: string | undefined): [boolean, () => vo
       return;
     }
     session.delete(id);
-    unhide(id);
+    unhide();
     try {
       localStorage.removeItem(storageKey(id));
     } catch {

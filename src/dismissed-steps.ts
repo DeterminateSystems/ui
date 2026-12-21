@@ -2,20 +2,15 @@
 export const DISMISSED_PREFIX = "dismissed:";
 
 /** For a site's `<head>`: hides each dismissed step's content before the first paint. */
-export const dismissedStepsScript = `(function () {
-  var rules = "";
+export const dismissedStepsScript = `(() => {
   try {
-    for (var i = 0; i < localStorage.length; i++) {
-      var key = localStorage.key(i);
-      if (key && key.indexOf("dismissed:") === 0) {
-        rules += '[data-dismissed-step="' + CSS.escape(key.slice(10)) + '"]{display:none!important}';
-      }
-    }
-  } catch (e) {}
-  if (rules) {
-    var style = document.createElement("style");
-    style.setAttribute("data-dismissed-steps", "");
-    style.textContent = rules;
-    document.head.appendChild(style);
-  }
+    const ids = Object.keys(localStorage)
+      .filter((key) => key.startsWith("dismissed:"))
+      .map((key) => CSS.escape(key.slice("dismissed:".length)));
+    if (ids.length === 0) return;
+    const style = document.createElement("style");
+    style.id = "dismissed-steps";
+    style.textContent = ids.map((id) => '[data-dismissed-step="' + id + '"]').join(",") + "{display:none}";
+    document.head.append(style);
+  } catch {}
 })();`;
