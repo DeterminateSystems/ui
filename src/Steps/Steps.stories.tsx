@@ -17,7 +17,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** A section of a docs page whose `h3`s are the steps, with code, a list, and a callout in them. */
+/** A section of a docs page: a lead-in above the rule, then steps with code, a list, and a callout. */
 export const DocsPage: Story = {
   render: () => (
     <Prose>
@@ -28,27 +28,30 @@ export const DocsPage: Story = {
       <Prose.H2 id="lorem">Lorem ipsum dolor</Prose.H2>
       <Steps>
         <Prose.P>Ut enim ad minim veniam, quis nostrud exercitation:</Prose.P>
-        <Prose.H3 id="ipsum">Ipsum dolor sit amet</Prose.H3>
-        <Prose.P>
-          Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat
-          nulla pariatur.
-        </Prose.P>
-        <Prose.Block>
-          <CodeBlock code="lorem ipsum --dolor sit-amet" lang="shell" />
-        </Prose.Block>
-        <Prose.H3 id="consectetur">Consectetur adipiscing elit</Prose.H3>
-        <Prose.P>Excepteur sint occaecat cupidatat non proident:</Prose.P>
-        <Prose.List>
-          <Prose.Item>Sunt in culpa qui officia deserunt.</Prose.Item>
-          <Prose.Item>Mollit anim id est laborum.</Prose.Item>
-        </Prose.List>
-        <Prose.Block>
-          <Callout>Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</Callout>
-        </Prose.Block>
-        <Prose.H3 id="sed">Sed do eiusmod</Prose.H3>
-        <Prose.P>
-          Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.
-        </Prose.P>
+        <Steps.Step id="ipsum" title="Ipsum dolor sit amet">
+          <Prose.P>
+            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat
+            nulla pariatur.
+          </Prose.P>
+          <Prose.Block>
+            <CodeBlock code="lorem ipsum --dolor sit-amet" lang="shell" />
+          </Prose.Block>
+        </Steps.Step>
+        <Steps.Step id="consectetur" title="Consectetur adipiscing elit">
+          <Prose.P>Excepteur sint occaecat cupidatat non proident:</Prose.P>
+          <Prose.List>
+            <Prose.Item>Sunt in culpa qui officia deserunt.</Prose.Item>
+            <Prose.Item>Mollit anim id est laborum.</Prose.Item>
+          </Prose.List>
+          <Prose.Block>
+            <Callout>Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</Callout>
+          </Prose.Block>
+        </Steps.Step>
+        <Steps.Step id="sed" title="Sed do eiusmod">
+          <Prose.P>
+            Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.
+          </Prose.P>
+        </Steps.Step>
       </Steps>
       <Prose.H2 id="tempor">Tempor incididunt</Prose.H2>
       <Prose.P>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.</Prose.P>
@@ -63,27 +66,65 @@ export const DocsPage: Story = {
     await expect(within(steps[0]).getByRole("heading", { level: 3 })).toHaveTextContent(
       "Ipsum dolor sit amet",
     );
-    await expect(steps[0].lastElementChild).toHaveAttribute("aria-hidden", "true");
+    await expect(list).not.toContainElement(canvas.getByText(/Ut enim ad minim veniam/));
   },
 };
 
-/** A page that is the procedure, its `h2`s the steps. */
+/** A page that is the procedure, its steps' titles `h2`s. */
 export const WholePage: Story = {
   render: () => (
     <Prose>
-      <Steps>
-        <Prose.H2 id="lorem">Lorem ipsum dolor</Prose.H2>
-        <Prose.P>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.
-        </Prose.P>
-        <Prose.H2 id="ipsum">Ipsum dolor sit amet</Prose.H2>
-        <Prose.P>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</Prose.P>
-        <Prose.Block>
-          <CodeBlock code={'{\n  lorem = "ipsum";\n}'} lang="nix" title="flake.nix" />
-        </Prose.Block>
-        <Prose.H2 id="dolor">Dolor sit amet</Prose.H2>
-        <Prose.P>Duis aute irure dolor in reprehenderit in voluptate velit esse.</Prose.P>
+      <Steps level="h2">
+        <Steps.Step id="lorem" title="Lorem ipsum dolor">
+          <Prose.P>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.
+          </Prose.P>
+        </Steps.Step>
+        <Steps.Step id="ipsum" title="Ipsum dolor sit amet">
+          <Prose.P>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</Prose.P>
+          <Prose.Block>
+            <CodeBlock code={'{\n  lorem = "ipsum";\n}'} lang="nix" title="flake.nix" />
+          </Prose.Block>
+        </Steps.Step>
+        <Steps.Step id="dolor" title="Dolor sit amet">
+          <Prose.P>Duis aute irure dolor in reprehenderit in voluptate velit esse.</Prose.P>
+        </Steps.Step>
       </Steps>
     </Prose>
   ),
+};
+
+/** With `dismissId`, a reader hides a done step's content; its title and number stay. */
+export const Dismissible: Story = {
+  beforeEach: () => {
+    localStorage.removeItem("dismissed:steps-story-ipsum");
+  },
+  render: () => (
+    <Prose>
+      <Steps>
+        <Steps.Step title="Lorem ipsum dolor">
+          <Prose.P>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Prose.P>
+        </Steps.Step>
+        <Steps.Step title="Ipsum dolor sit amet" dismissId="steps-story-ipsum">
+          <Prose.P>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</Prose.P>
+        </Steps.Step>
+        <Steps.Step title="Dolor sit amet">
+          <Prose.P>Duis aute irure dolor in reprehenderit in voluptate velit esse.</Prose.P>
+        </Steps.Step>
+      </Steps>
+    </Prose>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const content = canvas.getByText(/Ut enim ad minim veniam/);
+    await expect(content).toBeVisible();
+
+    await userEvent.click(canvas.getByRole("button", { name: "Dismiss step" }));
+    await expect(content).not.toBeVisible();
+    await expect(canvas.getByRole("heading", { name: "Ipsum dolor sit amet" })).toBeVisible();
+    await expect(localStorage.getItem("dismissed:steps-story-ipsum")).not.toBeNull();
+
+    await userEvent.click(canvas.getByRole("button", { name: "Show step" }));
+    await expect(content).toBeVisible();
+    await expect(localStorage.getItem("dismissed:steps-story-ipsum")).toBeNull();
+  },
 };

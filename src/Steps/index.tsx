@@ -1,6 +1,20 @@
-import * as stylex from "@stylexjs/stylex";
-import { Children, isValidElement, type FC, type ReactNode } from "react";
+"use client";
 
+import { Collapsible } from "@base-ui/react/collapsible";
+import * as stylex from "@stylexjs/stylex";
+import {
+  Children,
+  createContext,
+  isValidElement,
+  useContext,
+  type FC,
+  type ReactNode,
+} from "react";
+import { HiChevronDown, HiXMark } from "react-icons/hi2";
+
+import Button from "../Button";
+import Group from "../Group";
+import useDismissed from "../hooks/useDismissed";
 import Prose from "../Prose";
 import Stack from "../Stack";
 import {
@@ -11,33 +25,46 @@ import {
   prose,
   radii,
   sizes,
-  space,
 } from "../theme/tokens.stylex";
 
 const styles = stylex.create({
   root: {
     marginBlockStart: { default: prose.flow, ":first-child": 0 },
-    marginInlineStart: `calc(${sizes.stepBadge} / 2)`,
-    paddingInlineStart: space.lg,
-    borderInlineStartWidth: 1,
-    borderInlineStartStyle: "solid",
-    borderInlineStartColor: colors.border,
   },
   intro: {
     marginBlockEnd: prose.step,
   },
+  rule: {
+    counterReset: "step",
+    marginInlineStart: `calc(${sizes.stepBadge} / 2)`,
+    paddingInlineStart: sizes.stepsGutter,
+    borderInlineStartWidth: 1,
+    borderInlineStartStyle: "solid",
+    borderInlineStartColor: colors.border,
+  },
   step: {
     position: "relative",
+    counterIncrement: "step",
     marginBlockStart: { default: prose.step, ":first-child": 0 },
+  },
+  title: {
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  panel: {
+    marginBlockStart: prose.flow,
+  },
+  line: {
+    display: "flex",
+    flexShrink: 0,
+    alignItems: "center",
+    height: "1lh",
+    lineHeight: lineHeights.tight,
   },
   marker: {
     position: "absolute",
     insetBlockStart: 0,
-    insetInlineStart: `calc(-1 * ${space.lg} - 0.5px)`,
-    display: "flex",
-    alignItems: "center",
-    height: "1lh",
-    lineHeight: lineHeights.tight,
+    insetInlineStart: `calc(-1 * ${sizes.stepsGutter} - 0.5px)`,
     transform: "translateX(-50%)",
   },
   number: {
@@ -53,6 +80,7 @@ const styles = stylex.create({
     fontWeight: fontWeights.medium,
     lineHeight: 1,
     fontVariantNumeric: "tabular-nums",
+    "::before": { content: "counter(step)" },
   },
 });
 
@@ -61,61 +89,100 @@ const markers = stylex.create({
   h3: { fontSize: prose.h3 },
 });
 
-type Level = keyof typeof markers;
+export type StepsLevel = keyof typeof markers;
 
-const levelOf = (node: ReactNode): Level | null => {
-  if (!isValidElement(node)) {
-    return null;
-  }
-  if (node.type === "h2" || node.type === Prose.H2) {
-    return "h2";
-  }
-  if (node.type === "h3" || node.type === Prose.H3) {
-    return "h3";
-  }
-  return null;
-};
+const LevelContext = createContext<StepsLevel>("h3");
 
-export interface StepsProps {
-  /** `Prose`'s content: each `h3`, or each `h2` when the steps are the page, starts a step. */
+export interface StepProps {
+  /** What the step does: "Install Determinate". */
+  title: ReactNode;
+  /** The title's `id`, to link to it. */
+  id?: string;
+  /**
+   * Lets a reader hide the step's content but not its title, kept hidden in localStorage by this
+   * ID.
+   */
+  dismissId?: string;
   children?: ReactNode;
 }
 
-/** A procedure's numbered steps down a rule. In MDX, add it to `components`. */
-const Steps: FC<StepsProps> = ({ children }) => {
-  const nodes = Children.toArray(children);
-  const first = nodes.findIndex((node) => levelOf(node) !== null);
-  const level = first === -1 ? null : levelOf(nodes[first]);
-
-  const intro = first === -1 ? nodes : nodes.slice(0, first);
-  const steps: ReactNode[][] = [];
-  for (const node of first === -1 ? [] : nodes.slice(first)) {
-    if (levelOf(node) === level) {
-      steps.push([node]);
-    } else {
-      steps.at(-1)?.push(node);
-    }
-  }
+/** One step: its numbered title, then what to do. */
+const Step: FC<StepProps> = ({ title, id, dismissId, children }) => {
+  const level = useContext(LevelContext);
+  const [dismissed, dismiss, restore] = useDismissed(dismissId);
+  const Heading = level === "h2" ? Prose.H2 : Prose.H3;
+  const heading = <Heading id={id}>{title}</Heading>;
 
   return (
-    <div {...stylex.props(styles.root)}>
-      {intro.length > 0 ? (
-        <div {...stylex.props(level === null ? null : styles.intro)}>{intro}</div>
-      ) : null}
-      {level === null ? null : (
-        <Stack as="ol" gap="none">
-          {steps.map((step, index) => (
-            <li key={index} {...stylex.props(styles.step)}>
-              {step}
-              <span aria-hidden="true" {...stylex.props(styles.marker, markers[level])}>
-                <span {...stylex.props(styles.number)}>{index + 1}</span>
-              </span>
-            </li>
-          ))}
-        </Stack>
+    <li {...stylex.props(styles.step)}>
+      {dismissId === undefined ? (
+        <>
+          {heading}
+          <div {...stylex.props(styles.panel)}>{children}</div>
+        </>
+      ) : (
+        <Collapsible.Root open={!dismissed} onOpenChange={(open) => (open ? restore() : dismiss())}>
+          <Group gap="sm" align="start" wrap={false}>
+            <div {...stylex.props(styles.title)}>{heading}</div>
+            <span {...stylex.props(styles.line, markers[level])}>
+              <Collapsible.Trigger
+                render={
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    icon={dismissed ? <HiChevronDown /> : <HiXMark />}
+                    aria-label={dismissed ? "Show step" : "Dismiss step"}
+                  />
+                }
+              />
+            </span>
+          </Group>
+          <Collapsible.Panel hiddenUntilFound {...stylex.props(dismissed ? null : styles.panel)}>
+            {children}
+          </Collapsible.Panel>
+        </Collapsible.Root>
       )}
-    </div>
+      <span aria-hidden="true" {...stylex.props(styles.line, styles.marker, markers[level])}>
+        <span {...stylex.props(styles.number)} />
+      </span>
+    </li>
   );
 };
+
+const isStep = (node: ReactNode): boolean => isValidElement(node) && node.type === Step;
+
+export interface StepsProps {
+  /** Each step's title as an `h3` (the default), or an `h2` when the steps are the page. */
+  level?: StepsLevel;
+  /** `Steps.Step`s, after anything that leads into them, which sits above the rule. */
+  children?: ReactNode;
+}
+
+/** A procedure's numbered steps, down a rule. */
+const Root: FC<StepsProps> = ({ level = "h3", children }) => {
+  const nodes = Children.toArray(children);
+  const first = nodes.findIndex(isStep);
+  const intro = first === -1 ? nodes : nodes.slice(0, first);
+  const steps = first === -1 ? [] : nodes.slice(first);
+
+  return (
+    <LevelContext.Provider value={level}>
+      <div {...stylex.props(styles.root)}>
+        {intro.length > 0 ? (
+          <div {...stylex.props(steps.length > 0 ? styles.intro : null)}>{intro}</div>
+        ) : null}
+        {steps.length > 0 ? (
+          <div {...stylex.props(styles.rule)}>
+            <Stack as="ol" gap="none">
+              {steps}
+            </Stack>
+          </div>
+        ) : null}
+      </div>
+    </LevelContext.Provider>
+  );
+};
+
+const Steps = Object.assign(Root, { Step });
 
 export default Steps;

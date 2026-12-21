@@ -86,7 +86,7 @@ export {
   proseComponents,
 } from "./Prose";
 export { type SearchButtonProps, default as SearchButton } from "./SearchButton";
-export { type StepsProps, default as Steps } from "./Steps";
+export { type StepProps, type StepsLevel, type StepsProps, default as Steps } from "./Steps";
 export {
   type TabsLinkProps,
   type TabsListProps,

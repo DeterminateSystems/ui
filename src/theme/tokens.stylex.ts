@@ -296,6 +296,8 @@ export const sizes = stylex.defineVars({
   cardMax: "48rem",
   /** A step's number, in `Steps`. */
   stepBadge: step(7),
+  /** Between `Steps`' rule and its content. */
+  stepsGutter: step(7),
 });
 
 export const radii = stylex.defineVars({
