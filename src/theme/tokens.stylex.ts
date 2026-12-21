@@ -209,19 +209,39 @@ export const scale = stylex.defineVars({
 /** `step(4)` is 1rem. */
 const step = (n: number) => `calc(${scale.unit} * ${n})`;
 
+/** Each `space` token's count of steps, for the tokens worked out from them. */
+const spaceSteps = {
+  xxs: 1,
+  xs: 2,
+  sm: 3,
+  md: 4,
+  lg: 6,
+  xl: 8,
+  "2xl": 10,
+  "3xl": 12,
+  "4xl": 16,
+  "5xl": 20,
+  "6xl": 24,
+} as const;
+
 export const space = stylex.defineVars({
-  xxs: step(1),
-  xs: step(2),
-  sm: step(3),
-  md: step(4),
-  lg: step(6),
-  xl: step(8),
-  "2xl": step(10),
-  "3xl": step(12),
-  "4xl": step(16),
-  "5xl": step(20),
-  "6xl": step(24),
+  xxs: step(spaceSteps.xxs),
+  xs: step(spaceSteps.xs),
+  sm: step(spaceSteps.sm),
+  md: step(spaceSteps.md),
+  lg: step(spaceSteps.lg),
+  xl: step(spaceSteps.xl),
+  "2xl": step(spaceSteps["2xl"]),
+  "3xl": step(spaceSteps["3xl"]),
+  "4xl": step(spaceSteps["4xl"]),
+  "5xl": step(spaceSteps["5xl"]),
+  "6xl": step(spaceSteps["6xl"]),
 });
+
+/** The count of steps in each size that other tokens are worked out from. */
+const sizeSteps = {
+  badgeSm: 5,
+} as const;
 
 export const sizes = stylex.defineVars({
   control: step(9),
@@ -230,7 +250,9 @@ export const sizes = stylex.defineVars({
   dot: step(2.5),
   controlSm: step(8),
   /** A badge's height, beside text and beside a heading. */
-  badgeSm: step(5),
+  badgeSm: step(sizeSteps.badgeSm),
+  /** A `Timestamp`'s zone, `xxs` shorter than the badge it sits in. */
+  timestampZone: step(sizeSteps.badgeSm - spaceSteps.xxs),
   badge: step(6),
   iconXs: step(3.5),
   iconSm: step(4),

@@ -58,7 +58,7 @@ const styles = stylex.create({
   zone: {
     display: "inline-flex",
     alignItems: "center",
-    height: `calc(${sizes.badgeSm} - 4px)`,
+    height: sizes.timestampZone,
     paddingInline: space.xs,
     borderRadius: radii.full,
     fontSize: fontSizes.xs,
