@@ -18,7 +18,7 @@ import { colors, media, space } from "../theme/tokens.stylex";
 const styles = stylex.create({
   // The icons, not their buttons' padding, line up with the text around them.
   row: {
-    marginInline: `calc(-1 * ${space.xs})`,
+    marginInline: space["-xs"],
   },
   list: {
     display: "flex",
