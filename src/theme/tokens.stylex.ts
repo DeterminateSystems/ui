@@ -235,6 +235,8 @@ export const prose = stylex.defineVars({
   cellInline: "0.75em",
   /** Between a quote or figure and its caption. */
   caption: "0.5em",
+  /** Between `Steps`' steps, as above an `h3` (32px at 16px). */
+  step: "2em",
 });
 
 /** Spacing, sizes, and radii are steps of this unit. */
@@ -292,6 +294,8 @@ export const sizes = stylex.defineVars({
   containerXl: "80rem",
   container2xl: "90rem",
   cardMax: "48rem",
+  /** A step's number, in `Steps`. */
+  stepBadge: step(7),
 });
 
 export const radii = stylex.defineVars({
