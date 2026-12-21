@@ -65,8 +65,7 @@ const styles = stylex.create({
   marker: {
     position: "absolute",
     insetBlockStart: 0,
-    insetInlineStart: `calc(-1 * ${sizes.stepsGutter} - 0.5px)`,
-    transform: "translateX(-50%)",
+    insetInlineStart: `calc(-1 * ${sizes.stepsGutter} - 0.5px - ${sizes.stepBadge} / 2)`,
   },
   number: {
     display: "flex",
