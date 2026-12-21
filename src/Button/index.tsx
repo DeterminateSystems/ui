@@ -12,7 +12,6 @@ import {
   lineHeights,
   media,
   radii,
-  scale,
   sizes,
   space,
 } from "../theme/tokens.stylex";
@@ -97,21 +96,21 @@ const styles = stylex.create({
   // With an icon, the leading padding narrows by half a step (2px), so the
   // pair looks centered: an icon's glyph has a pixel or so of space of its
   // own, which a label's edge doesn't. A whole step put it against the edge.
-  smIcon: { paddingInlineStart: `calc(${space.sm} - ${scale.unit} / 2)` },
-  mdIcon: { paddingInlineStart: `calc(${space.md} - ${scale.unit} / 2)` },
+  smIcon: { paddingInlineStart: sizes.buttonIconSm },
+  mdIcon: { paddingInlineStart: sizes.buttonIconMd },
   lgIcon: {
     paddingInlineStart: {
-      default: `calc(${space.lg} - ${scale.unit} / 2)`,
-      [media.sm]: `calc(${space.xl} - ${scale.unit} / 2)`,
+      default: sizes.buttonIconLg,
+      [media.sm]: sizes.buttonIconXl,
     },
   },
   // The same, at the end, for an icon after the label.
-  smEndIcon: { paddingInlineEnd: `calc(${space.sm} - ${scale.unit} / 2)` },
-  mdEndIcon: { paddingInlineEnd: `calc(${space.md} - ${scale.unit} / 2)` },
+  smEndIcon: { paddingInlineEnd: sizes.buttonIconSm },
+  mdEndIcon: { paddingInlineEnd: sizes.buttonIconMd },
   lgEndIcon: {
     paddingInlineEnd: {
-      default: `calc(${space.lg} - ${scale.unit} / 2)`,
-      [media.sm]: `calc(${space.xl} - ${scale.unit} / 2)`,
+      default: sizes.buttonIconLg,
+      [media.sm]: sizes.buttonIconXl,
     },
   },
 
