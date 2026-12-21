@@ -286,6 +286,11 @@ export const sizes = stylex.defineVars({
   logoVerticalMd: step(24),
   logoVerticalLg: step(32),
   input: step(10),
+  /** A button's padding beside its icon: its own, less half a step, `sm` to `xl`. */
+  buttonIconSm: step(3 - 0.5),
+  buttonIconMd: step(4 - 0.5),
+  buttonIconLg: step(6 - 0.5),
+  buttonIconXl: step(8 - 0.5),
   containerSm: "40rem",
   containerMd: "48rem",
   containerLg: "64rem",
