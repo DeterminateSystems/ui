@@ -14,6 +14,7 @@ const styles = stylex.create({
   alignCenter: { alignItems: "center" },
   alignEnd: { alignItems: "flex-end" },
   alignBaseline: { alignItems: "baseline" },
+  alignStretch: { alignItems: "stretch" },
 
   justifyStart: { justifyContent: "flex-start" },
   justifyCenter: { justifyContent: "center" },
@@ -26,6 +27,7 @@ const aligns = {
   center: styles.alignCenter,
   end: styles.alignEnd,
   baseline: styles.alignBaseline,
+  stretch: styles.alignStretch,
 } as const;
 
 const justifies = {

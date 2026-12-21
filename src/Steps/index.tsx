@@ -30,23 +30,29 @@ import {
 
 const styles = stylex.create({
   root: {
+    counterReset: "step",
     marginBlockStart: { default: prose.flow, ":first-child": 0 },
   },
   intro: {
     marginBlockEnd: prose.step,
   },
-  rule: {
-    counterReset: "step",
-    marginInlineStart: `calc(${sizes.stepBadge} / 2)`,
-    paddingInlineStart: sizes.stepsGutter,
-    borderInlineStartWidth: 1,
-    borderInlineStartStyle: "solid",
-    borderInlineStartColor: colors.border,
+  marker: {
+    display: "grid",
+    justifyItems: "center",
+    flexShrink: 0,
+    width: sizes.stepBadge,
   },
-  step: {
-    position: "relative",
-    counterIncrement: "step",
-    marginBlockStart: { default: prose.step, ":first-child": 0 },
+  rule: {
+    gridArea: "1 / 1",
+    width: 1,
+    backgroundColor: colors.border,
+  },
+  content: {
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  spaced: {
+    paddingBlockEnd: prose.step,
   },
   title: {
     flexGrow: 1,
@@ -62,12 +68,11 @@ const styles = stylex.create({
     height: "1lh",
     lineHeight: lineHeights.tight,
   },
-  marker: {
-    position: "absolute",
-    insetBlockStart: 0,
-    insetInlineStart: `calc(-1 * ${sizes.stepsGutter} - 0.5px - ${sizes.stepBadge} / 2)`,
+  numberLine: {
+    gridArea: "1 / 1",
   },
   number: {
+    counterIncrement: "step",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
@@ -92,6 +97,7 @@ const markers = stylex.create({
 export type StepsLevel = keyof typeof markers;
 
 const LevelContext = createContext<StepsLevel>("h3");
+const LastContext = createContext(false);
 
 export interface StepProps {
   /** What the step does: "Install Determinate". */
@@ -109,6 +115,7 @@ export interface StepProps {
 /** One step: its numbered title, then what to do. */
 const Step: FC<StepProps> = ({ title, id, dismissId, children }) => {
   const level = useContext(LevelContext);
+  const last = useContext(LastContext);
   const [dismissed, dismiss, restore] = useDismissed(dismissId);
   useEffect(() => {
     if (dismissed) {
@@ -119,42 +126,50 @@ const Step: FC<StepProps> = ({ title, id, dismissId, children }) => {
   const heading = <Heading id={id}>{title}</Heading>;
 
   return (
-    <li {...stylex.props(styles.step)}>
-      {dismissId === undefined ? (
-        <>
-          {heading}
-          <div {...stylex.props(styles.panel)}>{children}</div>
-        </>
-      ) : (
-        <Collapsible.Root open={!dismissed} onOpenChange={(open) => (open ? restore() : dismiss())}>
-          <Group gap="sm" align="start" wrap={false}>
-            <div {...stylex.props(styles.title)}>{heading}</div>
-            <span {...stylex.props(styles.line, markers[level])}>
-              <Collapsible.Trigger
-                render={
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    icon={dismissed ? <HiChevronDown /> : <HiXMark />}
-                    aria-label={dismissed ? "Show step" : "Dismiss step"}
-                  />
-                }
-              />
-            </span>
-          </Group>
-          <Collapsible.Panel
-            hiddenUntilFound
-            data-dismissed-step={dismissId}
-            {...stylex.props(dismissed ? null : styles.panel)}
-          >
-            {children}
-          </Collapsible.Panel>
-        </Collapsible.Root>
-      )}
-      <span aria-hidden="true" {...stylex.props(styles.line, styles.marker, markers[level])}>
-        <span {...stylex.props(styles.number)} />
+    <Group as="li" gap="md" align="stretch" wrap={false}>
+      <span aria-hidden="true" {...stylex.props(styles.marker)}>
+        <span {...stylex.props(styles.rule)} />
+        <span {...stylex.props(styles.line, styles.numberLine, markers[level])}>
+          <span {...stylex.props(styles.number)} />
+        </span>
       </span>
-    </li>
+      <div {...stylex.props(styles.content, last ? null : styles.spaced)}>
+        {dismissId === undefined ? (
+          <>
+            {heading}
+            <div {...stylex.props(styles.panel)}>{children}</div>
+          </>
+        ) : (
+          <Collapsible.Root
+            open={!dismissed}
+            onOpenChange={(open) => (open ? restore() : dismiss())}
+          >
+            <Group gap="sm" align="start" wrap={false}>
+              <div {...stylex.props(styles.title)}>{heading}</div>
+              <span {...stylex.props(styles.line, markers[level])}>
+                <Collapsible.Trigger
+                  render={
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      icon={dismissed ? <HiChevronDown /> : <HiXMark />}
+                      aria-label={dismissed ? "Show step" : "Dismiss step"}
+                    />
+                  }
+                />
+              </span>
+            </Group>
+            <Collapsible.Panel
+              hiddenUntilFound
+              data-dismissed-step={dismissId}
+              {...stylex.props(dismissed ? null : styles.panel)}
+            >
+              {children}
+            </Collapsible.Panel>
+          </Collapsible.Root>
+        )}
+      </div>
+    </Group>
   );
 };
 
@@ -181,11 +196,16 @@ const Root: FC<StepsProps> = ({ level = "h3", children }) => {
           <div {...stylex.props(steps.length > 0 ? styles.intro : null)}>{intro}</div>
         ) : null}
         {steps.length > 0 ? (
-          <div {...stylex.props(styles.rule)}>
-            <Stack as="ol" gap="none">
-              {steps}
-            </Stack>
-          </div>
+          <Stack as="ol" gap="none">
+            {steps.map((step, index) => (
+              <LastContext.Provider
+                key={isValidElement(step) ? step.key : index}
+                value={index === steps.length - 1}
+              >
+                {step}
+              </LastContext.Provider>
+            ))}
+          </Stack>
         ) : null}
       </div>
     </LevelContext.Provider>
