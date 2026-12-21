@@ -286,6 +286,12 @@ export const sizes = stylex.defineVars({
   logoVerticalMd: step(24),
   logoVerticalLg: step(32),
   input: step(10),
+  /** A switch's track, its width then its height, and the gap around its thumb. */
+  switchWidthSm: step(7),
+  switchHeightSm: step(4),
+  switchWidthMd: step(9),
+  switchHeightMd: step(5),
+  switchInset: step(0.5),
   containerSm: "40rem",
   containerMd: "48rem",
   containerLg: "64rem",
