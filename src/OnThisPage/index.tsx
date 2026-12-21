@@ -5,13 +5,13 @@ import { useEffect, useState, type FC, type ReactNode } from "react";
 
 import Stack from "../Stack";
 import { focusRing, transition } from "../theme/styles";
-import { colors, fontSizes, fontWeights, radii, scale, sizes, space } from "../theme/tokens.stylex";
+import { colors, fontSizes, fontWeights, radii, sizes, space } from "../theme/tokens.stylex";
 
 const styles = stylex.create({
   heading: {
     display: "flex",
     alignItems: "center",
-    gap: `calc(${scale.unit} * 1.5)`,
+    gap: sizes.onThisPageGap,
     margin: 0,
     marginBlockEnd: space.md,
     fontSize: fontSizes.xs,
@@ -27,7 +27,7 @@ const styles = stylex.create({
   link: {
     position: "relative",
     display: "block",
-    paddingBlock: `calc(${scale.unit} * 0.5)`,
+    paddingBlock: sizes.onThisPageLink,
     fontSize: fontSizes.sm,
     lineHeight: "1.25rem",
     textDecoration: "none",

@@ -217,31 +217,55 @@ export const scale = stylex.defineVars({
 /** `step(4)` is 1rem. */
 const step = (n: number) => `calc(${scale.unit} * ${n})`;
 
+/** Each `space` token's count of steps, for the tokens worked out from them. */
+const spaceSteps = {
+  xxs: 1,
+  xs: 2,
+  sm: 3,
+  md: 4,
+  lg: 6,
+  xl: 8,
+  "2xl": 10,
+  "3xl": 12,
+  "4xl": 16,
+  "5xl": 20,
+  "6xl": 24,
+} as const;
+
 export const space = stylex.defineVars({
-  xxs: step(1),
-  xs: step(2),
-  sm: step(3),
-  md: step(4),
-  lg: step(6),
-  xl: step(8),
-  "2xl": step(10),
-  "3xl": step(12),
-  "4xl": step(16),
-  "5xl": step(20),
-  "6xl": step(24),
+  xxs: step(spaceSteps.xxs),
+  xs: step(spaceSteps.xs),
+  sm: step(spaceSteps.sm),
+  md: step(spaceSteps.md),
+  lg: step(spaceSteps.lg),
+  xl: step(spaceSteps.xl),
+  "2xl": step(spaceSteps["2xl"]),
+  "3xl": step(spaceSteps["3xl"]),
+  "4xl": step(spaceSteps["4xl"]),
+  "5xl": step(spaceSteps["5xl"]),
+  "6xl": step(spaceSteps["6xl"]),
+  /** Pulls a part outward, past its container's padding. */
+  "-xxs": step(-spaceSteps.xxs),
+  "-xs": step(-spaceSteps.xs),
 });
+
+/** The count of steps in each size that other tokens are worked out from. */
+const sizeSteps = {
+  controlSm: 8,
+  iconSm: 4,
+} as const;
 
 export const sizes = stylex.defineVars({
   control: step(9),
   cardIcon: step(12),
   /** A terminal window's control dots. */
   dot: step(2.5),
-  controlSm: step(8),
+  controlSm: step(sizeSteps.controlSm),
   /** A badge's height, beside text and beside a heading. */
   badgeSm: step(5),
   badge: step(6),
   iconXs: step(3.5),
-  iconSm: step(4),
+  iconSm: step(sizeSteps.iconSm),
   iconMd: step(4.5),
   iconLg: step(6),
   busySm: step(4),
@@ -266,6 +290,12 @@ export const sizes = stylex.defineVars({
   cardMax: "48rem",
   /** The navbar's height, as security.determinate.systems' is. */
   navbar: step(18),
+  /** A `SideNav` caret button: `controlSm` less `xxs`, and the room either side of its icon. */
+  caretButton: step(sizeSteps.controlSm - spaceSteps.xxs),
+  caretButtonInset: step((sizeSteps.controlSm - spaceSteps.xxs - sizeSteps.iconSm) / 2),
+  /** The gaps in `OnThisPage`, between `xxs` and `xs`. */
+  onThisPageGap: step(1.5),
+  onThisPageLink: step(0.5),
   /** How narrow a menu may get: wide enough for "Settings", and a badge. */
   menuMin: step(48),
 });

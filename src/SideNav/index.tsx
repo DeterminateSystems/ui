@@ -49,7 +49,7 @@ const styles = stylex.create({
     justifyContent: "space-between",
     gap: space.xs,
     // Puts its caret where a caret button's sits.
-    paddingInlineEnd: `calc((${sizes.controlSm} - ${space.xxs} - ${sizes.iconSm}) / 2)`,
+    paddingInlineEnd: sizes.caretButtonInset,
     textAlign: "start",
     cursor: "pointer",
   },
@@ -87,7 +87,7 @@ const styles = stylex.create({
     display: "grid",
     placeItems: "center",
     flexShrink: 0,
-    width: `calc(${sizes.controlSm} - ${space.xxs})`,
+    width: sizes.caretButton,
     borderRadius: radii.md,
     color: "inherit",
     cursor: "pointer",
