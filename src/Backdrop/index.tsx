@@ -81,19 +81,24 @@ const crops = {
   },
 } as const;
 
-/** The brandmark's hexagons, for a component to put behind its visual. */
-export type BackdropLook =
-  | {
-      /** `tonal`: the hexagons in shades of one tone. `pale`: one of them, on a tint. */
-      backdrop?: "tonal" | "pale";
-      /** `blue` (the default), `violet`, or `orange`. */
-      tone?: BackdropTone;
-    }
-  | {
-      /** `brand`: the hexagons in the brand's own colors. The loudest: once a page. */
-      backdrop?: "brand";
-      tone?: never;
-    };
+interface TonedLook {
+  /** `tonal`: the hexagons in shades of one tone. `pale`: one of them, on a tint. */
+  backdrop: "tonal" | "pale";
+  /** `blue` (the default), `violet`, or `orange`. */
+  tone?: BackdropTone;
+}
+
+interface BrandLook {
+  /** `brand`: the hexagons in the brand's own colors. The loudest: once a page. */
+  backdrop: "brand";
+  tone?: never;
+}
+
+/** The hexagons behind a component's visual, `tonal` unless it says otherwise. */
+export type TonalByDefault = TonedLook | BrandLook | { backdrop?: undefined; tone?: BackdropTone };
+
+/** The same, but `brand` unless it says otherwise, so a `tone` needs a `backdrop` that has one. */
+export type BrandByDefault = TonedLook | BrandLook | { backdrop?: undefined; tone?: never };
 
 export interface BackdropProps {
   look: "tonal" | "brand" | "pale";

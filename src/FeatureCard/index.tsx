@@ -1,9 +1,9 @@
 import type { FC, ReactNode } from "react";
 
-import Backdrop, { type BackdropLook } from "../Backdrop";
+import Backdrop, { type TonalByDefault } from "../Backdrop";
 import Card from "../Card";
 
-export type FeatureCardProps = BackdropLook & {
+export type FeatureCardProps = TonalByDefault & {
   /** The visual's side: `end` (the default) or `start`, from `md` up, or `top` at every width. */
   side?: "start" | "end" | "top";
   /** The copy, in `Card`'s parts: a `Card.Header`, and a `Card.Footer` with a `Button` or two. */

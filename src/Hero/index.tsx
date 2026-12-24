@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import type { FC, ReactNode } from "react";
 
-import Backdrop, { type BackdropLook } from "../Backdrop";
+import Backdrop, { type BrandByDefault } from "../Backdrop";
 import Card from "../Card";
 import Grid from "../Grid";
 import Stack from "../Stack";
@@ -102,7 +102,7 @@ const Root: FC<HeroProps> = ({ align = "start", padding = "base", aside, childre
   );
 };
 
-export type HeroVisualProps = BackdropLook & {
+export type HeroVisualProps = BrandByDefault & {
   /** A `CodeBlock`, a `Card` with `filled`, or an image. */
   children: ReactNode;
 };
