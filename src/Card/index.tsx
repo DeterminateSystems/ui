@@ -26,6 +26,7 @@ import {
   fonts,
   lineHeights,
   media,
+  mediaSteps,
   radii,
   sizes,
   space,
@@ -118,8 +119,10 @@ const styles = stylex.create({
   partLg: {
     paddingInline: {
       default: space.lg,
-      [media.sm]: space.xl,
-      [media.lg]: space["3xl"],
+      [mediaSteps.sm]: space.xl,
+      [mediaSteps.md]: space.xl,
+      [mediaSteps.lg]: space["3xl"],
+      [mediaSteps.xl]: space["3xl"],
     },
   },
   // Ruled off from the body, the rule running the card's full width.
@@ -135,8 +138,10 @@ const styles = stylex.create({
   dividedLg: {
     paddingTop: {
       default: space.lg,
-      [media.sm]: space.xl,
-      [media.lg]: space["3xl"],
+      [mediaSteps.sm]: space.xl,
+      [mediaSteps.md]: space.xl,
+      [mediaSteps.lg]: space["3xl"],
+      [mediaSteps.xl]: space["3xl"],
     },
   },
 
@@ -231,8 +236,10 @@ const styles = stylex.create({
   columnLg: {
     padding: {
       default: space.lg,
-      [media.sm]: space.xl,
-      [media.lg]: space["3xl"],
+      [mediaSteps.sm]: space.xl,
+      [mediaSteps.md]: space.xl,
+      [mediaSteps.lg]: space["3xl"],
+      [mediaSteps.xl]: space["3xl"],
     },
   },
   // The rule after every column but the last: along its foot while they
@@ -342,8 +349,10 @@ const paddings = stylex.create({
   lg: {
     paddingBlock: {
       default: space.lg,
-      [media.sm]: space.xl,
-      [media.lg]: space["3xl"],
+      [mediaSteps.sm]: space.xl,
+      [mediaSteps.md]: space.xl,
+      [mediaSteps.lg]: space["3xl"],
+      [mediaSteps.xl]: space["3xl"],
     },
   },
 });
