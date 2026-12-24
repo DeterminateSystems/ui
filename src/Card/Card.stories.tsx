@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { FaGithub, FaMicrosoft } from "react-icons/fa6";
 import { HiCommandLine, HiCube, HiShieldCheck } from "react-icons/hi2";
 import { SiOkta } from "react-icons/si";
+import { expect } from "storybook/test";
 
 import { phoneModes } from "../../.storybook/modes";
 import Badge from "../Badge";
@@ -93,6 +94,23 @@ export const Link: Story = {
       </Card.Header>
     </Card>
   ),
+};
+
+/** `filled` and a link: it keeps its background. */
+export const FilledLink: Story = {
+  tags: ["!dev", "!autodocs"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <Card filled href="#" data-testid="card">
+      <Card.Header>
+        <Card.Title>Duis aute irure</Card.Title>
+      </Card.Header>
+    </Card>
+  ),
+  play: async ({ canvas }) => {
+    const { backgroundColor } = getComputedStyle(canvas.getByTestId("card"));
+    await expect(backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
+  },
 };
 
 /** A badge in the upper right corner, beside the title. */

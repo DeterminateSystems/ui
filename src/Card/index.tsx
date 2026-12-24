@@ -93,6 +93,12 @@ const styles = stylex.create({
     outlineOffset: 2,
     outlineColor: colors.ring,
   },
+  linkedFilled: {
+    backgroundColor: {
+      default: colors.card,
+      ":has([data-card-link]:hover)": colors.muted,
+    },
+  },
   titleLink: {
     color: "inherit",
     textDecoration: "none",
@@ -438,7 +444,7 @@ const Card = ({
           filled && styles.filled,
           padding === "base" && paddings[size],
           columns && styles.hasColumns,
-          href !== undefined && styles.linked,
+          href !== undefined && [styles.linked, filled && styles.linkedFilled],
         )}
       >
         <Stack gap={gaps[padding]}>{children}</Stack>
