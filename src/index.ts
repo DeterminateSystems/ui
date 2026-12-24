@@ -21,6 +21,7 @@ export {
   default as Callout,
 } from "./Callout";
 export { type BackdropTone } from "./Backdrop";
+export { type CallToActionProps, default as CallToAction } from "./CallToAction";
 export {
   type CardColumnProps,
   type CardColumnsProps,

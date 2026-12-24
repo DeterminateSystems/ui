@@ -16,6 +16,11 @@ const styles = stylex.create({
     filter: `blur(${space.xl})`,
     opacity: 0.7,
   },
+  // On the page's own ground, where the glow shows more.
+  hazeOpen: {
+    filter: `blur(${space.lg})`,
+    opacity: 0.4,
+  },
   middle: { fillOpacity: 0.86 },
 });
 
@@ -74,10 +79,12 @@ const crops = {
   all: {
     end: "524 833 3493 2460",
     start: "1285 1026 3493 2460",
+    open: "-900 1000 5000 2674",
   },
   one: {
     end: "-6 1254 3493 2460",
     start: "1513 570 3493 2460",
+    open: "-900 1000 5000 2674",
   },
 } as const;
 
@@ -98,7 +105,8 @@ export type BackdropLook =
 export interface BackdropProps {
   look: "tonal" | "brand" | "pale";
   tone?: BackdropTone;
-  crop: "start" | "end";
+  /** `open` has no ground: the hexagons are on the page's own, clear of the start. */
+  crop: "start" | "end" | "open";
 }
 
 interface ArtProps extends BackdropProps {
@@ -108,12 +116,14 @@ interface ArtProps extends BackdropProps {
 const Art: FC<ArtProps> = ({ look, tone = "blue", crop, hazy = false }) => {
   const fills = look === "brand" ? mark : tones[tone];
   const one = look === "pale";
+  const open = crop === "open";
+  const ground = one ? pale[tone] : fills.ground;
   return (
     <svg
       aria-hidden="true"
       viewBox={(one ? crops.one : crops.all)[crop]}
-      preserveAspectRatio="xMidYMid slice"
-      {...stylex.props(styles.art, one ? pale[tone] : fills.ground, hazy && styles.haze)}
+      preserveAspectRatio={open ? "xMinYMid slice" : "xMidYMid slice"}
+      {...stylex.props(styles.art, !open && ground, hazy && [styles.haze, open && styles.hazeOpen])}
     >
       {one ? (
         <polygon points={hexagons.magenta} {...stylex.props(bright[tone])} />
