@@ -24,6 +24,7 @@ import {
   fontSizes,
   fontWeights,
   fonts,
+  layers,
   lineHeights,
   media,
   mediaSteps,
@@ -67,6 +68,7 @@ const styles = stylex.create({
   card: {
     display: "grid",
     gridTemplateColumns: "minmax(0, 1fr)",
+    isolation: "isolate",
   },
   // Over a color or a picture, so it needs a background of its own.
   filled: {
@@ -295,17 +297,31 @@ const styles = stylex.create({
   centered: {
     alignContent: "center",
   },
-  // A backdrop fills the column, behind its contents and no further.
+  // A backdrop and the contents share one cell, the backdrop behind. Neither the column nor the
+  // contents are positioned, so a linked card's title still stretches over the whole card.
   backed: {
-    position: "relative",
-    overflow: "hidden",
-    isolation: "isolate",
+    display: "grid",
+    gridTemplateColumns: "minmax(0, 1fr)",
+    padding: 0,
   },
+  backdrop: {
+    position: "relative",
+    zIndex: layers.behind,
+    gridArea: "1 / 1",
+    overflow: "hidden",
+  },
+  overBackdrop: { gridArea: "1 / 1" },
   // Gone while the columns stack, on a phone.
   hiddenStacked: {
     display: {
       default: "none",
       [media.md]: "block",
+    },
+  },
+  backedHiddenStacked: {
+    display: {
+      default: "none",
+      [media.md]: "grid",
     },
   },
 
@@ -692,27 +708,37 @@ const Column: FC<CardColumnProps> = ({
 }) => {
   const card = useContext(CardContext);
   const { divided, reverse, stacked } = useContext(ColumnsContext);
+  const contents = [
+    styles.column,
+    card.size === "lg" && styles.columnLg,
+    align === "center" && styles.centered,
+  ];
+  const parts = <Stack gap="lg">{children}</Stack>;
 
   return (
     <CardContext.Provider value={{ ...card, inCard: false }}>
       <div
         {...rest}
         {...stylex.props(
-          styles.column,
-          card.size === "lg" && styles.columnLg,
+          backdrop ? styles.backed : contents,
           divided && [
             styles.ruled,
             stacked && styles.ruledStacked,
             reverse && styles.ruledReversed,
           ],
           reverse && styles.reversed,
-          align === "center" && styles.centered,
-          backdrop ? styles.backed : null,
           hideWhenStacked && styles.hiddenStacked,
+          hideWhenStacked && backdrop ? styles.backedHiddenStacked : null,
         )}
       >
-        {backdrop}
-        <Stack gap="lg">{children}</Stack>
+        {backdrop ? (
+          <>
+            <div {...stylex.props(styles.backdrop)}>{backdrop}</div>
+            <div {...stylex.props(contents, styles.overBackdrop)}>{parts}</div>
+          </>
+        ) : (
+          parts
+        )}
       </div>
     </CardContext.Provider>
   );

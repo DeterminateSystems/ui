@@ -2,13 +2,12 @@ import * as stylex from "@stylexjs/stylex";
 import type { FC } from "react";
 
 import { hexagons } from "../Brandmark/hexagons";
-import { backdrops, brand, layers, space } from "../theme/tokens.stylex";
+import { backdrops, brand, space } from "../theme/tokens.stylex";
 
 const styles = stylex.create({
   art: {
     position: "absolute",
     inset: 0,
-    zIndex: layers.behind,
     width: "100%",
     height: "100%",
   },

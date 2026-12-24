@@ -223,6 +223,44 @@ export const Columns: Story = {
   ),
 };
 
+/** A linked card is a link all over, whichever column has the title or a backdrop. */
+export const LinkedColumns: Story = {
+  tags: ["!dev", "!autodocs"],
+  parameters: { maxWidth: "52rem", chromatic: { disableSnapshot: true } },
+  render: () => (
+    <Stack>
+      <Card href="#" data-testid="title-over-backdrop">
+        <Card.Columns>
+          <Card.Column backdrop={<span />}>
+            <Card.Title>Duis aute irure</Card.Title>
+          </Card.Column>
+          <Card.Column>Totam rem</Card.Column>
+        </Card.Columns>
+      </Card>
+      <Card href="#" data-testid="title-beside-backdrop">
+        <Card.Columns>
+          <Card.Column>
+            <Card.Title>Aperiam eaque</Card.Title>
+          </Card.Column>
+          <Card.Column backdrop={<span />}>Ipsa quae</Card.Column>
+        </Card.Columns>
+      </Card>
+    </Stack>
+  ),
+  play: async ({ canvas }) => {
+    for (const id of ["title-over-backdrop", "title-beside-backdrop"]) {
+      const { left, top, width, height } = canvas.getByTestId(id).getBoundingClientRect();
+      for (const x of [0.04, 0.96]) {
+        const hit = document.elementFromPoint(
+          left + width * x,
+          top + height * (x < 0.5 ? 0.1 : 0.9),
+        );
+        await expect(hit?.closest("a")).not.toBeNull();
+      }
+    }
+  },
+};
+
 const providers = [
   { icon: <FaGithub />, name: "Lorem" },
   { icon: <FaMicrosoft />, name: "Ipsum dolor" },
