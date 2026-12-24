@@ -26,6 +26,7 @@ export {
   type CardColumnProps,
   type CardColumnsProps,
   type CardCornersProps,
+  type CardDescriptionProps,
   type CardFooterProps,
   type CardHeaderProps,
   type CardIconProps,
@@ -96,6 +97,7 @@ export {
   default as Prose,
   proseComponents,
 } from "./Prose";
+export { type ResourceCardProps, default as ResourceCard } from "./ResourceCard";
 export { type SearchButtonProps, default as SearchButton } from "./SearchButton";
 export {
   type TabsLinkProps,

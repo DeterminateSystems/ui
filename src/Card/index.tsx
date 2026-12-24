@@ -125,6 +125,7 @@ const styles = stylex.create({
       [mediaSteps.xl]: space["3xl"],
     },
   },
+  footer: { marginBlockStart: "auto" },
   // Ruled off from the body, the rule running the card's full width.
   divided: {
     paddingTop: {
@@ -162,6 +163,12 @@ const styles = stylex.create({
     lineHeight: lineHeights.normal,
     color: colors.mutedForeground,
   },
+  clamped: (lines: number) => ({
+    display: "-webkit-box",
+    overflow: "hidden",
+    WebkitBoxOrient: "vertical",
+    WebkitLineClamp: lines,
+  }),
   descriptionLg: {
     fontSize: { default: fontSizes.base, [media.lg]: fontSizes.lg },
     lineHeight: lineHeights.relaxed,
@@ -499,11 +506,23 @@ const Title: FC<CardTitleProps> = ({ as: Element = "h3", children, ...rest }) =>
   );
 };
 
+export interface CardDescriptionProps extends PartProps<HTMLParagraphElement> {
+  /** Cut it off after this many lines, for cards in a row. A screen reader still hears it all. */
+  lines?: number;
+}
+
 /** A line under the title, in a quieter color. */
-const Description: FC<PartProps<HTMLParagraphElement>> = (props) => {
+const Description: FC<CardDescriptionProps> = ({ lines, ...props }) => {
   const { size } = useContext(CardContext);
   return (
-    <p {...props} {...stylex.props(styles.description, size === "lg" && styles.descriptionLg)} />
+    <p
+      {...props}
+      {...stylex.props(
+        styles.description,
+        size === "lg" && styles.descriptionLg,
+        lines !== undefined && styles.clamped(lines),
+      )}
+    />
   );
 };
 
@@ -513,17 +532,25 @@ const Body: FC<PartProps> = (props) => <div {...props} {...stylex.props(usePart(
 export interface CardFooterProps extends PartProps {
   /** Rule the footer off from what's above it. */
   divided?: boolean;
+  /** `between` sends the first and last to either side. Defaults to `start`. */
+  justify?: "start" | "between";
 }
 
-/** Actions or details, at the bottom, in a row. */
-const Footer: FC<CardFooterProps> = ({ divided = false, children, ...rest }) => {
+/** Actions or details, in a row, at the bottom however tall the card. */
+const Footer: FC<CardFooterProps> = ({ divided = false, justify = "start", children, ...rest }) => {
   const { size } = useContext(CardContext);
   return (
     <div
       {...rest}
-      {...stylex.props(usePart(), divided && [styles.divided, size === "lg" && styles.dividedLg])}
+      {...stylex.props(
+        styles.footer,
+        usePart(),
+        divided && [styles.divided, size === "lg" && styles.dividedLg],
+      )}
     >
-      <Group gap="sm">{children}</Group>
+      <Group gap="sm" justify={justify}>
+        {children}
+      </Group>
     </div>
   );
 };
