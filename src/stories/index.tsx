@@ -99,7 +99,7 @@ export const Text: FC<TextProps> = ({ size = "base", muted, children }) => (
 
 interface HeadingProps {
   as?: "h2" | "h3" | "h4";
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md" | "lg" | "section";
   children: ReactNode;
 }
 
@@ -107,6 +107,8 @@ const headingSizes = stylex.create({
   sm: { fontSize: fontSizes.sm },
   md: {},
   lg: { fontSize: fontSizes.xxl },
+  // As a landing page's sections have, such as `FeatureGrid`.
+  section: { fontSize: fontSizes.section, letterSpacing: "-0.02em" },
 });
 
 export const Heading: FC<HeadingProps> = ({ as: Element = "h2", size = "md", children }) => (

@@ -22,8 +22,9 @@ import Group from "../Group";
 import Hero from "../Hero";
 import Logo from "../Logo";
 import PageLayout from "../PageLayout";
+import ResourceCard from "../ResourceCard";
 import Stack from "../Stack";
-import { Padding, Text, withInertLinks } from "../stories";
+import { Heading, Padding, Text, withInertLinks } from "../stories";
 
 const meta = {
   title: "Pages/LandingPage",
@@ -173,6 +174,36 @@ const meta = {
                 </Grid>
               </Stack>
 
+              <Stack gap="2xl">
+                <Group justify="between">
+                  <Heading size="section">Temporibus autem</Heading>
+                  <Button href="#">Quibusdam et aut</Button>
+                </Group>
+                <Grid columns={{ base: 1, lg: 3 }} gap="xl">
+                  <ResourceCard
+                    href="#"
+                    title="Itaque earum rerum hic tenetur a sapiente"
+                    description="Ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat, sed do eiusmod tempor incididunt ut labore et dolore."
+                    author="Dolor Amet"
+                    date={<time dateTime="2026-06-18">June 18, 2026</time>}
+                  />
+                  <ResourceCard
+                    href="#"
+                    title="Cumque nihil impedit quo minus"
+                    description="Id quod maxime placeat facere possimus, omnis voluptas assumenda est."
+                    author="Dolor Amet"
+                    date={<time dateTime="2026-04-22">April 22, 2026</time>}
+                  />
+                  <ResourceCard
+                    href="#"
+                    title="Omnis dolor repellendus"
+                    description="Quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint et molestiae non recusandae."
+                    author="Elit Tempor"
+                    date={<time dateTime="2026-03-19">March 19, 2026</time>}
+                  />
+                </Grid>
+              </Stack>
+
               <CallToAction>
                 <Card.Header>
                   <Card.Title as="h2">Consequuntur magni dolores</Card.Title>
@@ -204,8 +235,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * A `Hero`, a `FeatureGrid`, `FeatureCard`s, and a `CallToAction`, which alone has the brand's
- * colors.
+ * A `Hero`, a `FeatureGrid`, `FeatureCard`s, `ResourceCard`s, and a `CallToAction`, which alone has
+ * the brand's colors.
  */
 export const Default: Story = {
   globals: { viewport: { value: "desktop" } },
