@@ -188,6 +188,8 @@ export const fontSizes = stylex.defineVars({
   xl: "1.25rem",
   xxl: "1.5rem",
   display: "2rem",
+  /** A section's title on a landing page. */
+  section: "clamp(1.75rem, 1.25rem + 1.75vw, 2.5rem)",
   /** A page's title in a hero, by the width of the screen. */
   hero: "clamp(2.25rem, 1.5rem + 3.25vw, 4.25rem)",
   /** Relative, to follow the surrounding text. */
@@ -259,6 +261,9 @@ export const space = stylex.defineVars({
   "4xl": step(16),
   "5xl": step(20),
   "6xl": step(24),
+  /** Around a hero. */
+  "7xl": step(32),
+  "8xl": step(40),
 });
 
 export const sizes = stylex.defineVars({
@@ -274,6 +279,7 @@ export const sizes = stylex.defineVars({
   iconSm: step(4),
   iconMd: step(4.5),
   iconLg: step(6),
+  iconXl: step(8),
   busySm: step(4),
   busyMd: step(8),
   busyLg: step(12),

@@ -5,7 +5,15 @@ import Backdrop, { type BackdropLook } from "../Backdrop";
 import Card from "../Card";
 import Grid from "../Grid";
 import Stack from "../Stack";
-import { colors, fontSizes, fontWeights, lineHeights, sizes, space } from "../theme/tokens.stylex";
+import {
+  colors,
+  fontSizes,
+  fontWeights,
+  lineHeights,
+  mediaSteps,
+  sizes,
+  space,
+} from "../theme/tokens.stylex";
 
 const styles = stylex.create({
   centered: { textAlign: "center" },
@@ -32,9 +40,40 @@ const styles = stylex.create({
   },
 });
 
+/** The space above and below, which grows with the screen. */
+const paddings = stylex.create({
+  none: {},
+  sm: {
+    paddingBlock: {
+      default: space.xl,
+      [mediaSteps.md]: space["3xl"],
+      [mediaSteps.lg]: space["5xl"],
+      [mediaSteps.xl]: space["5xl"],
+    },
+  },
+  base: {
+    paddingBlock: {
+      default: space["3xl"],
+      [mediaSteps.md]: space["5xl"],
+      [mediaSteps.lg]: space["7xl"],
+      [mediaSteps.xl]: space["7xl"],
+    },
+  },
+  lg: {
+    paddingBlock: {
+      default: space["4xl"],
+      [mediaSteps.md]: space["6xl"],
+      [mediaSteps.lg]: space["8xl"],
+      [mediaSteps.xl]: space["8xl"],
+    },
+  },
+});
+
 export interface HeroProps {
   /** `start` (the default) or `center`, for which the buttons' `Group` takes `justify="center"`. */
   align?: "start" | "center";
+  /** The space above and below: `none`, `sm`, `base` (the default), or `lg`. */
+  padding?: "none" | "sm" | "base" | "lg";
   /** A `Hero.Title`, a `Hero.Description`, and a `Group` with a `Button` or two. */
   children: ReactNode;
   /** To the right on a wide screen, below on a narrower one: a `YouTubeEmbed` or a `Hero.Visual`. */
@@ -42,20 +81,24 @@ export interface HeroProps {
 }
 
 /** The top of a landing page: what it is, and with `aside`, a look at it. */
-const Root: FC<HeroProps> = ({ align = "start", aside, children }) => {
+const Root: FC<HeroProps> = ({ align = "start", padding = "base", aside, children }) => {
   const copy = (
     <div {...stylex.props(align === "center" && styles.centered)}>
       <Stack align={align}>{children}</Stack>
     </div>
   );
 
-  return aside ? (
-    <Grid columns={{ base: 1, lg: 2 }} gap="3xl" align="center">
-      {copy}
-      {aside}
-    </Grid>
-  ) : (
-    copy
+  return (
+    <div {...stylex.props(paddings[padding])}>
+      {aside ? (
+        <Grid columns={{ base: 1, lg: 2 }} gap="3xl" align="center">
+          {copy}
+          {aside}
+        </Grid>
+      ) : (
+        copy
+      )}
+    </div>
   );
 };
 

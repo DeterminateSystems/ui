@@ -6,7 +6,8 @@ import { phoneModes } from "../../.storybook/modes";
 import Button from "../Button";
 import CodeBlock from "../CodeBlock";
 import Group from "../Group";
-import { withWidth } from "../stories";
+import Stack from "../Stack";
+import { Placeholder, withWidth } from "../stories";
 import YouTubeEmbed from "../YouTubeEmbed";
 import Hero from "./";
 
@@ -33,6 +34,7 @@ const meta = {
   },
   argTypes: {
     align: { control: "inline-radio", options: ["start", "center"] },
+    padding: { control: "inline-radio", options: ["none", "sm", "base", "lg"] },
     children: { control: false },
     aside: { control: false },
   },
@@ -64,6 +66,25 @@ export const Default: Story = {};
 /** Centered, for a page whose sections are too. */
 export const Centered: Story = {
   args: { align: "center" },
+};
+
+/** Each `padding`, between what might be above and below it. */
+export const Paddings: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <Stack gap="none">
+      {(["none", "sm", "base", "lg"] as const).map((padding) => (
+        <Stack key={padding} gap="none">
+          <Placeholder>{padding}</Placeholder>
+          <Hero padding={padding}>
+            <Hero.Title>Lorem ipsum</Hero.Title>
+            <Hero.Description>Sed do eiusmod tempor incididunt ut labore.</Hero.Description>
+          </Hero>
+        </Stack>
+      ))}
+      <Placeholder>Dolor sit</Placeholder>
+    </Stack>
+  ),
 };
 
 /** With `aside`, a video on the right, or under the copy on a narrower screen. */
