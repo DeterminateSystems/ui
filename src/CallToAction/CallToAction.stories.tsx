@@ -15,7 +15,6 @@ const meta = {
       <>
         <Card.Header>
           <Card.Title as="h2">Lorem ipsum dolor sit amet</Card.Title>
-          <Card.Description>Sed do eiusmod tempor incididunt ut labore.</Card.Description>
         </Card.Header>
         <Card.Footer>
           <Button variant="primary" tone="magenta" icon={<HiArrowDownTray />} href="#">
@@ -32,7 +31,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** A line, a sentence, and one button, on the page's own background. */
+/** A line and one button, on the page's own background. */
 export const Default: Story = {};
 
 /** On a phone, the hexagons are under the copy. */
