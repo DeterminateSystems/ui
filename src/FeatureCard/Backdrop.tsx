@@ -67,7 +67,7 @@ const bright = stylex.create({
 
 const tones = { blue, violet, orange } as const;
 
-export type SpotlightTone = keyof typeof tones;
+export type FeatureCardTone = keyof typeof tones;
 
 /** Which part of the brandmark's box shows, by the visual's side. */
 const crops = {
@@ -77,7 +77,7 @@ const crops = {
 
 export interface BackdropProps {
   look: "tonal" | "brand" | "pale";
-  tone: SpotlightTone;
+  tone: FeatureCardTone;
   side: "start" | "end";
 }
 

@@ -37,6 +37,7 @@ export { type CodeInlineProps, default as CodeInline } from "./CodeInline";
 export { type MdxCodeBlockProps, default as MdxCodeBlock } from "./MdxCodeBlock";
 export { default as ColorSchemeToggle } from "./ColorSchemeToggle";
 export { type CopyButtonProps, default as CopyButton } from "./CopyButton";
+export { type FeatureCardProps, type FeatureCardTone, default as FeatureCard } from "./FeatureCard";
 export { type HighlightLanguage, type HighlightProps, default as Highlight } from "./Highlight";
 export {
   type InstallCTAProps,
@@ -87,7 +88,6 @@ export {
   proseComponents,
 } from "./Prose";
 export { type SearchButtonProps, default as SearchButton } from "./SearchButton";
-export { type SpotlightProps, type SpotlightTone, default as Spotlight } from "./Spotlight";
 export {
   type TabsLinkProps,
   type TabsListProps,

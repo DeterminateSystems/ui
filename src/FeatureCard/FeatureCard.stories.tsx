@@ -10,11 +10,11 @@ import Grid from "../Grid";
 import Group from "../Group";
 import Stack from "../Stack";
 import { withWidth } from "../stories";
-import Spotlight from "./";
+import FeatureCard from "./";
 
 const meta = {
-  title: "Organisms/Spotlight",
-  component: Spotlight,
+  title: "Organisms/FeatureCard",
+  component: FeatureCard,
   args: { children: null, visual: null },
   argTypes: {
     backdrop: { control: "inline-radio", options: ["tonal", "brand", "pale"] },
@@ -25,7 +25,7 @@ const meta = {
   },
   decorators: [withWidth("72rem")],
   render: (args) => (
-    <Spotlight
+    <FeatureCard
       {...args}
       visual={
         <Card filled>
@@ -56,9 +56,9 @@ const meta = {
           Tempor incididunt
         </Button>
       </Card.Footer>
-    </Spotlight>
+    </FeatureCard>
   ),
-} satisfies Meta<typeof Spotlight>;
+} satisfies Meta<typeof FeatureCard>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -80,7 +80,7 @@ export const Pale: Story = {
 export const VisualFirst: Story = {
   args: { side: "start", tone: "violet" },
   render: (args) => (
-    <Spotlight
+    <FeatureCard
       {...args}
       visual={
         <CodeBlock
@@ -106,7 +106,7 @@ export const VisualFirst: Story = {
       <Card.Footer>
         <Button href="#">Excepteur sint</Button>
       </Card.Footer>
-    </Spotlight>
+    </FeatureCard>
   ),
 };
 
@@ -115,7 +115,7 @@ export const VisualOnTop: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Grid gap="lg" minChildWidth="20rem">
-      <Spotlight
+      <FeatureCard
         side="top"
         backdrop="brand"
         visual={
@@ -146,8 +146,8 @@ export const VisualOnTop: Story = {
             Tempor incididunt
           </Button>
         </Card.Footer>
-      </Spotlight>
-      <Spotlight
+      </FeatureCard>
+      <FeatureCard
         side="top"
         visual={
           <CodeBlock
@@ -169,7 +169,7 @@ export const VisualOnTop: Story = {
         <Card.Footer>
           <Button href="#">Excepteur sint</Button>
         </Card.Footer>
-      </Spotlight>
+      </FeatureCard>
     </Grid>
   ),
   play: async ({ canvas }) => {

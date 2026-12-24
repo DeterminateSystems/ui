@@ -1,17 +1,17 @@
 import type { FC, ReactNode } from "react";
 
 import Card from "../Card";
-import Backdrop, { type SpotlightTone } from "./Backdrop";
+import Backdrop, { type FeatureCardTone } from "./Backdrop";
 
-export type { SpotlightTone } from "./Backdrop";
+export type { FeatureCardTone } from "./Backdrop";
 
 /** Behind the visual: the brandmark's hexagons, up close. */
-type SpotlightBackdrop =
+type FeatureCardBackdrop =
   | {
       /** `tonal` (the default): the hexagons in shades of one tone. `pale`: one of them, on a tint. */
       backdrop?: "tonal" | "pale";
       /** `blue` (the default), `violet`, or `orange`. */
-      tone?: SpotlightTone;
+      tone?: FeatureCardTone;
     }
   | {
       /** `brand`: the hexagons in the brand's own colors. The loudest: once a page. */
@@ -19,7 +19,7 @@ type SpotlightBackdrop =
       tone?: never;
     };
 
-export type SpotlightProps = SpotlightBackdrop & {
+export type FeatureCardProps = FeatureCardBackdrop & {
   /** The visual's side: `end` (the default) or `start`, from `md` up, or `top` at every width. */
   side?: "start" | "end" | "top";
   /** The copy, in `Card`'s parts: a `Card.Header`, and a `Card.Footer` with a `Button` or two. */
@@ -29,7 +29,7 @@ export type SpotlightProps = SpotlightBackdrop & {
 };
 
 /** A `Card` with one claim, and a look at the thing itself over color. */
-const Spotlight: FC<SpotlightProps> = ({
+const FeatureCard: FC<FeatureCardProps> = ({
   backdrop = "tonal",
   tone = "blue",
   side = "end",
@@ -66,4 +66,4 @@ const Spotlight: FC<SpotlightProps> = ({
   );
 };
 
-export default Spotlight;
+export default FeatureCard;
