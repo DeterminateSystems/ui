@@ -41,6 +41,12 @@ export { default as ColorSchemeToggle } from "./ColorSchemeToggle";
 export { type CopyButtonProps, default as CopyButton } from "./CopyButton";
 export { type FeatureCardProps, default as FeatureCard } from "./FeatureCard";
 export { type HeroProps, type HeroVisualProps, default as Hero } from "./Hero";
+export {
+  type FeatureGridIconShape,
+  type FeatureGridPanelProps,
+  type FeatureGridProps,
+  default as FeatureGrid,
+} from "./FeatureGrid";
 export { type HighlightLanguage, type HighlightProps, default as Highlight } from "./Highlight";
 export {
   type InstallCTAProps,
