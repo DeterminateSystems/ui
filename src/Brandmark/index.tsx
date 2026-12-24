@@ -4,6 +4,7 @@ import * as stylex from "@stylexjs/stylex";
 import { useId, type FC } from "react";
 
 import { colors, motion, sizes } from "../theme/tokens.stylex";
+import { hexagons } from "./hexagons";
 
 const styles = stylex.create({
   mark: { flexShrink: 0, width: "auto" },
@@ -23,13 +24,6 @@ const styles = stylex.create({
   lg: { height: sizes.brandmarkLg },
   xl: { height: sizes.brandmarkXl },
 });
-
-const hexagons = {
-  orange: "5000,2165.11 5000,721.7 3749.97,0 2499.94,721.7 2499.94,2165.11 3749.97,2886.82",
-  blue: "2500.06,3608.47 2500.06,2165.06 1250.03,1443.36 0,2165.06 0,3608.47 1250.03,4330.17",
-  magenta:
-    "3750.08,2886.75 3750.08,1443.34 2500.05,721.64 1250.02,1443.34 1250.02,2886.75 2500.05,3608.45",
-};
 
 // The brand's one-color mark: the overlaps cut apart with a gap, each piece
 // a flat shade, as in determinatesystems-logo-horizontal-transparent-*.svg.
