@@ -1,81 +1,9 @@
-import * as stylex from "@stylexjs/stylex";
 import type { FC, ReactNode } from "react";
 
-import Group from "../Group";
-import Stack from "../Stack";
-import { surface } from "../theme/styles";
-import {
-  colors,
-  fontSizes,
-  fontWeights,
-  lineHeights,
-  media,
-  radii,
-  space,
-} from "../theme/tokens.stylex";
+import Card from "../Card";
 import Backdrop, { type SpotlightTone } from "./Backdrop";
 
 export type { SpotlightTone } from "./Backdrop";
-
-const styles = stylex.create({
-  root: {
-    display: "grid",
-  },
-  visualEnd: {
-    gridTemplateColumns: {
-      default: "minmax(0, 1fr)",
-      [media.md]: "minmax(0, 3fr) minmax(0, 2fr)",
-    },
-  },
-  visualStart: {
-    gridTemplateColumns: {
-      default: "minmax(0, 1fr)",
-      [media.md]: "minmax(0, 2fr) minmax(0, 3fr)",
-    },
-  },
-  pane: {
-    display: "grid",
-    gridTemplateColumns: "minmax(0, 1fr)",
-    alignItems: "center",
-    padding: {
-      default: space.lg,
-      [media.sm]: space.xl,
-      [media.lg]: space["3xl"],
-    },
-  },
-  visual: {
-    position: "relative",
-    overflow: "hidden",
-    isolation: "isolate",
-  },
-  copyLast: { order: { default: 0, [media.md]: 1 } },
-
-  title: {
-    margin: 0,
-    fontSize: { default: fontSizes.xxl, [media.lg]: fontSizes.display },
-    fontWeight: fontWeights.semibold,
-    lineHeight: lineHeights.tight,
-    letterSpacing: "-0.015em",
-    textWrap: "balance",
-  },
-  text: {
-    margin: 0,
-    fontSize: { default: fontSizes.base, [media.lg]: fontSizes.lg },
-    lineHeight: lineHeights.relaxed,
-    color: colors.mutedForeground,
-    textWrap: "pretty",
-  },
-  actions: { paddingBlockStart: space.md },
-
-  panel: {
-    overflow: "hidden",
-    padding: space.lg,
-    borderRadius: radii.xl,
-    backgroundColor: colors.card,
-    color: colors.foreground,
-  },
-  flush: { padding: 0 },
-});
 
 /** Behind the visual: the brandmark's hexagons, up close. */
 type SpotlightBackdrop =
@@ -92,71 +20,50 @@ type SpotlightBackdrop =
     };
 
 export type SpotlightProps = SpotlightBackdrop & {
-  /** The visual's side, from `md` up: `end` (the default) or `start`. */
-  side?: "start" | "end";
-  /** Beside the visual: a `Spotlight.Title`, `Spotlight.Text`, and `Spotlight.Actions`. */
+  /** The visual's side: `end` (the default) or `start`, from `md` up, or `top` at every width. */
+  side?: "start" | "end" | "top";
+  /** The copy, in `Card`'s parts: a `Card.Header`, and a `Card.Footer` with a `Button` or two. */
   children: ReactNode;
-  /** What the copy's about, on the color: a `Spotlight.Panel`, or an image. */
+  /** What the copy's about, over the color: a `Card` with `filled`, a `CodeBlock`, or an image. */
   visual: ReactNode;
 };
 
-/** One claim, and a look at the thing itself beside it. */
-const Root: FC<SpotlightProps> = ({
+/** A `Card` with one claim, and a look at the thing itself over color. */
+const Spotlight: FC<SpotlightProps> = ({
   backdrop = "tonal",
   tone = "blue",
   side = "end",
   visual,
   children,
-}) => (
-  <section
-    {...stylex.props(
-      surface.card,
-      styles.root,
-      side === "end" ? styles.visualEnd : styles.visualStart,
-    )}
-  >
-    <div {...stylex.props(styles.pane, side === "start" && styles.copyLast)}>
-      <Stack>{children}</Stack>
-    </div>
-    <div {...stylex.props(styles.pane, styles.visual)}>
-      <Backdrop look={backdrop} tone={tone} side={side} />
+}) => {
+  const top = side === "top";
+  const copy = (
+    <Card.Column key="copy" align={top ? "start" : "center"}>
+      {children}
+    </Card.Column>
+  );
+  const look = (
+    <Card.Column
+      key="visual"
+      align="center"
+      backdrop={<Backdrop look={backdrop} tone={tone} side={side === "start" ? "start" : "end"} />}
+    >
       {visual}
-    </div>
-  </section>
-);
+    </Card.Column>
+  );
 
-export interface SpotlightTitleProps {
-  /** Defaults to `h2`. */
-  as?: "h1" | "h2" | "h3";
-  children: ReactNode;
-}
-
-const Title: FC<SpotlightTitleProps> = ({ as: Element = "h2", children }) => (
-  <Element {...stylex.props(styles.title)}>{children}</Element>
-);
-
-const Text: FC<{ children: ReactNode }> = ({ children }) => (
-  <p {...stylex.props(styles.text)}>{children}</p>
-);
-
-/** A `Button` or two. */
-const Actions: FC<{ children: ReactNode }> = ({ children }) => (
-  <div {...stylex.props(styles.actions)}>
-    <Group gap="sm">{children}</Group>
-  </div>
-);
-
-export interface SpotlightPanelProps {
-  /** `none` runs the contents to the panel's edges: a `CodeBlock`, a screenshot. */
-  padding?: "base" | "none";
-  children: ReactNode;
-}
-
-/** A surface for the visual, over the color. */
-const Panel: FC<SpotlightPanelProps> = ({ padding = "base", children }) => (
-  <div {...stylex.props(styles.panel, padding === "none" && styles.flush)}>{children}</div>
-);
-
-const Spotlight = Object.assign(Root, { Title, Text, Actions, Panel });
+  return (
+    <Card size={top ? "base" : "lg"}>
+      <Card.Columns
+        widths={side === "start" ? "narrow-start" : "narrow-end"}
+        divided={false}
+        reverse={side === "start"}
+        stacked={top}
+      >
+        {top ? [look, copy] : [copy, look]}
+      </Card.Columns>
+    </Card>
+  );
+};
 
 export default Spotlight;

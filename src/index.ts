@@ -28,6 +28,7 @@ export {
   type CardHeaderProps,
   type CardIconProps,
   type CardProps,
+  type CardSize,
   type CardTitleProps,
   default as Card,
 } from "./Card";
@@ -86,13 +87,7 @@ export {
   proseComponents,
 } from "./Prose";
 export { type SearchButtonProps, default as SearchButton } from "./SearchButton";
-export {
-  type SpotlightPanelProps,
-  type SpotlightProps,
-  type SpotlightTitleProps,
-  type SpotlightTone,
-  default as Spotlight,
-} from "./Spotlight";
+export { type SpotlightProps, type SpotlightTone, default as Spotlight } from "./Spotlight";
 export {
   type TabsLinkProps,
   type TabsListProps,

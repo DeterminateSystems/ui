@@ -67,6 +67,10 @@ const styles = stylex.create({
     display: "grid",
     gridTemplateColumns: "minmax(0, 1fr)",
   },
+  // Over a color or a picture, so it needs a background of its own.
+  filled: {
+    backgroundColor: colors.card,
+  },
   // A linked card: the title's link is stretched over it (see
   // `titleLink`), and the card answers its hover and focus. Its border
   // firms up and its fill steps down, as a nav item's does.
@@ -111,6 +115,13 @@ const styles = stylex.create({
       [media.sm]: space.xl,
     },
   },
+  partLg: {
+    paddingInline: {
+      default: space.lg,
+      [media.sm]: space.xl,
+      [media.lg]: space["3xl"],
+    },
+  },
   // Ruled off from the body, the rule running the card's full width.
   divided: {
     paddingTop: {
@@ -121,6 +132,13 @@ const styles = stylex.create({
     borderTopStyle: "solid",
     borderTopColor: colors.border,
   },
+  dividedLg: {
+    paddingTop: {
+      default: space.lg,
+      [media.sm]: space.xl,
+      [media.lg]: space["3xl"],
+    },
+  },
 
   title: {
     margin: 0,
@@ -129,11 +147,19 @@ const styles = stylex.create({
     lineHeight: lineHeights.tight,
     color: colors.foreground,
   },
+  titleLg: {
+    fontSize: { default: fontSizes.xxl, [media.lg]: fontSizes.display },
+    textWrap: "balance",
+  },
   description: {
     margin: 0,
     fontSize: fontSizes.base,
     lineHeight: lineHeights.normal,
     color: colors.mutedForeground,
+  },
+  descriptionLg: {
+    fontSize: { default: fontSizes.base, [media.lg]: fontSizes.lg },
+    lineHeight: lineHeights.relaxed,
   },
 
   headerEnd: {
@@ -191,14 +217,28 @@ const styles = stylex.create({
       [media.md]: "minmax(0, 3fr) minmax(0, 2fr)",
     },
   },
+  // One column at every width, the first taking up any extra height.
+  stacked: {
+    gridTemplateColumns: "minmax(0, 1fr)",
+    gridTemplateRows: "1fr",
+  },
   column: {
     padding: {
       default: space.lg,
       [media.sm]: space.xl,
     },
-    // The rule after every column but the last: along its foot while they
-    // stack, down its side once they don't. After, not before, so a first
-    // column hidden while stacked takes its rule with it.
+  },
+  columnLg: {
+    padding: {
+      default: space.lg,
+      [media.sm]: space.xl,
+      [media.lg]: space["3xl"],
+    },
+  },
+  // The rule after every column but the last: along its foot while they
+  // stack, down its side once they don't. After, not before, so a first
+  // column hidden while stacked takes its rule with it.
+  ruled: {
     borderColor: colors.border,
     borderStyle: "solid",
     borderWidth: 0,
@@ -216,6 +256,30 @@ const styles = stylex.create({
         [media.md]: 1,
       },
     },
+  },
+  ruledStacked: {
+    borderBottomWidth: { default: 0, ":not(:last-child)": 1 },
+    borderInlineEndWidth: 0,
+  },
+  // The first column goes last, and its rule to its other side.
+  reversed: {
+    order: { default: null, ":first-child": { default: 0, [media.md]: 1 } },
+  },
+  ruledReversed: {
+    borderInlineEndWidth: 0,
+    borderInlineStartWidth: {
+      default: 0,
+      ":not(:last-child)": { default: 0, [media.md]: 1 },
+    },
+  },
+  centered: {
+    alignContent: "center",
+  },
+  // A backdrop fills the column, behind its contents and no further.
+  backed: {
+    position: "relative",
+    overflow: "hidden",
+    isolation: "isolate",
   },
   // Gone while the columns stack, on a phone.
   hiddenStacked: {
@@ -254,12 +318,16 @@ type PartProps<E extends HTMLElement = HTMLDivElement> = Omit<
  */
 interface CardState {
   inCard: boolean;
+  size: CardSize;
   href?: string;
   external: boolean;
 }
 
+export type CardSize = "base" | "lg";
+
 const CardContext = createContext<CardState>({
   inCard: false,
+  size: "base",
   external: false,
 });
 
@@ -271,17 +339,33 @@ const paddings = stylex.create({
       [media.sm]: space.xl,
     },
   },
-  none: {},
+  lg: {
+    paddingBlock: {
+      default: space.lg,
+      [media.sm]: space.xl,
+      [media.lg]: space["3xl"],
+    },
+  },
 });
 
 const gaps = { base: "lg", none: "none" } as const;
 
 /** A part's side padding, in a card. */
 function usePart() {
-  return useContext(CardContext).inCard && styles.part;
+  const { inCard, size } = useContext(CardContext);
+  return inCard && [styles.part, size === "lg" && styles.partLg];
 }
 
 export interface CardProps extends PartProps {
+  /**
+   * `lg` is for a card that's a section of a page: more padding, and a
+   * larger title and description.
+   */
+  size?: CardSize;
+
+  /** A background of its own, for a card over a color or a picture. */
+  filled?: boolean;
+
   /**
    * `none` drops the card's padding and the space between its parts, for
    * contents that run to its edges: an image, a table, a list with rules.
@@ -316,6 +400,8 @@ function hasColumns(children: ReactNode): boolean {
 
 /** A bordered surface that groups related content. */
 const Card = ({
+  size = "base",
+  filled = false,
   padding = "base",
   href,
   external = false,
@@ -326,14 +412,15 @@ const Card = ({
   const columns = hasColumns(children);
 
   return (
-    <CardContext.Provider value={{ inCard: true, href, external }}>
+    <CardContext.Provider value={{ inCard: true, size, href, external }}>
       <div
         {...rest}
         {...stylex.props(
           surface.card,
           transition.colors,
           styles.card,
-          paddings[padding],
+          filled && styles.filled,
+          padding === "base" && paddings[size],
           columns && styles.hasColumns,
           href !== undefined && styles.linked,
         )}
@@ -352,10 +439,11 @@ export interface CardHeaderProps extends PartProps {
 /** The title and description, at the top. */
 const Header: FC<CardHeaderProps> = ({ end, children, ...rest }) => {
   const [title, ...below] = Children.toArray(children);
+  const { size } = useContext(CardContext);
 
   return (
     <div {...rest} {...stylex.props(usePart())}>
-      <Stack gap="xs">
+      <Stack gap={size === "lg" ? "md" : "xs"}>
         {end === undefined || end === null ? (
           title
         ) : (
@@ -379,10 +467,10 @@ export interface CardTitleProps extends PartProps<HTMLHeadingElement> {
 }
 
 const Title: FC<CardTitleProps> = ({ as: Element = "h3", children, ...rest }) => {
-  const { href, external } = useContext(CardContext);
+  const { href, external, size } = useContext(CardContext);
 
   return (
-    <Element {...rest} {...stylex.props(styles.title)}>
+    <Element {...rest} {...stylex.props(styles.title, size === "lg" && styles.titleLg)}>
       {href === undefined ? (
         children
       ) : (
@@ -403,9 +491,12 @@ const Title: FC<CardTitleProps> = ({ as: Element = "h3", children, ...rest }) =>
 };
 
 /** A line under the title, in a quieter color. */
-const Description: FC<PartProps<HTMLParagraphElement>> = (props) => (
-  <p {...props} {...stylex.props(styles.description)} />
-);
+const Description: FC<PartProps<HTMLParagraphElement>> = (props) => {
+  const { size } = useContext(CardContext);
+  return (
+    <p {...props} {...stylex.props(styles.description, size === "lg" && styles.descriptionLg)} />
+  );
+};
 
 /** The card's content. */
 const Body: FC<PartProps> = (props) => <div {...props} {...stylex.props(usePart())} />;
@@ -416,11 +507,17 @@ export interface CardFooterProps extends PartProps {
 }
 
 /** Actions or details, at the bottom, in a row. */
-const Footer: FC<CardFooterProps> = ({ divided = false, children, ...rest }) => (
-  <div {...rest} {...stylex.props(usePart(), divided && styles.divided)}>
-    <Group gap="sm">{children}</Group>
-  </div>
-);
+const Footer: FC<CardFooterProps> = ({ divided = false, children, ...rest }) => {
+  const { size } = useContext(CardContext);
+  return (
+    <div
+      {...rest}
+      {...stylex.props(usePart(), divided && [styles.divided, size === "lg" && styles.dividedLg])}
+    >
+      <Group gap="sm">{children}</Group>
+    </div>
+  );
+};
 
 export interface CardCornersProps extends PartProps {
   /** In the upper left (the start, in a right-to-left page the right). */
@@ -478,7 +575,28 @@ export interface CardColumnsProps extends PartProps {
    * round.
    */
   widths?: "equal" | "narrow-start" | "narrow-end";
+
+  /** Rule the columns off from each other: the default. */
+  divided?: boolean;
+
+  /** Side by side, two columns swap places. Stacked, they keep their order. */
+  reverse?: boolean;
+
+  /** Stay stacked at every width. */
+  stacked?: boolean;
 }
+
+interface ColumnsState {
+  divided: boolean;
+  reverse: boolean;
+  stacked: boolean;
+}
+
+const ColumnsContext = createContext<ColumnsState>({
+  divided: true,
+  reverse: false,
+  stacked: false,
+});
 
 const widthStyles = {
   equal: styles.equal,
@@ -490,8 +608,19 @@ const widthStyles = {
  * `Card.Column`s side by side, a rule down between them, out to the card's
  * edges. Narrower than `md`, they stack, a rule across between them.
  */
-const Columns: FC<CardColumnsProps> = ({ widths = "equal", ...rest }) => (
-  <div {...rest} {...stylex.props(styles.columns, widthStyles[widths])} />
+const Columns: FC<CardColumnsProps> = ({
+  widths = "equal",
+  divided = true,
+  reverse = false,
+  stacked = false,
+  ...rest
+}) => (
+  <ColumnsContext.Provider value={{ divided, reverse: reverse && !stacked, stacked }}>
+    <div
+      {...rest}
+      {...stylex.props(styles.columns, widthStyles[widths], stacked && styles.stacked)}
+    />
+  </ColumnsContext.Provider>
 );
 
 export interface CardColumnProps extends PartProps {
@@ -500,18 +629,47 @@ export interface CardColumnProps extends PartProps {
    * point, like a sign-in's pitch, that a phone can do without.
    */
   hideWhenStacked?: boolean;
+
+  /** `center` centers its contents in the column's height. Defaults to `start`. */
+  align?: "start" | "center";
+
+  /** Decoration behind the contents, positioned to fill the column. */
+  backdrop?: ReactNode;
 }
 
 /**
  * One of `Card.Columns`: padded, and spacing its parts as a card does. The
  * parts inside it leave the padding to it.
  */
-const Column: FC<CardColumnProps> = ({ hideWhenStacked = false, children, ...rest }) => {
+const Column: FC<CardColumnProps> = ({
+  hideWhenStacked = false,
+  align = "start",
+  backdrop,
+  children,
+  ...rest
+}) => {
   const card = useContext(CardContext);
+  const { divided, reverse, stacked } = useContext(ColumnsContext);
 
   return (
     <CardContext.Provider value={{ ...card, inCard: false }}>
-      <div {...rest} {...stylex.props(styles.column, hideWhenStacked && styles.hiddenStacked)}>
+      <div
+        {...rest}
+        {...stylex.props(
+          styles.column,
+          card.size === "lg" && styles.columnLg,
+          divided && [
+            styles.ruled,
+            stacked && styles.ruledStacked,
+            reverse && styles.ruledReversed,
+          ],
+          reverse && styles.reversed,
+          align === "center" && styles.centered,
+          backdrop ? styles.backed : null,
+          hideWhenStacked && styles.hiddenStacked,
+        )}
+      >
+        {backdrop}
         <Stack gap="lg">{children}</Stack>
       </div>
     </CardContext.Provider>

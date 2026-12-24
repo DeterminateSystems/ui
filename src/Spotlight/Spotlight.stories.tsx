@@ -4,7 +4,9 @@ import { expect } from "storybook/test";
 import { phoneModes } from "../../.storybook/modes";
 import Badge from "../Badge";
 import Button from "../Button";
+import Card from "../Card";
 import CodeBlock from "../CodeBlock";
+import Grid from "../Grid";
 import Group from "../Group";
 import Stack from "../Stack";
 import { withWidth } from "../stories";
@@ -17,7 +19,7 @@ const meta = {
   argTypes: {
     backdrop: { control: "inline-radio", options: ["tonal", "brand", "pale"] },
     tone: { control: "inline-radio", options: ["blue", "violet", "orange"] },
-    side: { control: "inline-radio", options: ["start", "end"] },
+    side: { control: "inline-radio", options: ["start", "end", "top"] },
     children: { control: false },
     visual: { control: false },
   },
@@ -26,29 +28,34 @@ const meta = {
     <Spotlight
       {...args}
       visual={
-        <Spotlight.Panel>
-          <Stack as="ul">
-            <li>Adipiscing</li>
-            <li>Eiusmod</li>
-            <li>
-              <Group justify="between" wrap={false}>
-                Incididunt
-                <Badge tone="warning">Tempor</Badge>
-              </Group>
-            </li>
-          </Stack>
-        </Spotlight.Panel>
+        <Card filled>
+          <Card.Body>
+            <Stack as="ul">
+              <li>Adipiscing</li>
+              <li>Eiusmod</li>
+              <li>
+                <Group justify="between" wrap={false}>
+                  Incididunt
+                  <Badge tone="warning">Tempor</Badge>
+                </Group>
+              </li>
+            </Stack>
+          </Card.Body>
+        </Card>
       }
     >
-      <Spotlight.Title>Lorem ipsum dolor sit amet, consectetur elit</Spotlight.Title>
-      <Spotlight.Text>
-        Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, ut enim ad minim veniam.
-      </Spotlight.Text>
-      <Spotlight.Actions>
+      <Card.Header>
+        <Card.Title as="h2">Lorem ipsum dolor sit amet, consectetur elit</Card.Title>
+        <Card.Description>
+          Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, ut enim ad minim
+          veniam.
+        </Card.Description>
+      </Card.Header>
+      <Card.Footer>
         <Button variant="primary" href="#">
           Tempor incididunt
         </Button>
-      </Spotlight.Actions>
+      </Card.Footer>
     </Spotlight>
   ),
 } satisfies Meta<typeof Spotlight>;
@@ -89,16 +96,87 @@ export const VisualFirst: Story = {
         />
       }
     >
-      <Spotlight.Title>Duis aute irure dolor in reprehenderit</Spotlight.Title>
-      <Spotlight.Text>
-        Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit
-        anim id est laborum.
-      </Spotlight.Text>
-      <Spotlight.Actions>
+      <Card.Header>
+        <Card.Title as="h2">Duis aute irure dolor in reprehenderit</Card.Title>
+        <Card.Description>
+          Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit
+          anim id est laborum.
+        </Card.Description>
+      </Card.Header>
+      <Card.Footer>
         <Button href="#">Excepteur sint</Button>
-      </Spotlight.Actions>
+      </Card.Footer>
     </Spotlight>
   ),
+};
+
+/** The visual on top, at every width, for a few side by side. */
+export const VisualOnTop: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <Grid gap="lg" minChildWidth="20rem">
+      <Spotlight
+        side="top"
+        backdrop="brand"
+        visual={
+          <Card filled>
+            <Card.Body>
+              <Stack as="ul">
+                <li>Adipiscing</li>
+                <li>Eiusmod</li>
+                <li>
+                  <Group justify="between" wrap={false}>
+                    Incididunt
+                    <Badge tone="warning">Tempor</Badge>
+                  </Group>
+                </li>
+              </Stack>
+            </Card.Body>
+          </Card>
+        }
+      >
+        <Card.Header>
+          <Card.Title as="h2">Lorem ipsum dolor sit amet</Card.Title>
+          <Card.Description>
+            Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+          </Card.Description>
+        </Card.Header>
+        <Card.Footer>
+          <Button variant="primary" href="#">
+            Tempor incididunt
+          </Button>
+        </Card.Footer>
+      </Spotlight>
+      <Spotlight
+        side="top"
+        visual={
+          <CodeBlock
+            title="lorem.nix"
+            lang="nix"
+            code={`{
+  lorem = "ipsum";
+  dolor = "sit";
+}`}
+          />
+        }
+      >
+        <Card.Header>
+          <Card.Title as="h2">Duis aute irure dolor</Card.Title>
+          <Card.Description>
+            Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.
+          </Card.Description>
+        </Card.Header>
+        <Card.Footer>
+          <Button href="#">Excepteur sint</Button>
+        </Card.Footer>
+      </Spotlight>
+    </Grid>
+  ),
+  play: async ({ canvas }) => {
+    const visual = canvas.getByRole("region", { name: "lorem.nix" }).getBoundingClientRect();
+    const title = canvas.getByRole("heading", { name: "Duis aute irure dolor" });
+    await expect(visual.bottom).toBeLessThan(title.getBoundingClientRect().top);
+  },
 };
 
 /** On a phone, the copy is above the visual, whichever side it's on. */

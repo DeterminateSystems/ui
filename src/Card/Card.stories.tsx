@@ -43,6 +43,12 @@ type Story = StoryObj<typeof meta>;
 /** A header, a body and a row of actions. */
 export const Default: Story = {};
 
+/** Larger, for a card that's a section of a page. */
+export const Large: Story = {
+  args: { size: "lg" },
+  parameters: { maxWidth: "52rem" },
+};
+
 /** A title alone, with its content. */
 export const Simple: Story = {
   render: (args) => (
