@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 import type { FC } from "react";
 
 import { hexagons } from "../Brandmark/hexagons";
-import { brand, colors, layers, space } from "../theme/tokens.stylex";
+import { backdrops, brand, layers, space } from "../theme/tokens.stylex";
 
 const styles = stylex.create({
   art: {
@@ -32,14 +32,14 @@ const blue = stylex.create({
 });
 
 const violet = stylex.create({
-  ground: { backgroundColor: `color-mix(in oklab, ${brand.violet}, ${brand.darkBlue} 45%)` },
-  start: { fill: `color-mix(in oklab, ${brand.violet}, white 35%)` },
+  ground: { backgroundColor: backdrops.violetGround },
+  start: { fill: backdrops.violetLight },
   middle: { fill: brand.violet },
   end: { fill: brand.darkBlue },
 });
 
 const orange = stylex.create({
-  ground: { backgroundColor: `color-mix(in oklab, ${brand.orange}, ${brand.red} 45%)` },
+  ground: { backgroundColor: backdrops.orangeGround },
   start: { fill: brand.yellow },
   middle: { fill: brand.orange },
   end: { fill: brand.red },
@@ -53,15 +53,9 @@ const mark = stylex.create({
 });
 
 const pale = stylex.create({
-  blue: {
-    backgroundColor: `light-dark(color-mix(in oklab, ${brand.skyBlue} 13%, white), color-mix(in srgb, ${brand.skyBlue} 22%, ${colors.background}))`,
-  },
-  violet: {
-    backgroundColor: `light-dark(color-mix(in oklab, ${brand.violet} 11%, white), color-mix(in srgb, ${brand.violet} 30%, ${colors.background}))`,
-  },
-  orange: {
-    backgroundColor: `light-dark(color-mix(in oklab, ${brand.yellow} 18%, white), color-mix(in srgb, ${brand.orange} 22%, ${colors.background}))`,
-  },
+  blue: { backgroundColor: backdrops.blueTint },
+  violet: { backgroundColor: backdrops.violetTint },
+  orange: { backgroundColor: backdrops.orangeTint },
 });
 
 const bright = stylex.create({

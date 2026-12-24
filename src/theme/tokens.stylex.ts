@@ -159,6 +159,17 @@ export const colors = stylex.defineVars({
   ring: brand.oceanBlue,
 });
 
+/** The brand's colors mixed, for the hexagons behind a visual (`Backdrop`). */
+export const backdrops = stylex.defineVars({
+  violetGround: `color-mix(in oklab, ${brand.violet}, ${brand.darkBlue} 45%)`,
+  violetLight: `color-mix(in oklab, ${brand.violet}, ${palette.white} 35%)`,
+  orangeGround: `color-mix(in oklab, ${brand.orange}, ${brand.red} 45%)`,
+  /** The page, tinted. */
+  blueTint: `light-dark(color-mix(in oklab, ${brand.skyBlue} 13%, ${palette.white}), color-mix(in srgb, ${brand.skyBlue} 22%, ${colors.background}))`,
+  violetTint: `light-dark(color-mix(in oklab, ${brand.violet} 11%, ${palette.white}), color-mix(in srgb, ${brand.violet} 30%, ${colors.background}))`,
+  orangeTint: `light-dark(color-mix(in oklab, ${brand.yellow} 18%, ${palette.white}), color-mix(in srgb, ${brand.orange} 22%, ${colors.background}))`,
+});
+
 /** Code's colors, 4.5:1 or better on the code well (`colors.codeWell`) and on a highlighted line. */
 export const syntax = stylex.defineVars({
   plain: `light-dark(${palette.gray900}, ${palette.white})`,
