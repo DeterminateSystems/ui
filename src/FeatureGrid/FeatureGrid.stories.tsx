@@ -7,7 +7,7 @@ import {
 } from "react-icons/hi2";
 import { expect } from "storybook/test";
 
-import { phoneModes } from "../../.storybook/modes";
+import { desktopModes, phoneModes } from "../../.storybook/modes";
 import { withWidth } from "../stories";
 import FeatureGrid from "./";
 
@@ -49,6 +49,8 @@ type Story = StoryObj<typeof meta>;
 
 /** Three panels. The descriptions line up, however long the titles are. */
 export const Default: Story = {
+  // On a phone they stack, so there's no row to line up.
+  parameters: { chromatic: { modes: desktopModes } },
   play: async ({ canvas }) => {
     const top = (text: RegExp) => canvas.getByText(text).getBoundingClientRect().top;
     await expect(top(/Quis nostrud/)).toBeCloseTo(top(/Velit esse/), 0);

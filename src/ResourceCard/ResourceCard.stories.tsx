@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { HiOutlineBookOpen, HiOutlineDocumentText, HiOutlineVideoCamera } from "react-icons/hi2";
 import { expect } from "storybook/test";
 
-import { phoneModes } from "../../.storybook/modes";
+import { desktopModes, phoneModes } from "../../.storybook/modes";
 import Grid from "../Grid";
 import { Width, withInertLinks } from "../stories";
 import ResourceCard from "./";
@@ -47,7 +47,12 @@ export const Default: Story = {
 
 /** A row of one kind of thing, which the section's title names. The last lines line up. */
 export const Row: Story = {
-  parameters: { controls: { disable: true }, maxWidth: "76rem" },
+  // On a phone they stack, so there's no row to line up.
+  parameters: {
+    controls: { disable: true },
+    maxWidth: "76rem",
+    chromatic: { modes: desktopModes },
+  },
   render: () => (
     <Grid columns={{ base: 1, lg: 3 }} gap="lg">
       <ResourceCard
