@@ -67,31 +67,51 @@ const bright = stylex.create({
 
 const tones = { blue, violet, orange } as const;
 
-export type FeatureCardTone = keyof typeof tones;
+export type BackdropTone = keyof typeof tones;
 
 /** Which part of the brandmark's box shows, by the visual's side. */
 const crops = {
-  all: { end: "524 833 3493 2460", start: "1285 1026 3493 2460" },
-  one: { end: "-6 1254 3493 2460", start: "1513 570 3493 2460" },
+  all: {
+    end: "524 833 3493 2460",
+    start: "1285 1026 3493 2460",
+  },
+  one: {
+    end: "-6 1254 3493 2460",
+    start: "1513 570 3493 2460",
+  },
 } as const;
+
+/** The brandmark's hexagons, for a component to put behind its visual. */
+export type BackdropLook =
+  | {
+      /** `tonal`: the hexagons in shades of one tone. `pale`: one of them, on a tint. */
+      backdrop?: "tonal" | "pale";
+      /** `blue` (the default), `violet`, or `orange`. */
+      tone?: BackdropTone;
+    }
+  | {
+      /** `brand`: the hexagons in the brand's own colors. The loudest: once a page. */
+      backdrop?: "brand";
+      tone?: never;
+    };
 
 export interface BackdropProps {
   look: "tonal" | "brand" | "pale";
-  tone: FeatureCardTone;
-  side: "start" | "end";
+  tone?: BackdropTone;
+  crop: "start" | "end";
 }
 
 interface ArtProps extends BackdropProps {
   hazy?: boolean;
 }
 
-const Art: FC<ArtProps> = ({ look, tone, side, hazy = false }) => {
+const Art: FC<ArtProps> = ({ look, tone = "blue", crop, hazy = false }) => {
   const fills = look === "brand" ? mark : tones[tone];
   const one = look === "pale";
   return (
     <svg
       aria-hidden="true"
-      viewBox={(one ? crops.one : crops.all)[side]}
+      viewBox={(one ? crops.one : crops.all)[crop]}
       preserveAspectRatio="xMidYMid slice"
       {...stylex.props(styles.art, one ? pale[tone] : fills.ground, hazy && styles.haze)}
     >

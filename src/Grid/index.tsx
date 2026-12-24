@@ -19,6 +19,9 @@ const styles = stylex.create({
   grid: {
     display: "grid",
   },
+  start: { alignItems: "start" },
+  center: { alignItems: "center" },
+  stretch: { alignItems: "stretch" },
   fit: (min: string) => ({
     gridTemplateColumns: `repeat(auto-fill, minmax(min(${min}, 100%), 1fr))`,
   }),
@@ -64,6 +67,8 @@ export interface GridProps extends LayoutProps {
    * `{ base: 1, sm: 2, lg: 3 }` for a count from each breakpoint up.
    */
   columns?: Responsive<number>;
+  /** How a row's items line up. Defaults to `stretch`. */
+  align?: "stretch" | "start" | "center";
 }
 
 /** Equal columns, as many as fit, or as many as `columns` says. */
@@ -74,6 +79,7 @@ const Grid: FC<GridProps> = ({
   columnGap,
   minChildWidth = "16rem",
   columns,
+  align = "stretch",
   ...rest
 }) => {
   const list = listProps(Element);
@@ -85,6 +91,7 @@ const Grid: FC<GridProps> = ({
       {...stylex.props(
         list.style,
         styles.grid,
+        styles[align],
         gaps[gap],
         rowGap !== undefined && rowGaps[rowGap],
         columnGap !== undefined && columnGaps[columnGap],

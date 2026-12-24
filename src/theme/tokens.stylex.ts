@@ -188,6 +188,8 @@ export const fontSizes = stylex.defineVars({
   xl: "1.25rem",
   xxl: "1.5rem",
   display: "2rem",
+  /** A page's title in a hero, by the width of the screen. */
+  hero: "clamp(2.25rem, 1.5rem + 3.25vw, 4.25rem)",
   /** Relative, to follow the surrounding text. */
   inlineCode: "0.875em",
 });

@@ -20,6 +20,7 @@ export {
   type CalloutTone,
   default as Callout,
 } from "./Callout";
+export { type BackdropTone } from "./Backdrop";
 export {
   type CardColumnProps,
   type CardColumnsProps,
@@ -37,7 +38,8 @@ export { type CodeInlineProps, default as CodeInline } from "./CodeInline";
 export { type MdxCodeBlockProps, default as MdxCodeBlock } from "./MdxCodeBlock";
 export { default as ColorSchemeToggle } from "./ColorSchemeToggle";
 export { type CopyButtonProps, default as CopyButton } from "./CopyButton";
-export { type FeatureCardProps, type FeatureCardTone, default as FeatureCard } from "./FeatureCard";
+export { type FeatureCardProps, default as FeatureCard } from "./FeatureCard";
+export { type HeroProps, type HeroVisualProps, default as Hero } from "./Hero";
 export { type HighlightLanguage, type HighlightProps, default as Highlight } from "./Highlight";
 export {
   type InstallCTAProps,
@@ -96,3 +98,4 @@ export {
   type TabsTabProps,
   default as Tabs,
 } from "./Tabs";
+export { type YouTubeEmbedProps, default as YouTubeEmbed } from "./YouTubeEmbed";
