@@ -204,7 +204,7 @@ export const fontSizes = stylex.defineVars({
   /** A section's title on a landing page. */
   section: "clamp(1.75rem, 1.25rem + 1.75vw, 2.5rem)",
   /** A page's title in a hero, by the width of the screen. */
-  hero: "clamp(2.25rem, 1.5rem + 3.25vw, 4.25rem)",
+  hero: "clamp(2.25rem, 1.5rem + 3.25vw, 4rem)",
   /** Relative, to follow the surrounding text. */
   inlineCode: "0.875em",
 });

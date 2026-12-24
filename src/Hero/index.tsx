@@ -91,7 +91,7 @@ const Root: FC<HeroProps> = ({ align = "start", padding = "base", aside, childre
   return (
     <div {...stylex.props(paddings[padding])}>
       {aside ? (
-        <Grid columns={{ base: 1, lg: 2 }} gap="3xl" align="center">
+        <Grid columns={{ base: 1, lg: 2 }} gap="3xl" columnGap="5xl" align="center">
           {copy}
           {aside}
         </Grid>
