@@ -33,6 +33,8 @@ const wait = async (ms: number): Promise<void> =>
 
 /** Each tone, with its icon. */
 export const Tones: Story = {
+  // It takes a click: the open ones, below, are what Chromatic captures.
+  parameters: { chromatic: { disableSnapshot: true } },
   render: () => (
     <Group gap="sm">
       <Button onClick={() => toast("Lorem ipsum dolor")}>Neutral</Button>
@@ -69,6 +71,8 @@ export const Tones: Story = {
 
 /** A loading toast that becomes a success or a danger one when its promise settles. */
 export const Promise_: Story = {
+  // It takes a click: the open ones, below, are what Chromatic captures.
+  parameters: { chromatic: { disableSnapshot: true } },
   name: "Promise",
   render: () => (
     <Group gap="sm">
@@ -126,6 +130,8 @@ export const Promise_: Story = {
 
 /** An action, such as undo. Clicking it closes the toast. */
 export const Action: Story = {
+  // It takes a click: the open ones, below, are what Chromatic captures.
+  parameters: { chromatic: { disableSnapshot: true } },
   render: () => (
     <Button
       onClick={() =>
@@ -152,6 +158,8 @@ export const Action: Story = {
 
 /** Several at once stack at the top center; hover or focus spreads them out. */
 export const Stack: Story = {
+  // It takes a click: the open ones, below, are what Chromatic captures.
+  parameters: { chromatic: { disableSnapshot: true } },
   render: () => (
     <Button
       onClick={() => {
@@ -175,6 +183,8 @@ export const Stack: Story = {
 
 /** How long a toast stays: `short`, `normal`, `long`, or `persistent` until it's closed. */
 export const Durations: Story = {
+  // It takes a click: the open ones, below, are what Chromatic captures.
+  parameters: { chromatic: { disableSnapshot: true } },
   render: () => (
     <Group gap="sm">
       <Button onClick={() => toast("Laborum", { duration: "short" })}>Short</Button>
@@ -204,5 +214,59 @@ export const Durations: Story = {
     await expect(persistent.closest("[data-limited]")).toBeNull();
     await expect(persistent).toBeInTheDocument();
     toast.dismiss();
+  },
+};
+
+/** Every tone, already showing and spread out. */
+export const TonesOpen: Story = {
+  name: "Tones, open",
+  render: () => <></>,
+  play: async ({ canvasElement }) => {
+    toast.loading("Duis aute irure…");
+    toast.danger("Quis nostrud exercitation", {
+      description: "Ullamco laboris nisi ut aliquip ex ea commodo.",
+      duration: "persistent",
+    });
+    toast.warning("Ut enim ad minim veniam", { duration: "persistent" });
+    toast.success("Sed do eiusmod", {
+      description: "Tempor incididunt ut labore et dolore",
+      duration: "persistent",
+    });
+    toast.info("Sit amet, consectetur adipiscing elit", { duration: "persistent" });
+    toast("Lorem ipsum dolor", { duration: "persistent" });
+    const page = within(canvasElement.ownerDocument.body);
+    const newest = await page.findByText("Lorem ipsum dolor", { selector: "h2" });
+    await userEvent.hover(newest);
+    await waitFor(async () =>
+      expect(page.getByText("Duis aute irure…", { selector: "h2" })).toBeVisible(),
+    );
+  },
+};
+
+/** Several at once, already showing: a stack, the newest in front. */
+export const StackOpen: Story = {
+  name: "Stack, open",
+  render: () => <></>,
+  play: async ({ canvasElement }) => {
+    toast.success("Sed do eiusmod", { duration: "persistent" });
+    toast.info("Mollit anim id est", { duration: "persistent" });
+    toast("Lorem ipsum dolor", { duration: "persistent" });
+    const page = within(canvasElement.ownerDocument.body);
+    await expect(await page.findByText("Lorem ipsum dolor", { selector: "h2" })).toBeVisible();
+  },
+};
+
+/** With an action, already showing. */
+export const ActionOpen: Story = {
+  name: "Action, open",
+  render: () => <></>,
+  play: async ({ canvasElement }) => {
+    toast("Excepteur sint occaecat", {
+      description: "Cupidatat non proident, sunt in culpa.",
+      duration: "persistent",
+      action: { label: "Undo", onClick: () => undefined },
+    });
+    const page = within(canvasElement.ownerDocument.body);
+    await expect(await page.findByRole("button", { name: "Undo" })).toBeVisible();
   },
 };
