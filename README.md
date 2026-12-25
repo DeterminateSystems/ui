@@ -12,6 +12,7 @@ The package ships them uncompiled, and your site compiles them along with its ow
 - **Components:** `Brandmark`, `BusyIcon`, `CodeInline`, `ColorSchemeToggle`, `CopyButton`, `LabeledRadioInput`, `LabeledTextInput`, `Link`, and `Logo`.
 - **Links:** `LinkProvider`, set once, sends every link in the library, `Link` and `Button`'s included, through a site's router, and carries the visitor's PostHog id to Determinate's other sites.
 - **Dark mode:** `ColorSchemeToggle` and `ThemeProvider`, from next-themes, and a `<head>` script, `colorSchemeScript`.
+- **Dismissed steps:** a `<head>` script, `dismissedStepsScript`, that hides a dismissed step before the page paints.
 
 Storybook has every component with its options and examples, from atoms up to templates, and pages for the theme's colors and fonts.
 See [Development](#development) to run it.
@@ -122,6 +123,31 @@ Put this script in your `index.html`'s `<head>`, so the page has the right schem
 ```
 
 It's exported as a string, `colorSchemeScript`, from the same place, if your build can inline it.
+
+### Dismissed steps
+
+A step in `Steps` with a `dismissId` can be dismissed, and the dismissal is kept in local storage, under `dismissed:<id>`.
+On a page rendered ahead of time, add this script to the `<head>` too, so a dismissed step's content doesn't show for a moment before React loads:
+
+```html
+<script>
+  (() => {
+    try {
+      const ids = Object.keys(localStorage)
+        .filter((key) => key.startsWith("dismissed:"))
+        .map((key) => CSS.escape(key.slice("dismissed:".length)));
+      if (ids.length === 0) return;
+      const style = document.createElement("style");
+      style.id = "dismissed-steps";
+      style.textContent =
+        ids.map((id) => '[data-dismissed-step="' + id + '"]').join(",") + "{display:none}";
+      document.head.append(style);
+    } catch {}
+  })();
+</script>
+```
+
+It's exported as a string, `dismissedStepsScript`, from `@determinate-systems/ui/dismissed-steps`.
 
 ### Syntax highlighting
 
