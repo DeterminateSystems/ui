@@ -130,6 +130,19 @@ export const Dismissible: Story = {
   },
 };
 
+/** Already dismissed: its title stays, and a button brings the rest back. */
+export const Dismissed: Story = {
+  ...Dismissible,
+  tags: ["!autodocs"],
+  beforeEach: () => {
+    localStorage.setItem("dismissed:steps-story-ipsum", "");
+    return () => localStorage.removeItem("dismissed:steps-story-ipsum");
+  },
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByRole("button", { name: "Show step" })).toBeVisible();
+  },
+};
+
 /** With `dismissedStepsScript` in the `<head>`, a dismissed step is hidden from the first paint. */
 export const DismissedBeforePaint: Story = {
   ...Dismissible,
