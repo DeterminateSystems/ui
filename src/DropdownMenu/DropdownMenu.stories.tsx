@@ -27,8 +27,10 @@ type Story = StoryObj<typeof meta>;
 
 /** An account menu of links. The arrows move between items, and Escape closes it. */
 export const Account: Story = {
-  render: () => (
-    <DropdownMenu>
+  // Closed, it's only its trigger: the open one is what Chromatic captures.
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: (args) => (
+    <DropdownMenu {...args}>
       <DropdownMenu.Trigger
         render={
           <Button size="sm" icon={<HiUserCircle />}>
@@ -111,8 +113,10 @@ export const FromAvatar: Story = {
 
 /** Actions, with a group and a disabled item. */
 export const Actions: Story = {
-  render: () => (
-    <DropdownMenu>
+  // Closed, it's only its trigger: the open one is what Chromatic captures.
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: (args) => (
+    <DropdownMenu {...args}>
       <DropdownMenu.Trigger render={<Button size="sm">Lorem</Button>} />
       <DropdownMenu.Content align="start">
         <DropdownMenu.Group label="Lorem ipsum">
@@ -124,4 +128,30 @@ export const Actions: Story = {
       </DropdownMenu.Content>
     </DropdownMenu>
   ),
+};
+
+/** The account menu, already open. */
+export const AccountOpen: Story = {
+  ...Account,
+  name: "Account, open",
+  args: { defaultOpen: true },
+  tags: ["!autodocs"],
+  parameters: { chromatic: { disableSnapshot: false } },
+  play: async ({ canvasElement }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    await waitFor(async () => expect(body.getByRole("menu")).toBeVisible());
+  },
+};
+
+/** The actions, already open. */
+export const ActionsOpen: Story = {
+  ...Actions,
+  name: "Actions, open",
+  args: { defaultOpen: true },
+  tags: ["!autodocs"],
+  parameters: { chromatic: { disableSnapshot: false } },
+  play: async ({ canvasElement }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    await waitFor(async () => expect(body.getByRole("menu")).toBeVisible());
+  },
 };

@@ -85,7 +85,8 @@ export const Default: Story = {
 /** Menus of links: Products is `active`, the section you're in. */
 export const WithMenu: Story = {
   globals: { viewport: { value: "desktop" } },
-  parameters: { chromatic: { modes: desktopModes } },
+  // It ends closed: the open one, below, is what Chromatic captures.
+  parameters: { chromatic: { disableSnapshot: true } },
   render: () => (
     <>
       <Navbar>
@@ -144,7 +145,8 @@ export const WithMenu: Story = {
 /** A megamenu: a menu with `columns` of titled sections, its links with icons. */
 export const Megamenu: Story = {
   globals: { viewport: { value: "desktop" } },
-  parameters: { chromatic: { modes: desktopModes } },
+  // It ends closed: the open one, below, is what Chromatic captures.
+  parameters: { chromatic: { disableSnapshot: true } },
   render: () => (
     <>
       <Navbar>
@@ -324,7 +326,8 @@ const requestDemo = fn();
  */
 export const PhoneButtonAction: Story = {
   globals: { viewport: { value: "mobile1" } },
-  parameters: { chromatic: { modes: phoneModes } },
+  // It ends closed: the open one, below, is what Chromatic captures.
+  parameters: { chromatic: { disableSnapshot: true } },
   render: () => (
     <Navbar>
       <Navbar.Brand href="/" />
@@ -408,6 +411,53 @@ export const NarrowPage: Story = {
     });
     await expect(heading.getBoundingClientRect().left).toBeGreaterThan(
       brand.getBoundingClientRect().left,
+    );
+  },
+};
+
+/** The menu of links, open. */
+export const WithMenuOpen: Story = {
+  ...WithMenu,
+  name: "With menu, open",
+  parameters: { chromatic: { modes: desktopModes, disableSnapshot: false } },
+  play: async ({ canvasElement, canvas, userEvent }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    await userEvent.click(canvas.getByRole("button", { name: "Elit" }));
+    await waitFor(async () => expect(body.getByRole("link", { name: /^Labore/ })).toBeVisible());
+  },
+};
+
+/** The megamenu, open. */
+export const MegamenuOpen: Story = {
+  ...Megamenu,
+  name: "Megamenu, open",
+  parameters: { chromatic: { modes: desktopModes, disableSnapshot: false } },
+  play: async ({ canvasElement, canvas, userEvent }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    await userEvent.click(canvas.getByRole("button", { name: "Elit" }));
+    await waitFor(async () => expect(body.getByRole("list", { name: "Incididunt" })).toBeVisible());
+  },
+};
+
+/** On a phone, the menu open over the page. */
+export const PhoneOpen: Story = {
+  ...Phone,
+  name: "Phone, open",
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Menu" }));
+    await waitFor(async () => expect(canvas.getByRole("link", { name: "Dolor" })).toBeVisible());
+  },
+};
+
+/** On a phone, open, with a menu of links inside it. */
+export const PhoneButtonActionOpen: Story = {
+  ...PhoneButtonAction,
+  name: "Phone button action, open",
+  parameters: { chromatic: { modes: phoneModes, disableSnapshot: false } },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Menu" }));
+    await waitFor(async () =>
+      expect(canvas.getByRole("link", { name: "All ipsum" })).toBeVisible(),
     );
   },
 };
