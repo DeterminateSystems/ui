@@ -279,9 +279,16 @@ export const space = stylex.defineVars({
   "8xl": step(40),
 });
 
+const cardIconSteps = 12;
+
+/** A regular hexagon's width to its height, standing on a point, as the brandmark's do. */
+const hexagonRatio = Math.sqrt(3) / 2;
+
 export const sizes = stylex.defineVars({
   control: step(9),
-  cardIcon: step(12),
+  cardIcon: step(cardIconSteps),
+  /** The width of a hexagon as tall as `cardIcon`. */
+  cardIconHexagon: step(cardIconSteps * hexagonRatio),
   /** A terminal window's control dots. */
   dot: step(2),
   controlSm: step(8),

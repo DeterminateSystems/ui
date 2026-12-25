@@ -69,7 +69,7 @@ const styles = stylex.create({
     color: colors.primaryForeground,
   },
   hexagon: {
-    width: `calc(${sizes.cardIcon} * 0.866)`,
+    width: sizes.cardIconHexagon,
     height: sizes.cardIcon,
     clipPath: "polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%)",
     color: colors.primaryForeground,
