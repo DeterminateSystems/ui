@@ -161,8 +161,27 @@ export const Disabled: Story = {
   args: { disabled: true, defaultValue: "ipsum" },
 };
 
-/** On a phone, the list is as wide as the field. */
+/** Open on a phone: the list is as wide as the field. */
 export const Narrow: Story = {
   globals: { viewport: { value: "mobile1" } },
   parameters: { chromatic: { modes: phoneModes } },
+  play: async ({ canvasElement }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    within(canvasElement).getByRole("combobox").focus();
+    await userEvent.keyboard("{Enter}");
+    await waitFor(async () => expect(body.getByRole("listbox")).toBeVisible());
+  },
+};
+
+/** The icons and descriptions, already open. */
+export const IconsAndDescriptionsOpen: Story = {
+  ...IconsAndDescriptions,
+  name: "Icons and descriptions, open",
+  tags: ["!autodocs"],
+  play: async ({ canvasElement }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    within(canvasElement).getByRole("combobox").focus();
+    await userEvent.keyboard("{Enter}");
+    await waitFor(async () => expect(body.getByRole("listbox")).toBeVisible());
+  },
 };
