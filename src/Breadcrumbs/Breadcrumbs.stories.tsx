@@ -109,6 +109,15 @@ export const Collapsed: Story = {
   },
 };
 
+/** Still folded: the test above ends with them all showing. */
+export const Folded: Story = {
+  ...Collapsed,
+  tags: ["!autodocs"],
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("button", { name: "Show 2 more" })).toBeVisible();
+  },
+};
+
 /** On a phone, long names break rather than widen the page. */
 export const Narrow: Story = {
   args: { mono: true },
