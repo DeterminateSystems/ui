@@ -2,7 +2,7 @@
 
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 import * as stylex from "@stylexjs/stylex";
-import { isValidElement, type FC, type ReactElement, type ReactNode } from "react";
+import { isValidElement, useId, type FC, type ReactElement, type ReactNode } from "react";
 
 import { focusRing } from "../theme/styles";
 import {
@@ -63,6 +63,8 @@ export interface TooltipProps {
   side?: "top" | "bottom" | "left" | "right";
   /** How long the pointer rests before it shows, in milliseconds. Defaults to 300. */
   delay?: number;
+  /** Controlled: whether it shows, whatever the pointer and focus do. */
+  open?: boolean;
   /** Shows nothing, leaving what it wraps as it is. */
   disabled?: boolean;
   /**
@@ -82,30 +84,41 @@ const Tooltip = ({
   content,
   side = "top",
   delay = 300,
+  open,
   disabled = false,
   children,
-}: TooltipProps): ReactElement => (
-  <BaseTooltip.Root disabled={disabled}>
-    <BaseTooltip.Trigger
-      delay={delay}
-      render={
-        isValidElement(children) ? (
-          children
-        ) : (
-          // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- so a keyboard can reach its tooltip
-          <span tabIndex={0} {...stylex.props(focusRing.offset, styles.text)} />
-        )
-      }
+}: TooltipProps): ReactElement => {
+  // Base UI has to be told what a controlled one points at.
+  const triggerId = useId();
+
+  return (
+    <BaseTooltip.Root
+      open={open}
+      triggerId={open === undefined ? undefined : triggerId}
+      disabled={disabled}
     >
-      {isValidElement(children) ? undefined : children}
-    </BaseTooltip.Trigger>
-    <BaseTooltip.Portal>
-      <BaseTooltip.Positioner side={side} sideOffset={6} {...stylex.props(styles.positioner)}>
-        <BaseTooltip.Popup {...stylex.props(styles.popup)}>{content}</BaseTooltip.Popup>
-      </BaseTooltip.Positioner>
-    </BaseTooltip.Portal>
-  </BaseTooltip.Root>
-);
+      <BaseTooltip.Trigger
+        id={open === undefined ? undefined : triggerId}
+        delay={delay}
+        render={
+          isValidElement(children) ? (
+            children
+          ) : (
+            // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- so a keyboard can reach its tooltip
+            <span tabIndex={0} {...stylex.props(focusRing.offset, styles.text)} />
+          )
+        }
+      >
+        {isValidElement(children) ? undefined : children}
+      </BaseTooltip.Trigger>
+      <BaseTooltip.Portal>
+        <BaseTooltip.Positioner side={side} sideOffset={6} {...stylex.props(styles.positioner)}>
+          <BaseTooltip.Popup {...stylex.props(styles.popup)}>{content}</BaseTooltip.Popup>
+        </BaseTooltip.Positioner>
+      </BaseTooltip.Portal>
+    </BaseTooltip.Root>
+  );
+};
 
 export interface TooltipProviderProps {
   /** How long the pointer rests before the first shows. Defaults to 300. */

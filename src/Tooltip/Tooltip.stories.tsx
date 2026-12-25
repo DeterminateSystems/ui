@@ -9,9 +9,11 @@ import {
 } from "react-icons/hi2";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 
+import { desktopModes } from "../../.storybook/modes";
 import Button from "../Button";
 import Group from "../Group";
-import { Text } from "../stories";
+import Stack from "../Stack";
+import { Padding, Text } from "../stories";
 import Tooltip from "./";
 
 const meta = {
@@ -37,6 +39,8 @@ type Story = StoryObj<typeof meta>;
  * icon. It shows on hover, and on focus from the keyboard.
  */
 export const Default: Story = {
+  // Closed, it's only an icon: `Open` is what Chromatic captures.
+  parameters: { chromatic: { disableSnapshot: true } },
   play: async ({ canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
     await userEvent.tab();
@@ -76,6 +80,8 @@ export const OverText: Story = {
 
 /** Over an icon that means something on its own, like a permission's. */
 export const OnIcons: Story = {
+  // Closed, it's only an icon: `Open` is what Chromatic captures.
+  parameters: { chromatic: { disableSnapshot: true } },
   render: () => (
     <Group gap="md">
       <Tooltip content="Enabled">
@@ -93,6 +99,8 @@ export const OnIcons: Story = {
  * at once as the pointer moves along.
  */
 export const Toolbar: Story = {
+  // Closed, it's only an icon: `Open` is what Chromatic captures.
+  parameters: { chromatic: { disableSnapshot: true } },
   render: () => (
     <Tooltip.Provider>
       <Group gap="xxs">
@@ -112,6 +120,8 @@ export const Toolbar: Story = {
 
 /** Longer content wraps, no wider than a few words a line. */
 export const LongContent: Story = {
+  // Closed, it's only an icon: `Open` is what Chromatic captures.
+  parameters: { chromatic: { disableSnapshot: true } },
   args: {
     content:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.",
@@ -120,5 +130,48 @@ export const LongContent: Story = {
 
 /** `bottom`, and the rest from the controls. */
 export const Bottom: Story = {
+  // Closed, it's only an icon: `Open` is what Chromatic captures.
+  parameters: { chromatic: { disableSnapshot: true } },
   args: { side: "bottom" },
+};
+
+/** Already showing: each side, longer content, and over text. */
+export const Open: Story = {
+  // Not on a phone: it doesn't show on touch.
+  parameters: { controls: { disable: true }, chromatic: { modes: desktopModes } },
+  tags: ["!autodocs"],
+  render: () => (
+    <Padding block="xl">
+      <Stack gap="4xl" align="center">
+        <Group gap="4xl">
+          <Tooltip content="Lorem ipsum" side="left" open>
+            <Button variant="ghost" icon={<HiStar />} aria-label="Left" />
+          </Tooltip>
+          <Tooltip content="Lorem ipsum" side="top" open>
+            <Button variant="ghost" icon={<HiClipboard />} aria-label="Top" />
+          </Tooltip>
+          <Tooltip content="Lorem ipsum" side="bottom" open>
+            <Button variant="ghost" icon={<HiShare />} aria-label="Bottom" />
+          </Tooltip>
+          <Tooltip content="Lorem ipsum" side="right" open>
+            <Button variant="ghost" icon={<HiArrowDownTray />} aria-label="Right" />
+          </Tooltip>
+        </Group>
+        <Tooltip
+          content="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt."
+          side="bottom"
+          open
+        >
+          <Button variant="ghost" icon={<HiCheckCircle />} aria-label="Long content" />
+        </Tooltip>
+      </Stack>
+    </Padding>
+  ),
+  play: async ({ canvasElement }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    await waitFor(async () => expect(body.getAllByText("Lorem ipsum")).toHaveLength(4));
+    for (const tip of body.getAllByText("Lorem ipsum")) {
+      await waitFor(async () => expect(tip).toBeVisible());
+    }
+  },
 };
