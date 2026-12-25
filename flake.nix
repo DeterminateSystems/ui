@@ -28,16 +28,18 @@
           default = pkgs.mkShellNoCC {
             name = "determinate-ui";
 
-            buildInputs = [
+            packages = [
               pkgs.codespell
               pkgs.nodejs_latest
               pkgs.process-compose
             ];
 
-            # Built for one Playwright release: package.json pins to it.
-            PLAYWRIGHT_BROWSERS_PATH = pkgs.playwright-driver.browsers;
-            PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS = "true";
-            PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
+            env = {
+              # Built for one Playwright release: package.json pins to it.
+              PLAYWRIGHT_BROWSERS_PATH = pkgs.playwright-driver.browsers;
+              PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS = "true";
+              PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
+            };
           };
         }
       );

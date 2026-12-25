@@ -34,7 +34,7 @@
     "prepack": "npm run build",
     "format": "oxfmt --check",
     "format:fix": "oxfmt",
-    "lint": "oxlint",
+    "lint": "oxlint --deny-warnings",
     "lint:fix": "oxlint --fix",
     "chromatic": "chromatic --exit-zero-on-changes",
     "test": "vitest run --project=storybook"
