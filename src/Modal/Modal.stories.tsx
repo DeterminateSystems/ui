@@ -16,6 +16,8 @@ type Story = StoryObj<typeof meta>;
 
 /** A confirmation: small, with the safe choice first to take focus. */
 export const Default: Story = {
+  // Closed, it's only its trigger: the open one is what Chromatic captures.
+  parameters: { chromatic: { disableSnapshot: true } },
   render: (args) => (
     <Modal {...args}>
       <Modal.Trigger render={<Button tone="danger">Lorem ipsum</Button>} />
@@ -39,6 +41,8 @@ export const Default: Story = {
 
 /** Taller than the screen: the body scrolls, and the header and footer stay. */
 export const LongContent: Story = {
+  // Closed, it's only its trigger: the open one is what Chromatic captures.
+  parameters: { chromatic: { disableSnapshot: true } },
   render: (args) => (
     <Modal {...args}>
       <Modal.Trigger render={<Button>Ut enim ad minim</Button>} />
@@ -87,6 +91,7 @@ export const LongContent: Story = {
 export const DefaultOpen: Story = {
   ...Default,
   name: "Default, open",
+  parameters: { chromatic: { disableSnapshot: false } },
   args: { defaultOpen: true },
   tags: ["!autodocs"],
   play: async () => {
@@ -132,6 +137,7 @@ export const Top: Story = {
 export const LongContentOpen: Story = {
   ...LongContent,
   name: "Long content, open",
+  parameters: { chromatic: { disableSnapshot: false } },
   args: { defaultOpen: true },
   tags: ["!autodocs"],
   play: async () => {
