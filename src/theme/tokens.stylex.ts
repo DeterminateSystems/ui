@@ -75,12 +75,14 @@ export const steps = stylex.defineConsts({
 });
 
 /**
- * What sits over the page, lowest first: a sticky header, then popovers
+ * What sits over the page, lowest first: `behind`, for decoration under
+ * its own container's contents, then a sticky header, then popovers
  * and menus, then modals, then toasts, which stay above a modal. Every
  * `zIndex` comes from here; a new layer goes in this order, not between
  * numbers picked by hand.
  */
 export const layers = stylex.defineConsts({
+  behind: "-1",
   sticky: "30",
   popover: "40",
   modal: "50",
@@ -157,6 +159,17 @@ export const colors = stylex.defineVars({
   ring: brand.oceanBlue,
 });
 
+/** The brand's colors mixed, for the hexagons behind a visual (`Backdrop`). */
+export const backdrops = stylex.defineVars({
+  violetGround: `color-mix(in oklab, ${brand.violet}, ${brand.darkBlue} 45%)`,
+  violetLight: `color-mix(in oklab, ${brand.violet}, ${palette.white} 35%)`,
+  orangeGround: `color-mix(in oklab, ${brand.orange}, ${brand.red} 45%)`,
+  /** The page, tinted. */
+  blueTint: `light-dark(color-mix(in oklab, ${brand.skyBlue} 13%, ${palette.white}), color-mix(in srgb, ${brand.skyBlue} 22%, ${colors.background}))`,
+  violetTint: `light-dark(color-mix(in oklab, ${brand.violet} 11%, ${palette.white}), color-mix(in srgb, ${brand.violet} 30%, ${colors.background}))`,
+  orangeTint: `light-dark(color-mix(in oklab, ${brand.yellow} 18%, ${palette.white}), color-mix(in srgb, ${brand.orange} 22%, ${colors.background}))`,
+});
+
 /** Code's colors, 4.5:1 or better on the code well (`colors.codeWell`) and on a highlighted line. */
 export const syntax = stylex.defineVars({
   plain: `light-dark(${palette.gray900}, ${palette.white})`,
@@ -188,6 +201,10 @@ export const fontSizes = stylex.defineVars({
   xl: "1.25rem",
   xxl: "1.5rem",
   display: "2rem",
+  /** A section's title on a landing page. */
+  section: "clamp(1.75rem, 1.25rem + 1.75vw, 2.5rem)",
+  /** A page's title in a hero, by the width of the screen. */
+  hero: "clamp(2.25rem, 1.5rem + 3.25vw, 4rem)",
   /** Relative, to follow the surrounding text. */
   inlineCode: "0.875em",
 });
@@ -257,11 +274,21 @@ export const space = stylex.defineVars({
   "4xl": step(16),
   "5xl": step(20),
   "6xl": step(24),
+  /** Around a hero. */
+  "7xl": step(32),
+  "8xl": step(40),
 });
+
+const cardIconSteps = 12;
+
+/** A regular hexagon's width to its height, standing on a point, as the brandmark's do. */
+const hexagonRatio = Math.sqrt(3) / 2;
 
 export const sizes = stylex.defineVars({
   control: step(9),
-  cardIcon: step(12),
+  cardIcon: step(cardIconSteps),
+  /** The width of a hexagon as tall as `cardIcon`. */
+  cardIconHexagon: step(cardIconSteps * hexagonRatio),
   /** A terminal window's control dots. */
   dot: step(2),
   controlSm: step(8),
@@ -272,6 +299,7 @@ export const sizes = stylex.defineVars({
   iconSm: step(4),
   iconMd: step(4.5),
   iconLg: step(6),
+  iconXl: step(8),
   busySm: step(4),
   busyMd: step(8),
   busyLg: step(12),

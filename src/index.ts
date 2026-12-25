@@ -20,14 +20,18 @@ export {
   type CalloutTone,
   default as Callout,
 } from "./Callout";
+export { type BackdropTone } from "./Backdrop";
+export { type CallToActionProps, default as CallToAction } from "./CallToAction";
 export {
   type CardColumnProps,
   type CardColumnsProps,
   type CardCornersProps,
+  type CardDescriptionProps,
   type CardFooterProps,
   type CardHeaderProps,
   type CardIconProps,
   type CardProps,
+  type CardSize,
   type CardTitleProps,
   default as Card,
 } from "./Card";
@@ -36,6 +40,14 @@ export { type CodeInlineProps, default as CodeInline } from "./CodeInline";
 export { type MdxCodeBlockProps, default as MdxCodeBlock } from "./MdxCodeBlock";
 export { default as ColorSchemeToggle } from "./ColorSchemeToggle";
 export { type CopyButtonProps, default as CopyButton } from "./CopyButton";
+export { type FeatureCardProps, default as FeatureCard } from "./FeatureCard";
+export { type HeroProps, type HeroVisualProps, default as Hero } from "./Hero";
+export {
+  type FeatureGridIconShape,
+  type FeatureGridPanelProps,
+  type FeatureGridProps,
+  default as FeatureGrid,
+} from "./FeatureGrid";
 export { type HighlightLanguage, type HighlightProps, default as Highlight } from "./Highlight";
 export {
   type InstallCTAProps,
@@ -85,6 +97,7 @@ export {
   default as Prose,
   proseComponents,
 } from "./Prose";
+export { type ResourceCardProps, default as ResourceCard } from "./ResourceCard";
 export { type SearchButtonProps, default as SearchButton } from "./SearchButton";
 export {
   type TabsLinkProps,
@@ -94,3 +107,4 @@ export {
   type TabsTabProps,
   default as Tabs,
 } from "./Tabs";
+export { type YouTubeEmbedProps, default as YouTubeEmbed } from "./YouTubeEmbed";

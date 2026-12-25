@@ -54,8 +54,7 @@ The library is organized by [atomic design](https://atomicdesign.bradfrost.com).
 - **Molecules:** a few atoms working as one: `CopyButton`, `LabeledTextInput`, `Tabs`, `Card`, a modal.
 - **Organisms:** a whole section of a page: `CodeBlock`, a navbar, a contact form.
 - **Templates:** a page's frame, with no content of its own: `PageLayout`.
-
-Pages are the sites' own, not the library's.
+- **Pages:** a template filled with sample content, to see the components together: `LandingPage`. They're examples, for Storybook alone, in `src/pages/`, and never exported. The pages that ship are the sites' own.
 
 The layout components (`Stack`, `Group`, `Grid`, `Container`) sit apart from the levels, under `Layout`, because every level uses them. They count as atoms, so any component can build on them, and `Layout` sorts between `Atoms` and `Molecules`.
 
