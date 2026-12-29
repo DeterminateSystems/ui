@@ -41,7 +41,6 @@ export const ogImageFonts = [
 const color = {
   page: "#0b0b10",
   white: "#ffffff",
-  skyBlue: "#1e9fd9",
 };
 
 const background = [
@@ -65,6 +64,7 @@ const titleSize = (title: string): number => {
 };
 
 export interface OgImageProps {
+  /** Three lines at most. */
   title: string;
   /** Two lines at most. */
   description?: string;
@@ -122,6 +122,9 @@ const OgImage: FC<OgImageProps> = ({ title, description, domain }) => {
             fontWeight: 700,
             lineHeight: 1.1,
             letterSpacing: -1.5,
+            // satori clamps only a block.
+            display: "block",
+            lineClamp: 3,
           }}
         >
           {title}
@@ -133,6 +136,7 @@ const OgImage: FC<OgImageProps> = ({ title, description, domain }) => {
               lineHeight: 1.35,
               color: "rgba(255, 255, 255, 0.85)",
               maxWidth: 980,
+              display: "block",
               lineClamp: 2,
             }}
           >
