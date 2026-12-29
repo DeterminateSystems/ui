@@ -14,9 +14,11 @@ import { HiArrowUpRight } from "react-icons/hi2";
 
 import { a11y, focusRing, transition } from "../theme/styles";
 import { colors } from "../theme/tokens.stylex";
-import { attachVisitor, hasOrigin, newTabRel, SIBLING_HOSTS } from "./siblings";
+import { SIBLING_HOSTS } from "./sibling-hosts";
+import { attachVisitor, hasOrigin, newTabRel } from "./siblings";
 
-export { isSiblingHost, PHID_PARAM, SIBLING_HOSTS } from "./siblings";
+export { SIBLING_HOSTS } from "./sibling-hosts";
+export { isSiblingHost, PHID_PARAM } from "./siblings";
 
 /** The props a site's router link gets. */
 export type RouterLinkProps = ComponentPropsWithRef<"a"> & { href: string };
@@ -26,7 +28,10 @@ export interface LinkProviderProps {
   component?: ElementType<RouterLinkProps>;
   /** The visitor's PostHog id, added to links to sibling sites. */
   visitorId?: () => string | null | undefined;
-  /** Defaults to `SIBLING_HOSTS`. */
+  /**
+   * The sibling sites, in place of `SIBLING_HOSTS`. To add one, `[...SIBLING_HOSTS, "nixos.org"]`;
+   * to leave one out, `"!status.nixos.org"`.
+   */
   siblingHosts?: readonly string[];
 }
 

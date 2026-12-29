@@ -1,14 +1,12 @@
-const THIRD_PARTY_HOSTS = new Set(["status.determinate.systems", "trust.determinate.systems"]);
+import { SIBLING_HOSTS } from "./sibling-hosts";
 
-/** Determinate Systems' sites, with their subdomains. */
-export const SIBLING_HOSTS = ["determinate.systems", "flakehub.com", "zero-to-nix.com"] as const;
+const covers = (host: string, hostname: string): boolean =>
+  hostname === host || hostname.endsWith(`.${host}`);
 
-/** Whether a hostname is one of `hosts` or a subdomain of one. */
+/** Whether a hostname is one of `hosts` or a subdomain of one, and not left out with a `!`. */
 export function isSiblingHost(hostname: string, hosts: readonly string[] = SIBLING_HOSTS): boolean {
-  if (THIRD_PARTY_HOSTS.has(hostname)) {
-    return false;
-  }
-  return hosts.some((host) => hostname === host || hostname.endsWith(`.${host}`));
+  const leftOut = hosts.some((host) => host.startsWith("!") && covers(host.slice(1), hostname));
+  return !leftOut && hosts.some((host) => covers(host, hostname));
 }
 
 /** The query parameter for a visitor's PostHog id. */

@@ -3,7 +3,7 @@ import { expect, userEvent } from "storybook/test";
 
 import Stack from "../Stack";
 import { Text, withInertLinks } from "../stories";
-import Link, { LinkProvider, type RouterLinkProps } from "./";
+import Link, { isSiblingHost, LinkProvider, type RouterLinkProps } from "./";
 
 const meta = {
   title: "Atoms/Link",
@@ -114,6 +114,10 @@ export const SiblingSite: Story = {
       "https://docs.determinate.systems/guides/flakehub-cache?phid=visitor-123",
     );
 
+    await expect(isSiblingHost("flakehub.com")).toBe(true);
+    await expect(isSiblingHost("status.determinate.systems")).toBe(false);
+    await expect(isSiblingHost("notflakehub.com")).toBe(false);
+
     const other = canvas.getByRole("link", { name: "Sit amet consectetur" });
     await userEvent.click(other);
     await expect(other).toHaveAttribute(
@@ -178,13 +182,16 @@ export const WithRouter: Story = {
 /** A site's own list of sibling hosts, in place of `SIBLING_HOSTS`. */
 export const CustomSiblingHosts: Story = {
   render: () => (
-    <LinkProvider visitorId={() => "visitor-123"} siblingHosts={["nixos.org"]}>
+    <LinkProvider visitorId={() => "visitor-123"} siblingHosts={["nixos.org", "!status.nixos.org"]}>
       <Stack gap="sm">
         <Text>
           <Link href="https://nixos.org/download">Lorem ipsum</Link>
         </Text>
         <Text>
           <Link href="https://docs.determinate.systems/">Dolor sit amet</Link>
+        </Text>
+        <Text>
+          <Link href="https://status.nixos.org/">Consectetur elit</Link>
         </Text>
       </Stack>
     </LinkProvider>
@@ -196,5 +203,8 @@ export const CustomSiblingHosts: Story = {
     const unlisted = canvas.getByRole("link", { name: "Dolor sit amet" });
     await userEvent.click(unlisted);
     await expect(unlisted).toHaveAttribute("href", "https://docs.determinate.systems/");
+    const leftOut = canvas.getByRole("link", { name: "Consectetur elit" });
+    await userEvent.click(leftOut);
+    await expect(leftOut).toHaveAttribute("href", "https://status.nixos.org/");
   },
 };
