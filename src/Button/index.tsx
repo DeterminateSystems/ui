@@ -332,10 +332,7 @@ interface CommonProps {
 
 export type ButtonProps = CommonProps &
   (
-    | ({ href?: undefined } & Omit<
-        ButtonHTMLAttributes<HTMLButtonElement>,
-        "className" | "style" | "children"
-      >)
+    | ({ href?: undefined } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className" | "style" | "children">)
     | ({ href: string } & Omit<
         AnchorHTMLAttributes<HTMLAnchorElement>,
         "className" | "style" | "children"

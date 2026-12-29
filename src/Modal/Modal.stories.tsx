@@ -16,6 +16,8 @@ type Story = StoryObj<typeof meta>;
 
 /** A confirmation: small, with the safe choice first to take focus. */
 export const Default: Story = {
+  // Closed, it's only its trigger: the open one is what Chromatic captures.
+  parameters: { chromatic: { disableSnapshot: true } },
   render: (args) => (
     <Modal {...args}>
       <Modal.Trigger render={<Button tone="danger">Lorem ipsum</Button>} />
@@ -39,6 +41,8 @@ export const Default: Story = {
 
 /** Taller than the screen: the body scrolls, and the header and footer stay. */
 export const LongContent: Story = {
+  // Closed, it's only its trigger: the open one is what Chromatic captures.
+  parameters: { chromatic: { disableSnapshot: true } },
   render: (args) => (
     <Modal {...args}>
       <Modal.Trigger render={<Button>Ut enim ad minim</Button>} />
@@ -87,6 +91,7 @@ export const LongContent: Story = {
 export const DefaultOpen: Story = {
   ...Default,
   name: "Default, open",
+  parameters: { chromatic: { disableSnapshot: false } },
   args: { defaultOpen: true },
   tags: ["!autodocs"],
   play: async () => {
@@ -132,11 +137,58 @@ export const Top: Story = {
 export const LongContentOpen: Story = {
   ...LongContent,
   name: "Long content, open",
+  parameters: { chromatic: { disableSnapshot: false } },
   args: { defaultOpen: true },
   tags: ["!autodocs"],
   play: async () => {
     await waitFor(async () =>
       expect(screen.getByRole("dialog", { name: "Ut enim ad minim" })).toBeVisible(),
+    );
+  },
+};
+
+/** A header taller than the screen: the whole modal scrolls, down to its footer. */
+export const TallHeaderOpen: Story = {
+  name: "Tall header, open",
+  args: { defaultOpen: true },
+  tags: ["!autodocs"],
+  render: (args) => (
+    <Modal {...args}>
+      <Modal.Trigger render={<Button>Quis autem vel</Button>} />
+      <Modal.Content size="sm">
+        <Modal.Header>
+          <Modal.Title>Quis autem vel</Modal.Title>
+          <Modal.Description>
+            {"Eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae. ".repeat(
+              40,
+            )}
+          </Modal.Description>
+        </Modal.Header>
+        <Modal.Body>
+          <Text size="sm">Consequatur, vel illum qui dolorem eum fugiat.</Text>
+        </Modal.Body>
+        <Modal.Footer>
+          <Modal.Close render={<Button size="sm">Cancel</Button>} />
+        </Modal.Footer>
+      </Modal.Content>
+    </Modal>
+  ),
+  play: async () => {
+    const dialog = await screen.findByRole("dialog", { name: "Quis autem vel" });
+    await waitFor(async () => expect(dialog).toBeVisible());
+    const cancel = screen.getByRole("button", { name: "Cancel" });
+
+    let panel = cancel.parentElement;
+    while (panel && panel !== dialog && getComputedStyle(panel).overflowY !== "auto") {
+      panel = panel.parentElement;
+    }
+    if (!panel || panel === dialog) {
+      throw new Error("Nothing around the footer scrolls");
+    }
+    panel.scrollTo({ top: panel.scrollHeight });
+    const below = dialog.getBoundingClientRect().bottom - cancel.getBoundingClientRect().bottom;
+    await expect(below).toBeGreaterThanOrEqual(
+      Number.parseFloat(getComputedStyle(panel).paddingBottom),
     );
   },
 };

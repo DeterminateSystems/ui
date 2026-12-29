@@ -5,7 +5,9 @@ import * as stylex from "@stylexjs/stylex";
 import {
   createContext,
   useContext,
+  useLayoutEffect,
   useRef,
+  useState,
   type ComponentProps,
   type ComponentPropsWithRef,
   type FC,
@@ -20,6 +22,7 @@ import Button from "../Button";
 import Card from "../Card";
 import Group from "../Group";
 import Stack from "../Stack";
+import { focusRing } from "../theme/styles";
 import {
   colors,
   fontSizes,
@@ -82,15 +85,15 @@ const styles = stylex.create({
   // The close button's place, in the corner.
   close: {
     position: "absolute",
-    top: space.lg,
-    insetInlineEnd: space.md,
+    top: { default: space.md, [media.sm]: space.lg },
+    insetInlineEnd: { default: space.sm, [media.sm]: space.md },
   },
 
   // A card part's side padding, the end clear of the close button.
   header: {
     flexShrink: 0,
-    paddingInlineStart: space.lg,
-    paddingInlineEnd: space["3xl"],
+    paddingInlineStart: { default: space.md, [media.sm]: space.lg },
+    paddingInlineEnd: space["4xl"],
   },
   icon: {
     display: "flex",
@@ -117,19 +120,20 @@ const styles = stylex.create({
     fontSize: fontSizes.sm,
     lineHeight: lineHeights.normal,
   },
+  // It gives up its height first, down to a line; past that, the card scrolls.
   body: {
     flexGrow: 1,
-    minHeight: 0,
+    minHeight: "1lh",
     overflowY: "auto",
-    paddingInline: space.lg,
+    paddingInline: { default: space.md, [media.sm]: space.lg },
     fontSize: fontSizes.sm,
     lineHeight: lineHeights.normal,
   },
   footer: {
     flexShrink: 0,
-    paddingInline: space.lg,
+    paddingInline: { default: space.md, [media.sm]: space.lg },
   },
-  // The form wraps the body and the footer without boxing them.
+  // The form wraps the modal's parts without boxing them.
   form: { display: "contents" },
   note: {
     margin: 0,
@@ -224,7 +228,9 @@ const Content: FC<PropsWithChildren<ModalContentProps>> = ({
           {...stylex.props(styles.popup, widths[size])}
         >
           <SizeContext value={size}>
-            <Card padding={padding === "none" ? "none" : "sm"}>{children}</Card>
+            <Card padding={padding === "none" ? "none" : "sm"} scroll>
+              {children}
+            </Card>
           </SizeContext>
           {closeButton ? (
             <div {...stylex.props(styles.close)}>
@@ -278,12 +284,39 @@ const Description: FC<PropsWithChildren> = ({ children }) => (
   <Dialog.Description {...stylex.props(styles.description)}>{children}</Dialog.Description>
 );
 
-/** What the modal holds, spaced as paragraphs. It scrolls when it's taller than the screen. */
-const Body: FC<PropsWithChildren> = ({ children }) => (
-  <div {...stylex.props(styles.body)}>
-    <Stack gap="md">{children}</Stack>
-  </div>
-);
+/**
+ * What the modal holds, spaced as paragraphs. Taller than the screen, it scrolls, and takes focus
+ * so a keyboard can scroll it.
+ */
+const Body: FC<PropsWithChildren> = ({ children }) => {
+  const body = useRef<HTMLDivElement>(null);
+  const [scrolls, setScrolls] = useState(false);
+
+  useLayoutEffect(() => {
+    const element = body.current;
+    if (!element) {
+      return;
+    }
+    const measure = (): void => setScrolls(element.scrollHeight > element.clientHeight);
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    if (element.firstElementChild) {
+      observer.observe(element.firstElementChild);
+    }
+    measure();
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={body}
+      tabIndex={scrolls ? 0 : undefined}
+      {...stylex.props(focusRing.offset, focusRing.inset, styles.body)}
+    >
+      <Stack gap="md">{children}</Stack>
+    </div>
+  );
+};
 
 /** Small print, such as privacy terms, in the body. */
 const Note: FC<PropsWithChildren> = ({ children }) => (
@@ -302,13 +335,13 @@ const Footer: FC<PropsWithChildren> = ({ children }) => (
 export type ModalFormProps = Omit<ComponentPropsWithRef<"form">, "className" | "style">;
 
 /**
- * A form around the body and footer, so a footer button submits it. ⌘↵ or Ctrl+↵ submits from any
+ * A form around the modal's parts, so a footer button submits it. ⌘↵ or Ctrl+↵ submits from any
  * field.
  */
 const Form: FC<ModalFormProps> = ({ onKeyDown, ...props }) => {
-  const submitShortcut = (event: KeyboardEvent<HTMLFormElement>) => {
+  const submitShortcut = (event: KeyboardEvent<HTMLFormElement>): void => {
     onKeyDown?.(event);
-    if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+    if (!event.defaultPrevented && event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
       event.preventDefault();
       event.currentTarget.requestSubmit();
     }

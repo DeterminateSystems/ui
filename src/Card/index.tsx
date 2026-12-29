@@ -18,6 +18,7 @@ import { HiArrowTopRightOnSquare } from "react-icons/hi2";
 import Group from "../Group";
 import { Anchor } from "../Link";
 import Stack from "../Stack";
+import { gaps as layoutGaps } from "../theme/layout";
 import { a11y, surface, transition } from "../theme/styles";
 import {
   colors,
@@ -69,6 +70,12 @@ const styles = stylex.create({
     gridTemplateRows: "minmax(0, 1fr)",
     minHeight: 0,
   },
+  // The column itself, not a Stack inside, so its end padding scrolls too.
+  scrolls: {
+    display: "flex",
+    flexDirection: "column",
+    overflowY: "auto",
+  },
   // A linked card: the title's link is stretched over it (see
   // `titleLink`), and the card answers its hover and focus. Its border
   // firms up and its fill steps down, as a nav item's does.
@@ -112,10 +119,6 @@ const styles = stylex.create({
       default: space.lg,
       [media.sm]: space.xl,
     },
-  },
-  // In a compact card.
-  partSm: {
-    paddingInline: space.lg,
   },
   // Ruled off from the body, the rule running the card's full width.
   divided: {
@@ -260,7 +263,6 @@ type PartProps<E extends HTMLElement = HTMLDivElement> = Omit<
  */
 interface CardState {
   inCard: boolean;
-  padding?: CardProps["padding"];
   href?: string;
   external: boolean;
 }
@@ -279,7 +281,10 @@ const paddings = stylex.create({
     },
   },
   sm: {
-    paddingBlock: space.lg,
+    paddingBlock: {
+      default: space.md,
+      [media.sm]: space.lg,
+    },
   },
   none: {},
 });
@@ -288,19 +293,21 @@ const gaps = { base: "lg", sm: "md", none: "none" } as const;
 
 /** A part's side padding, in a card. */
 function usePart() {
-  const { inCard, padding } = useContext(CardContext);
-  return inCard && (padding === "sm" ? styles.partSm : styles.part);
+  return useContext(CardContext).inCard && styles.part;
 }
 
 export interface CardProps extends PartProps {
   /**
-   * `sm` tightens it, as a modal's is.
+   * `sm` is tighter above, below and between the parts, as a modal is.
    * `none` drops the card's padding and the space between its parts, for
    * contents that run to its edges: an image, a table, a list with rules.
    * The corners still clip them. The parts keep their side padding, so an
    * image can sit edge to edge above a `Card.Header`.
    */
   padding?: "base" | "sm" | "none";
+
+  /** Scrolls what doesn't fit, in a card whose height is limited, rather than clipping it. */
+  scroll?: boolean;
 
   /**
    * Makes the card a link to here. The `Card.Title` is the link, so a
@@ -329,6 +336,7 @@ function hasColumns(children: ReactNode): boolean {
 /** A bordered surface that groups related content. */
 const Card = ({
   padding = "base",
+  scroll = false,
   href,
   external = false,
   children,
@@ -338,7 +346,7 @@ const Card = ({
   const columns = hasColumns(children);
 
   return (
-    <CardContext.Provider value={{ inCard: true, padding, href, external }}>
+    <CardContext.Provider value={{ inCard: true, href, external }}>
       <div
         {...rest}
         {...stylex.props(
@@ -347,10 +355,12 @@ const Card = ({
           styles.card,
           paddings[padding],
           columns && styles.hasColumns,
+          scroll && styles.scrolls,
+          scroll && layoutGaps[gaps[padding]],
           href !== undefined && styles.linked,
         )}
       >
-        <Stack gap={gaps[padding]}>{children}</Stack>
+        {scroll ? children : <Stack gap={gaps[padding]}>{children}</Stack>}
       </div>
     </CardContext.Provider>
   );
