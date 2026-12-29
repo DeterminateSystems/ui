@@ -15,6 +15,12 @@
     ".": "./lib/index.js",
     "./color-scheme": "./lib/color-scheme.js",
     "./install-target": "./lib/install-target.js",
+    "./config": "./lib/config.js",
+    "./empty-config": "./lib/empty-config.js",
+    "./langs": "./lib/langs.js",
+    "./mdx": "./lib/mdx.js",
+    "./vite": "./lib/vite.js",
+    "./next": "./lib/next.js",
     "./tokens.stylex": "./lib/theme/tokens.stylex.js",
     "./*.css": "./lib/*.css",
     "./package.json": "./package.json",
@@ -44,6 +50,7 @@
   },
   "devDependencies": {
     "@determinate-systems/oxlint-config": "^1.0.0",
+    "@mdx-js/rollup": "^3.1.1",
     "@rollup/plugin-typescript": "^12.4.0",
     "@storybook/addon-a11y": "^11.0.5",
     "@storybook/addon-docs": "^11.0.5",
@@ -68,7 +75,13 @@
     "vitest": "^5.1.2"
   },
   "peerDependencies": {
-    "react": "^19.1.0"
+    "react": "^19.1.0",
+    "vite": ">=6"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
   },
   "browserslist": [
     "chrome >= 123",
