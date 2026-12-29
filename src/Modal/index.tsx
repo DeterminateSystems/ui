@@ -9,7 +9,9 @@ import {
   useRef,
   useState,
   type ComponentProps,
+  type ComponentPropsWithRef,
   type FC,
+  type KeyboardEvent,
   type PropsWithChildren,
   type RefObject,
 } from "react";
@@ -83,7 +85,7 @@ const styles = stylex.create({
   // The close button's place, in the corner.
   close: {
     position: "absolute",
-    top: { default: space.sm, [media.sm]: space.md },
+    top: { default: space.md, [media.sm]: space.lg },
     insetInlineEnd: { default: space.sm, [media.sm]: space.md },
   },
 
@@ -131,6 +133,14 @@ const styles = stylex.create({
     flexShrink: 0,
     paddingInline: { default: space.md, [media.sm]: space.lg },
   },
+  // The form wraps the modal's parts without boxing them.
+  form: { display: "contents" },
+  note: {
+    margin: 0,
+    color: colors.mutedForeground,
+    fontSize: fontSizes.xs,
+    lineHeight: lineHeights.normal,
+  },
 });
 
 const tones = stylex.create({
@@ -163,7 +173,7 @@ const SizeContext = createContext<ModalSize>("md");
 export type ModalProps = PropsWithChildren<
   Pick<
     ComponentProps<typeof Dialog.Root>,
-    "open" | "defaultOpen" | "onOpenChange" | "disablePointerDismissal"
+    "open" | "defaultOpen" | "onOpenChange" | "onOpenChangeComplete" | "disablePointerDismissal"
   >
 >;
 
@@ -225,7 +235,7 @@ const Content: FC<PropsWithChildren<ModalContentProps>> = ({
           {closeButton ? (
             <div {...stylex.props(styles.close)}>
               <Dialog.Close
-                render={<Button variant="ghost" size="sm" icon={<HiXMark />} aria-label="Close" />}
+                render={<Button variant="ghost" size="xs" icon={<HiXMark />} aria-label="Close" />}
               />
             </div>
           ) : null}
@@ -250,7 +260,7 @@ const Header: FC<PropsWithChildren<ModalHeaderProps>> = ({
 }) => (
   <div {...stylex.props(styles.header)}>
     {Icon ? (
-      <Group gap="sm" align="start" wrap={false}>
+      <Group gap="md" align="start" wrap={false}>
         <span {...stylex.props(styles.icon, tones[tone])}>
           <Icon aria-hidden="true" {...stylex.props(styles.iconGlyph)} />
         </span>
@@ -308,6 +318,11 @@ const Body: FC<PropsWithChildren> = ({ children }) => {
   );
 };
 
+/** Small print, such as privacy terms, in the body. */
+const Note: FC<PropsWithChildren> = ({ children }) => (
+  <p {...stylex.props(styles.note)}>{children}</p>
+);
+
 /** The actions, at the end: the one to take last. */
 const Footer: FC<PropsWithChildren> = ({ children }) => (
   <div {...stylex.props(styles.footer)}>
@@ -316,6 +331,24 @@ const Footer: FC<PropsWithChildren> = ({ children }) => (
     </Group>
   </div>
 );
+
+export type ModalFormProps = Omit<ComponentPropsWithRef<"form">, "className" | "style">;
+
+/**
+ * A form around the modal's parts, so a footer button submits it. ⌘↵ or Ctrl+↵ submits from any
+ * field.
+ */
+const Form: FC<ModalFormProps> = ({ onKeyDown, ...props }) => {
+  const submitShortcut = (event: KeyboardEvent<HTMLFormElement>): void => {
+    onKeyDown?.(event);
+    if (!event.defaultPrevented && event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+      event.preventDefault();
+      event.currentTarget.requestSubmit();
+    }
+  };
+
+  return <form noValidate {...props} onKeyDown={submitShortcut} {...stylex.props(styles.form)} />;
+};
 
 export type ModalCloseProps = Pick<ComponentProps<typeof Dialog.Close>, "render" | "children">;
 
@@ -329,6 +362,8 @@ export default Object.assign(Modal, {
   Title,
   Description,
   Body,
+  Note,
+  Form,
   Footer,
   Close,
 });
