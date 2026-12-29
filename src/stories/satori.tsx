@@ -26,6 +26,7 @@ interface SatoriImageProps {
 /** What satori draws from `children`: the image a site ships, short of rasterizing it. */
 export const SatoriImage: FC<SatoriImageProps> = ({ alt, width, height, fonts, children }) => {
   const [src, setSrc] = useState<string>();
+  const [failure, setFailure] = useState<unknown>();
 
   useEffect(() => {
     let current = true;
@@ -35,12 +36,19 @@ export const SatoriImage: FC<SatoriImageProps> = ({ alt, width, height, fonts, c
           setSrc(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`);
         }
       })
-      .catch(() => undefined);
+      .catch((error: unknown) => {
+        if (current) {
+          setFailure(error);
+        }
+      });
     return () => {
       current = false;
     };
   }, [children, width, height, fonts]);
 
+  if (failure !== undefined) {
+    throw failure;
+  }
   return src ? (
     <img src={src} alt={alt} width={width} height={height} {...stylex.props(styles.image)} />
   ) : null;
