@@ -7,10 +7,10 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
-import { HiArrowUpRight, HiArrowUturnLeft } from "react-icons/hi2";
+import { HiArrowUturnLeft } from "react-icons/hi2";
 
 import Kbd from "../Kbd";
-import { Anchor } from "../Link";
+import { Anchor, NewTabMark } from "../Link";
 import type { Breakpoint, Responsive } from "../theme/layout";
 import { a11y, focusRing, transition } from "../theme/styles";
 import {
@@ -179,13 +179,6 @@ const styles = stylex.create({
     width: "0.875em",
     height: "0.875em",
     verticalAlign: "-0.125em",
-  },
-  external: {
-    display: "inline-block",
-    width: "0.75em",
-    height: "0.75em",
-    marginInlineStart: "0.125em",
-    color: colors.mutedForeground,
   },
   // Lower than `super`, which sets a footnote's number too high.
   sup: {
@@ -416,12 +409,7 @@ const Link: FC<ProseLinkProps> = ({ children, href = "", ...props }) => {
       )}
     >
       {back ? <HiArrowUturnLeft aria-hidden="true" {...stylex.props(styles.back)} /> : children}
-      {external ? (
-        <>
-          <HiArrowUpRight aria-hidden="true" {...stylex.props(styles.external)} />
-          <span {...stylex.props(a11y.visuallyHidden)}> (opens in a new tab)</span>
-        </>
-      ) : null}
+      {external ? <NewTabMark /> : null}
     </Anchor>
   );
 };

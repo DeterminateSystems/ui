@@ -124,11 +124,14 @@ const styles = stylex.create({
     width: sizes.iconSm,
     height: sizes.iconSm,
   },
-  // A link's arrow: it leaves the site.
+  // A link's arrow, as `Link`'s: small, faint, raised, and close to its label.
   arrow: {
     flexShrink: 0,
-    width: sizes.iconXs,
-    height: sizes.iconXs,
+    width: "0.7em",
+    height: "0.7em",
+    marginInlineStart: `calc(0.125em - ${space.xs})`,
+    transform: "translateY(-0.3em)",
+    opacity: 0.55,
   },
 
   panelCard: {
