@@ -67,7 +67,10 @@ export const Results: Story = {
     await userEvent.keyboard("{ArrowDown}{Enter}");
     await expect(input).toHaveValue("lorem ipsum");
 
-    await userEvent.clear(input);
+    const clear = canvas.getByRole("button", { name: "Clear" });
+    await expect(clear.textContent).toBe("");
+    await userEvent.click(clear);
+    await expect(input).toHaveValue("");
     await userEvent.type(input, "lorem");
     await waitFor(async () => expect(body.getAllByRole("option")).toHaveLength(3));
     await waitFor(async () =>

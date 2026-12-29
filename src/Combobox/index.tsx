@@ -3,13 +3,15 @@
 import { Autocomplete } from "@base-ui/react/autocomplete";
 import * as stylex from "@stylexjs/stylex";
 import {
-  Children,
   createContext,
+  type Dispatch,
   type FC,
   type ReactNode,
   type RefObject,
+  type SetStateAction,
   useContext,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
@@ -85,6 +87,7 @@ const styles = stylex.create({
   },
 
   list: {
+    isolation: "isolate",
     overflowY: "auto",
     overscrollBehavior: "contain",
     padding: space.xs,
@@ -92,6 +95,9 @@ const styles = stylex.create({
     ":empty": {
       display: "none",
     },
+  },
+  listHidden: {
+    display: "none",
   },
   listInline: {
     maxHeight: "min(60vh, 28rem)",
@@ -117,7 +123,7 @@ const styles = stylex.create({
   groupHeading: {
     position: "sticky",
     insetBlockStart: space["-xs"],
-    zIndex: 1,
+    zIndex: layers.sticky,
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
@@ -295,6 +301,9 @@ const ComboboxContext = createContext<ComboboxContextValue>({
   rehighlight: () => {},
 });
 
+/** Keeps the list's count of the items in it. */
+const CountContext = createContext<Dispatch<SetStateAction<number | undefined>>>(() => {});
+
 /** For `SearchDialog`: its list shows in place, and a pick closes it. */
 export const ComboboxDialogContext = createContext<{
   close: () => void;
@@ -410,6 +419,11 @@ const Input: FC<ComboboxInputProps> = ({ label, placeholder, closeHint }) => {
           if (event.key !== "Delete" && !(event.shiftKey && event.key === "Backspace")) {
             return;
           }
+          // In the middle of the query, Delete is for its text.
+          const { selectionStart, value: text } = event.currentTarget;
+          if (event.key === "Delete" && selectionStart !== text.length) {
+            return;
+          }
           const value = highlighted.current;
           const remove = value === undefined ? undefined : removers.current.get(value);
           if (remove) {
@@ -422,7 +436,7 @@ const Input: FC<ComboboxInputProps> = ({ label, placeholder, closeHint }) => {
       />
       {query === "" ? null : (
         <Autocomplete.Clear
-          render={({ children: _, ...props }) => (
+          render={({ children: _children, ...props }) => (
             <Button {...props} variant="ghost" size="sm" icon={<HiXMark />} aria-label="Clear" />
           )}
         />
@@ -451,47 +465,47 @@ export interface ComboboxListProps {
 /** The suggestions: under the input in a dialog, or in a popup below it. */
 const List: FC<ComboboxListProps> = ({ children, empty, status }) => {
   const { query, inline, filtered, field } = useContext(ComboboxContext);
-  const list = useRef<HTMLDivElement>(null);
-  // The suggestions as rendered, filtered here or matched elsewhere, to read out as they change.
+  // Each item counts itself; unknown until the first render is up.
   const [count, setCount] = useState<number>();
-  useEffect(() => {
-    setCount(list.current ? list.current.querySelectorAll('[role="option"]').length : undefined);
-  });
+  useLayoutEffect(() => setCount((current) => current ?? 0), []);
+  // With `items`, Base UI's own `Empty` says so instead.
+  const nothing = !filtered && empty !== undefined && status === undefined && count === 0;
   let announcement: ReactNode = status;
-  // None is `empty`'s to say, which reads itself out.
-  if (status === undefined && query.trim() !== "" && count !== undefined) {
+  if (nothing) {
+    announcement = empty;
+  } else if (status === undefined && query.trim() !== "" && count !== undefined) {
     if (count > 0) {
       announcement = count === 1 ? "1 result" : `${count} results`;
     } else if (empty === undefined) {
       announcement = "No results";
     }
   }
-  const nothing =
-    !filtered && typeof children !== "function" && Children.toArray(children).length === 0;
-  const message = <p {...stylex.props(styles.message)}>{empty}</p>;
-  let emptyState: ReactNode = null;
-  if (empty !== undefined && filtered) {
-    emptyState = <Autocomplete.Empty>{message}</Autocomplete.Empty>;
-  } else if (empty !== undefined && nothing) {
-    emptyState = message;
-  }
   const content = (
-    <>
-      <Autocomplete.Status {...stylex.props(status ? styles.message : a11y.visuallyHidden)}>
+    <CountContext.Provider value={setCount}>
+      <Autocomplete.Status
+        {...stylex.props(status || nothing ? styles.message : a11y.visuallyHidden)}
+      >
         {announcement}
       </Autocomplete.Status>
       {status ? null : (
         <>
-          {emptyState}
+          {filtered && empty !== undefined ? (
+            <Autocomplete.Empty>
+              <p {...stylex.props(styles.message)}>{empty}</p>
+            </Autocomplete.Empty>
+          ) : null}
           <Autocomplete.List
-            ref={list}
-            {...stylex.props(styles.list, inline ? styles.listInline : null)}
+            {...stylex.props(
+              styles.list,
+              inline ? styles.listInline : null,
+              nothing ? styles.listHidden : null,
+            )}
           >
             {children}
           </Autocomplete.List>
         </>
       )}
-    </>
+    </CountContext.Provider>
   );
 
   if (inline) {
@@ -616,7 +630,13 @@ const Item: FC<ComboboxItemProps> = ({
 }) => {
   const dialog = useContext(ComboboxDialogContext);
   const { removers, rehighlight } = useContext(ComboboxContext);
+  const setCount = useContext(CountContext);
   const key = value ?? title;
+
+  useLayoutEffect(() => {
+    setCount((count) => (count ?? 0) + 1);
+    return () => setCount((count) => (count ?? 1) - 1);
+  }, [setCount]);
 
   useEffect(() => {
     if (!onRemove) {
