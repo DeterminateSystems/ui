@@ -190,7 +190,6 @@ export const TallHeaderOpen: Story = {
     await expect(below).toBeGreaterThanOrEqual(
       Number.parseFloat(getComputedStyle(panel).paddingBottom),
     );
-    panel.scrollTo({ top: 0 });
   },
 };
 
