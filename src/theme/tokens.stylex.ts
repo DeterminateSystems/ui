@@ -344,6 +344,13 @@ export const sizes = stylex.defineVars({
   modalMd: "30rem",
   modalLg: "36rem",
   cardMax: "48rem",
+  /** `InlineForm`, at its widest. */
+  inlineForm: "28rem",
+  /** `Footer`'s brand, its column beside the links, a line of its text, and a column of links. */
+  footerBrand: "24rem",
+  footerBrandColumn: "20rem",
+  footerText: "32rem",
+  footerColumn: "9rem",
   /** The navbar's height, as security.determinate.systems' is. */
   navbar: step(18),
   /** A `SideNav` caret button: `controlSm` less `xxs`, and the room either side of its icon. */

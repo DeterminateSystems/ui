@@ -15,7 +15,7 @@ import { colors, fontSizes, media, radii, sizes, space } from "../theme/tokens.s
 const styles = stylex.create({
   form: {
     width: "100%",
-    maxWidth: "28rem",
+    maxWidth: sizes.inlineForm,
   },
   root: {
     display: "flex",
@@ -100,6 +100,8 @@ export interface InlineFormProps {
    * it settles, then `success`, or `failure` if it rejects.
    */
   onSubmit: (value: string) => void | Promise<void>;
+  /** Told to screen readers while it sends. Defaults to "Sending…". */
+  pending?: string;
   /** In place of `help`, once sent. Defaults to "Thanks!". */
   success?: ReactNode;
   /** Shown if sending fails. Defaults to "That didn't go through. Try again?". */
@@ -117,6 +119,7 @@ const InlineForm: FC<InlineFormProps> = ({
   action,
   help,
   onSubmit,
+  pending = "Sending…",
   success = "Thanks!",
   failure = "That didn't go through. Try again?",
 }) => {
@@ -183,6 +186,7 @@ const InlineForm: FC<InlineFormProps> = ({
           </span>
         </div>
         <div aria-live="polite">
+          {status === "busy" ? <span {...stylex.props(a11y.visuallyHidden)}>{pending}</span> : null}
           {status === "done" ? (
             <p {...stylex.props(styles.done, gaps.xs)}>
               <HiCheckCircle aria-hidden="true" {...stylex.props(styles.doneIcon)} />

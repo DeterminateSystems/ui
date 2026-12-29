@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
 import { FaLinkedin } from "react-icons/fa6";
 import {
   HiChatBubbleLeftRight,
@@ -9,7 +10,7 @@ import {
   HiSparkles,
 } from "react-icons/hi2";
 import { SiBluesky, SiDiscord, SiGithub, SiMastodon, SiX, SiYoutube } from "react-icons/si";
-import { expect, within } from "storybook/test";
+import { expect, userEvent, within } from "storybook/test";
 
 import { desktopModes, phoneModes } from "../../.storybook/modes";
 import Badge from "../Badge";
@@ -302,40 +303,52 @@ const RouterLink = ({ href, children, ...props }: RouterLinkProps) => (
 export const Links: Story = {
   tags: ["!dev"],
   parameters: { chromatic: { disableSnapshot: true } },
-  render: (args) => (
-    <LinkProvider component={RouterLink}>
-      <Footer {...args}>
-        <Footer.Main>
-          <Footer.Columns>
-            <Footer.Column title="Lorem">
-              <Footer.Link href="/ipsum">Ipsum</Footer.Link>
-              {null}
-              <>
-                <Footer.Link href="/dolor">Dolor</Footer.Link>
-                <Footer.Link href="/sit">Sit</Footer.Link>
-              </>
-            </Footer.Column>
-          </Footer.Columns>
-        </Footer.Main>
-        <Footer.Bottom>
-          <Footer.Links aria-label="Legal">
-            {null}
-            <Footer.Link href="/amet">Amet</Footer.Link>
-          </Footer.Links>
-          <SocialLinks aria-label="Elsewhere">
-            {null}
-            <SocialLinks.Link href="https://github.com" label="GitHub" icon={SiGithub} />
-          </SocialLinks>
-        </Footer.Bottom>
-      </Footer>
-    </LinkProvider>
-  ),
+  render: function Render(args) {
+    const [all, setAll] = useState(true);
+
+    return (
+      <LinkProvider component={RouterLink}>
+        <Button onClick={() => setAll(false)}>Fewer</Button>
+        <Footer {...args}>
+          <Footer.Main>
+            <Footer.Columns>
+              <Footer.Column title="Lorem">
+                <Footer.Link href="/ipsum">Ipsum</Footer.Link>
+                {null}
+                <>
+                  {all ? <Footer.Link href="/dolor">Dolor</Footer.Link> : null}
+                  <Footer.Link href="/sit">Sit</Footer.Link>
+                </>
+              </Footer.Column>
+            </Footer.Columns>
+          </Footer.Main>
+          <Footer.Bottom>
+            <Footer.Links aria-label="Legal">
+              {all ? <Footer.Link href="/elit">Elit</Footer.Link> : null}
+              <Footer.Link href="/amet">Amet</Footer.Link>
+            </Footer.Links>
+            <SocialLinks aria-label="Elsewhere">
+              {all ? <SocialLinks.Link href="https://x.com" label="X" icon={SiX} /> : null}
+              <SocialLinks.Link href="https://github.com" label="GitHub" icon={SiGithub} />
+            </SocialLinks>
+          </Footer.Bottom>
+        </Footer>
+      </LinkProvider>
+    );
+  },
   play: async ({ canvas }) => {
     const items = (name: string, role: "navigation" | "list") =>
       within(canvas.getByRole(role, { name })).getAllByRole("listitem");
     await expect(items("Footer", "navigation")).toHaveLength(3);
+    await expect(canvas.getByRole("link", { name: "Dolor" })).toHaveAttribute("data-routed");
+
+    // The links that stay are the same elements, so one with focus keeps it.
+    const kept = () => ["Sit", "Amet", /GitHub/].map((name) => canvas.getByRole("link", { name }));
+    const before = kept();
+    await userEvent.click(canvas.getByRole("button", { name: "Fewer" }));
+    await expect(items("Footer", "navigation")).toHaveLength(2);
     await expect(items("Legal", "navigation")).toHaveLength(1);
     await expect(items("Elsewhere", "list")).toHaveLength(1);
-    await expect(canvas.getByRole("link", { name: "Dolor" })).toHaveAttribute("data-routed");
+    await expect(kept().every((link, i) => link === before[i])).toBe(true);
   },
 };

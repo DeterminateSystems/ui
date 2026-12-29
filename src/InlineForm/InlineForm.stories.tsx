@@ -29,13 +29,15 @@ export const HiddenLabel: Story = {
   args: { hideLabel: true, help: undefined },
 };
 
+const sending: (() => void)[] = [];
+
 /** Sent: the button is busy until the promise settles, then a thank-you. */
 export const Sent: Story = {
   args: {
     success: "Thanks! Check your inbox.",
     onSubmit: fn(async () => {
       await new Promise<void>((resolve) => {
-        setTimeout(resolve, 300);
+        sending.push(resolve);
       });
     }),
   },
@@ -47,6 +49,8 @@ export const Sent: Story = {
     await expect(args.onSubmit).toHaveBeenCalledWith("lorem@example.com");
     await expect(canvas.getByRole("button", { name: /Dolor/ })).toBeDisabled();
     await expect(input).toHaveAttribute("readonly");
+    await expect(canvas.getByText("Sending…").closest("[aria-hidden]")).toBeNull();
+    sending.pop()?.();
     await expect(await canvas.findByText("Thanks! Check your inbox.")).toBeVisible();
     await expect(input).toHaveValue("");
     await expect(input).not.toHaveAttribute("readonly");

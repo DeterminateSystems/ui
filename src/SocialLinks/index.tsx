@@ -4,6 +4,7 @@ import * as stylex from "@stylexjs/stylex";
 import {
   Children,
   createContext,
+  isValidElement,
   useContext,
   type FC,
   type HTMLAttributes,
@@ -73,7 +74,7 @@ const SocialLinks = ({
         )}
       >
         {Children.toArray(children).map((child, i) => (
-          <li key={i}>{child}</li>
+          <li key={isValidElement(child) ? child.key : i}>{child}</li>
         ))}
       </ul>
     </div>

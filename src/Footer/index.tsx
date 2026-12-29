@@ -1,6 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import {
   Children,
+  cloneElement,
   Fragment,
   isValidElement,
   type AnchorHTMLAttributes,
@@ -24,6 +25,7 @@ import {
   lineHeights,
   media,
   radii,
+  sizes,
   space,
 } from "../theme/tokens.stylex";
 
@@ -61,11 +63,11 @@ const styles = stylex.create({
   withBrand: {
     gridTemplateColumns: {
       default: "minmax(0, 1fr)",
-      [media.lg]: "minmax(0, 20rem) minmax(0, 1fr)",
+      [media.lg]: `minmax(0, ${sizes.footerBrandColumn}) minmax(0, 1fr)`,
     },
   },
   brand: {
-    maxWidth: "24rem",
+    maxWidth: sizes.footerBrand,
   },
 
   // Ruled off from what's above, when there is something above.
@@ -103,7 +105,7 @@ const styles = stylex.create({
   },
   text: {
     margin: 0,
-    maxWidth: "32rem",
+    maxWidth: sizes.footerText,
   },
 
   link: {
@@ -122,14 +124,20 @@ type PartProps<E extends HTMLElement = HTMLDivElement> = Omit<
   "className" | "style"
 >;
 
-/** The children that render, out of any fragments. */
-function parts(children: ReactNode): ReactNode[] {
-  return Children.toArray(children).flatMap((child) =>
-    isValidElement<{ children?: ReactNode }>(child) && child.type === Fragment
-      ? parts(child.props.children)
-      : [child],
-  );
+/** The children that render, out of any fragments, each with a key of its own. */
+function parts(children: ReactNode, prefix = ""): ReactNode[] {
+  return Children.toArray(children).flatMap((child) => {
+    if (!isValidElement<{ children?: ReactNode }>(child)) {
+      return [child];
+    }
+    const key = `${prefix}${child.key}`;
+    return child.type === Fragment
+      ? parts(child.props.children, `${key}/`)
+      : [cloneElement(child, { key })];
+  });
 }
+
+const keyOf = (child: ReactNode, index: number) => (isValidElement(child) ? child.key : index);
 
 const isPart = (child: ReactNode, part: unknown): boolean =>
   isValidElement(child) && child.type === part;
@@ -193,7 +201,7 @@ export interface FooterColumnsProps extends PartProps<HTMLElement> {
 /** `Footer.Column`s, as many to a row as fit, two on a phone. */
 const Columns: FC<FooterColumnsProps> = ({ "aria-label": label = "Footer", children, ...rest }) => (
   <nav aria-label={label} {...rest}>
-    <Grid minChildWidth="9rem" columnGap="xl" rowGap="2xl">
+    <Grid minChildWidth={sizes.footerColumn} columnGap="xl" rowGap="2xl">
       {children}
     </Grid>
   </nav>
@@ -218,7 +226,7 @@ const Column: FC<FooterColumnProps> = ({ title, children, ...rest }) => {
         {items.every((child) => isPart(child, Link)) ? (
           <Stack as="ul" gap="sm">
             {items.map((child, i) => (
-              <li key={i}>{child}</li>
+              <li key={keyOf(child, i)}>{child}</li>
             ))}
           </Stack>
         ) : (
@@ -272,7 +280,7 @@ const Links: FC<FooterLinksProps> = ({ children, ...rest }) => (
   <nav {...rest}>
     <Group as="ul" gap="md">
       {parts(children).map((child, i) => (
-        <li key={i}>{child}</li>
+        <li key={keyOf(child, i)}>{child}</li>
       ))}
     </Group>
   </nav>
