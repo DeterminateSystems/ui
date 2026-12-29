@@ -9,15 +9,23 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
-import { HiArrowUpRight } from "react-icons/hi2";
 
 import Container, { type ContainerProps } from "../Container";
 import Grid from "../Grid";
 import Group from "../Group";
+import { Anchor, NewTabMark } from "../Link";
 import Stack from "../Stack";
 import { gaps } from "../theme/layout";
-import { a11y, focusRing, transition } from "../theme/styles";
-import { colors, fontSizes, fontWeights, lineHeights, media, space } from "../theme/tokens.stylex";
+import { focusRing, transition } from "../theme/styles";
+import {
+  colors,
+  fontSizes,
+  fontWeights,
+  lineHeights,
+  media,
+  radii,
+  space,
+} from "../theme/tokens.stylex";
 
 const styles = stylex.create({
   root: {
@@ -99,23 +107,12 @@ const styles = stylex.create({
   },
 
   link: {
-    display: "inline-flex",
-    alignItems: "center",
-    borderRadius: 2,
+    borderRadius: radii.xs,
     textDecoration: "none",
     color: {
       default: colors.mutedForeground,
       ":hover": colors.foreground,
     },
-  },
-  // Small, faint, and raised, like a footnote's mark: there, not loud.
-  linkIcon: {
-    flexShrink: 0,
-    alignSelf: "flex-start",
-    width: "0.7em",
-    height: "0.7em",
-    marginBlockStart: "0.15em",
-    opacity: 0.55,
   },
 });
 
@@ -125,13 +122,20 @@ type PartProps<E extends HTMLElement = HTMLDivElement> = Omit<
   "className" | "style"
 >;
 
-function has(children: ReactNode, part: unknown): boolean {
-  return Children.toArray(children).some(
-    (child) =>
-      isValidElement<{ children?: ReactNode }>(child) &&
-      (child.type === part || (child.type === Fragment && has(child.props.children, part))),
+/** The children that render, out of any fragments. */
+function parts(children: ReactNode): ReactNode[] {
+  return Children.toArray(children).flatMap((child) =>
+    isValidElement<{ children?: ReactNode }>(child) && child.type === Fragment
+      ? parts(child.props.children)
+      : [child],
   );
 }
+
+const isPart = (child: ReactNode, part: unknown): boolean =>
+  isValidElement(child) && child.type === part;
+
+const has = (children: ReactNode, part: unknown): boolean =>
+  parts(children).some((child) => isPart(child, part));
 
 export interface FooterProps extends PartProps {
   /** `plain` (the default), on the page's background, or `muted`, a step off it. */
@@ -205,18 +209,16 @@ export interface FooterColumnProps extends Omit<PartProps, "title"> {
  * anything else, such as badges, which it stacks.
  */
 const Column: FC<FooterColumnProps> = ({ title, children, ...rest }) => {
-  const links = Children.toArray(children).every(
-    (child) => isValidElement(child) && child.type === Link,
-  );
+  const items = parts(children);
 
   return (
     <div {...rest}>
       <Stack gap="md">
         <Heading>{title}</Heading>
-        {links ? (
+        {items.every((child) => isPart(child, Link)) ? (
           <Stack as="ul" gap="sm">
-            {Children.map(children, (child) => (
-              <li>{child}</li>
+            {items.map((child, i) => (
+              <li key={i}>{child}</li>
             ))}
           </Stack>
         ) : (
@@ -250,19 +252,14 @@ export interface FooterLinkProps extends Omit<
 
 /** A quiet link, firming up on hover. */
 const Link: FC<FooterLinkProps> = ({ external = false, children, ...rest }) => (
-  <a
+  <Anchor
     {...rest}
-    {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-    {...stylex.props(transition.colors, focusRing.offset, gaps.xxs, styles.link)}
+    target={external ? "_blank" : undefined}
+    {...stylex.props(transition.colors, focusRing.offset, styles.link)}
   >
     {children}
-    {external ? (
-      <>
-        <HiArrowUpRight aria-hidden="true" {...stylex.props(styles.linkIcon)} />
-        <span {...stylex.props(a11y.visuallyHidden)}> (opens in a new tab)</span>
-      </>
-    ) : null}
-  </a>
+    {external ? <NewTabMark /> : null}
+  </Anchor>
 );
 
 export interface FooterLinksProps extends PartProps<HTMLElement> {
@@ -274,8 +271,8 @@ export interface FooterLinksProps extends PartProps<HTMLElement> {
 const Links: FC<FooterLinksProps> = ({ children, ...rest }) => (
   <nav {...rest}>
     <Group as="ul" gap="md">
-      {Children.map(children, (child) => (
-        <li>{child}</li>
+      {parts(children).map((child, i) => (
+        <li key={i}>{child}</li>
       ))}
     </Group>
   </nav>

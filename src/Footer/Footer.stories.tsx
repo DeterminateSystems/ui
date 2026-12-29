@@ -11,11 +11,12 @@ import {
 import { SiBluesky, SiDiscord, SiGithub, SiMastodon, SiX, SiYoutube } from "react-icons/si";
 import { expect, within } from "storybook/test";
 
-import { phoneModes } from "../../.storybook/modes";
+import { desktopModes, phoneModes } from "../../.storybook/modes";
 import Badge from "../Badge";
 import Button from "../Button";
 import Group from "../Group";
 import InlineForm from "../InlineForm";
+import { LinkProvider, type RouterLinkProps } from "../Link";
 import Logo from "../Logo";
 import SocialLinks from "../SocialLinks";
 import Stack from "../Stack";
@@ -38,6 +39,7 @@ type Story = StoryObj<typeof meta>;
  */
 export const Complete: Story = {
   args: { surface: "muted" },
+  parameters: { chromatic: { modes: desktopModes } },
   render: (args) => (
     <Footer {...args}>
       <Footer.Main>
@@ -285,4 +287,55 @@ export const Policies: Story = {
       </Footer.Bottom>
     </Footer>
   ),
+};
+
+const RouterLink = ({ href, children, ...props }: RouterLinkProps) => (
+  <a {...props} href={href} data-routed>
+    {children}
+  </a>
+);
+
+/**
+ * Links left out leave no gap, links in a fragment are still a list, and the site's router has
+ * them.
+ */
+export const Links: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: (args) => (
+    <LinkProvider component={RouterLink}>
+      <Footer {...args}>
+        <Footer.Main>
+          <Footer.Columns>
+            <Footer.Column title="Lorem">
+              <Footer.Link href="/ipsum">Ipsum</Footer.Link>
+              {null}
+              <>
+                <Footer.Link href="/dolor">Dolor</Footer.Link>
+                <Footer.Link href="/sit">Sit</Footer.Link>
+              </>
+            </Footer.Column>
+          </Footer.Columns>
+        </Footer.Main>
+        <Footer.Bottom>
+          <Footer.Links aria-label="Legal">
+            {null}
+            <Footer.Link href="/amet">Amet</Footer.Link>
+          </Footer.Links>
+          <SocialLinks aria-label="Elsewhere">
+            {null}
+            <SocialLinks.Link href="https://github.com" label="GitHub" icon={SiGithub} />
+          </SocialLinks>
+        </Footer.Bottom>
+      </Footer>
+    </LinkProvider>
+  ),
+  play: async ({ canvas }) => {
+    const items = (name: string, role: "navigation" | "list") =>
+      within(canvas.getByRole(role, { name })).getAllByRole("listitem");
+    await expect(items("Footer", "navigation")).toHaveLength(3);
+    await expect(items("Legal", "navigation")).toHaveLength(1);
+    await expect(items("Elsewhere", "list")).toHaveLength(1);
+    await expect(canvas.getByRole("link", { name: "Dolor" })).toHaveAttribute("data-routed");
+  },
 };
