@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useEffect, useRef, useState } from "react";
 import { HiDocumentText, HiClock, HiHashtag, HiMagnifyingGlass } from "react-icons/hi2";
-import { expect, userEvent, waitFor, within } from "storybook/test";
+import { expect, screen, userEvent, waitFor, within } from "storybook/test";
 
 import Badge from "../Badge";
 import Button from "../Button";
@@ -170,9 +170,11 @@ export const Recent: Story = {
 
     await userEvent.keyboard("{ArrowDown}{Delete}");
     await waitFor(async () => expect(within(dialog).getAllByRole("option")).toHaveLength(2));
-    await waitFor(() => {
+    await waitFor(async () => {
       const active = within(dialog).getByRole("combobox").getAttribute("aria-activedescendant");
-      expect(active === null || dialog.ownerDocument.getElementById(active) !== null).toBe(true);
+      await expect(active === null || dialog.ownerDocument.getElementById(active) !== null).toBe(
+        true,
+      );
     });
 
     await userEvent.click(within(dialog).getByRole("button", { name: "Clear" }));
@@ -286,6 +288,13 @@ export const Results: Story = {
     await waitFor(async () => expect(input.getAttribute("aria-activedescendant")).toBeTruthy());
 
     await userEvent.clear(input);
+    await userEvent.type(input, "zzz");
+    await expect(await within(dialog).findByText("No results for “zzz”.")).toHaveAttribute(
+      "role",
+      "status",
+    );
+
+    await userEvent.clear(input);
     await userEvent.type(input, "lorem");
     await expect(
       await within(dialog).findByRole("option", { name: /Dolor sit amet/ }),
@@ -369,5 +378,124 @@ export const WithMeta: Story = {
       "href",
       "/v/LOREM-0002",
     );
+  },
+};
+
+/** A list whose items come from a component of their own, and run out. */
+const Suggestions = ({ titles }: { titles: string[] }) =>
+  titles.map((title) => <Combobox.Item key={title} title={title} onRemove={() => {}} />);
+
+/** A group left with no items shows and reads out `empty`, in place of its label. */
+export const EmptyGroup: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: function Render() {
+    const [titles, setTitles] = useState(["Ut enim"]);
+
+    return (
+      <SearchDialog label="Lorem ipsum" defaultOpen>
+        <Combobox>
+          <Combobox.Input label="Lorem ipsum" />
+          <Combobox.List empty="Nothing recent">
+            <Combobox.Group
+              label="Dolor sit"
+              action={
+                <Combobox.GroupAction onClick={() => setTitles([])}>Clear</Combobox.GroupAction>
+              }
+            >
+              <Suggestions titles={titles} />
+            </Combobox.Group>
+          </Combobox.List>
+        </Combobox>
+      </SearchDialog>
+    );
+  },
+  play: async () => {
+    const dialog = await screen.findByRole("dialog", { name: "Lorem ipsum" });
+    await waitFor(async () => expect(within(dialog).getByRole("option")).toBeVisible());
+    await expect(within(dialog).queryByText("Nothing recent")).toBeNull();
+
+    await userEvent.click(within(dialog).getByRole("button", { name: "Clear" }));
+    const message = await within(dialog).findByText("Nothing recent");
+    await expect(message).toBeVisible();
+    await expect(message).toHaveAttribute("role", "status");
+    await expect(within(dialog).getByText("Dolor sit")).not.toBeVisible();
+  },
+};
+
+/** Delete in the middle of the query edits it, and leaves the highlighted item alone. */
+export const DeleteInQuery: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: function Render() {
+    const [removed, setRemoved] = useState(false);
+
+    return (
+      <SearchDialog label="Lorem ipsum" defaultOpen>
+        <Combobox>
+          <Combobox.Input label="Lorem ipsum" />
+          <Combobox.List empty="Nothing recent">
+            {removed ? null : <Combobox.Item title="Ut enim" onRemove={() => setRemoved(true)} />}
+          </Combobox.List>
+        </Combobox>
+      </SearchDialog>
+    );
+  },
+  play: async () => {
+    const dialog = await screen.findByRole("dialog", { name: "Lorem ipsum" });
+    const input = within(dialog).getByRole("combobox");
+    await userEvent.type(input, "ut");
+    await waitFor(async () => expect(input).toHaveAttribute("aria-activedescendant"));
+
+    await userEvent.keyboard("{Home}{Delete}");
+    await expect(input).toHaveValue("t");
+    await expect(within(dialog).getByRole("option")).toBeVisible();
+
+    await userEvent.keyboard("{End}");
+    await waitFor(async () => expect(input).toHaveAttribute("aria-activedescendant"));
+    await userEvent.keyboard("{Delete}");
+    await waitFor(async () => expect(within(dialog).queryByRole("option")).toBeNull());
+  },
+};
+
+/** Whether the browser is left to act on the key. */
+const pressCtrlK = (init?: KeyboardEventInit): boolean =>
+  document.body.dispatchEvent(
+    new KeyboardEvent("keydown", {
+      key: "k",
+      ctrlKey: true,
+      bubbles: true,
+      cancelable: true,
+      ...init,
+    }),
+  );
+
+/** A held shortcut opens it once, the browser's own are left alone, and Close closes it. */
+export const ShortcutAndClose: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <SearchDialog label="Lorem ipsum">
+      <Combobox>
+        <Combobox.Input label="Lorem ipsum" />
+        <Combobox.List empty="Nothing recent">{null}</Combobox.List>
+      </Combobox>
+    </SearchDialog>
+  ),
+  play: async () => {
+    await expect(pressCtrlK({ shiftKey: true })).toBe(true);
+    await expect(screen.queryByRole("dialog")).toBeNull();
+
+    await expect(pressCtrlK()).toBe(false);
+    const dialog = await screen.findByRole("dialog", { name: "Lorem ipsum" });
+    await expect(pressCtrlK({ repeat: true })).toBe(false);
+    await waitFor(async () => expect(within(dialog).getByRole("combobox")).toHaveFocus());
+    await waitFor(async () => expect(dialog).toBeVisible());
+
+    const close = within(dialog).getByRole("button", { name: "Close" });
+    close.focus();
+    await expect(getComputedStyle(close.parentElement!).clipPath).toBe("none");
+    await userEvent.keyboard("{Enter}");
+    await waitFor(async () => expect(dialog).not.toBeInTheDocument());
   },
 };
