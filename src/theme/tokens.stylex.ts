@@ -297,8 +297,11 @@ const sizeSteps = {
 export const sizes = stylex.defineVars({
   control: step(9),
   cardIcon: step(12),
-  /** A terminal window's control dots. */
+  /** A terminal window's control dots, and a legend's swatches. */
   dot: step(2),
+  /** How thick a `SegmentedBar` is. */
+  barSm: step(1.5),
+  barMd: step(2.5),
   controlSm: step(sizeSteps.controlSm),
   /** A badge's height, beside text and beside a heading. */
   badgeSm: step(5),
@@ -350,6 +353,8 @@ export const sizes = stylex.defineVars({
 });
 
 export const radii = stylex.defineVars({
+  /** Something tiny that should still look square, such as a legend's swatch. */
+  xxs: step(0.5),
   xs: step(1),
   sm: step(1.5),
   md: step(2),

@@ -136,6 +136,14 @@ export {
 export { type SearchButtonProps, default as SearchButton } from "./SearchButton";
 export { type SearchDialogProps, default as SearchDialog } from "./SearchDialog";
 export {
+  type Segment,
+  type SegmentedBarLegendProps,
+  type SegmentedBarProps,
+  type SegmentedBarSize,
+  type SegmentedBarTone,
+  default as SegmentedBar,
+} from "./SegmentedBar";
+export {
   type SideNavLinkProps,
   type SideNavProps,
   type SideNavSectionProps,
