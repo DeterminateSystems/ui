@@ -134,8 +134,19 @@ import Toaster, { toast } from "@determinate-systems/ui/Toast";
 <Toaster />;
 
 toast.success("Saved");
-toast.promise(save(), { loading: "Saving…", success: "Saved", error: "Couldn't save" });
+
+try {
+  await toast.promise(save(), {
+    loading: "Saving…",
+    success: "Saved",
+    error: "Couldn't save",
+  });
+} catch {
+  // The toast has said so; do anything else a failure needs here.
+}
 ```
+
+`toast.promise` returns the promise, which still rejects if it fails, so catch it.
 
 `toast` has a call for each tone: `toast`, `toast.info`, `toast.success`, `toast.warning`, `toast.danger`, and `toast.loading`, which stays until it's updated or closed.
 

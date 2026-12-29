@@ -310,6 +310,18 @@ export const motion = stylex.defineVars({
     "@media (prefers-reduced-motion: reduce)": "0s",
   },
   easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+  /** Something small settling, like a toast's height. */
+  fast: {
+    default: "150ms",
+    "@media (prefers-reduced-motion: reduce)": "0s",
+  },
+  /** Something crossing the page, like a toast. */
+  slow: {
+    default: "500ms",
+    "@media (prefers-reduced-motion: reduce)": "0s",
+  },
+  /** Quick to start and slow to settle, for what slides in. */
+  easeOut: "cubic-bezier(0.22, 1, 0.36, 1)",
   /** One round of a loop, like `BusyIcon`'s. */
   loop: {
     default: "0.5s",

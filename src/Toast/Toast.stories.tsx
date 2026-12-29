@@ -217,6 +217,25 @@ export const Durations: Story = {
   },
 };
 
+/** With the limit full of toasts that stay, a new one still shows. */
+export const PastTheLimit: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => <></>,
+  play: async ({ canvasElement }) => {
+    toast("Lorem ipsum", { duration: "persistent" });
+    toast("Dolor sit amet", { duration: "persistent" });
+    toast("Consectetur adipiscing", { duration: "persistent" });
+    toast.danger("Quis nostrud exercitation");
+    const page = within(canvasElement.ownerDocument.body);
+    const newest = await page.findByText("Quis nostrud exercitation", { selector: "h2" });
+    // Longer than a closing toast takes to go.
+    await wait(800);
+    await expect(newest).toBeVisible();
+    toast.dismiss();
+  },
+};
+
 /** Every tone, already showing and spread out. */
 export const TonesOpen: Story = {
   name: "Tones, open",

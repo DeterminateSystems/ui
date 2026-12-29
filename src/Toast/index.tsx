@@ -14,6 +14,7 @@ import {
 
 import BusyIcon from "../BusyIcon";
 import Button from "../Button";
+import { gaps } from "../theme/layout";
 import { focusRing, surface } from "../theme/styles";
 import {
   colors,
@@ -22,6 +23,7 @@ import {
   layers,
   lineHeights,
   media,
+  motion,
   sizes,
   space,
 } from "../theme/tokens.stylex";
@@ -39,7 +41,6 @@ const icons: Partial<Record<ToastTone, IconType>> = {
 // How far each toast behind the front one peeks out, and the gap between them when they spread.
 const PEEK = space.sm;
 const GAP = space.sm;
-const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 /*
   Stacked, each toast behind the front one is smaller and peeks out above it; on hover or focus
@@ -73,8 +74,8 @@ const styles = stylex.create({
       ":is([data-limited], [data-ending-style])": 0,
     },
     transitionProperty: "transform, opacity, height",
-    transitionDuration: "0.5s, 0.5s, 0.15s",
-    transitionTimingFunction: EASE,
+    transitionDuration: `${motion.slow}, ${motion.slow}, ${motion.fast}`,
+    transitionTimingFunction: motion.easeOut,
     // Bridges the gap to the next toast, so the stack stays spread as the pointer crosses it.
     "::after": {
       content: "''",
@@ -86,7 +87,6 @@ const styles = stylex.create({
   content: {
     display: "flex",
     alignItems: "center",
-    gap: space.sm,
     paddingBlock: space.sm,
     paddingInlineStart: space.md,
     paddingInlineEnd: space.xs,
@@ -97,8 +97,8 @@ const styles = stylex.create({
       ":is([data-behind][data-expanded])": 1,
     },
     transitionProperty: "opacity",
-    transitionDuration: "0.25s",
-    transitionTimingFunction: EASE,
+    transitionDuration: motion.duration,
+    transitionTimingFunction: motion.easeOut,
   },
   // A step further from the text than the row's gap.
   icon: {
@@ -290,7 +290,7 @@ const Item: FC<{ toast: BaseToast.Root.ToastObject<ToastData> }> = ({ toast: ite
       swipeDirection="up"
       {...stylex.props(surface.card, focusRing.offset, styles.toast, place.toast)}
     >
-      <BaseToast.Content {...stylex.props(styles.content)}>
+      <BaseToast.Content {...stylex.props(styles.content, gaps.sm)}>
         {mark}
         <div {...stylex.props(styles.text)}>
           <BaseToast.Title {...stylex.props(styles.title)} />
@@ -325,8 +325,8 @@ const stays = (item: BaseToast.Root.ToastObject<ToastData>): boolean =>
   item.timeout === 0 || item.type === "loading";
 
 /**
- * Past the limit, closes the oldest toasts that would time out; ones that stay are never pushed
- * out.
+ * Past the limit, closes the oldest toasts that would time out. Ones that stay are never pushed
+ * out, and neither is the newest, which nobody has read yet.
  */
 const List: FC<{ limit: number }> = ({ limit }) => {
   const { toasts, close } = BaseToast.useToastManager<ToastData>();
@@ -336,6 +336,7 @@ const List: FC<{ limit: number }> = ({ limit }) => {
     const extra = open.length - limit;
     if (extra > 0) {
       open
+        .slice(1)
         .filter((item) => !stays(item))
         .slice(-extra)
         .forEach((item) => close(item.id));
