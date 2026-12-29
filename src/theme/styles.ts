@@ -48,6 +48,13 @@ export const control = stylex.create({
   },
 });
 
+/** The current link: about a semibold's weight, at the same width, so nothing beside it moves. */
+export const currentLink = stylex.create({
+  text: {
+    WebkitTextStroke: "0.03em currentColor",
+  },
+});
+
 export const a11y = stylex.create({
   visuallyHidden: {
     position: "absolute",

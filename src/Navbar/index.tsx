@@ -25,7 +25,7 @@ import { Anchor } from "../Link";
 import Logo from "../Logo";
 import Stack from "../Stack";
 import { gaps } from "../theme/layout";
-import { control, focusRing, navRow, transition } from "../theme/styles";
+import { control, currentLink, focusRing, navRow, transition } from "../theme/styles";
 import {
   colors,
   fontSizes,
@@ -91,11 +91,7 @@ const styles = stylex.create({
     paddingInline: space.sm,
     borderRadius: radii.md,
     fontSize: fontSizes.sm,
-    fontWeight: {
-      default: fontWeights.medium,
-      ":is([aria-current=page])": fontWeights.semibold,
-      ":is([data-active])": fontWeights.semibold,
-    },
+    fontWeight: fontWeights.medium,
     textDecoration: "none",
     whiteSpace: "nowrap",
     cursor: "pointer",
@@ -137,9 +133,6 @@ const styles = stylex.create({
     flexDirection: "column",
     alignItems: "stretch",
     justifyContent: "center",
-  },
-  current: {
-    fontWeight: fontWeights.medium,
   },
   rowTall: {
     minHeight: sizes.control,
@@ -383,7 +376,7 @@ const Link: FC<NavbarLinkProps> = ({ href, active, children }) => {
             styles.rowTall,
           )}
         >
-          <span {...stylex.props(active ? styles.current : null)}>{children}</span>
+          <span {...stylex.props(active ? currentLink.text : null)}>{children}</span>
         </Anchor>
       </li>
     );
@@ -394,7 +387,12 @@ const Link: FC<NavbarLinkProps> = ({ href, active, children }) => {
       <NavigationMenu.Link
         render={<Anchor href={href} />}
         active={active}
-        {...stylex.props(transition.colors, focusRing.offset, styles.item)}
+        {...stylex.props(
+          transition.colors,
+          focusRing.offset,
+          styles.item,
+          active ? currentLink.text : null,
+        )}
       >
         {children}
       </NavigationMenu.Link>
@@ -438,7 +436,14 @@ const Menu: FC<NavbarMenuProps> = ({ label, active, columns, children }) => {
     <NavigationMenu.Item>
       <NavigationMenu.Trigger
         data-active={active ? "" : undefined}
-        {...stylex.props(control.reset, transition.colors, focusRing.offset, styles.item, gaps.xxs)}
+        {...stylex.props(
+          control.reset,
+          transition.colors,
+          focusRing.offset,
+          styles.item,
+          gaps.xxs,
+          active ? currentLink.text : null,
+        )}
       >
         {label}
         <NavigationMenu.Icon {...stylex.props(styles.chevron)}>
@@ -501,7 +506,7 @@ const MenuLink: FC<NavbarMenuLinkProps> = ({ href, active, description, icon: Ic
   const { place, close } = useContext(NavbarContext);
   const text = (
     <>
-      <span {...stylex.props(active ? styles.current : null)}>{children}</span>
+      <span {...stylex.props(active ? currentLink.text : null)}>{children}</span>
       {description === undefined ? null : (
         <span {...stylex.props(styles.description)}>{description}</span>
       )}

@@ -232,7 +232,10 @@ export const Megamenu: Story = {
   },
 };
 
-/** Signed in: an avatar's account menu where the sign-in button was. */
+/**
+ * Signed in: an avatar's account menu where the sign-in button was. The active link is as wide as
+ * an inactive one with the same text.
+ */
 export const SignedIn: Story = {
   globals: { viewport: { value: "desktop" } },
   parameters: { chromatic: { modes: desktopModes } },
@@ -280,6 +283,12 @@ export const SignedIn: Story = {
       </Container>
     </>
   ),
+  play: async ({ canvas }) => {
+    const [active, inactive] = canvas.getAllByRole("link", { name: "Lorem" });
+    await expect(active).toHaveAttribute("aria-current", "page");
+    await expect(inactive).not.toHaveAttribute("aria-current");
+    await expect(active.getBoundingClientRect().width).toBe(inactive.getBoundingClientRect().width);
+  },
 };
 
 /**

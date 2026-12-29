@@ -18,7 +18,7 @@ import { HiChevronRight } from "react-icons/hi2";
 
 import { Anchor } from "../Link";
 import Stack from "../Stack";
-import { control, focusRing, navRow, transition } from "../theme/styles";
+import { control, currentLink, focusRing, navRow, transition } from "../theme/styles";
 import { colors, fontSizes, motion, radii, sizes, space } from "../theme/tokens.stylex";
 
 const styles = stylex.create({
@@ -34,14 +34,8 @@ const styles = stylex.create({
     flexGrow: 1,
     minWidth: 0,
   },
-  currentRow: {
-    backgroundColor: colors.muted,
-  },
-  // The current page: in the brand's color on a tint, bolder without reflowing.
   current: {
     color: colors.mark,
-    backgroundColor: colors.muted,
-    WebkitTextStroke: "0.03em currentColor",
   },
   // A section with no page of its own: the whole row opens it.
   toggle: {
@@ -239,6 +233,7 @@ const Link: FC<SideNavLinkProps> = ({ href, active = false, children }) => {
           styles.row,
           styles.link,
           nested ? null : styles.title,
+          active ? currentLink.text : null,
           active ? styles.current : null,
         )}
       >
@@ -340,7 +335,7 @@ const Section: FC<SideNavSectionProps> = ({
             {caret}
           </Collapsible.Trigger>
         ) : (
-          <div {...stylex.props(styles.sectionRow, active ? styles.currentRow : null)}>
+          <div {...stylex.props(styles.sectionRow)}>
             <Anchor
               href={href}
               aria-current={active ? "page" : undefined}
@@ -352,6 +347,7 @@ const Section: FC<SideNavSectionProps> = ({
                 styles.inRow,
                 styles.link,
                 nested ? null : styles.title,
+                active ? currentLink.text : null,
                 active ? styles.current : null,
               )}
             >
