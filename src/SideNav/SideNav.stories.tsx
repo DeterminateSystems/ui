@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 
+import Button from "../Button";
 import { withWidth } from "../stories";
 import SideNav from "./";
 
@@ -95,5 +97,43 @@ export const Saved: Story = {
       "aria-expanded",
       "false",
     );
+  },
+};
+
+const TwoNavs = () => {
+  const [storageKey, setStorageKey] = useState("sidebar-lorem");
+  return (
+    <>
+      <Button size="sm" onClick={() => setStorageKey("sidebar-ipsum")}>
+        Ipsum
+      </Button>
+      <SideNav storageKey={storageKey}>
+        <SideNav.Section title="Magna aliqua" href="/magna">
+          <SideNav.Link href="/magna/enim">Ut enim ad minim</SideNav.Link>
+        </SideNav.Section>
+      </SideNav>
+    </>
+  );
+};
+
+/** Given another `storageKey`, the sections open as that one has them saved. */
+export const StorageKeyChanged: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  beforeEach: () => {
+    localStorage.setItem("sidebar-lorem", JSON.stringify(["/magna"]));
+    localStorage.setItem("sidebar-ipsum", "[]");
+    return () => {
+      localStorage.removeItem("sidebar-lorem");
+      localStorage.removeItem("sidebar-ipsum");
+    };
+  },
+  render: () => <TwoNavs />,
+  play: async ({ canvas }) => {
+    const caret = () => canvas.getByRole("button", { name: "Magna aliqua pages" });
+    await expect(caret()).toHaveAttribute("aria-expanded", "true");
+    await userEvent.click(canvas.getByRole("button", { name: "Ipsum" }));
+    await expect(caret()).toHaveAttribute("aria-expanded", "false");
+    await expect(localStorage.getItem("sidebar-lorem")).toBe('["/magna"]');
   },
 };

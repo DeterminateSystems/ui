@@ -75,10 +75,41 @@ export const WithPage: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const nav = canvas.getByRole("navigation", { name: "On this page" });
-    canvasElement.ownerDocument.getElementById("sed")?.scrollIntoView({ block: "start" });
+    canvas.getByRole("heading", { name: "Dolor sit amet" }).scrollIntoView({ block: "start" });
     await waitFor(async () =>
-      expect(nav.querySelector('[aria-current="location"]')).not.toBeNull(),
+      expect(within(nav).getByRole("link", { name: "Dolor sit amet" })).toHaveAttribute(
+        "aria-current",
+        "location",
+      ),
     );
+    await expect(nav.querySelectorAll("[aria-current]")).toHaveLength(1);
     window.scrollTo(0, 0);
+  },
+};
+
+/**
+ * A heading that mounts later is found without a scroll, and `scroll-padding-top` may be a
+ * percentage.
+ */
+export const LateHeading: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { headings: [{ id: "late", title: "Lorem ipsum", level: 2 }] },
+  decorators: [withWidth("14rem")],
+  play: async ({ canvas, canvasElement }) => {
+    const link = canvas.getByRole("link", { name: "Lorem ipsum" });
+    await expect(link).not.toHaveAttribute("aria-current");
+
+    const root = canvasElement.ownerDocument.documentElement;
+    root.style.scrollPaddingTop = "50%";
+    const heading = canvasElement.ownerDocument.createElement("h2");
+    heading.id = "late";
+    heading.style.cssText = "position: absolute; margin: 0; top: 40vh";
+    canvasElement.append(heading);
+    await waitFor(async () => expect(link).toHaveAttribute("aria-current", "location"));
+
+    heading.remove();
+    root.style.scrollPaddingTop = "";
+    await waitFor(async () => expect(link).not.toHaveAttribute("aria-current"));
   },
 };

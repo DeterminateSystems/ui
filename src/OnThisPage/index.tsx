@@ -2,17 +2,15 @@
 
 import * as stylex from "@stylexjs/stylex";
 import { useEffect, useState, type FC, type ReactNode } from "react";
+import { HiListBullet } from "react-icons/hi2";
 
+import Group from "../Group";
 import Stack from "../Stack";
 import { focusRing, transition } from "../theme/styles";
 import { colors, fontSizes, fontWeights, radii, sizes, space } from "../theme/tokens.stylex";
 
 const styles = stylex.create({
   heading: {
-    display: "flex",
-    alignItems: "center",
-    gap: sizes.onThisPageGap,
-    margin: 0,
     marginBlockEnd: space.md,
     fontSize: fontSizes.xs,
     lineHeight: "1rem",
@@ -77,6 +75,13 @@ export interface OnThisPageProps {
   label?: string;
 }
 
+/** The page's `scroll-padding-top` in pixels: a percentage is of the window's height. */
+function scrollPadding(root: HTMLElement): number {
+  const value = getComputedStyle(root).scrollPaddingTop;
+  const amount = parseFloat(value) || 0;
+  return value.endsWith("%") ? (amount / 100) * root.clientHeight : amount;
+}
+
 /**
  * The last heading scrolled up past the page's `scroll-padding-top`, or the last of all at the
  * bottom.
@@ -87,16 +92,17 @@ function useCurrentHeading(ids: readonly string[]): string | undefined {
 
   useEffect(() => {
     const targets = key.split(" ");
-    let scheduled = false;
+    let frame: number | undefined;
     // Looked up each time, so headings that mount or change later count.
     const update = () => {
-      scheduled = false;
+      frame = undefined;
       const headings = targets
         .map((id) => document.getElementById(id))
         .filter((heading) => heading !== null);
       const root = document.documentElement;
-      const top = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
-      const atBottom = window.innerHeight + window.scrollY >= root.scrollHeight - 1;
+      const top = scrollPadding(root);
+      const atBottom =
+        window.scrollY > 0 && window.innerHeight + window.scrollY >= root.scrollHeight - 1;
       let found: HTMLElement | undefined;
       if (atBottom) {
         found = headings.at(-1);
@@ -111,19 +117,21 @@ function useCurrentHeading(ids: readonly string[]): string | undefined {
       setCurrent(found?.id);
     };
     const schedule = () => {
-      if (scheduled) {
-        return;
-      }
-      scheduled = true;
-      requestAnimationFrame(update);
+      frame ??= requestAnimationFrame(update);
     };
 
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
+    const observer = new MutationObserver(schedule);
+    observer.observe(document.body, { childList: true, subtree: true });
     return () => {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      observer.disconnect();
+      if (frame !== undefined) {
+        cancelAnimationFrame(frame);
+      }
     };
   }, [key]);
 
@@ -142,19 +150,12 @@ const OnThisPage: FC<OnThisPageProps> = ({ headings, label = "On this page" }) =
 
   return (
     <nav aria-label={label}>
-      <p {...stylex.props(styles.heading)}>
-        <svg viewBox="0 0 16 16" aria-hidden="true" {...stylex.props(styles.icon)}>
-          <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-            <path d="M6 4h7M6 8h7M6 12h7" />
-          </g>
-          <g fill="currentColor">
-            <circle cx="2.75" cy="4" r="1" />
-            <circle cx="2.75" cy="8" r="1" />
-            <circle cx="2.75" cy="12" r="1" />
-          </g>
-        </svg>
-        {label}
-      </p>
+      <div {...stylex.props(styles.heading)}>
+        <Group gap="xs" wrap={false}>
+          <HiListBullet aria-hidden="true" {...stylex.props(styles.icon)} />
+          {label}
+        </Group>
+      </div>
       <Stack as="ul" gap="xxs">
         {headings.map((heading) => (
           <li key={heading.id}>

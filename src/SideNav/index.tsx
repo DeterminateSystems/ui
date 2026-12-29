@@ -198,7 +198,16 @@ export interface SideNavProps {
 }
 
 /** A site's pages, in sections that open and close: a docs sidebar. */
-const Root: FC<SideNavProps> = ({ label = "Docs", storageKey = "sidebar-open", children }) => (
+const Root: FC<SideNavProps> = ({ storageKey = "sidebar-open", ...props }) => (
+  // Keyed, so the sections start over from what another key has saved.
+  <Nav key={storageKey} storageKey={storageKey} {...props} />
+);
+
+const Nav: FC<SideNavProps & { storageKey: string }> = ({
+  label = "Docs",
+  storageKey,
+  children,
+}) => (
   <SavedContext.Provider value={useSaved(storageKey)}>
     <script dangerouslySetInnerHTML={{ __html: hideScript }} />
     <nav aria-label={label} data-sidenav={storageKey} {...stylex.props(styles.root)}>

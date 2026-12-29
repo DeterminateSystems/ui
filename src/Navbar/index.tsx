@@ -143,7 +143,7 @@ const styles = stylex.create({
     color: colors.mutedForeground,
   },
   panel: {
-    display: { default: "block", [media.lg]: "none" },
+    display: { default: "block", ":is([hidden])": "none", [media.lg]: "none" },
     position: "absolute",
     top: "100%",
     insetInline: 0,
@@ -256,7 +256,8 @@ const Navbar: FC<NavbarProps> = ({ label = "Main", menuLabel = "Menu", children 
           </Group>
         </div>
       </Container>
-      <Collapsible.Panel ref={panel} {...stylex.props(styles.panel)}>
+      {/* Kept mounted, so a dialog an action in it opened stays open once it closes. */}
+      <Collapsible.Panel keepMounted ref={panel} {...stylex.props(styles.panel)}>
         <Container size="2xl">
           <div {...stylex.props(styles.panelBody)}>
             <Stack gap="md">

@@ -19,6 +19,7 @@ import Button from "../Button";
 import ColorSchemeToggle from "../ColorSchemeToggle";
 import Container from "../Container";
 import DropdownMenu from "../DropdownMenu";
+import Modal from "../Modal";
 import PageLayout from "../PageLayout";
 import Stack from "../Stack";
 import { Heading, Padding, Text, withInertLinks } from "../stories";
@@ -375,6 +376,43 @@ export const PhoneButtonAction: Story = {
     );
     await userEvent.keyboard("{Escape}");
     await waitFor(async () => expect(canvas.queryByRole("link", { name: "All ipsum" })).toBeNull());
+  },
+};
+
+/** On a phone, a dialog opened from the menu stays open once the menu closes. */
+export const PhoneDialogAction: Story = {
+  globals: { viewport: { value: "mobile1" } },
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <Navbar>
+      <Navbar.Brand href="/" />
+      <Navbar.Links>
+        <Navbar.Link href="/lorem">Lorem</Navbar.Link>
+      </Navbar.Links>
+      <Navbar.Actions collapse>
+        <Modal>
+          <Modal.Trigger render={<Button size="sm">Consectetur</Button>} />
+          <Modal.Content size="sm">
+            <Modal.Header>
+              <Modal.Title>Dolor sit amet</Modal.Title>
+            </Modal.Header>
+          </Modal.Content>
+        </Modal>
+      </Navbar.Actions>
+    </Navbar>
+  ),
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    const menu = canvas.getByRole("button", { name: "Menu" });
+    await userEvent.click(menu);
+    await userEvent.click(await canvas.findByRole("button", { name: "Consectetur" }));
+    await waitFor(async () =>
+      expect(body.getByRole("dialog", { name: "Dolor sit amet" })).toBeVisible(),
+    );
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
+    await userEvent.click(body.getByRole("button", { name: "Close" }));
+    await waitFor(async () => expect(body.queryByRole("dialog")).toBeNull());
   },
 };
 

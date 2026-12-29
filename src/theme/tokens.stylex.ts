@@ -335,8 +335,7 @@ export const sizes = stylex.defineVars({
   /** A `SideNav` caret button: `controlSm` less `xxs`, and the room either side of its icon. */
   caretButton: step(sizeSteps.controlSm - spaceSteps.xxs),
   caretButtonInset: step((sizeSteps.controlSm - spaceSteps.xxs - sizeSteps.iconSm) / 2),
-  /** The gaps in `OnThisPage`, between `xxs` and `xs`. */
-  onThisPageGap: step(1.5),
+  /** The room above and below a link in `OnThisPage`. */
   onThisPageLink: step(0.5),
   /** How narrow a menu may get: wide enough for "Settings", and a badge. */
   menuMin: step(48),
