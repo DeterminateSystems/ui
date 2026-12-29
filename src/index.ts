@@ -44,7 +44,6 @@ export {
   type ContactSalesField,
   type ContactSalesModalProps,
   type ContactSalesValues,
-  contactSalesFields,
   default as ContactSalesModal,
 } from "./ContactSalesModal";
 export { type CodeInlineProps, default as CodeInline } from "./CodeInline";

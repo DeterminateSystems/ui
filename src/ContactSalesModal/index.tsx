@@ -32,26 +32,6 @@ export interface ContactSalesField {
   validate?: (value: string) => string | undefined;
 }
 
-/** The fields every site uses today: name, work email, company and a message. */
-export const contactSalesFields: readonly ContactSalesField[] = [
-  { name: "name", label: "Name", autoComplete: "name", required: true },
-  {
-    name: "email",
-    label: "Work email",
-    type: "email",
-    autoComplete: "email",
-    required: true,
-  },
-  { name: "company", label: "Company (optional)", autoComplete: "organization" },
-  {
-    name: "message",
-    label: "How can we help? (optional)",
-    type: "textarea",
-    placeholder:
-      "Team size, what you're building with Nix, timelines, anything you'd like us to know.",
-  },
-];
-
 /** What the reader sent, by field name, trimmed. */
 export type ContactSalesValues = Record<string, string>;
 
@@ -64,21 +44,34 @@ type Status = "idle" | "submitting" | "success" | "error";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const checkField = (field: ContactSalesField, value: string): string | undefined => {
+interface Messages {
+  required: (label: string) => string;
+  email: string;
+}
+
+const checkField = (
+  field: ContactSalesField,
+  value: string,
+  messages: Messages,
+): string | undefined => {
   const trimmed = value.trim();
   if (!trimmed) {
-    return field.required ? `Please enter your ${field.label.toLowerCase()}` : undefined;
+    return field.required ? messages.required(field.label) : undefined;
   }
   if (field.type === "email" && !EMAIL.test(trimmed)) {
-    return "That doesn't look like an email address";
+    return messages.email;
   }
   return field.validate?.(trimmed);
 };
 
-const checkAll = (fields: readonly ContactSalesField[], values: ContactSalesValues): Errors => {
+const checkAll = (
+  fields: readonly ContactSalesField[],
+  values: ContactSalesValues,
+  messages: Messages,
+): Errors => {
   const errors = new Map<string, string>();
   for (const field of fields) {
-    const error = checkField(field, values[field.name] ?? "");
+    const error = checkField(field, values[field.name] ?? "", messages);
     if (error) {
       errors.set(field.name, error);
     }
@@ -117,16 +110,27 @@ export interface ContactSalesModalProps {
    */
   onSubmit: (values: ContactSalesValues, honeypot: string) => Promise<void>;
 
-  /** Defaults to {@link contactSalesFields}. */
-  fields?: readonly ContactSalesField[];
+  fields: readonly ContactSalesField[];
 
-  title?: ReactNode;
+  title: ReactNode;
   /** What happens next: who'll reply, and when. */
   description?: ReactNode;
-  submitLabel?: ReactNode;
-  submittingLabel?: ReactNode;
-  successTitle?: ReactNode;
+  /** The thanks, once it's sent. */
+  successTitle: ReactNode;
   successMessage?: ReactNode;
+
+  /** Defaults to "Send". */
+  submitLabel?: ReactNode;
+  /** Defaults to "Sending…". */
+  submittingLabel?: ReactNode;
+  /** Closes the thanks. Defaults to "Done". */
+  doneLabel?: ReactNode;
+  /** For a required field left empty, from its label. Defaults to "Please enter your …". */
+  requiredError?: (label: string) => string;
+  /** Defaults to "That doesn't look like an email address". */
+  emailError?: string;
+  /** For a failure with no message of its own. Defaults to "Something went wrong." */
+  failureMessage?: string;
   /** After a failure's message: another way to reach you. */
   errorHelp?: ReactNode;
   /** Under the form: privacy, and the spam check's terms. */
@@ -136,24 +140,27 @@ export interface ContactSalesModalProps {
 }
 
 /**
- * A contact form in a modal, built from `Modal`, the labeled inputs, `Alert`
- * and `Honeypot`. It checks the fields, sends them with `onSubmit`, and
- * thanks the reader. A field's error appears in room kept for it, and a
- * failure in the small print's place, so the modal keeps its height. While
- * it sends, it can't be closed.
+ * A contact form in a modal, built from `Modal`, the labeled inputs, `Alert` and `Honeypot`. It
+ * checks the fields, sends them with `onSubmit`, and thanks the reader, all in the site's own
+ * words. A field's error appears in room kept for it, and a failure in the small print's place, so
+ * the modal keeps its height. While it sends, it can't be closed.
  */
 const ContactSalesModal: FC<ContactSalesModalProps> = ({
   open,
   onOpenChange,
   trigger,
   onSubmit,
-  fields = contactSalesFields,
-  title = "Contact sales",
-  description = "Tell us a little about yourself and we'll follow up, usually within one business day.",
+  fields,
+  title,
+  description,
+  successTitle,
+  successMessage,
   submitLabel = "Send",
   submittingLabel = "Sending…",
-  successTitle = "Thanks, we'll be in touch!",
-  successMessage = "Your message is on its way. Expect a reply within one business day.",
+  doneLabel = "Done",
+  requiredError = (label) => `Please enter your ${label.toLowerCase()}`,
+  emailError = "That doesn't look like an email address",
+  failureMessage = "Something went wrong.",
   errorHelp,
   smallPrint,
   defaultSent = false,
@@ -165,6 +172,7 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
   const [status, setStatus] = useState<Status>(defaultSent ? "success" : "idle");
   const [failure, setFailure] = useState("");
   const submitting = status === "submitting";
+  const messages: Messages = { required: requiredError, email: emailError };
 
   const firstField = useRef<HTMLElement | null>(null);
   const noteRef = useRef<HTMLDivElement>(null);
@@ -199,7 +207,7 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
     if (submitting) {
       return;
     }
-    const found = checkAll(fields, values);
+    const found = checkAll(fields, values, messages);
     setErrors(found);
     const firstError = fields.find((field) => found.has(field.name));
     if (firstError) {
@@ -217,7 +225,7 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
       setStatus("success");
     } catch (error) {
       setStatus("error");
-      setFailure(error instanceof Error && error.message ? error.message : "Something went wrong.");
+      setFailure(error instanceof Error && error.message ? error.message : failureMessage);
     }
   };
 
@@ -249,13 +257,13 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
           <>
             <Modal.Header icon={HiOutlineCheckCircle} tone="success">
               <Modal.Title>{successTitle}</Modal.Title>
-              <Modal.Description>{successMessage}</Modal.Description>
+              {successMessage ? <Modal.Description>{successMessage}</Modal.Description> : null}
             </Modal.Header>
             <Modal.Footer>
               <Modal.Close
                 render={
                   <Button size="sm" autoFocus>
-                    Done
+                    {doneLabel}
                   </Button>
                 }
               />
@@ -269,7 +277,7 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
           >
             <Modal.Header>
               <Modal.Title>{title}</Modal.Title>
-              <Modal.Description>{description}</Modal.Description>
+              {description ? <Modal.Description>{description}</Modal.Description> : null}
             </Modal.Header>
             <Modal.Body>
               {fields.map((field, index) => {
@@ -296,7 +304,7 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
                       [field.name]: value,
                     }));
                     if (errors.has(field.name)) {
-                      const error = checkField(field, value);
+                      const error = checkField(field, value, messages);
                       setErrors((current) => withError(current, field.name, error));
                     }
                   },
@@ -306,7 +314,7 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
                     if (!canFail(field) || !value.trim()) {
                       return;
                     }
-                    const error = checkField(field, value);
+                    const error = checkField(field, value, messages);
                     setErrors((current) => withError(current, field.name, error));
                   },
                 };

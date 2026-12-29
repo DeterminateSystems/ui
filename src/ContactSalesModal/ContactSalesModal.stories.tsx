@@ -3,20 +3,38 @@ import { expect, fn, screen, waitFor } from "storybook/test";
 
 import { phoneModes } from "../../.storybook/modes";
 import Button from "../Button";
-import ContactSalesModal, { contactSalesFields } from "./";
+import ContactSalesModal, { type ContactSalesField } from "./";
+
+const fields: ContactSalesField[] = [
+  { name: "name", label: "Lorem", autoComplete: "name", required: true },
+  { name: "email", label: "Ipsum dolor", type: "email", autoComplete: "email", required: true },
+  { name: "company", label: "Sit amet (optional)", autoComplete: "organization" },
+  {
+    name: "message",
+    label: "Consectetur adipiscing? (optional)",
+    type: "textarea",
+    placeholder: "Sed do eiusmod, tempor incididunt ut labore, et dolore magna aliqua.",
+  },
+];
 
 const meta = {
   title: "Organisms/ContactSalesModal",
   component: ContactSalesModal,
   args: {
-    trigger: <Button variant="primary">Contact sales</Button>,
+    trigger: <Button variant="primary">Lorem ipsum</Button>,
     onSubmit: fn(
       async () =>
         new Promise<void>((done) => {
           setTimeout(done, 400);
         }),
     ),
-    smallPrint: "We'll only use this to get back to you. This form is protected by reCAPTCHA.",
+    fields,
+    title: "Lorem ipsum",
+    description: "Dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.",
+    successTitle: "Ut enim ad minim!",
+    successMessage: "Quis nostrud exercitation ullamco laboris nisi ut aliquip.",
+    smallPrint:
+      "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
   },
   argTypes: { trigger: { control: false } },
 } satisfies Meta<typeof ContactSalesModal>;
@@ -29,9 +47,9 @@ export const Default: Story = {
   // It looks like the open one, below.
   parameters: { chromatic: { disableSnapshot: true } },
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Contact sales" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Lorem ipsum" }));
     await screen.findByRole("dialog");
-    await waitFor(async () => expect(screen.getByRole("textbox", { name: "Name" })).toHaveFocus());
+    await waitFor(async () => expect(screen.getByRole("textbox", { name: "Lorem" })).toHaveFocus());
   },
 };
 
@@ -39,7 +57,7 @@ export const Default: Story = {
 export const Success: Story = {
   args: { open: true, trigger: undefined, defaultSent: true },
   play: async () => {
-    await expect(await screen.findByText("Thanks, we'll be in touch!")).toBeVisible();
+    await expect(await screen.findByText("Ut enim ad minim!")).toBeVisible();
     await waitFor(async () => expect(screen.getByRole("button", { name: "Done" })).toHaveFocus());
   },
 };
@@ -55,14 +73,14 @@ export const Open: Story = {
  */
 export const Invalid: Story = {
   play: async ({ args, canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Contact sales" }));
-    const email = await screen.findByRole("textbox", { name: "Work email" });
+    await userEvent.click(canvas.getByRole("button", { name: "Lorem ipsum" }));
+    const email = await screen.findByRole("textbox", { name: "Ipsum dolor" });
     const dialog = screen.getByRole("dialog");
     await waitFor(async () => expect(dialog).toBeVisible());
     const height = dialog.offsetHeight;
-    await userEvent.type(email, "ada@");
+    await userEvent.type(email, "lorem@");
     await userEvent.click(screen.getByRole("button", { name: "Send" }));
-    const name = screen.getByRole("textbox", { name: "Name" });
+    const name = screen.getByRole("textbox", { name: "Lorem" });
     await expect(name).toHaveAttribute("aria-invalid", "true");
     await expect(name).toHaveFocus();
     await expect(screen.getByText("That doesn't look like an email address")).toBeVisible();
@@ -71,51 +89,54 @@ export const Invalid: Story = {
   },
 };
 
-/** The send failed: its message, and another way to reach us, in the small print's place. */
+/** The send failed: its message, and another way to get in touch, in the small print's place. */
 export const Failure: Story = {
   args: {
-    onSubmit: fn(async () => Promise.reject(new Error("We couldn't reach our server."))),
-    errorHelp: "Try again, or email sales@determinate.systems.",
+    onSubmit: fn(async () => Promise.reject(new Error("Excepteur sint occaecat."))),
+    errorHelp: "Cupidatat non proident, sunt in culpa.",
   },
   play: async ({ args, canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Contact sales" }));
-    const name = await screen.findByRole("textbox", { name: "Name" });
+    await userEvent.click(canvas.getByRole("button", { name: "Lorem ipsum" }));
+    const name = await screen.findByRole("textbox", { name: "Lorem" });
     const dialog = screen.getByRole("dialog");
     await waitFor(async () => expect(dialog).toBeVisible());
     const height = dialog.offsetHeight;
-    await userEvent.type(name, "Ada");
-    await userEvent.type(screen.getByRole("textbox", { name: "Work email" }), "ada@example.com");
+    await userEvent.type(name, "Lorem");
+    await userEvent.type(screen.getByRole("textbox", { name: "Ipsum dolor" }), "lorem@example.com");
     await userEvent.click(screen.getByRole("button", { name: "Send" }));
     await expect(await screen.findByRole("alert")).toHaveTextContent(
-      "We couldn't reach our server. Try again, or email sales@determinate.systems.",
+      "Excepteur sint occaecat. Cupidatat non proident, sunt in culpa.",
     );
     await expect(Math.abs(dialog.offsetHeight - height)).toBeLessThanOrEqual(1);
     await expect(args.onSubmit).toHaveBeenCalledWith(
-      expect.objectContaining({ name: "Ada", email: "ada@example.com" }),
+      expect.objectContaining({ name: "Lorem", email: "lorem@example.com" }),
       "",
     );
     await expect(screen.getByRole("button", { name: "Send" })).toHaveFocus();
   },
 };
 
-/** Fields of a site's own: the defaults with a required role, and no company. */
+/** Fields, buttons and errors in a site's own words, with no description. */
 export const CustomFields: Story = {
   args: {
-    title: "Talk to us about your team",
+    description: undefined,
     fields: [
-      ...contactSalesFields.filter((field) => field.name !== "company"),
-      {
-        name: "role",
-        label: "Role",
-        autoComplete: "organization-title",
-        required: true,
-      },
+      { name: "role", label: "Veniam", required: true },
+      { name: "email", label: "Nostrud", type: "email" },
     ],
+    submitLabel: "Aliqua",
+    requiredError: (label) => `${label} deserunt mollit.`,
+    emailError: "Anim id est laborum.",
   },
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Contact sales" }));
-    await expect(await screen.findByRole("textbox", { name: "Role" })).toBeRequired();
-    await expect(screen.queryByRole("textbox", { name: /Company/ })).not.toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Lorem ipsum" }));
+    const role = await screen.findByRole("textbox", { name: "Veniam" });
+    await waitFor(async () => expect(role).toHaveFocus());
+    await userEvent.type(screen.getByRole("textbox", { name: "Nostrud" }), "lorem@");
+    await userEvent.click(screen.getByRole("button", { name: "Aliqua" }));
+    await expect(screen.getByText("Veniam deserunt mollit.")).toBeVisible();
+    await expect(screen.getByText("Anim id est laborum.")).toBeVisible();
+    await expect(screen.getByRole("dialog")).not.toHaveAccessibleDescription();
   },
 };
 
@@ -125,12 +146,12 @@ export const PhoneFailure: Story = {
   globals: { viewport: { value: "mobile1" } },
   parameters: { chromatic: { modes: phoneModes } },
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Contact sales" }));
-    const name = await screen.findByRole("textbox", { name: "Name" });
+    await userEvent.click(canvas.getByRole("button", { name: "Lorem ipsum" }));
+    const name = await screen.findByRole("textbox", { name: "Lorem" });
     await waitFor(async () => expect(name).toHaveFocus());
     await userEvent.type(name, "Lorem");
     await userEvent.type(
-      screen.getByRole("textbox", { name: "Work email" }),
+      screen.getByRole("textbox", { name: "Ipsum dolor" }),
       "lorem@example.com{Control>}{Enter}{/Control}",
     );
     const alert = await screen.findByRole("alert");
@@ -147,14 +168,14 @@ export const WebsiteField: Story = {
   parameters: { chromatic: { disableSnapshot: true } },
   args: {
     fields: [
-      { name: "website", label: "Website", type: "url", required: true },
+      { name: "website", label: "Amet", type: "url", required: true },
       // A name every object has already.
       { name: "constructor", label: "Lorem" },
     ],
   },
   play: async ({ args, canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Contact sales" }));
-    const website = await screen.findByRole("textbox", { name: "Website" });
+    await userEvent.click(canvas.getByRole("button", { name: "Lorem ipsum" }));
+    const website = await screen.findByRole("textbox", { name: "Amet" });
     await waitFor(async () => expect(website).toHaveFocus());
 
     // Leaving it empty isn't an error until it's sent.
@@ -180,9 +201,9 @@ export const WebsiteField: Story = {
     const done = await screen.findByRole("button", { name: "Done" });
     const dialog = screen.getByRole("dialog");
     await userEvent.click(done);
-    await expect(dialog).toHaveTextContent("Thanks, we'll be in touch!");
+    await expect(dialog).toHaveTextContent("Ut enim ad minim!");
     await waitFor(async () => expect(dialog).not.toBeInTheDocument());
-    await userEvent.click(canvas.getByRole("button", { name: "Contact sales" }));
-    await expect(await screen.findByRole("textbox", { name: "Website" })).toHaveValue("");
+    await userEvent.click(canvas.getByRole("button", { name: "Lorem ipsum" }));
+    await expect(await screen.findByRole("textbox", { name: "Amet" })).toHaveValue("");
   },
 };
