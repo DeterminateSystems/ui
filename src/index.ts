@@ -10,6 +10,13 @@ export { type StackProps, default as Stack } from "./Stack";
 export type { Breakpoint, Gap, LayoutElement, Responsive } from "./theme/layout";
 
 // Components
+export {
+  type AvatarGroupProps,
+  type AvatarProps,
+  type AvatarSize,
+  default as Avatar,
+  initialsOf,
+} from "./Avatar";
 export { type BadgeProps, default as Badge } from "./Badge";
 export { type BrandmarkProps, default as Brandmark } from "./Brandmark";
 export { type BusyIconProps, default as BusyIcon } from "./BusyIcon";
@@ -62,6 +69,15 @@ export {
 } from "./InstallCTA/script";
 export { type KbdGroupProps, type KbdName, type KbdProps, default as Kbd } from "./Kbd";
 export {
+  type DropdownMenuContentProps,
+  type DropdownMenuGroupProps,
+  type DropdownMenuItemProps,
+  type DropdownMenuLinkItemProps,
+  type DropdownMenuProps,
+  type DropdownMenuTriggerProps,
+  default as DropdownMenu,
+} from "./DropdownMenu";
+export {
   type LinkProps,
   type LinkProviderProps,
   type RouterLinkProps,
@@ -89,6 +105,18 @@ export {
   type ModalTriggerProps,
   default as Modal,
 } from "./Modal";
+export {
+  type NavbarActionsProps,
+  type NavbarBrandProps,
+  type NavbarLinkProps,
+  type NavbarLinksProps,
+  type NavbarMenuLinkProps,
+  type NavbarMenuProps,
+  type NavbarMenuSectionProps,
+  type NavbarProps,
+  default as Navbar,
+} from "./Navbar";
+export { type OnThisPageHeading, type OnThisPageProps, default as OnThisPage } from "./OnThisPage";
 export { type PageLayoutProps, type PageLayoutWidth, default as PageLayout } from "./PageLayout";
 export {
   type ProseBlockquoteProps,
@@ -107,6 +135,12 @@ export {
 } from "./Prose";
 export { type SearchButtonProps, default as SearchButton } from "./SearchButton";
 export { type SearchDialogProps, default as SearchDialog } from "./SearchDialog";
+export {
+  type SideNavLinkProps,
+  type SideNavProps,
+  type SideNavSectionProps,
+  default as SideNav,
+} from "./SideNav";
 export {
   type TabsLinkProps,
   type TabsListProps,
