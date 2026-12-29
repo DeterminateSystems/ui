@@ -83,14 +83,14 @@ const styles = stylex.create({
   // The close button's place, in the corner.
   close: {
     position: "absolute",
-    top: { default: space.md, [media.sm]: space.lg },
-    insetInlineEnd: { default: space.md, [media.sm]: space.lg },
+    top: { default: space.sm, [media.sm]: space.md },
+    insetInlineEnd: { default: space.sm, [media.sm]: space.md },
   },
 
   // A card part's side padding, the end clear of the close button.
   header: {
     flexShrink: 0,
-    paddingInlineStart: { default: space.lg, [media.sm]: space.xl },
+    paddingInlineStart: { default: space.md, [media.sm]: space.lg },
     paddingInlineEnd: space["4xl"],
   },
   icon: {
@@ -123,13 +123,13 @@ const styles = stylex.create({
     flexGrow: 1,
     minHeight: "1lh",
     overflowY: "auto",
-    paddingInline: { default: space.lg, [media.sm]: space.xl },
+    paddingInline: { default: space.md, [media.sm]: space.lg },
     fontSize: fontSizes.sm,
     lineHeight: lineHeights.normal,
   },
   footer: {
     flexShrink: 0,
-    paddingInline: { default: space.lg, [media.sm]: space.xl },
+    paddingInline: { default: space.md, [media.sm]: space.lg },
   },
 });
 
@@ -218,7 +218,7 @@ const Content: FC<PropsWithChildren<ModalContentProps>> = ({
           {...stylex.props(styles.popup, widths[size])}
         >
           <SizeContext value={size}>
-            <Card padding={padding} scroll>
+            <Card padding={padding === "none" ? "none" : "sm"} scroll>
               {children}
             </Card>
           </SizeContext>

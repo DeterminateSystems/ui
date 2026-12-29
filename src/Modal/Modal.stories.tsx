@@ -182,12 +182,15 @@ export const TallHeaderOpen: Story = {
     while (panel && panel !== dialog && getComputedStyle(panel).overflowY !== "auto") {
       panel = panel.parentElement;
     }
-    await expect(panel).not.toBe(dialog);
-    panel?.scrollTo({ top: panel.scrollHeight });
-    await expect(cancel.getBoundingClientRect().bottom).toBeLessThanOrEqual(
-      dialog.getBoundingClientRect().bottom,
+    if (!panel || panel === dialog) {
+      throw new Error("Nothing around the footer scrolls");
+    }
+    panel.scrollTo({ top: panel.scrollHeight });
+    const below = dialog.getBoundingClientRect().bottom - cancel.getBoundingClientRect().bottom;
+    await expect(below).toBeGreaterThanOrEqual(
+      Number.parseFloat(getComputedStyle(panel).paddingBottom),
     );
-    panel?.scrollTo({ top: 0 });
+    panel.scrollTo({ top: 0 });
   },
 };
 
