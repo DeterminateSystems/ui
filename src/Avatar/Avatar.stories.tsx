@@ -76,6 +76,8 @@ export const Fallbacks: Story = {
 
 /** A picture that fails to load gives way to the initials. */
 export const BrokenImage: Story = {
+  // It looks like the fallbacks, above.
+  parameters: { chromatic: { disableSnapshot: true } },
   args: { src: "/no-such-picture.png", name: "Lorem Ipsum", size: "lg" },
   play: async ({ canvasElement }) => {
     const avatar = within(canvasElement).getByRole("img", { name: "Lorem Ipsum" });

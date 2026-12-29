@@ -298,7 +298,8 @@ export const SignedIn: Story = {
  */
 export const Phone: Story = {
   globals: { viewport: { value: "mobile1" } },
-  parameters: { chromatic: { modes: phoneModes } },
+  // It ends closed: the open one, below, is what Chromatic captures.
+  parameters: { chromatic: { disableSnapshot: true } },
   render: Default.render,
   play: async ({ canvas, userEvent }) => {
     await expect(canvas.queryByRole("link", { name: "Dolor" })).toBeNull();
@@ -490,6 +491,7 @@ export const MegamenuOpen: Story = {
 export const PhoneOpen: Story = {
   ...Phone,
   name: "Phone, open",
+  parameters: { chromatic: { modes: phoneModes, disableSnapshot: false } },
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Menu" }));
     await waitFor(async () => expect(canvas.getByRole("link", { name: "Dolor" })).toBeVisible());

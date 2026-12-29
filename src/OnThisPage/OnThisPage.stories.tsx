@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor, within } from "storybook/test";
 
+import { desktopModes } from "../../.storybook/modes";
 import Group from "../Group";
 import Stack from "../Stack";
 import { Heading, Sticky, Text, withWidth } from "../stories";
@@ -48,6 +49,7 @@ export const Default: Story = {
  * you scroll.
  */
 export const WithPage: Story = {
+  parameters: { chromatic: { modes: desktopModes } },
   render: () => (
     <Group gap="4xl" align="start" wrap={false}>
       <Stack gap="2xl">
@@ -83,7 +85,6 @@ export const WithPage: Story = {
       ),
     );
     await expect(nav.querySelectorAll("[aria-current]")).toHaveLength(1);
-    window.scrollTo(0, 0);
   },
 };
 

@@ -79,6 +79,8 @@ export const Default: Story = {
  * open again. The ones around the current page open regardless.
  */
 export const Saved: Story = {
+  // It looks like the default, with other sections open.
+  parameters: { chromatic: { disableSnapshot: true } },
   beforeEach: () => {
     localStorage.setItem("sidebar-open", JSON.stringify(["/magna"]));
   },
