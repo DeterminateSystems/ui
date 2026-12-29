@@ -28,10 +28,7 @@ export interface LinkProviderProps {
   component?: ElementType<RouterLinkProps>;
   /** The visitor's PostHog id, added to links to sibling sites. */
   visitorId?: () => string | null | undefined;
-  /**
-   * The sibling sites, in place of `SIBLING_HOSTS`. To add one, `[...SIBLING_HOSTS, "nixos.org"]`;
-   * to leave one out, `"!status.nixos.org"`.
-   */
+  /** Defaults to `SIBLING_HOSTS`. */
   siblingHosts?: readonly string[];
 }
 
@@ -49,6 +46,9 @@ export const LinkProvider: FC<PropsWithChildren<LinkProviderProps>> = ({
   </LinkContext.Provider>
 );
 
+/** Whether a `target` is a new tab: HTML reads `_blank` in any case. */
+const opensNewTab = (target: string | undefined): boolean => target?.toLowerCase() === "_blank";
+
 /** An unstyled link with `LinkProvider`'s behavior. */
 export const Anchor: FC<RouterLinkProps> = ({ href, rel, onClick, onAuxClick, ...props }) => {
   const {
@@ -56,7 +56,7 @@ export const Anchor: FC<RouterLinkProps> = ({ href, rel, onClick, onAuxClick, ..
     visitorId,
     siblingHosts = SIBLING_HOSTS,
   } = useContext(LinkContext);
-  const newTab = props.target === "_blank";
+  const newTab = opensNewTab(props.target);
   const routed =
     RouterLink !== undefined && !hasOrigin(href) && !newTab && props.download === undefined;
   const Element: ElementType<RouterLinkProps> = routed ? RouterLink : "a";
@@ -143,7 +143,7 @@ const Link: FC<LinkProps> = ({ underline = "always", children, ...props }) => (
     )}
   >
     {children}
-    {props.target === "_blank" ? <NewTabMark /> : null}
+    {opensNewTab(props.target) ? <NewTabMark /> : null}
   </Anchor>
 );
 

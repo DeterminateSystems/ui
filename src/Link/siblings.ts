@@ -1,12 +1,11 @@
-import { SIBLING_HOSTS } from "./sibling-hosts";
+import { SIBLING_HOSTS, THIRD_PARTY_HOSTS } from "./sibling-hosts";
 
-const covers = (host: string, hostname: string): boolean =>
-  hostname === host || hostname.endsWith(`.${host}`);
-
-/** Whether a hostname is one of `hosts` or a subdomain of one, and not left out with a `!`. */
+/** Whether a hostname is one of `hosts` or a subdomain of one. */
 export function isSiblingHost(hostname: string, hosts: readonly string[] = SIBLING_HOSTS): boolean {
-  const leftOut = hosts.some((host) => host.startsWith("!") && covers(host.slice(1), hostname));
-  return !leftOut && hosts.some((host) => covers(host, hostname));
+  if (THIRD_PARTY_HOSTS.includes(hostname)) {
+    return false;
+  }
+  return hosts.some((host) => hostname === host || hostname.endsWith(`.${host}`));
 }
 
 /** The query parameter for a visitor's PostHog id. */

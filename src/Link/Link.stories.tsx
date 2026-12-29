@@ -68,6 +68,14 @@ export const NewTab: Story = {
   },
 };
 
+/** HTML reads `target` in any case, so `_BLANK` is a new tab too. */
+export const NewTabUppercase: Story = {
+  ...NewTab,
+  args: { ...NewTab.args, target: "_BLANK" },
+  tags: ["!dev", "!autodocs"],
+  parameters: { chromatic: { disableSnapshot: true } },
+};
+
 /**
  * To another Determinate site: a click carries the visitor's PostHog id, then the link is clean
  * again.
@@ -182,16 +190,13 @@ export const WithRouter: Story = {
 /** A site's own list of sibling hosts, in place of `SIBLING_HOSTS`. */
 export const CustomSiblingHosts: Story = {
   render: () => (
-    <LinkProvider visitorId={() => "visitor-123"} siblingHosts={["nixos.org", "!status.nixos.org"]}>
+    <LinkProvider visitorId={() => "visitor-123"} siblingHosts={["nixos.org"]}>
       <Stack gap="sm">
         <Text>
           <Link href="https://nixos.org/download">Lorem ipsum</Link>
         </Text>
         <Text>
           <Link href="https://docs.determinate.systems/">Dolor sit amet</Link>
-        </Text>
-        <Text>
-          <Link href="https://status.nixos.org/">Consectetur elit</Link>
         </Text>
       </Stack>
     </LinkProvider>
@@ -203,8 +208,5 @@ export const CustomSiblingHosts: Story = {
     const unlisted = canvas.getByRole("link", { name: "Dolor sit amet" });
     await userEvent.click(unlisted);
     await expect(unlisted).toHaveAttribute("href", "https://docs.determinate.systems/");
-    const leftOut = canvas.getByRole("link", { name: "Consectetur elit" });
-    await userEvent.click(leftOut);
-    await expect(leftOut).toHaveAttribute("href", "https://status.nixos.org/");
   },
 };
