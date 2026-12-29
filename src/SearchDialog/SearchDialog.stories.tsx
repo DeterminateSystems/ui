@@ -177,6 +177,9 @@ export const Recent: Story = {
       );
     });
 
+    await userEvent.click(within(dialog).getByRole("button", { name: "Remove Duis aute" }));
+    await waitFor(async () => expect(within(dialog).getAllByRole("option")).toHaveLength(1));
+
     await userEvent.click(within(dialog).getByRole("button", { name: "Clear" }));
     await expect(await within(dialog).findByText("Nothing recent")).toBeVisible();
     await waitFor(async () =>
@@ -453,8 +456,18 @@ export const DeleteInQuery: Story = {
 
     await userEvent.keyboard("{End}");
     await waitFor(async () => expect(input).toHaveAttribute("aria-activedescendant"));
+    // The first change without the item already has the input pointing to nothing.
+    const dangling = new Promise<string | null>((resolve) => {
+      new MutationObserver((_records, observer) => {
+        if (!within(dialog).queryByRole("option")) {
+          observer.disconnect();
+          resolve(input.getAttribute("aria-activedescendant"));
+        }
+      }).observe(dialog, { childList: true, subtree: true });
+    });
     await userEvent.keyboard("{Delete}");
-    await waitFor(async () => expect(within(dialog).queryByRole("option")).toBeNull());
+    await expect(await dangling).toBeNull();
+    await expect(input).toHaveFocus();
   },
 };
 

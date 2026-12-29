@@ -188,32 +188,15 @@ const styles = stylex.create({
   remove: {
     position: "absolute",
     insetBlockStart: "50%",
-    insetInlineEnd: space.sm,
+    insetInlineEnd: space.xxs,
     transform: "translateY(-50%)",
-    display: "grid",
-    placeItems: "center",
-    width: space.lg,
-    height: space.lg,
-    borderRadius: radii.sm,
-    color: {
-      default: colors.mutedForeground,
-      ":hover": colors.foreground,
-    },
-    backgroundColor: {
-      default: "transparent",
-      ":hover": colors.accent,
-    },
-    cursor: "pointer",
     opacity: {
       default: 0,
+      ":focus-within": 1,
       [stylex.when.ancestor(":hover")]: 1,
       [stylex.when.siblingBefore(":is([data-highlighted])")]: 1,
       "@media (pointer: coarse)": 1,
     },
-  },
-  removeIcon: {
-    width: sizes.iconSm,
-    height: sizes.iconSm,
   },
   itemIcon: {
     flexShrink: 0,
@@ -283,6 +266,9 @@ interface ComboboxContextValue {
   inline: boolean;
   filtered: boolean;
   field: RefObject<HTMLDivElement | null>;
+  list: RefObject<HTMLDivElement | null>;
+  /** The item the input points to was taken away. */
+  gone: boolean;
   /** The highlighted item's value. */
   highlighted: RefObject<string | undefined>;
   /** What takes each removable item away, by its value. */
@@ -296,6 +282,8 @@ const ComboboxContext = createContext<ComboboxContextValue>({
   inline: false,
   filtered: false,
   field: { current: null },
+  list: { current: null },
+  gone: false,
   highlighted: { current: undefined },
   removers: { current: new Map() },
   rehighlight: () => {},
@@ -340,19 +328,24 @@ const Root: FC<ComboboxProps> = ({
   const [own, setOwn] = useState(defaultValue);
   const query = value ?? own;
   const field = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  const [gone, setGone] = useState(false);
   const highlighted = useRef<string | undefined>(undefined);
   const removers = useRef(new Map<string, () => void>());
-  // Base UI keeps the highlight of an item that's gone, and the input still
-  // points to it; leaving the input and coming back clears it.
+  // Base UI keeps the highlight of an item that's gone. The input stops pointing
+  // to it at once; leaving the input and coming back then clears it.
   const rehighlight = () => {
     highlighted.current = undefined;
+    setGone(true);
     requestAnimationFrame(() => {
       const input = field.current?.querySelector("input");
-      if (!input || document.activeElement !== input) {
-        return;
+      if (input && document.activeElement === input) {
+        input.blur();
+        input.focus();
       }
-      input.blur();
-      input.focus();
+      requestAnimationFrame(() => {
+        setGone(!list.current?.querySelector("[data-highlighted]"));
+      });
     });
   };
   const inline = useContext(ComboboxDialogContext) !== null || inlineProp === true;
@@ -364,6 +357,8 @@ const Root: FC<ComboboxProps> = ({
         inline,
         filtered: items !== undefined,
         field,
+        list,
+        gone,
         highlighted,
         removers,
         rehighlight,
@@ -384,6 +379,9 @@ const Root: FC<ComboboxProps> = ({
         openOnInputClick={!inline}
         onItemHighlighted={(item) => {
           highlighted.current = item;
+          if (item !== undefined) {
+            setGone(false);
+          }
         }}
       >
         {children}
@@ -402,7 +400,8 @@ export interface ComboboxInputProps {
 
 /** The search box: an icon, the input, and a button that clears it. */
 const Input: FC<ComboboxInputProps> = ({ label, placeholder, closeHint }) => {
-  const { query, inline, field, highlighted, removers, rehighlight } = useContext(ComboboxContext);
+  const { query, inline, field, gone, highlighted, removers, rehighlight } =
+    useContext(ComboboxContext);
 
   return (
     <div
@@ -432,6 +431,7 @@ const Input: FC<ComboboxInputProps> = ({ label, placeholder, closeHint }) => {
             rehighlight();
           }
         }}
+        {...(gone ? { "aria-activedescendant": undefined } : null)}
         {...stylex.props(styles.input, inline ? styles.inputLarge : null)}
       />
       {query === "" ? null : (
@@ -464,7 +464,7 @@ export interface ComboboxListProps {
 
 /** The suggestions: under the input in a dialog, or in a popup below it. */
 const List: FC<ComboboxListProps> = ({ children, empty, status }) => {
-  const { query, inline, filtered, field } = useContext(ComboboxContext);
+  const { query, inline, filtered, field, list } = useContext(ComboboxContext);
   // Each item counts itself; unknown until the first render is up.
   const [count, setCount] = useState<number>();
   useLayoutEffect(() => setCount((current) => current ?? 0), []);
@@ -495,6 +495,7 @@ const List: FC<ComboboxListProps> = ({ children, empty, status }) => {
             </Autocomplete.Empty>
           ) : null}
           <Autocomplete.List
+            ref={list}
             {...stylex.props(
               styles.list,
               inline ? styles.listInline : null,
@@ -612,7 +613,7 @@ export interface ComboboxItemProps {
    * takes it, and Delete or Shift+Backspace from the keyboard.
    */
   onRemove?: () => void;
-  /** The ×'s tooltip: "Remove" and the title by default. */
+  /** The ×'s name and tooltip: "Remove" and the title by default. */
   removeLabel?: string;
 }
 
@@ -663,6 +664,8 @@ const Item: FC<ComboboxItemProps> = ({
         styles.item,
         gaps.sm,
         onRemove ? styles.itemRemovable : null,
+        // The × shows by whether the row before it is highlighted.
+        onRemove ? stylex.defaultMarker() : null,
       )}
     >
       {Icon ? <Icon aria-hidden="true" {...stylex.props(styles.itemIcon)} /> : null}
@@ -682,25 +685,25 @@ const Item: FC<ComboboxItemProps> = ({
     return item;
   }
 
-  // The × is for the pointer, so it's hidden from screen readers and the
-  // tab order; the row's keyboard shortcut does the same.
+  // Out of the tab order, as the row's keyboard shortcut does the same.
   return (
     <div role="none" {...stylex.props(styles.removable, stylex.defaultMarker())}>
       {item}
-      <button
-        type="button"
-        tabIndex={-1}
-        aria-hidden="true"
-        title={removeLabel ?? `Remove ${title}`}
-        onMouseDown={(event) => event.preventDefault()}
-        onClick={() => {
-          onRemove();
-          rehighlight();
-        }}
-        {...stylex.props(control.reset, transition.colors, styles.remove)}
-      >
-        <HiXMark {...stylex.props(styles.removeIcon)} />
-      </button>
+      <span {...stylex.props(transition.colors, styles.remove)}>
+        <Button
+          variant="ghost"
+          size="sm"
+          icon={<HiXMark />}
+          aria-label={removeLabel ?? `Remove ${title}`}
+          title={removeLabel ?? `Remove ${title}`}
+          tabIndex={-1}
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={() => {
+            onRemove();
+            rehighlight();
+          }}
+        />
+      </span>
     </div>
   );
 };
