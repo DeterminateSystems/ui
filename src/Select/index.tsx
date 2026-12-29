@@ -30,7 +30,8 @@ const styles = stylex.create({
     width: "100%",
   },
   auto: {
-    alignSelf: "flex-start",
+    width: "fit-content",
+    maxWidth: "100%",
   },
 
   trigger: {
@@ -81,6 +82,9 @@ const styles = stylex.create({
     display: "flex",
     alignItems: "center",
     minWidth: 0,
+  },
+  valueText: {
+    minWidth: 0,
     overflow: "hidden",
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
@@ -106,6 +110,7 @@ const styles = stylex.create({
   popup: {
     boxSizing: "border-box",
     minWidth: "var(--anchor-width)",
+    maxWidth: "var(--available-width)",
     maxHeight: "var(--available-height)",
     overflowY: "auto",
     padding: space.xxs,
@@ -272,7 +277,10 @@ export interface SelectProps {
   width?: "full" | "auto";
   required?: boolean;
   disabled?: boolean;
-  /** `Select.Item`s, in `Select.Group`s if they're many, with `Select.Separator`s between. */
+  /**
+   * `Select.Item`s, in `Select.Group`s if they're many, with `Select.Separator`s between. Write the
+   * items here, not in a component of your own: the trigger reads its label and icon from them.
+   */
   children: ReactNode;
 }
 
@@ -333,13 +341,15 @@ const Select = ({
             {(chosen: string | null) => {
               const shown = chosen === null ? undefined : items.get(chosen);
               if (shown === undefined) {
-                return <span {...stylex.props(styles.placeholder)}>{placeholder}</span>;
+                return (
+                  <span {...stylex.props(styles.valueText, styles.placeholder)}>{placeholder}</span>
+                );
               }
               const Icon = shown.icon;
               return (
                 <>
                   {Icon ? <Icon aria-hidden="true" {...stylex.props(styles.icon)} /> : null}
-                  {shown.label}
+                  <span {...stylex.props(styles.valueText)}>{shown.label}</span>
                 </>
               );
             }}
@@ -362,7 +372,7 @@ const Select = ({
           {...stylex.props(styles.positioner)}
         >
           <BaseSelect.Popup {...stylex.props(styles.popup)}>
-            <BaseSelect.List>{children}</BaseSelect.List>
+            <BaseSelect.List aria-labelledby={labelId}>{children}</BaseSelect.List>
           </BaseSelect.Popup>
         </BaseSelect.Positioner>
       </BaseSelect.Portal>

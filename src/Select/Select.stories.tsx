@@ -4,7 +4,8 @@ import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import { phoneModes } from "../../.storybook/modes";
 import Group from "../Group";
-import { Heading, withWidth } from "../stories";
+import Stack from "../Stack";
+import { Heading, Width, withWidth } from "../stories";
 import Select from "./";
 
 const meta = {
@@ -114,6 +115,7 @@ export const Groups: Story = {
     within(canvasElement).getByRole("combobox", { name: "Dolor sit" }).focus();
     await userEvent.keyboard("{Enter}");
     await expect(await body.findByRole("group", { name: "Sed do" })).toBeInTheDocument();
+    await expect(body.getByRole("listbox", { name: "Dolor sit" })).toBeInTheDocument();
   },
 };
 
@@ -183,5 +185,36 @@ export const IconsAndDescriptionsOpen: Story = {
     within(canvasElement).getByRole("combobox").focus();
     await userEvent.keyboard("{Enter}");
     await waitFor(async () => expect(body.getByRole("listbox")).toBeVisible());
+  },
+};
+
+/** `auto` is as wide as its choice, in a block as in a row, and a long choice ends in "…". */
+export const Widths: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <Stack>
+      <Width max="24rem">
+        <Select label="Lorem" width="auto" defaultValue="lorem">
+          <Select.Item value="lorem">Lorem</Select.Item>
+        </Select>
+      </Width>
+      <Width max="12rem">
+        <Select label="Ipsum" width="auto" defaultValue="ipsum">
+          <Select.Item value="ipsum" icon={HiStar}>
+            Ipsum dolor sit amet, consectetur adipiscing elit
+          </Select.Item>
+        </Select>
+      </Width>
+    </Stack>
+  ),
+  play: async ({ canvas }) => {
+    const auto = canvas.getByRole("combobox", { name: "Lorem" });
+    await expect(auto.offsetWidth).toBeLessThan(160);
+    const long = canvas.getByRole("combobox", { name: "Ipsum" });
+    await expect(long.offsetWidth).toBeLessThanOrEqual(192);
+    const text = within(long).getByText(/^Ipsum dolor/);
+    await expect(getComputedStyle(text).textOverflow).toBe("ellipsis");
+    await expect(getComputedStyle(text).display).toBe("block");
+    await expect(text.scrollWidth).toBeGreaterThan(text.clientWidth);
   },
 };
