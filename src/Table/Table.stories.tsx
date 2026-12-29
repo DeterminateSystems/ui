@@ -5,7 +5,8 @@ import { expect, userEvent, within } from "storybook/test";
 import { phoneModes } from "../../.storybook/modes";
 import Badge from "../Badge";
 import Card from "../Card";
-import { withWidth } from "../stories";
+import Stack from "../Stack";
+import { Heading, withWidth } from "../stories";
 import Table, { type TableSort } from "./";
 
 const rows = [
@@ -311,5 +312,67 @@ export const Narrow: Story = {
       name: "Lorem ipsum dolor sit amet.",
     });
     await expect(region).toHaveAttribute("tabindex", "0");
+  },
+};
+
+const Note = () => <Table.Caption>Lorem ipsum, by size.</Table.Caption>;
+
+/** Rows of headers stay in order as the table scrolls. A caption in a component still names it. */
+export const HeaderRows: Story = {
+  args: { maxHeight: "16rem" },
+  render: (args) => (
+    <Table {...args}>
+      <Note />
+      <Table.Header>
+        <Table.Row>
+          <Table.ColumnHeader>Lorem</Table.ColumnHeader>
+          <Table.ColumnHeader align="end">Ipsum</Table.ColumnHeader>
+        </Table.Row>
+        <Table.Row>
+          <Table.ColumnHeader>Version</Table.ColumnHeader>
+          <Table.ColumnHeader align="end">Size</Table.ColumnHeader>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        {Array.from({ length: 20 }, (_, i) => (
+          <Table.Row key={i}>
+            <Table.RowHeader mono>{`1.${20 - i}.0`}</Table.RowHeader>
+            <Table.Cell align="end">{(1200 + i * 37).toLocaleString("en-US")}</Table.Cell>
+          </Table.Row>
+        ))}
+      </Table.Body>
+    </Table>
+  ),
+  play: async ({ canvas }) => {
+    const region = await canvas.findByRole("region", { name: "Lorem ipsum, by size." });
+    region.scrollTop = 200;
+    const { top } = region.getBoundingClientRect();
+    const first = canvas.getByRole("columnheader", { name: "Lorem" }).getBoundingClientRect();
+    const second = canvas.getByRole("columnheader", { name: "Version" }).getBoundingClientRect();
+    await expect(region.scrollTop).toBe(200);
+    await expect(first.top).toBeGreaterThanOrEqual(top);
+    await expect(first.top).toBeLessThan(top + 2);
+    await expect(second.top).toBeGreaterThanOrEqual(first.bottom - 1);
+  },
+};
+
+/** Named by a heading, whatever its `aria-label`. */
+export const LabelledBy: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { maxHeight: "8rem", "aria-label": "", "aria-labelledby": "lorem-title" },
+  decorators: [
+    (Story) => (
+      <Stack>
+        <Heading id="lorem-title">Lorem ipsum</Heading>
+        <Story />
+      </Stack>
+    ),
+  ],
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByRole("region", { name: "Lorem ipsum" })).toHaveAttribute(
+      "tabindex",
+      "0",
+    );
   },
 };

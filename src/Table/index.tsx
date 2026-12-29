@@ -2,9 +2,7 @@
 
 import * as stylex from "@stylexjs/stylex";
 import {
-  Children,
   createContext,
-  isValidElement,
   useContext,
   useEffect,
   useId,
@@ -13,7 +11,6 @@ import {
   type FC,
   type HTMLAttributes,
   type ReactElement,
-  type ReactNode,
   type TdHTMLAttributes,
   type ThHTMLAttributes,
 } from "react";
@@ -31,8 +28,6 @@ import {
   sizes,
   space,
 } from "../theme/tokens.stylex";
-
-const rowHover = "light-dark(rgb(113 113 122 / 5%), rgb(161 161 170 / 10%))";
 
 const styles = stylex.create({
   frame: {
@@ -74,9 +69,12 @@ const styles = stylex.create({
     color: colors.mutedForeground,
     borderBlockEndWidth: 1,
   },
+  // The section, not its cells, so that rows of headers stay in order.
   sticky: {
     position: "sticky",
     insetBlockStart: 0,
+  },
+  stickyCell: {
     backgroundColor: colors.background,
   },
   body: {
@@ -106,11 +104,11 @@ const styles = stylex.create({
       ":nth-child(even)": colors.muted,
     },
   },
-  // A faint tint of the link blue, over the stripe, not in place of it.
+  // Over the stripe, not in place of it.
   hover: {
     backgroundImage: {
       default: null,
-      ":hover": `linear-gradient(${rowHover}, ${rowHover})`,
+      ":hover": `linear-gradient(${colors.accent}, ${colors.accent})`,
     },
   },
 
@@ -216,6 +214,7 @@ interface TableState {
   highlightOnHover: boolean;
   sticky: boolean;
   captionId: string;
+  setCaptioned: (captioned: boolean) => void;
 }
 
 const TableContext = createContext<TableState>({
@@ -225,6 +224,7 @@ const TableContext = createContext<TableState>({
   highlightOnHover: false,
   sticky: false,
   captionId: "",
+  setCaptioned: () => undefined,
 });
 
 const SectionContext = createContext<Section>("body");
@@ -248,28 +248,14 @@ export interface TableProps extends Omit<HTMLAttributes<HTMLTableElement>, "clas
   maxHeight?: string;
 }
 
-function hasCaption(children: ReactNode): boolean {
-  return Children.toArray(children).some(
-    (child) => isValidElement(child) && child.type === Caption,
-  );
-}
-
-/** What names the frame, when it scrolls: the caption, or the table's own label. */
+/** What names the frame, when it scrolls: the table's own label, or its caption. */
 function regionName(
-  children: ReactNode,
-  captionId: string,
+  captionId: string | undefined,
   { "aria-label": label, "aria-labelledby": labelledBy }: HTMLAttributes<HTMLTableElement>,
 ) {
-  if (hasCaption(children)) {
-    return { "aria-labelledby": captionId };
-  }
-  if (label !== undefined) {
-    return { "aria-label": label };
-  }
-  if (labelledBy !== undefined) {
-    return { "aria-labelledby": labelledBy };
-  }
-  return null;
+  const hasLabel = label !== undefined && label.trim() !== "";
+  const by = labelledBy ?? (hasLabel ? undefined : captionId);
+  return hasLabel || by !== undefined ? { "aria-label": label, "aria-labelledby": by } : null;
 }
 
 /**
@@ -289,6 +275,7 @@ const Table = ({
   const captionId = useId();
   const frame = useRef<HTMLDivElement>(null);
   const [scrolls, setScrolls] = useState(false);
+  const [captioned, setCaptioned] = useState(false);
 
   useEffect(() => {
     const element = frame.current;
@@ -308,7 +295,7 @@ const Table = ({
     return () => observer.disconnect();
   }, []);
 
-  const name = regionName(children, captionId, rest);
+  const name = regionName(captioned ? captionId : undefined, rest);
 
   return (
     <TableContext.Provider
@@ -319,6 +306,7 @@ const Table = ({
         highlightOnHover,
         sticky: maxHeight !== undefined,
         captionId,
+        setCaptioned,
       }}
     >
       <div
@@ -342,11 +330,15 @@ const Table = ({
 };
 
 /** The column headers' row, above the body. */
-const Header: FC<PartProps<HTMLTableSectionElement>> = (props) => (
-  <SectionContext.Provider value="head">
-    <thead {...props} />
-  </SectionContext.Provider>
-);
+const Header: FC<PartProps<HTMLTableSectionElement>> = (props) => {
+  const { sticky } = useContext(TableContext);
+
+  return (
+    <SectionContext.Provider value="head">
+      <thead {...props} {...stylex.props(sticky && styles.sticky)} />
+    </SectionContext.Provider>
+  );
+};
 
 /** The rows. */
 const Body: FC<PartProps<HTMLTableSectionElement>> = (props) => (
@@ -398,7 +390,7 @@ function useCell({ align = "start", mono = false, muted = false, nowrap = false 
     styles.cell,
     paddings[size],
     section === "head" && styles.head,
-    section === "head" && sticky && styles.sticky,
+    section === "head" && sticky && styles.stickyCell,
     section === "body" && styles.body,
     section === "foot" && styles.foot,
     styles[align],
@@ -492,7 +484,12 @@ const Cell: FC<TableCellProps> = ({ align, mono, muted, nowrap, ...rest }) => (
 
 /** What the table shows, under it, in a quieter color. Screen readers name the table by it. */
 const Caption: FC<Omit<PartProps<HTMLTableCaptionElement>, "id">> = (props) => {
-  const { variant, size, captionId } = useContext(TableContext);
+  const { variant, size, captionId, setCaptioned } = useContext(TableContext);
+
+  useEffect(() => {
+    setCaptioned(true);
+    return () => setCaptioned(false);
+  }, [setCaptioned]);
 
   return (
     <caption
