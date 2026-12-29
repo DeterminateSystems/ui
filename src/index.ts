@@ -40,6 +40,16 @@ export {
 } from "./Card";
 export { type CodeBlockProps, default as CodeBlock, type LineRange } from "./CodeBlock";
 export { type CodeInlineProps, default as CodeInline } from "./CodeInline";
+export {
+  type ComboboxFooterProps,
+  type ComboboxGroupActionProps,
+  type ComboboxGroupProps,
+  type ComboboxInputProps,
+  type ComboboxItemProps,
+  type ComboboxListProps,
+  type ComboboxProps,
+  default as Combobox,
+} from "./Combobox";
 export { type MdxCodeBlockProps, default as MdxCodeBlock } from "./MdxCodeBlock";
 export { default as ColorSchemeToggle } from "./ColorSchemeToggle";
 export { type CopyButtonProps, default as CopyButton } from "./CopyButton";
@@ -124,6 +134,7 @@ export {
   proseComponents,
 } from "./Prose";
 export { type SearchButtonProps, default as SearchButton } from "./SearchButton";
+export { type SearchDialogProps, default as SearchDialog } from "./SearchDialog";
 export {
   type SideNavLinkProps,
   type SideNavProps,
