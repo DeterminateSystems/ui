@@ -33,11 +33,6 @@ const styles = stylex.create({
     flexBasis: 0,
     minWidth: 3,
   }),
-  rest: (value: number) => ({
-    flexGrow: value,
-    flexShrink: 1,
-    flexBasis: 0,
-  }),
 
   // A tone sets the color, and these fill with it.
   solid: { backgroundColor: "currentColor" },
@@ -130,30 +125,24 @@ const fill = ({ tone = "neutral", soft = false }: Segment) =>
 export interface SegmentedBarProps extends SharedProps {
   /** What it measures: "Builds". Screen readers hear it, then the parts. */
   label: string;
-  /** What a full bar comes to, to leave the rest empty. Defaults to the parts' sum. */
-  total?: number;
   /** `md` (the default), or `sm`, for a table's row. */
   size?: SegmentedBarSize;
 }
 
-/** The parts of a whole, or how far along something is, in one bar. */
+/** The parts of a whole, in one bar. */
 const SegmentedBar: FC<SegmentedBarProps> = ({
   segments,
   label,
-  total,
   size = "md",
   format = formatCount,
 }) => {
   const parts = shown(segments);
-  const sum = parts.reduce((so, { value }) => so + value, 0);
-  const rest = total === undefined ? 0 : Math.max(0, total - sum);
   const said = parts.map((part) => `${format(part.value)} ${part.label}`).join(", ");
-  const of = total === undefined ? "" : ` of ${format(total)}`;
 
   return (
     <div
       role="img"
-      aria-label={`${label}: ${said || format(0)}${of}`}
+      aria-label={`${label}: ${said || format(0)}`}
       {...stylex.props(styles.bar, styles[size])}
     >
       {parts.map((part) => (
@@ -163,7 +152,6 @@ const SegmentedBar: FC<SegmentedBarProps> = ({
           {...stylex.props(styles.part(part.value), fill(part))}
         />
       ))}
-      {rest > 0 ? <span {...stylex.props(styles.rest(rest))} /> : null}
     </div>
   );
 };

@@ -76,18 +76,6 @@ export const WithLegend: Story = {
   },
 };
 
-/** With a `total`, what is left stays empty: a progress bar. */
-export const Progress: Story = {
-  decorators: [withWidth("40rem")],
-  args: {
-    total: 100,
-    segments: [{ key: "lorem", label: "Lorem", value: 64, tone: "info" }],
-  },
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole("img")).toHaveAccessibleName("Lorem: 64 Lorem of 100");
-  },
-};
-
 /** `md`, and `sm` for a table's row. */
 export const Sizes: Story = {
   decorators: [withWidth("40rem")],
