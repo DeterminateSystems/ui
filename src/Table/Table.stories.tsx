@@ -1,10 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import { expect, userEvent, within } from "storybook/test";
+import { HiScale } from "react-icons/hi2";
+import { expect, fn, userEvent, within } from "storybook/test";
 
 import { phoneModes } from "../../.storybook/modes";
+import Avatar from "../Avatar";
 import Badge from "../Badge";
 import Card from "../Card";
+import Group from "../Group";
 import Stack from "../Stack";
 import { Heading, withWidth } from "../stories";
 import Table, { type TableSort } from "./";
@@ -330,20 +333,27 @@ export const HeaderRows: Story = {
         </Table.Row>
         <Table.Row>
           <Table.ColumnHeader>Version</Table.ColumnHeader>
-          <Table.ColumnHeader align="end">Size</Table.ColumnHeader>
+          <Table.ColumnHeader align="end" aria-label="Size" onSort={fn()}>
+            <HiScale aria-hidden="true" />
+          </Table.ColumnHeader>
         </Table.Row>
       </Table.Header>
       <Table.Body>
         {Array.from({ length: 20 }, (_, i) => (
           <Table.Row key={i}>
-            <Table.RowHeader mono>{`1.${20 - i}.0`}</Table.RowHeader>
+            <Table.RowHeader mono>
+              <Group gap="xs" wrap={false}>
+                <Avatar size="xs" />
+                {`1.${20 - i}.0`}
+              </Group>
+            </Table.RowHeader>
             <Table.Cell align="end">{(1200 + i * 37).toLocaleString("en-US")}</Table.Cell>
           </Table.Row>
         ))}
       </Table.Body>
     </Table>
   ),
-  play: async ({ canvas }) => {
+  play: async ({ canvas, canvasElement }) => {
     const region = await canvas.findByRole("region", { name: "Lorem ipsum, by size." });
     region.scrollTop = 200;
     const { top } = region.getBoundingClientRect();
@@ -353,6 +363,17 @@ export const HeaderRows: Story = {
     await expect(first.top).toBeGreaterThanOrEqual(top);
     await expect(first.top).toBeLessThan(top + 2);
     await expect(second.top).toBeGreaterThanOrEqual(first.bottom - 1);
+    await expect(canvas.getByRole("button", { name: "Size" })).toBeVisible();
+
+    // What's in the rows passes under the header, an avatar included.
+    const row = canvas.getByRole("rowheader", { name: "1.18.0" });
+    region.scrollTop += row.getBoundingClientRect().top - second.top;
+    const avatar = row.querySelector("span")?.getBoundingClientRect();
+    const over = canvasElement.ownerDocument.elementFromPoint(
+      (avatar?.left ?? 0) + (avatar?.width ?? 0) / 2,
+      (avatar?.top ?? 0) + (avatar?.height ?? 0) / 2,
+    );
+    await expect(over?.closest("thead")).not.toBeNull();
   },
 };
 

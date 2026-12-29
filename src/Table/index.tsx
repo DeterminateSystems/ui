@@ -1,5 +1,6 @@
 "use client";
 
+import { Button as BaseButton } from "@base-ui/react/button";
 import * as stylex from "@stylexjs/stylex";
 import {
   createContext,
@@ -23,6 +24,7 @@ import {
   fontSizes,
   fontWeights,
   fonts,
+  layers,
   lineHeights,
   radii,
   sizes,
@@ -44,6 +46,8 @@ const styles = stylex.create({
   maxHeight: (maxHeight: string) => ({
     maxHeight,
     overflowY: "auto",
+    // Keeps the header's layer to the table: under the page's own sticky header.
+    isolation: "isolate",
   }),
 
   table: {
@@ -73,6 +77,7 @@ const styles = stylex.create({
   sticky: {
     position: "sticky",
     insetBlockStart: 0,
+    zIndex: layers.sticky,
   },
   stickyCell: {
     backgroundColor: colors.background,
@@ -440,8 +445,10 @@ const ColumnHeader: FC<TableColumnHeaderProps> = ({
       {onSort === undefined ? (
         children
       ) : (
-        <button
+        <BaseButton
           type="button"
+          aria-label={rest["aria-label"]}
+          aria-labelledby={rest["aria-labelledby"]}
           onClick={onSort}
           {...stylex.props(
             control.reset,
@@ -454,7 +461,7 @@ const ColumnHeader: FC<TableColumnHeaderProps> = ({
         >
           {children}
           <Icon aria-hidden="true" {...stylex.props(styles.sortIcon)} />
-        </button>
+        </BaseButton>
       )}
     </th>
   );
