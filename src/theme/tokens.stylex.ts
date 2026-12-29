@@ -299,7 +299,7 @@ export const sizes = stylex.defineVars({
   cardIcon: step(12),
   /** A terminal window's control dots, and a legend's swatches. */
   dot: step(2),
-  /** How thick a `SegmentedBar` is. */
+  /** How thick a `ProgressBar` or a `SegmentedBar` is. */
   barSm: step(1.5),
   barMd: step(2.5),
   controlSm: step(sizeSteps.controlSm),

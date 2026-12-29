@@ -3,9 +3,9 @@ import type { FC } from "react";
 
 import Group from "../Group";
 import { Anchor } from "../Link";
-import { focusRing } from "../theme/styles";
+import { bar, barTones, focusRing } from "../theme/styles";
 import { colors, fontSizes, radii, sizes } from "../theme/tokens.stylex";
-import type { BrandTone } from "../theme/tones";
+import type { BarTone } from "../theme/tones";
 
 /*
   A bar in parts: builds that passed, failed and wait, or how much of a disk
@@ -14,17 +14,11 @@ import type { BrandTone } from "../theme/tones";
   name for screen readers say what each part is.
 */
 const styles = stylex.create({
-  bar: {
+  parts: {
     display: "flex",
-    width: "100%",
     // A hairline between the parts, not space in a layout.
     gap: 2,
-    overflow: "hidden",
-    borderRadius: radii.full,
-    backgroundColor: colors.muted,
   },
-  sm: { height: sizes.barSm },
-  md: { height: sizes.barMd },
 
   // A sliver still shows: three failures in 20,000 are worth seeing.
   part: (value: number) => ({
@@ -34,8 +28,7 @@ const styles = stylex.create({
     minWidth: 3,
   }),
 
-  // A tone sets the color, and these fill with it.
-  solid: { backgroundColor: "currentColor" },
+  // A tone sets the color, and this fills with less of it.
   soft: {
     backgroundColor: `color-mix(in srgb, currentColor 35%, ${colors.background})`,
   },
@@ -60,34 +53,6 @@ const styles = stylex.create({
   },
 });
 
-const tones = stylex.create({
-  neutral: {
-    color: `color-mix(in srgb, ${colors.mutedForeground} 38%, ${colors.background})`,
-  },
-  info: { color: colors.skyBlueSolid },
-  success: { color: colors.success },
-  highlight: { color: colors.violet },
-  warning: { color: colors.yellowSolid },
-  danger: { color: colors.redSolid },
-  red: { color: colors.redSolid },
-  yellow: { color: colors.yellowSolid },
-  orange: { color: colors.orangeSolid },
-  magenta: { color: colors.magenta },
-  violet: { color: colors.violet },
-  skyBlue: { color: colors.skyBlueSolid },
-  oceanBlue: { color: colors.oceanBlue },
-});
-
-export type SegmentedBarTone =
-  | "neutral"
-  | "info"
-  | "success"
-  | "highlight"
-  | "warning"
-  | "danger"
-  | BrandTone;
-tones satisfies Record<SegmentedBarTone, unknown>;
-
 export type SegmentedBarSize = "sm" | "md";
 
 export interface Segment {
@@ -98,7 +63,7 @@ export interface Segment {
   /** How much of the bar it takes, next to the others. At 0, it's left out. */
   value: number;
   /** A status, as `Badge`'s, or a brand color. Defaults to `neutral`. */
-  tone?: SegmentedBarTone;
+  tone?: BarTone;
   /** A paler shade of its tone, for a second part of the same kind: cached, beside succeeded. */
   soft?: boolean;
   /** Where its entry in the legend goes: a list of just these, say. */
@@ -120,7 +85,7 @@ const shown = (segments: readonly Segment[]): Segment[] =>
   segments.filter((segment) => segment.value > 0);
 
 const fill = ({ tone = "neutral", soft = false }: Segment) =>
-  [tones[tone], soft ? styles.soft : styles.solid] as const;
+  [barTones[tone], soft ? styles.soft : bar.fill] as const;
 
 export interface SegmentedBarProps extends SharedProps {
   /** What it measures: "Builds". Screen readers hear it, then the parts. */
@@ -143,7 +108,7 @@ const SegmentedBar: FC<SegmentedBarProps> = ({
     <div
       role="img"
       aria-label={`${label}: ${said || format(0)}`}
-      {...stylex.props(styles.bar, styles[size])}
+      {...stylex.props(bar.track, bar[size], styles.parts)}
     >
       {parts.map((part) => (
         <span

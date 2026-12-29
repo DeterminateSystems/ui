@@ -10,6 +10,7 @@ export { type StackProps, default as Stack } from "./Stack";
 export type { Breakpoint, Gap, LayoutElement, Responsive } from "./theme/layout";
 
 // Components
+export type { BarTone } from "./theme/tones";
 export {
   type AvatarGroupProps,
   type AvatarProps,
@@ -133,6 +134,7 @@ export {
   default as Prose,
   proseComponents,
 } from "./Prose";
+export { type ProgressBarProps, type ProgressBarSize, default as ProgressBar } from "./ProgressBar";
 export { type SearchButtonProps, default as SearchButton } from "./SearchButton";
 export { type SearchDialogProps, default as SearchDialog } from "./SearchDialog";
 export {
@@ -140,7 +142,6 @@ export {
   type SegmentedBarLegendProps,
   type SegmentedBarProps,
   type SegmentedBarSize,
-  type SegmentedBarTone,
   default as SegmentedBar,
 } from "./SegmentedBar";
 export {
