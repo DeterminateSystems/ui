@@ -124,14 +124,13 @@ const styles = stylex.create({
     width: sizes.iconSm,
     height: sizes.iconSm,
   },
-  // A link's arrow: it leaves the site.
-  // Small, faint, and raised, like a footnote's mark: there, not loud.
+  // A link's arrow, as `Link`'s: small, faint, raised, and close to its label.
   arrow: {
     flexShrink: 0,
-    alignSelf: "flex-start",
     width: "0.7em",
     height: "0.7em",
-    marginBlockStart: "0.15em",
+    marginInlineStart: `calc(0.125em - ${space.xs})`,
+    transform: "translateY(-0.3em)",
     opacity: 0.55,
   },
 

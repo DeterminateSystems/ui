@@ -113,6 +113,14 @@ const styles = stylex.create({
   },
 });
 
+/** After the text of a link in prose that opens a new tab: an arrow, and a word to screen readers. */
+export const NewTabMark: FC = () => (
+  <>
+    <HiArrowUpRight aria-hidden="true" {...stylex.props(styles.arrow)} />
+    <span {...stylex.props(a11y.visuallyHidden)}> (opens in a new tab)</span>
+  </>
+);
+
 export type LinkProps = Omit<RouterLinkProps, "className" | "style"> & {
   /** Defaults to `always`; `hover` is for lists of links. */
   underline?: "always" | "hover";
@@ -130,12 +138,7 @@ const Link: FC<LinkProps> = ({ underline = "always", children, ...props }) => (
     )}
   >
     {children}
-    {props.target === "_blank" ? (
-      <>
-        <HiArrowUpRight aria-hidden="true" {...stylex.props(styles.arrow)} />
-        <span {...stylex.props(a11y.visuallyHidden)}> (opens in a new tab)</span>
-      </>
-    ) : null}
+    {props.target === "_blank" ? <NewTabMark /> : null}
   </Anchor>
 );
 

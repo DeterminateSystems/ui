@@ -123,6 +123,24 @@ export const SiblingSite: Story = {
   },
 };
 
+/** A link whose `href` changes between two quick clicks keeps the new one. */
+export const HrefChanged: Story = {
+  ...SiblingSite,
+  tags: ["!dev", "!autodocs"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole("link", { name: "Lorem ipsum dolor" });
+    await userEvent.click(link);
+    link.setAttribute("href", "https://flakehub.com/flakes");
+    await userEvent.click(link);
+    await expect(link).toHaveAttribute("href", "https://flakehub.com/flakes?phid=visitor-123");
+    await new Promise((done) => {
+      setTimeout(done, 600);
+    });
+    await expect(link).toHaveAttribute("href", "https://flakehub.com/flakes");
+  },
+};
+
 const RouterLink = ({ href, ...props }: RouterLinkProps) => (
   <a
     {...props}
