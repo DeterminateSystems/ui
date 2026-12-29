@@ -147,6 +147,50 @@ export const LongContentOpen: Story = {
   },
 };
 
+/** A header taller than the screen: the whole modal scrolls, down to its footer. */
+export const TallHeaderOpen: Story = {
+  name: "Tall header, open",
+  args: { defaultOpen: true },
+  tags: ["!autodocs"],
+  render: (args) => (
+    <Modal {...args}>
+      <Modal.Trigger render={<Button>Quis autem vel</Button>} />
+      <Modal.Content size="sm">
+        <Modal.Header>
+          <Modal.Title>Quis autem vel</Modal.Title>
+          <Modal.Description>
+            {"Eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae. ".repeat(
+              40,
+            )}
+          </Modal.Description>
+        </Modal.Header>
+        <Modal.Body>
+          <Text size="sm">Consequatur, vel illum qui dolorem eum fugiat.</Text>
+        </Modal.Body>
+        <Modal.Footer>
+          <Modal.Close render={<Button size="sm">Cancel</Button>} />
+        </Modal.Footer>
+      </Modal.Content>
+    </Modal>
+  ),
+  play: async () => {
+    const dialog = await screen.findByRole("dialog", { name: "Quis autem vel" });
+    await waitFor(async () => expect(dialog).toBeVisible());
+    const cancel = screen.getByRole("button", { name: "Cancel" });
+
+    let panel = cancel.parentElement;
+    while (panel && panel !== dialog && getComputedStyle(panel).overflowY !== "auto") {
+      panel = panel.parentElement;
+    }
+    await expect(panel).not.toBe(dialog);
+    panel?.scrollTo({ top: panel.scrollHeight });
+    await expect(cancel.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      dialog.getBoundingClientRect().bottom,
+    );
+    panel?.scrollTo({ top: 0 });
+  },
+};
+
 const queryDialog = (): HTMLElement | null =>
   screen.queryByRole("dialog", { name: "Dolor sit amet?" });
 const dialogClosed = async (): Promise<void> =>

@@ -118,9 +118,10 @@ const styles = stylex.create({
     fontSize: fontSizes.sm,
     lineHeight: lineHeights.normal,
   },
+  // It gives up its height first, down to a line; past that, the card scrolls.
   body: {
     flexGrow: 1,
-    minHeight: 0,
+    minHeight: "1lh",
     overflowY: "auto",
     paddingInline: { default: space.lg, [media.sm]: space.xl },
     fontSize: fontSizes.sm,
@@ -217,7 +218,9 @@ const Content: FC<PropsWithChildren<ModalContentProps>> = ({
           {...stylex.props(styles.popup, widths[size])}
         >
           <SizeContext value={size}>
-            <Card padding={padding}>{children}</Card>
+            <Card padding={padding} scroll>
+              {children}
+            </Card>
           </SizeContext>
           {closeButton ? (
             <div {...stylex.props(styles.close)}>

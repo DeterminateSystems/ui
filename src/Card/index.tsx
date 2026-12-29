@@ -69,6 +69,9 @@ const styles = stylex.create({
     gridTemplateRows: "minmax(0, 1fr)",
     minHeight: 0,
   },
+  scrolls: {
+    overflowY: "auto",
+  },
   // A linked card: the title's link is stretched over it (see
   // `titleLink`), and the card answers its hover and focus. Its border
   // firms up and its fill steps down, as a nav item's does.
@@ -292,6 +295,9 @@ export interface CardProps extends PartProps {
    */
   padding?: "base" | "none";
 
+  /** Scrolls what doesn't fit, in a card whose height is limited, rather than clipping it. */
+  scroll?: boolean;
+
   /**
    * Makes the card a link to here. The `Card.Title` is the link, so a
    * screen reader names it by the title alone, and it's stretched over the
@@ -319,6 +325,7 @@ function hasColumns(children: ReactNode): boolean {
 /** A bordered surface that groups related content. */
 const Card = ({
   padding = "base",
+  scroll = false,
   href,
   external = false,
   children,
@@ -337,6 +344,7 @@ const Card = ({
           styles.card,
           paddings[padding],
           columns && styles.hasColumns,
+          scroll && styles.scrolls,
           href !== undefined && styles.linked,
         )}
       >
