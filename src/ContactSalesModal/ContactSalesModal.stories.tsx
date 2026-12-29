@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, screen, waitFor } from "storybook/test";
 
+import { phoneModes } from "../../.storybook/modes";
 import Button from "../Button";
 import ContactSalesModal, { contactSalesFields } from "./";
 
@@ -25,6 +26,8 @@ type Story = StoryObj<typeof meta>;
 
 /** Opened from its trigger, with the first field focused. */
 export const Default: Story = {
+  // It looks like the open one, below.
+  parameters: { chromatic: { disableSnapshot: true } },
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Contact sales" }));
     await screen.findByRole("dialog");
@@ -89,7 +92,9 @@ export const Failure: Story = {
     await expect(Math.abs(dialog.offsetHeight - height)).toBeLessThanOrEqual(1);
     await expect(args.onSubmit).toHaveBeenCalledWith(
       expect.objectContaining({ name: "Ada", email: "ada@example.com" }),
+      "",
     );
+    await expect(screen.getByRole("button", { name: "Send" })).toHaveFocus();
   },
 };
 
@@ -110,6 +115,61 @@ export const CustomFields: Story = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Contact sales" }));
     await expect(await screen.findByRole("textbox", { name: "Role" })).toBeRequired();
-    await expect(screen.queryByRole("textbox", { name: "Company" })).not.toBeInTheDocument();
+    await expect(screen.queryByRole("textbox", { name: /Company/ })).not.toBeInTheDocument();
+  },
+};
+
+/** On a phone, where the form scrolls: a failure at its end comes into view. */
+export const PhoneFailure: Story = {
+  ...Failure,
+  globals: { viewport: { value: "mobile1" } },
+  parameters: { chromatic: { modes: phoneModes } },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Contact sales" }));
+    await userEvent.type(await screen.findByRole("textbox", { name: "Name" }), "Lorem");
+    await userEvent.type(
+      screen.getByRole("textbox", { name: "Work email" }),
+      "lorem@example.com{Control>}{Enter}{/Control}",
+    );
+    const alert = await screen.findByRole("alert");
+    await waitFor(async () => {
+      const send = screen.getByRole("button", { name: "Send" }).getBoundingClientRect();
+      await expect(alert.getBoundingClientRect().bottom).toBeLessThanOrEqual(send.top);
+    });
+  },
+};
+
+/** A site's own `website` field is sent as typed, apart from the honeypot, and trimmed. */
+export const WebsiteField: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: {
+    fields: [{ name: "website", label: "Website", type: "url", required: true }],
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Contact sales" }));
+    const website = await screen.findByRole("textbox", { name: "Website" });
+
+    // Leaving it empty isn't an error until it's sent.
+    await userEvent.tab();
+    await expect(website).not.toHaveAttribute("aria-invalid", "true");
+
+    await userEvent.type(website, "https://example.com ");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    await waitFor(async () =>
+      expect(args.onSubmit).toHaveBeenCalledWith({ website: "https://example.com" }, ""),
+    );
+    // Sending, it can't be closed, and the button keeps focus.
+    await expect(screen.getByRole("button", { name: "Sending…" })).toHaveFocus();
+    await userEvent.keyboard("{Escape}");
+
+    // The thanks stay until it's closed, and the next time it's a blank form.
+    const done = await screen.findByRole("button", { name: "Done" });
+    const dialog = screen.getByRole("dialog");
+    await userEvent.click(done);
+    await expect(dialog).toHaveTextContent("Thanks, we'll be in touch!");
+    await waitFor(async () => expect(dialog).not.toBeInTheDocument());
+    await userEvent.click(canvas.getByRole("button", { name: "Contact sales" }));
+    await expect(await screen.findByRole("textbox", { name: "Website" })).toHaveValue("");
   },
 };

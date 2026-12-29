@@ -96,7 +96,7 @@ export const colors = stylex.defineVars({
   codeWell: `light-dark(${palette.gray25}, ${palette.darkSurface1})`,
   mutedForeground: `light-dark(${palette.gray600}, ${palette.grayLight})`,
   /** An empty field's hint: a step quieter than muted text. */
-  placeholder: "light-dark(#8a8a9c, #6f6f86)",
+  placeholder: "light-dark(#72728a, #80809a)",
   /** Neutral grays for an outline's levels: its sections, then what's under them. */
   softForeground: "light-dark(#333333, #e4e4e7)",
   faintForeground: "light-dark(#666666, #b3b3b3)",

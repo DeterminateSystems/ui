@@ -332,7 +332,11 @@ interface CommonProps {
 
 export type ButtonProps = CommonProps &
   (
-    | ({ href?: undefined } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className" | "style" | "children">)
+    | ({
+        href?: undefined;
+        /** Keeps focus on a button that turns disabled while it works: a form's submit, say. */
+        focusableWhenDisabled?: boolean;
+      } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className" | "style" | "children">)
     | ({ href: string } & Omit<
         AnchorHTMLAttributes<HTMLAnchorElement>,
         "className" | "style" | "children"

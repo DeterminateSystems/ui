@@ -173,7 +173,7 @@ const SizeContext = createContext<ModalSize>("md");
 export type ModalProps = PropsWithChildren<
   Pick<
     ComponentProps<typeof Dialog.Root>,
-    "open" | "defaultOpen" | "onOpenChange" | "disablePointerDismissal"
+    "open" | "defaultOpen" | "onOpenChange" | "onOpenChangeComplete" | "disablePointerDismissal"
   >
 >;
 

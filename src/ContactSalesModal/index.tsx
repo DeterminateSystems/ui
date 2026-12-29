@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useEffect,
   useRef,
   useState,
   type FC,
@@ -41,7 +42,7 @@ export const contactSalesFields: readonly ContactSalesField[] = [
     autoComplete: "email",
     required: true,
   },
-  { name: "company", label: "Company", autoComplete: "organization" },
+  { name: "company", label: "Company (optional)", autoComplete: "organization" },
   {
     name: "message",
     label: "How can we help? (optional)",
@@ -51,10 +52,13 @@ export const contactSalesFields: readonly ContactSalesField[] = [
   },
 ];
 
-/** What the reader sent, by field name, with the honeypot's `website`: drop anything that fills it. */
+/** What the reader sent, by field name, trimmed. */
 export type ContactSalesValues = Record<string, string>;
 
-type Errors = Record<string, string>;
+/** The spam trap's own name, apart from a field a site calls `website`. */
+const HONEYPOT = "contact-website";
+
+type Errors = Record<string, string | undefined>;
 type Status = "idle" | "submitting" | "success" | "error";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -96,10 +100,11 @@ export interface ContactSalesModalProps {
 
   /**
    * Sends the form, with whatever the site adds: context, a reCAPTCHA token.
+   * `honeypot` is empty unless a bot filled in the hidden field: drop those.
    * Throw an `Error` to show its message; resolve, and the reader sees
    * `successTitle`.
    */
-  onSubmit: (values: ContactSalesValues) => Promise<void>;
+  onSubmit: (values: ContactSalesValues, honeypot: string) => Promise<void>;
 
   /** Defaults to {@link contactSalesFields}. */
   fields?: readonly ContactSalesField[];
@@ -151,22 +156,32 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
   const submitting = status === "submitting";
 
   const firstField = useRef<HTMLElement | null>(null);
+  const noteRef = useRef<HTMLDivElement>(null);
   const controls = useRef<Record<string, HTMLElement | null>>({});
 
   const setOpen = (next: boolean) => {
     if (!next && submitting) {
       return;
     }
-    if (!next) {
-      if (status === "success") {
-        setValues(blank(fields));
-        setErrors({});
-      }
-      setStatus("idle");
-    }
     setOwnOpen(next);
     onOpenChange?.(next);
   };
+
+  // Once it's out of sight, so the form doesn't flash behind the thanks as it fades.
+  const reset = () => {
+    if (status === "success") {
+      setValues(blank(fields));
+      setErrors({});
+    }
+    setStatus((current) => (current === "submitting" ? current : "idle"));
+  };
+
+  // On a small screen the form scrolls, and the failure is at its end.
+  useEffect(() => {
+    if (status === "error") {
+      noteRef.current?.scrollIntoView({ block: "nearest" });
+    }
+  }, [status]);
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -180,14 +195,14 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
       return controls.current[firstError.name]?.focus();
     }
 
-    const honeypot = new FormData(event.currentTarget).get("website");
+    const honeypot = new FormData(event.currentTarget).get(HONEYPOT);
     setStatus("submitting");
     setFailure("");
     try {
-      await onSubmit({
-        ...values,
-        website: typeof honeypot === "string" ? honeypot : "",
-      });
+      await onSubmit(
+        Object.fromEntries(fields.map(({ name }) => [name, (values[name] ?? "").trim()])),
+        typeof honeypot === "string" ? honeypot : "",
+      );
       setStatus("success");
     } catch (error) {
       setStatus("error");
@@ -207,7 +222,16 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
   }
 
   return (
-    <Modal open={isOpen} onOpenChange={setOpen} disablePointerDismissal={submitting}>
+    <Modal
+      open={isOpen}
+      onOpenChange={setOpen}
+      onOpenChangeComplete={(next) => {
+        if (!next) {
+          reset();
+        }
+      }}
+      disablePointerDismissal={submitting}
+    >
       {trigger ? <Modal.Trigger render={trigger} /> : null}
       <Modal.Content size="md" initialFocus={firstField}>
         {status === "success" ? (
@@ -260,21 +284,19 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
                       ...current,
                       [field.name]: value,
                     }));
-                    if (field.name in errors) {
+                    if (errors[field.name] !== undefined) {
                       const error = checkField(field, value);
-                      setErrors(({ [field.name]: _, ...rest }) =>
-                        error ? { ...rest, [field.name]: error } : rest,
-                      );
+                      setErrors((current) => ({ ...current, [field.name]: error }));
                     }
                   },
                   onBlur: () => {
-                    if (!canFail(field)) {
+                    const value = values[field.name] ?? "";
+                    // Passing through an empty field isn't a mistake yet; sending it is.
+                    if (!canFail(field) || !value.trim()) {
                       return;
                     }
-                    const error = checkField(field, values[field.name] ?? "");
-                    setErrors(({ [field.name]: _, ...rest }) =>
-                      error ? { ...rest, [field.name]: error } : rest,
-                    );
+                    const error = checkField(field, value);
+                    setErrors((current) => ({ ...current, [field.name]: error }));
                   },
                 };
                 return field.type === "textarea" ? (
@@ -283,8 +305,8 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
                   <LabeledTextInput key={field.name} {...shared} type={field.type} />
                 );
               })}
-              <Honeypot />
-              {note}
+              <Honeypot name={HONEYPOT} />
+              {note ? <div ref={noteRef}>{note}</div> : null}
             </Modal.Body>
             <Modal.Footer>
               <Button
@@ -293,6 +315,7 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
                 size="sm"
                 endIcon={<HiOutlinePaperAirplane />}
                 disabled={submitting}
+                focusableWhenDisabled
                 aria-busy={submitting || undefined}
               >
                 {submitting ? submittingLabel : submitLabel}
