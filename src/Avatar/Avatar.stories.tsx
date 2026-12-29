@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, within } from "storybook/test";
+import { expect, waitFor, within } from "storybook/test";
 
 import Button from "../Button";
 import Group from "../Group";
@@ -81,7 +81,28 @@ export const BrokenImage: Story = {
     const avatar = within(canvasElement).getByRole("img", { name: "Lorem Ipsum" });
     await within(avatar).findByText("L", { exact: false });
     await expect(avatar).toHaveTextContent("LI");
-    await expect(avatar.querySelector("img")).toBeNull();
+    await expect(avatar.querySelector("img")).not.toBeVisible();
+  },
+};
+
+/** `lazy` pictures load only as they near the view. */
+export const Lazy: Story = {
+  tags: ["!dev", "!autodocs"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <Stack gap="6xl">
+      {Array.from({ length: 60 }, (_, index) => (
+        <Avatar key={index} src={`/avatar-1.svg?lazy=${index}`} size="2xl" loading="lazy" />
+      ))}
+    </Stack>
+  ),
+  play: async ({ canvasElement }) => {
+    const pictures = Array.from(canvasElement.querySelectorAll("img"));
+    await waitFor(async () => expect(pictures[0].complete).toBe(true));
+    await expect(pictures[0]).toBeVisible();
+    const fetched = performance.getEntriesByType("resource").map((entry) => entry.name);
+    await expect(fetched).toContain(pictures[0].src);
+    await expect(fetched).not.toContain(pictures[59].src);
   },
 };
 

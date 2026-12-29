@@ -71,10 +71,18 @@ const styles = stylex.create({
     minWidth: "1em",
     minHeight: "1em",
   },
+  // Over the fallback, and unseen until it loads. Not `display: none`, which a lazy picture would
+  // never load from.
   image: {
+    position: "absolute",
+    inset: 0,
     width: "100%",
     height: "100%",
     objectFit: "cover",
+    opacity: {
+      default: 1,
+      ":is([data-loading], [data-error])": 0,
+    },
   },
   fallback: {
     display: "flex",
@@ -233,7 +241,9 @@ const Avatar = ({
       )}
     >
       {hasImage ? (
+        // Without `keepMounted`, Base UI fetches it ahead of time, however `loading` is set.
         <BaseAvatar.Image
+          keepMounted
           src={src}
           srcSet={srcSet}
           alt=""
