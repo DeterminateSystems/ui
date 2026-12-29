@@ -255,7 +255,7 @@ export const SignedIn: Story = {
           <ColorSchemeToggle />
           <DropdownMenu>
             <DropdownMenu.Trigger label="Account">
-              <Avatar src="/detsys-avatar.svg" alt="" />
+              <Avatar src="/detsys-avatar.svg" size="sm" />
             </DropdownMenu.Trigger>
             <DropdownMenu.Content>
               <DropdownMenu.Group label="Lorem ipsum">
