@@ -88,7 +88,7 @@ export const Progress: Story = {
   },
 };
 
-/** Both sizes, and one with nothing in it yet. */
+/** `md`, and `sm` for a table's row. */
 export const Sizes: Story = {
   decorators: [withWidth("40rem")],
   parameters: { controls: { disable: true } },
@@ -96,9 +96,17 @@ export const Sizes: Story = {
     <Stack>
       <SegmentedBar {...args} />
       <SegmentedBar {...args} size="sm" />
-      <SegmentedBar {...args} segments={[]} />
     </Stack>
   ),
+};
+
+/** With nothing in it yet: only the track. */
+export const Empty: Story = {
+  decorators: [withWidth("40rem")],
+  args: { segments: [] },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("img")).toHaveAccessibleName("Lorem: 0");
+  },
 };
 
 /** Every tone and its paler shade: statuses, then the brand's colors. */
