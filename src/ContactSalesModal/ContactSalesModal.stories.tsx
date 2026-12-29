@@ -126,7 +126,9 @@ export const PhoneFailure: Story = {
   parameters: { chromatic: { modes: phoneModes } },
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Contact sales" }));
-    await userEvent.type(await screen.findByRole("textbox", { name: "Name" }), "Lorem");
+    const name = await screen.findByRole("textbox", { name: "Name" });
+    await waitFor(async () => expect(name).toHaveFocus());
+    await userEvent.type(name, "Lorem");
     await userEvent.type(
       screen.getByRole("textbox", { name: "Work email" }),
       "lorem@example.com{Control>}{Enter}{/Control}",
@@ -153,16 +155,20 @@ export const WebsiteField: Story = {
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Contact sales" }));
     const website = await screen.findByRole("textbox", { name: "Website" });
+    await waitFor(async () => expect(website).toHaveFocus());
 
     // Leaving it empty isn't an error until it's sent.
     await userEvent.tab();
     await expect(website).not.toHaveAttribute("aria-invalid", "true");
 
-    await userEvent.type(website, "https://example.com ");
+    await userEvent.type(website, "https://example.com");
+    await userEvent.click(screen.getByRole("textbox", { name: "Lorem" }));
+    await userEvent.paste(" Ipsum ");
+    await expect(screen.getByRole("dialog")).toHaveAttribute("data-open");
     await userEvent.click(screen.getByRole("button", { name: "Send" }));
     await waitFor(async () =>
       expect(args.onSubmit).toHaveBeenCalledWith(
-        { website: "https://example.com", constructor: "" },
+        { website: "https://example.com", constructor: "Ipsum" },
         "",
       ),
     );
