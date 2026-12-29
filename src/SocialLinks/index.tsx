@@ -13,7 +13,7 @@ import type { IconType } from "react-icons";
 
 import Button from "../Button";
 import { gaps } from "../theme/layout";
-import { colors, media, space } from "../theme/tokens.stylex";
+import { media, space } from "../theme/tokens.stylex";
 
 const styles = stylex.create({
   // The icons, not their buttons' padding, line up with the text around them.
@@ -35,12 +35,6 @@ const styles = stylex.create({
     justifyContent: {
       default: "space-between",
       [media.sm]: "flex-start",
-    },
-  },
-  link: {
-    color: {
-      default: colors.mutedForeground,
-      ":hover": colors.foreground,
     },
   },
 });
@@ -78,8 +72,8 @@ const SocialLinks = ({
           spread === "phone" && styles.spreadPhone,
         )}
       >
-        {Children.map(children, (child) => (
-          <li>{child}</li>
+        {Children.toArray(children).map((child, i) => (
+          <li key={i}>{child}</li>
         ))}
       </ul>
     </div>
@@ -99,18 +93,15 @@ const Link: FC<SocialLinkProps> = ({ href, label, icon: Icon }) => {
   const size = useContext(SizeContext);
 
   return (
-    <span {...stylex.props(styles.link)}>
-      <Button
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        variant="ghost"
-        size={size}
-        icon={<Icon />}
-        aria-label={`${label} (opens in a new tab)`}
-        title={label}
-      />
-    </span>
+    <Button
+      href={href}
+      target="_blank"
+      variant="ghost"
+      size={size}
+      icon={<Icon />}
+      aria-label={`${label} (opens in a new tab)`}
+      title={label}
+    />
   );
 };
 
