@@ -144,7 +144,11 @@ export const WebsiteField: Story = {
   tags: ["!dev"],
   parameters: { chromatic: { disableSnapshot: true } },
   args: {
-    fields: [{ name: "website", label: "Website", type: "url", required: true }],
+    fields: [
+      { name: "website", label: "Website", type: "url", required: true },
+      // A name every object has already.
+      { name: "constructor", label: "Lorem" },
+    ],
   },
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Contact sales" }));
@@ -157,7 +161,10 @@ export const WebsiteField: Story = {
     await userEvent.type(website, "https://example.com ");
     await userEvent.click(screen.getByRole("button", { name: "Send" }));
     await waitFor(async () =>
-      expect(args.onSubmit).toHaveBeenCalledWith({ website: "https://example.com" }, ""),
+      expect(args.onSubmit).toHaveBeenCalledWith(
+        { website: "https://example.com", constructor: "" },
+        "",
+      ),
     );
     // Sending, it can't be closed, and the button keeps focus.
     await expect(screen.getByRole("button", { name: "Sending…" })).toHaveFocus();

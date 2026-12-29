@@ -58,7 +58,8 @@ export type ContactSalesValues = Record<string, string>;
 /** The spam trap's own name, apart from a field a site calls `website`. */
 const HONEYPOT = "contact-website";
 
-type Errors = Record<string, string | undefined>;
+/** By field name. A `Map`, so a field may have any name: `constructor`, even. */
+type Errors = ReadonlyMap<string, string>;
 type Status = "idle" | "submitting" | "success" | "error";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -75,14 +76,24 @@ const checkField = (field: ContactSalesField, value: string): string | undefined
 };
 
 const checkAll = (fields: readonly ContactSalesField[], values: ContactSalesValues): Errors => {
-  const errors: Errors = {};
+  const errors = new Map<string, string>();
   for (const field of fields) {
     const error = checkField(field, values[field.name] ?? "");
     if (error) {
-      errors[field.name] = error;
+      errors.set(field.name, error);
     }
   }
   return errors;
+};
+
+const withError = (errors: Errors, name: string, error: string | undefined): Errors => {
+  const next = new Map(errors);
+  if (error === undefined) {
+    next.delete(name);
+  } else {
+    next.set(name, error);
+  }
+  return next;
 };
 
 const canFail = (field: ContactSalesField): boolean =>
@@ -150,7 +161,7 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
   const [ownOpen, setOwnOpen] = useState(false);
   const isOpen = open ?? ownOpen;
   const [values, setValues] = useState<ContactSalesValues>(() => blank(fields));
-  const [errors, setErrors] = useState<Errors>({});
+  const [errors, setErrors] = useState<Errors>(new Map());
   const [status, setStatus] = useState<Status>(defaultSent ? "success" : "idle");
   const [failure, setFailure] = useState("");
   const submitting = status === "submitting";
@@ -171,7 +182,7 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
   const reset = () => {
     if (status === "success") {
       setValues(blank(fields));
-      setErrors({});
+      setErrors(new Map());
     }
     setStatus((current) => (current === "submitting" ? current : "idle"));
   };
@@ -190,7 +201,7 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
     }
     const found = checkAll(fields, values);
     setErrors(found);
-    const firstError = fields.find((field) => field.name in found);
+    const firstError = fields.find((field) => found.has(field.name));
     if (firstError) {
       return controls.current[firstError.name]?.focus();
     }
@@ -270,7 +281,7 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
                   autoComplete: field.autoComplete,
                   placeholder: field.placeholder,
                   help: field.help,
-                  error: errors[field.name],
+                  error: errors.get(field.name),
                   reserveError: canFail(field),
                   ref: (element: HTMLInputElement | HTMLTextAreaElement | null) => {
                     controls.current[field.name] = element;
@@ -284,9 +295,9 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
                       ...current,
                       [field.name]: value,
                     }));
-                    if (errors[field.name] !== undefined) {
+                    if (errors.has(field.name)) {
                       const error = checkField(field, value);
-                      setErrors((current) => ({ ...current, [field.name]: error }));
+                      setErrors((current) => withError(current, field.name, error));
                     }
                   },
                   onBlur: () => {
@@ -296,7 +307,7 @@ const ContactSalesModal: FC<ContactSalesModalProps> = ({
                       return;
                     }
                     const error = checkField(field, value);
-                    setErrors((current) => ({ ...current, [field.name]: error }));
+                    setErrors((current) => withError(current, field.name, error));
                   },
                 };
                 return field.type === "textarea" ? (
