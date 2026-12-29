@@ -329,7 +329,7 @@ export interface ProsePartProps extends AriaAttributes {
   [data: `data-${string}`]: unknown;
 }
 
-const own = ({ id, className, children: _, ...rest }: ProsePartProps) => {
+const own = ({ id, className, ...rest }: ProsePartProps) => {
   const attributes: Record<string, unknown> = { id };
   for (const [key, value] of Object.entries(rest)) {
     if (key.startsWith("data-") || key.startsWith("aria-")) {
@@ -399,7 +399,7 @@ export type ProseLinkProps = Omit<ComponentProps<"a">, "style">;
  * remark-gfm's footnote links are quieter: a reference is underlined only
  * when pointed at, and a link back is an arrow, named by its `aria-label`.
  */
-const Link: FC<ProseLinkProps> = ({ className: _, children, href = "", ...props }) => {
+const Link: FC<ProseLinkProps> = ({ children, href = "", ...props }) => {
   const external = props.target === "_blank";
   const data = props as Record<string, unknown>;
   const reference = data["data-footnote-ref"] !== undefined;
@@ -581,6 +581,8 @@ const aligns = stylex.create({
 
 type Align = keyof typeof aligns;
 
+const isAlign = (value: string): value is Align => value in aligns;
+
 export interface ProseCellProps extends ProsePartProps {
   /** A column's alignment. MDX gives it as `style.textAlign`, also read. */
   align?: Align;
@@ -591,7 +593,7 @@ export interface ProseCellProps extends ProsePartProps {
 
 const alignOf = ({ align, style }: ProseCellProps) => {
   const value = align ?? style?.textAlign;
-  return value !== undefined && value in aligns ? aligns[value as Align] : null;
+  return value !== undefined && isAlign(value) ? aligns[value] : null;
 };
 
 const Th: FC<ProseCellProps> = ({ align, style, colSpan, rowSpan, ...props }) => {
