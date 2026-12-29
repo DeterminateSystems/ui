@@ -10,6 +10,7 @@ import * as stylex from "@stylexjs/stylex";
 const palette = {
   white: "#ffffff",
   // Tinted to match the dark surfaces.
+  gray25: "#fcfcfd",
   gray50: "#f8f8fa",
   gray100: "#f1f1f4",
   gray200: "#e4e4ea",
@@ -91,7 +92,12 @@ export const colors = stylex.defineVars({
   foreground: `light-dark(${palette.gray900}, ${palette.white})`,
   /** A well, like inline code. */
   muted: `light-dark(${palette.gray50}, ${palette.darkSurface2})`,
+  /** A code block's well: a touch off the page, either way. */
+  codeWell: `light-dark(${palette.gray25}, ${palette.darkSurface1})`,
   mutedForeground: `light-dark(${palette.gray600}, ${palette.grayLight})`,
+  /** Neutral grays for an outline's levels: its sections, then what's under them. */
+  softForeground: "light-dark(#333333, #e4e4e7)",
+  faintForeground: "light-dark(#666666, #b3b3b3)",
   /**
    * A hovered quiet control. Translucent, so it shows on whatever is behind
    * the control, a well or a tinted footer as much as the page: about
@@ -126,6 +132,9 @@ export const colors = stylex.defineVars({
   warningSolid: "#834d00",
   dangerSolid: "#b0242a",
 
+  /** The brand's mark on what's current: magenta, gold in the dark. */
+  mark: `light-dark(${brand.magenta}, ${brand.yellow})`,
+
   // Brand tones as text, darkened or lightened to 4.5:1 on the surfaces.
   red: "light-dark(#c9254d, #ee4770)",
   yellow: `light-dark(#91600f, ${brand.yellow})`,
@@ -145,6 +154,9 @@ export const colors = stylex.defineVars({
   oceanBlueSolid: brand.oceanBlue,
   onBright: palette.gray900,
 
+  /** Dims the page behind a modal. */
+  overlay: "light-dark(rgb(19 19 26 / 40%), rgb(0 0 0 / 60%))",
+
   /** A terminal window's controls. */
   windowClose: "#ff5f57",
   windowMinimize: "#febc2e",
@@ -154,15 +166,15 @@ export const colors = stylex.defineVars({
   ring: brand.oceanBlue,
 });
 
-/** Code's colors, 4.5:1 or better on the code well (`colors.muted`). */
+/** Code's colors, 4.5:1 or better on the code well (`colors.codeWell`) and on a highlighted line. */
 export const syntax = stylex.defineVars({
   plain: `light-dark(${palette.gray900}, ${palette.white})`,
   comment: `light-dark(${palette.gray600}, ${palette.grayLight})`,
   /** A shell command's bare arguments. */
   argument: "light-dark(#3d3d50, #d4d4de)",
-  keyword: "light-dark(#cd1e88, #f06bb8)",
-  function: "light-dark(#086bb5, #1e9fd9)",
-  string: "light-dark(#b4530f, #f39a4d)",
+  keyword: "light-dark(#b41a78, #f06bb8)",
+  function: "light-dark(#0866ac, #1e9fd9)",
+  string: "light-dark(#a3490b, #f39a4d)",
   /** Numbers, constants, and a command's flags. */
   constant: "light-dark(#8b2cbf, #b57ae0)",
   /** Variables, attributes, and keys. */
@@ -180,6 +192,8 @@ export const fonts = stylex.defineVars({
 export const fontSizes = stylex.defineVars({
   xs: "0.75rem",
   sm: "0.875rem",
+  /** A docs sidebar's rows. */
+  md: "0.9375rem",
   base: "1rem",
   lg: "1.125rem",
   xl: "1.25rem",
@@ -199,6 +213,39 @@ export const lineHeights = stylex.defineVars({
   tight: "1.3",
   normal: "1.5",
   relaxed: "1.625",
+});
+
+/**
+ * Long-form text's own scale, for `Prose`: in `em`, so it follows the size
+ * the text is set at. Each heading's space above is in its own `em`.
+ */
+export const prose = stylex.defineVars({
+  /** Between paragraphs, lists, tables and blocks. */
+  flow: "1.25em",
+  /** Between a list's items. */
+  item: "0.5em",
+  /** A list's indent. */
+  indent: "1.5em",
+  h1: "1.875em",
+  h2: "1.5em",
+  h3: "1.25em",
+  h4: "1em",
+  /** Space above, as twice the flow (48px at 16px). */
+  h2Above: "2em",
+  /** 32px at 16px. */
+  h3Above: "1.6em",
+  /** 24px at 16px. */
+  h4Above: "1.5em",
+  /** Code, a table's cells, a caption: a step down from the text. */
+  small: "0.875em",
+  /** A quote's padding, above and below, and beside. */
+  quoteBlock: "0.75em",
+  quoteInline: "1.25em",
+  /** A table cell's padding, above and below, and beside. */
+  cellBlock: "0.5em",
+  cellInline: "0.75em",
+  /** Between a quote or figure and its caption. */
+  caption: "0.5em",
 });
 
 /** Spacing, sizes, and radii are steps of this unit. */
@@ -241,17 +288,23 @@ export const space = stylex.defineVars({
   "-xs": step(-spaceSteps.xs),
 });
 
+/** The count of steps in each size that other tokens are worked out from. */
+const sizeSteps = {
+  controlSm: 8,
+  iconSm: 4,
+} as const;
+
 export const sizes = stylex.defineVars({
   control: step(9),
   cardIcon: step(12),
   /** A terminal window's control dots. */
-  dot: step(2.5),
-  controlSm: step(8),
+  dot: step(2),
+  controlSm: step(sizeSteps.controlSm),
   /** A badge's height, beside text and beside a heading. */
   badgeSm: step(5),
   badge: step(6),
   iconXs: step(3.5),
-  iconSm: step(4),
+  iconSm: step(sizeSteps.iconSm),
   iconMd: step(4.5),
   iconLg: step(6),
   busySm: step(4),
@@ -268,12 +321,32 @@ export const sizes = stylex.defineVars({
   logoVerticalMd: step(24),
   logoVerticalLg: step(32),
   input: step(10),
+  /** A person's or an organization's picture, from beside a line of text up to a profile's. */
+  avatarXs: step(5),
+  avatarSm: step(8),
+  avatarMd: step(10),
+  avatarLg: step(14),
+  avatarXl: step(20),
+  avatar2xl: step(40),
   containerSm: "40rem",
   containerMd: "48rem",
   containerLg: "64rem",
   containerXl: "80rem",
   container2xl: "90rem",
+  modalSm: "24rem",
+  modalMd: "30rem",
+  modalLg: "36rem",
   cardMax: "48rem",
+  /** The navbar's height, as security.determinate.systems' is. */
+  navbar: step(18),
+  /** A `SideNav` caret button: `controlSm` less `xxs`, and the room either side of its icon. */
+  caretButton: step(sizeSteps.controlSm - spaceSteps.xxs),
+  caretButtonInset: step((sizeSteps.controlSm - spaceSteps.xxs - sizeSteps.iconSm) / 2),
+  /** The room above and below a link in `OnThisPage`. */
+  onThisPageLink: step(0.5),
+  /** How narrow a menu may get: wide enough for "Settings", and a badge. */
+  menuMin: step(48),
+  toast: "22.5rem",
 });
 
 export const radii = stylex.defineVars({
@@ -291,6 +364,18 @@ export const motion = stylex.defineVars({
     "@media (prefers-reduced-motion: reduce)": "0s",
   },
   easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+  /** Something small settling, like a toast's height. */
+  fast: {
+    default: "150ms",
+    "@media (prefers-reduced-motion: reduce)": "0s",
+  },
+  /** Something crossing the page, like a toast. */
+  slow: {
+    default: "500ms",
+    "@media (prefers-reduced-motion: reduce)": "0s",
+  },
+  /** Quick to start and slow to settle, for what slides in. */
+  easeOut: "cubic-bezier(0.22, 1, 0.36, 1)",
   /** One round of a loop, like `BusyIcon`'s. */
   loop: {
     default: "0.5s",
