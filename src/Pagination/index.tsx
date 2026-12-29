@@ -1,5 +1,6 @@
 "use client";
 
+import { Button as BaseButton } from "@base-ui/react/button";
 import { Select } from "@base-ui/react/select";
 import * as stylex from "@stylexjs/stylex";
 import {
@@ -397,9 +398,14 @@ const PageItem: FC<{ target: number }> = ({ target }) => {
   );
 
   return go.href === undefined ? (
-    <button type="button" {...go} {...(current && { "aria-current": "page" as const })} {...look}>
+    <BaseButton
+      type="button"
+      {...go}
+      {...(current && { "aria-current": "page" as const })}
+      {...look}
+    >
       {label}
-    </button>
+    </BaseButton>
   ) : (
     <Anchor {...go} {...(current && { "aria-current": "page" as const })} {...look}>
       {label}

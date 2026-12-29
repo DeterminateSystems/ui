@@ -187,7 +187,7 @@ export const Narrow: Story = {
   globals: { viewport: { value: "mobile1" } },
   parameters: { chromatic: { modes: phoneModes } },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByText("Page 4 of 9")).toBeInTheDocument();
+    await expect(within(canvasElement).getByText("4 / 9")).toBeVisible();
   },
 };
 
