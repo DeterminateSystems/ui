@@ -21,6 +21,7 @@ import {
 
 import Button from "../Button";
 import Group from "../Group";
+import { Anchor } from "../Link";
 import { gaps } from "../theme/layout";
 import { a11y, control, focusRing, transition } from "../theme/styles";
 import {
@@ -230,9 +231,12 @@ interface PaginationState {
 
 const PaginationContext = createContext<PaginationState>({ page: 1, pages: 1 });
 
-/** A page's link or button: a link with `href`, a button without. */
+/** A page's link or button: a link with `href`, a button without. Past either end, neither. */
 function useGo(target: number) {
-  const { href, onPageChange } = useContext(PaginationContext);
+  const { pages, href, onPageChange } = useContext(PaginationContext);
+  if (target < 1 || target > pages) {
+    return { onClick: undefined };
+  }
   const onClick = onPageChange ? (event: MouseEvent) => onPageChange(target, event) : undefined;
   return href ? { href: href(target), onClick } : { onClick };
 }
@@ -392,14 +396,14 @@ const PageItem: FC<{ target: number }> = ({ target }) => {
     </>
   );
 
-  return "href" in go ? (
-    <a {...go} {...(current && { "aria-current": "page" as const })} {...look}>
-      {label}
-    </a>
-  ) : (
+  return go.href === undefined ? (
     <button type="button" {...go} {...(current && { "aria-current": "page" as const })} {...look}>
       {label}
     </button>
+  ) : (
+    <Anchor {...go} {...(current && { "aria-current": "page" as const })} {...look}>
+      {label}
+    </Anchor>
   );
 };
 
@@ -506,7 +510,7 @@ const PerPage: FC<PaginationPerPageProps> = ({ options, onChange, label = "Per p
           {...stylex.props(styles.positioner)}
         >
           <Select.Popup {...stylex.props(styles.popup)}>
-            <Select.List>
+            <Select.List aria-labelledby={labelId}>
               {options.map((n) => (
                 <Select.Item key={n} value={n} {...stylex.props(gaps.sm, styles.item)}>
                   <Select.ItemText>{n}</Select.ItemText>

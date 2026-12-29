@@ -4,6 +4,7 @@ import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
 import { phoneModes } from "../../.storybook/modes";
 import Group from "../Group";
+import { LinkProvider, type RouterLinkProps } from "../Link";
 import { withWidth } from "../stories";
 import Pagination from "./";
 
@@ -79,6 +80,7 @@ export const FewPages: Story = {
 
 /** Without `href`, the pages are buttons, for a list that pages in place. */
 export const Buttons: Story = {
+  parameters: { chromatic: { disableSnapshot: true } },
   args: { onPageChange: fn() },
   render: function Render(args) {
     const [page, setPage] = useState(args.page);
@@ -148,6 +150,7 @@ export const PerPage: Story = {
     await waitFor(async () => {
       await expect(current).toHaveFocus();
     });
+    await expect(body.getByRole("listbox", { name: "Per page" })).toBeVisible();
     await userEvent.keyboard("{ArrowDown}{Enter}");
     await expect(canvas.getByRole("combobox", { name: "Per page" })).toHaveTextContent("100");
     await expect(canvas.getByText("1–100 of 430 lorem ipsum")).toBeVisible();
@@ -185,5 +188,33 @@ export const Narrow: Story = {
   parameters: { chromatic: { modes: phoneModes } },
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByText("Page 4 of 9")).toBeInTheDocument();
+  },
+};
+
+const routes = ["/lorem", "/ipsum", "/dolor"].map((path) => ({ path }));
+
+const RouterLink = ({ href, children, ...props }: RouterLinkProps) => (
+  <a {...props} href={href} data-routed>
+    {children}
+  </a>
+);
+
+/** Asks for no address past either end, and links through the site's router. */
+export const Addresses: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <LinkProvider component={RouterLink}>
+      <Pagination aria-label="First" page={1} pages={3} href={(n) => routes[n - 1].path} />
+      <Pagination aria-label="Last" page={3} pages={3} href={(n) => routes[n - 1].path} />
+    </LinkProvider>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    const first = within(canvas.getByRole("navigation", { name: "First" }));
+    const last = within(canvas.getByRole("navigation", { name: "Last" }));
+    await expect(first.getByRole("button", { name: "Previous page" })).toBeDisabled();
+    await expect(first.getByRole("link", { name: "Next page" })).toHaveAttribute("href", "/ipsum");
+    await expect(last.getByRole("button", { name: "Next page" })).toBeDisabled();
+    await expect(canvasElement.querySelectorAll("a:not([data-routed])")).toHaveLength(0);
   },
 };
