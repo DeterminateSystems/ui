@@ -26,6 +26,8 @@ const LabeledTextArea: FC<LabeledTextAreaProps> = ({
   help,
   reserveError,
   disabled,
+  id,
+  "aria-describedby": describedBy,
   ...props
 }) => {
   const invalid = hasError(error);
@@ -39,6 +41,8 @@ const LabeledTextArea: FC<LabeledTextAreaProps> = ({
     >
       <Field.Label {...stylex.props(labelStyle)}>{label}</Field.Label>
       <Field.Control
+        id={id}
+        aria-describedby={describedBy}
         render={
           <textarea
             {...props}

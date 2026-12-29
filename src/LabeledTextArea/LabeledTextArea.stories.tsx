@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { withWidth } from "../stories";
+import { Text, withWidth } from "../stories";
 import LabeledTextArea from "./";
 
 const meta = {
@@ -44,6 +44,35 @@ export const WithError: Story = {
       "aria-invalid",
       "true",
     );
+  },
+};
+
+/** An `id` and a description of its own go with its label, help and error. */
+export const OwnIdAndDescription: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: {
+    id: "lorem",
+    "aria-describedby": "ipsum",
+    help: "Sed do eiusmod tempor.",
+    error: "Incididunt ut labore.",
+  },
+  render: (args) => (
+    <>
+      <LabeledTextArea {...args} />
+      <div id="ipsum">
+        <Text>Dolor sit amet.</Text>
+      </div>
+    </>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const area = canvas.getByRole("textbox", { name: "Lorem ipsum?" });
+    await expect(area).toHaveAttribute("id", "lorem");
+    await userEvent.click(canvas.getByText("Lorem ipsum?"));
+    await expect(area).toHaveFocus();
+    await expect(area).toHaveAccessibleDescription(/Dolor sit amet\./);
+    await expect(area).toHaveAccessibleDescription(/Sed do eiusmod tempor\./);
+    await expect(area).toHaveAccessibleDescription(/Incididunt ut labore\./);
   },
 };
 
