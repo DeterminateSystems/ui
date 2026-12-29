@@ -95,6 +95,9 @@ export const colors = stylex.defineVars({
   /** A code block's well: a touch off the page, either way. */
   codeWell: `light-dark(${palette.gray25}, ${palette.darkSurface1})`,
   mutedForeground: `light-dark(${palette.gray600}, ${palette.grayLight})`,
+  /** Neutral grays for an outline's levels: its sections, then what's under them. */
+  softForeground: "light-dark(#333333, #e4e4e7)",
+  faintForeground: "light-dark(#666666, #b3b3b3)",
   /**
    * A hovered quiet control. Translucent, so it shows on whatever is behind
    * the control, a well or a tinted footer as much as the page: about
@@ -128,6 +131,9 @@ export const colors = stylex.defineVars({
   highlightSolid: "#5b45ab",
   warningSolid: "#834d00",
   dangerSolid: "#b0242a",
+
+  /** The brand's mark on what's current: magenta, gold in the dark. */
+  mark: `light-dark(${brand.magenta}, ${brand.yellow})`,
 
   // Brand tones as text, darkened or lightened to 4.5:1 on the surfaces.
   red: "light-dark(#c9254d, #ee4770)",
@@ -186,6 +192,8 @@ export const fonts = stylex.defineVars({
 export const fontSizes = stylex.defineVars({
   xs: "0.75rem",
   sm: "0.875rem",
+  /** A docs sidebar's rows. */
+  md: "0.9375rem",
   base: "1rem",
   lg: "1.125rem",
   xl: "1.25rem",
@@ -248,31 +256,55 @@ export const scale = stylex.defineVars({
 /** `step(4)` is 1rem. */
 const step = (n: number) => `calc(${scale.unit} * ${n})`;
 
+/** Each `space` token's count of steps, for the tokens worked out from them. */
+const spaceSteps = {
+  xxs: 1,
+  xs: 2,
+  sm: 3,
+  md: 4,
+  lg: 6,
+  xl: 8,
+  "2xl": 10,
+  "3xl": 12,
+  "4xl": 16,
+  "5xl": 20,
+  "6xl": 24,
+} as const;
+
 export const space = stylex.defineVars({
-  xxs: step(1),
-  xs: step(2),
-  sm: step(3),
-  md: step(4),
-  lg: step(6),
-  xl: step(8),
-  "2xl": step(10),
-  "3xl": step(12),
-  "4xl": step(16),
-  "5xl": step(20),
-  "6xl": step(24),
+  xxs: step(spaceSteps.xxs),
+  xs: step(spaceSteps.xs),
+  sm: step(spaceSteps.sm),
+  md: step(spaceSteps.md),
+  lg: step(spaceSteps.lg),
+  xl: step(spaceSteps.xl),
+  "2xl": step(spaceSteps["2xl"]),
+  "3xl": step(spaceSteps["3xl"]),
+  "4xl": step(spaceSteps["4xl"]),
+  "5xl": step(spaceSteps["5xl"]),
+  "6xl": step(spaceSteps["6xl"]),
+  /** Pulls a part outward, past its container's padding. */
+  "-xxs": step(-spaceSteps.xxs),
+  "-xs": step(-spaceSteps.xs),
 });
+
+/** The count of steps in each size that other tokens are worked out from. */
+const sizeSteps = {
+  controlSm: 8,
+  iconSm: 4,
+} as const;
 
 export const sizes = stylex.defineVars({
   control: step(9),
   cardIcon: step(12),
   /** A terminal window's control dots. */
   dot: step(2),
-  controlSm: step(8),
+  controlSm: step(sizeSteps.controlSm),
   /** A badge's height, beside text and beside a heading. */
   badgeSm: step(5),
   badge: step(6),
   iconXs: step(3.5),
-  iconSm: step(4),
+  iconSm: step(sizeSteps.iconSm),
   iconMd: step(4.5),
   iconLg: step(6),
   busySm: step(4),
@@ -289,6 +321,13 @@ export const sizes = stylex.defineVars({
   logoVerticalMd: step(24),
   logoVerticalLg: step(32),
   input: step(10),
+  /** A person's or an organization's picture, from beside a line of text up to a profile's. */
+  avatarXs: step(5),
+  avatarSm: step(8),
+  avatarMd: step(10),
+  avatarLg: step(14),
+  avatarXl: step(20),
+  avatar2xl: step(40),
   containerSm: "40rem",
   containerMd: "48rem",
   containerLg: "64rem",
@@ -298,6 +337,15 @@ export const sizes = stylex.defineVars({
   modalMd: "30rem",
   modalLg: "36rem",
   cardMax: "48rem",
+  /** The navbar's height, as security.determinate.systems' is. */
+  navbar: step(18),
+  /** A `SideNav` caret button: `controlSm` less `xxs`, and the room either side of its icon. */
+  caretButton: step(sizeSteps.controlSm - spaceSteps.xxs),
+  caretButtonInset: step((sizeSteps.controlSm - spaceSteps.xxs - sizeSteps.iconSm) / 2),
+  /** The room above and below a link in `OnThisPage`. */
+  onThisPageLink: step(0.5),
+  /** How narrow a menu may get: wide enough for "Settings", and a badge. */
+  menuMin: step(48),
   toast: "22.5rem",
 });
 
