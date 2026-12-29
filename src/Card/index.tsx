@@ -18,6 +18,7 @@ import { HiArrowTopRightOnSquare } from "react-icons/hi2";
 import Group from "../Group";
 import { Anchor } from "../Link";
 import Stack from "../Stack";
+import { gaps as layoutGaps } from "../theme/layout";
 import { a11y, surface, transition } from "../theme/styles";
 import {
   colors,
@@ -68,6 +69,12 @@ const styles = stylex.create({
     gridTemplateColumns: "minmax(0, 1fr)",
     gridTemplateRows: "minmax(0, 1fr)",
     minHeight: 0,
+  },
+  // The column itself, not a Stack inside, so its end padding scrolls too.
+  scrolls: {
+    display: "flex",
+    flexDirection: "column",
+    overflowY: "auto",
   },
   // A linked card: the title's link is stretched over it (see
   // `titleLink`), and the card answers its hover and focus. Its border
@@ -273,10 +280,16 @@ const paddings = stylex.create({
       [media.sm]: space.xl,
     },
   },
+  sm: {
+    paddingBlock: {
+      default: space.md,
+      [media.sm]: space.lg,
+    },
+  },
   none: {},
 });
 
-const gaps = { base: "lg", none: "none" } as const;
+const gaps = { base: "lg", sm: "md", none: "none" } as const;
 
 /** A part's side padding, in a card. */
 function usePart() {
@@ -285,12 +298,16 @@ function usePart() {
 
 export interface CardProps extends PartProps {
   /**
+   * `sm` is tighter above, below and between the parts, as a modal is.
    * `none` drops the card's padding and the space between its parts, for
    * contents that run to its edges: an image, a table, a list with rules.
    * The corners still clip them. The parts keep their side padding, so an
    * image can sit edge to edge above a `Card.Header`.
    */
-  padding?: "base" | "none";
+  padding?: "base" | "sm" | "none";
+
+  /** Scrolls what doesn't fit, in a card whose height is limited, rather than clipping it. */
+  scroll?: boolean;
 
   /**
    * Makes the card a link to here. The `Card.Title` is the link, so a
@@ -319,6 +336,7 @@ function hasColumns(children: ReactNode): boolean {
 /** A bordered surface that groups related content. */
 const Card = ({
   padding = "base",
+  scroll = false,
   href,
   external = false,
   children,
@@ -337,10 +355,12 @@ const Card = ({
           styles.card,
           paddings[padding],
           columns && styles.hasColumns,
+          scroll && styles.scrolls,
+          scroll && layoutGaps[gaps[padding]],
           href !== undefined && styles.linked,
         )}
       >
-        <Stack gap={gaps[padding]}>{children}</Stack>
+        {scroll ? children : <Stack gap={gaps[padding]}>{children}</Stack>}
       </div>
     </CardContext.Provider>
   );
