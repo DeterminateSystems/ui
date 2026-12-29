@@ -152,6 +152,8 @@ const InlineForm: FC<InlineFormProps> = ({
             type={type}
             required
             value={value}
+            // Or what's typed while it sends would be cleared with it.
+            readOnly={status === "busy"}
             placeholder={placeholder}
             autoComplete={autoComplete}
             onChange={(event) => {

@@ -46,8 +46,10 @@ export const Sent: Story = {
     await userEvent.click(canvas.getByRole("button", { name: /Dolor/ }));
     await expect(args.onSubmit).toHaveBeenCalledWith("lorem@example.com");
     await expect(canvas.getByRole("button", { name: /Dolor/ })).toBeDisabled();
+    await expect(input).toHaveAttribute("readonly");
     await expect(await canvas.findByText("Thanks! Check your inbox.")).toBeVisible();
     await expect(input).toHaveValue("");
+    await expect(input).not.toHaveAttribute("readonly");
   },
 };
 
