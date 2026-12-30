@@ -41,7 +41,7 @@ const styles = stylex.create({
     // A phone zooms into anything smaller than 16px.
     fontSize: fontSizes.base,
     color: colors.foreground,
-    "::placeholder": { color: colors.mutedForeground },
+    "::placeholder": { color: colors.placeholder },
   },
   invalid: {
     borderColor: {
@@ -129,6 +129,9 @@ const InlineForm: FC<InlineFormProps> = ({
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (status === "busy") {
+      return;
+    }
     setStatus("busy");
     try {
       await onSubmit(value);
@@ -179,6 +182,7 @@ const InlineForm: FC<InlineFormProps> = ({
               variant="primary"
               shape="rounded"
               disabled={status === "busy"}
+              focusableWhenDisabled
               endIcon={status === "busy" ? <BusyIcon size="text" /> : <HiPaperAirplane />}
             >
               {action}

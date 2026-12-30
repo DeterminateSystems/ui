@@ -47,7 +47,11 @@ export const Sent: Story = {
     await userEvent.type(input, "lorem@example.com");
     await userEvent.click(canvas.getByRole("button", { name: /Dolor/ }));
     await expect(args.onSubmit).toHaveBeenCalledWith("lorem@example.com");
-    await expect(canvas.getByRole("button", { name: /Dolor/ })).toBeDisabled();
+    const button = canvas.getByRole("button", { name: /Dolor/ });
+    await expect(button).toHaveAttribute("aria-disabled", "true");
+    await expect(button).toHaveFocus();
+    await userEvent.type(input, "{Enter}");
+    await expect(args.onSubmit).toHaveBeenCalledTimes(1);
     await expect(input).toHaveAttribute("readonly");
     await expect(canvas.getByText("Sending…").closest("[aria-hidden]")).toBeNull();
     sending.pop()?.();
