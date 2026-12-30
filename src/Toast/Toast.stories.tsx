@@ -31,6 +31,14 @@ const wait = async (ms: number): Promise<void> =>
     setTimeout(resolve, ms);
   });
 
+/** Closes every toast and waits for them to go, so axe doesn't see one half closed. */
+const dismissAll = async (): Promise<void> => {
+  toast.dismiss();
+  await waitFor(async () =>
+    expect(document.querySelector('[role="dialog"], [role="alertdialog"]')).toBeNull(),
+  );
+};
+
 /** Each tone, with its icon. */
 export const Tones: Story = {
   // It takes a click: the open ones, below, are what Chromatic captures.
@@ -152,7 +160,7 @@ export const Action: Story = {
     const page = within(canvasElement.ownerDocument.body);
     await userEvent.click(await page.findByRole("button", { name: "Undo" }));
     await expect(await page.findByText("Qui officia deserunt")).toBeVisible();
-    toast.dismiss();
+    await dismissAll();
   },
 };
 
@@ -177,7 +185,7 @@ export const Stack: Story = {
     const newest = await page.findByText("Lorem ipsum dolor");
     // Toasts sit at the top center, the newest nearest the top.
     await expect(newest.getBoundingClientRect().top).toBeLessThan(200);
-    toast.dismiss();
+    await dismissAll();
   },
 };
 
@@ -213,7 +221,7 @@ export const Durations: Story = {
     await waitFor(async () => expect(page.queryByText("Laborum", { selector: "h2" })).toBeNull());
     await expect(persistent.closest("[data-limited]")).toBeNull();
     await expect(persistent).toBeInTheDocument();
-    toast.dismiss();
+    await dismissAll();
   },
 };
 
@@ -232,7 +240,7 @@ export const PastTheLimit: Story = {
     // Longer than a closing toast takes to go.
     await wait(800);
     await expect(newest).toBeVisible();
-    toast.dismiss();
+    await dismissAll();
   },
 };
 
