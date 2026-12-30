@@ -132,6 +132,7 @@ export const CustomFields: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Lorem ipsum" }));
     const role = await screen.findByRole("textbox", { name: "Veniam" });
     await waitFor(async () => expect(role).toHaveFocus());
+    await waitFor(async () => expect(screen.getByRole("dialog")).toBeVisible());
     await userEvent.type(screen.getByRole("textbox", { name: "Nostrud" }), "lorem@");
     await userEvent.click(screen.getByRole("button", { name: "Aliqua" }));
     await expect(screen.getByText("Veniam deserunt mollit.")).toBeVisible();
