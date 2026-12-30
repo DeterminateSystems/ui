@@ -5,7 +5,7 @@ import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { phoneModes } from "../../.storybook/modes";
 import Group from "../Group";
 import { LinkProvider, type RouterLinkProps } from "../Link";
-import { withWidth } from "../stories";
+import { withHeight, withWidth } from "../stories";
 import Pagination from "./";
 
 const meta = {
@@ -155,6 +155,22 @@ export const PerPage: Story = {
     await expect(canvas.getByRole("combobox", { name: "Per page" })).toHaveTextContent("100");
     await expect(canvas.getByText("1–100 of 430 lorem ipsum")).toBeVisible();
     await expect(canvasElement.querySelector('[aria-current="page"]')).toHaveTextContent("Page 1");
+  },
+};
+
+/** The per-page choice, already open. */
+export const PerPageOpen: Story = {
+  ...PerPage,
+  name: "Per page, open",
+  tags: ["!autodocs"],
+  decorators: [withHeight("16rem")],
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    canvas.getByRole("combobox", { name: "Per page" }).focus();
+    await userEvent.keyboard("{Enter}");
+    await waitFor(async () =>
+      expect(body.getByRole("listbox", { name: "Per page" })).toBeVisible(),
+    );
   },
 };
 
