@@ -10,6 +10,7 @@ export { type StackProps, default as Stack } from "./Stack";
 export type { Breakpoint, Gap, LayoutElement, Responsive } from "./theme/layout";
 
 // Components
+export { type AlertProps, type AlertTone, default as Alert } from "./Alert";
 export {
   type AvatarGroupProps,
   type AvatarProps,
@@ -39,6 +40,12 @@ export {
   default as Card,
 } from "./Card";
 export { type CodeBlockProps, default as CodeBlock, type LineRange } from "./CodeBlock";
+export {
+  type ContactSalesField,
+  type ContactSalesModalProps,
+  type ContactSalesValues,
+  default as ContactSalesModal,
+} from "./ContactSalesModal";
 export { type CodeInlineProps, default as CodeInline } from "./CodeInline";
 export {
   type ComboboxFooterProps,
@@ -67,6 +74,7 @@ export {
   type InstallTargetSlug,
   installTargetScript,
 } from "./InstallCTA/script";
+export { type HoneypotProps, default as Honeypot } from "./Honeypot";
 export { type KbdGroupProps, type KbdName, type KbdProps, default as Kbd } from "./Kbd";
 export {
   type DropdownMenuContentProps,
@@ -95,9 +103,11 @@ export {
 } from "./LabeledRadioInput";
 export { type LabeledTextInputProps, default as LabeledTextInput } from "./LabeledTextInput";
 export { type LogoProps, default as Logo } from "./Logo";
+export { type LabeledTextAreaProps, default as LabeledTextArea } from "./LabeledTextArea";
 export {
   type ModalCloseProps,
   type ModalContentProps,
+  type ModalFormProps,
   type ModalHeaderProps,
   type ModalProps,
   type ModalSize,
