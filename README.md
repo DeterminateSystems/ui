@@ -9,7 +9,7 @@ The package ships them uncompiled, and your site compiles them along with its ow
 ## What's in it
 
 - **Layout:** `Stack` (a column), `Group` (a row), `Grid`, and `Container`, spaced on one scale, and `PageLayout`, a page's header, content, and footer, on the page's background, in a wide or a narrow width.
-- **Components:** `Alert`, `Avatar`, `Brandmark`, `BusyIcon`, `CodeInline`, `ColorSchemeToggle`, `Combobox`, `ContactSalesModal`, `CopyButton`, `DropdownMenu`, `Kbd`, `LabeledRadioInput`, `LabeledTextArea`, `LabeledTextInput`, `Link`, `Logo`, `Navbar`, `OnThisPage`, `Pagination`, `SearchDialog`, `SideNav`, and `Toast`.
+- **Components:** `Alert`, `Avatar`, `Brandmark`, `BusyIcon`, `CodeInline`, `ColorSchemeToggle`, `Combobox`, `ContactSalesModal`, `CopyButton`, `DropdownMenu`, `Kbd`, `LabeledRadioInput`, `LabeledTextArea`, `LabeledTextInput`, `Link`, `Logo`, `Navbar`, `OgImage`, `OnThisPage`, `Pagination`, `SearchDialog`, `SideNav`, `Table`, and `Toast`.
 - **Links:** `LinkProvider`, set once, sends every link in the library, `Link` and `Button`'s included, through a site's router, and carries the visitor's PostHog id to Determinate's other sites.
 - **Dark mode:** `ColorSchemeToggle` and `ThemeProvider`, from next-themes, and a `<head>` script, `colorSchemeScript`.
 
@@ -79,6 +79,28 @@ Your own StyleX styles can use the theme's tokens:
 ```tsx
 import { colors, space } from "@determinate-systems/ui/tokens.stylex";
 ```
+
+### Share images
+
+`OgImage` is a page's Open Graph card, for satori to draw, with its fonts and size beside it.
+In Next.js, a route handler returns it with `next/og`:
+
+```tsx
+import OgImage, { ogImageFonts, ogImageSize } from "@determinate-systems/ui/OgImage";
+import { ImageResponse } from "next/og";
+
+export const GET = () =>
+  new ImageResponse(
+    <OgImage
+      title="Lorem ipsum dolor"
+      description="Consectetur adipiscing elit."
+      domain="example.com"
+    />,
+    { ...ogImageSize, fonts: ogImageFonts },
+  );
+```
+
+It needs no StyleX, assets, or fonts of the site's own.
 
 ### Dark mode
 
