@@ -64,12 +64,6 @@ const icons: Record<CopyStatus, IconType> = {
   failed: HiOutlineExclamationTriangle,
 };
 
-const labels: Record<CopyStatus, string> = {
-  idle: "Copy",
-  copied: "Copied",
-  failed: "Copy",
-};
-
 const announcements: Record<CopyStatus, string> = {
   idle: "",
   copied: "Copied to the clipboard.",
@@ -108,7 +102,7 @@ const CopyButton: FC<CopyButtonProps> = ({ data, what = "the text", showText = f
           )}
         >
           <Icon aria-hidden="true" {...stylex.props(styles.icon, iconColors[status])} />
-          {showText ? <span aria-hidden="true">{labels[status]}</span> : null}
+          {showText ? <span aria-hidden="true">Copy</span> : null}
           <span {...stylex.props(a11y.visuallyHidden)}>Copy {what}</span>
         </BaseButton>
       </CopyFailure>
