@@ -153,6 +153,15 @@ export {
   default as SideNav,
 } from "./SideNav";
 export {
+  type TableCellProps,
+  type TableColumnHeaderProps,
+  type TableEmptyProps,
+  type TableProps,
+  type TableRowHeaderProps,
+  type TableSort,
+  default as Table,
+} from "./Table";
+export {
   type TabsLinkProps,
   type TabsListProps,
   type TabsPanelProps,
