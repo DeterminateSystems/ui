@@ -373,7 +373,7 @@ export const HeaderRows: Story = {
       (avatar?.left ?? 0) + (avatar?.width ?? 0) / 2,
       (avatar?.top ?? 0) + (avatar?.height ?? 0) / 2,
     );
-    await expect(over?.closest("thead")).not.toBeNull();
+    await expect(over?.closest("thead")).toBeInstanceOf(HTMLElement);
   },
 };
 
