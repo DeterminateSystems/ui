@@ -133,6 +133,7 @@ export {
   default as Navbar,
 } from "./Navbar";
 export { type OnThisPageHeading, type OnThisPageProps, default as OnThisPage } from "./OnThisPage";
+export { type OgImageProps, default as OgImage, ogImageFonts, ogImageSize } from "./OgImage";
 export { type PageLayoutProps, type PageLayoutWidth, default as PageLayout } from "./PageLayout";
 export {
   type ProseBlockquoteProps,
@@ -157,6 +158,15 @@ export {
   type SideNavSectionProps,
   default as SideNav,
 } from "./SideNav";
+export {
+  type TableCellProps,
+  type TableColumnHeaderProps,
+  type TableEmptyProps,
+  type TableProps,
+  type TableRowHeaderProps,
+  type TableSort,
+  default as Table,
+} from "./Table";
 export {
   type TabsLinkProps,
   type TabsListProps,
