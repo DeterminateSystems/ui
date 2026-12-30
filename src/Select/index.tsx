@@ -90,7 +90,7 @@ const styles = stylex.create({
     whiteSpace: "nowrap",
   },
   placeholder: {
-    color: colors.mutedForeground,
+    color: colors.placeholder,
   },
   chevron: {
     display: "inline-flex",
