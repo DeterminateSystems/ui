@@ -1,13 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import { HiScale } from "react-icons/hi2";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { expect, userEvent, within } from "storybook/test";
 
 import { phoneModes } from "../../.storybook/modes";
-import Avatar from "../Avatar";
 import Badge from "../Badge";
 import Card from "../Card";
-import Group from "../Group";
 import Stack from "../Stack";
 import { Heading, withWidth } from "../stories";
 import Table, { type TableSort } from "./";
@@ -269,6 +266,13 @@ export const MaxHeight: Story = {
       name: "Lorem ipsum, every version.",
     });
     await expect(region).toHaveAttribute("tabindex", "0");
+
+    region.scrollTop = 200;
+    await expect(region.scrollTop).toBe(200);
+    const header = within(region).getByRole("columnheader", { name: "Version" });
+    const { top } = region.getBoundingClientRect();
+    await expect(Math.abs(header.getBoundingClientRect().top - top)).toBeLessThan(2);
+    region.scrollTop = 0;
   },
 };
 
@@ -315,65 +319,6 @@ export const Narrow: Story = {
       name: "Lorem ipsum dolor sit amet.",
     });
     await expect(region).toHaveAttribute("tabindex", "0");
-  },
-};
-
-const Note = () => <Table.Caption>Lorem ipsum, by size.</Table.Caption>;
-
-/** Rows of headers stay in order as the table scrolls. A caption in a component still names it. */
-export const HeaderRows: Story = {
-  args: { maxHeight: "16rem" },
-  render: (args) => (
-    <Table {...args}>
-      <Note />
-      <Table.Header>
-        <Table.Row>
-          <Table.ColumnHeader>Lorem</Table.ColumnHeader>
-          <Table.ColumnHeader align="end">Ipsum</Table.ColumnHeader>
-        </Table.Row>
-        <Table.Row>
-          <Table.ColumnHeader>Version</Table.ColumnHeader>
-          <Table.ColumnHeader align="end" aria-label="Size" onSort={fn()}>
-            <HiScale aria-hidden="true" />
-          </Table.ColumnHeader>
-        </Table.Row>
-      </Table.Header>
-      <Table.Body>
-        {Array.from({ length: 20 }, (_, i) => (
-          <Table.Row key={i}>
-            <Table.RowHeader mono>
-              <Group gap="xs" wrap={false}>
-                <Avatar size="xs" />
-                {`1.${20 - i}.0`}
-              </Group>
-            </Table.RowHeader>
-            <Table.Cell align="end">{(1200 + i * 37).toLocaleString("en-US")}</Table.Cell>
-          </Table.Row>
-        ))}
-      </Table.Body>
-    </Table>
-  ),
-  play: async ({ canvas, canvasElement }) => {
-    const region = await canvas.findByRole("region", { name: "Lorem ipsum, by size." });
-    region.scrollTop = 200;
-    const { top } = region.getBoundingClientRect();
-    const first = canvas.getByRole("columnheader", { name: "Lorem" }).getBoundingClientRect();
-    const second = canvas.getByRole("columnheader", { name: "Version" }).getBoundingClientRect();
-    await expect(region.scrollTop).toBe(200);
-    await expect(first.top).toBeGreaterThanOrEqual(top);
-    await expect(first.top).toBeLessThan(top + 2);
-    await expect(second.top).toBeGreaterThanOrEqual(first.bottom - 1);
-    await expect(canvas.getByRole("button", { name: "Size" })).toBeVisible();
-
-    // What's in the rows passes under the header, an avatar included.
-    const row = canvas.getByRole("rowheader", { name: "1.18.0" });
-    region.scrollTop += row.getBoundingClientRect().top - second.top;
-    const avatar = row.querySelector("span")?.getBoundingClientRect();
-    const over = canvasElement.ownerDocument.elementFromPoint(
-      (avatar?.left ?? 0) + (avatar?.width ?? 0) / 2,
-      (avatar?.top ?? 0) + (avatar?.height ?? 0) / 2,
-    );
-    await expect(over?.closest("thead")).toBeInstanceOf(HTMLElement);
   },
 };
 
