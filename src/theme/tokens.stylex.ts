@@ -95,6 +95,8 @@ export const colors = stylex.defineVars({
   /** A code block's well: a touch off the page, either way. */
   codeWell: `light-dark(${palette.gray25}, ${palette.darkSurface1})`,
   mutedForeground: `light-dark(${palette.gray600}, ${palette.grayLight})`,
+  /** An empty field's hint: a step quieter than muted text. */
+  placeholder: "light-dark(#72728a, #80809a)",
   /** Neutral grays for an outline's levels: its sections, then what's under them. */
   softForeground: "light-dark(#333333, #e4e4e7)",
   faintForeground: "light-dark(#666666, #b3b3b3)",
@@ -303,6 +305,8 @@ export const sizes = stylex.defineVars({
   /** A terminal window's control dots. */
   dot: step(2),
   controlSm: step(sizeSteps.controlSm),
+  /** An icon button in a tight place: a modal's close, beside its title. */
+  controlXs: step(6),
   /** A badge's height, beside text and beside a heading. */
   badgeSm: step(5),
   /** A small badge's padding beside its icon: its own, less the trim. */
@@ -328,6 +332,7 @@ export const sizes = stylex.defineVars({
   logoVerticalLg: step(32),
   logoVerticalXl: step(40),
   input: step(10),
+  textArea: step(24),
   /** A person's or an organization's picture, from beside a line of text up to a profile's. */
   avatarXs: step(5),
   avatarSm: step(8),
