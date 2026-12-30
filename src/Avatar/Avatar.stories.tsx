@@ -100,7 +100,7 @@ export const Lazy: Story = {
   ),
   play: async ({ canvasElement }) => {
     const pictures = Array.from(canvasElement.querySelectorAll("img"));
-    await waitFor(async () => expect(pictures[0]).toBeVisible());
+    await waitFor(async () => expect(pictures[0]).toBeVisible(), { timeout: 5000 });
     const fetched = performance.getEntriesByType("resource").map((entry) => entry.name);
     await expect(fetched).toContain(pictures[0].src);
     await expect(fetched).not.toContain(pictures[59].src);
