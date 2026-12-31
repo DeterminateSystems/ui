@@ -8,7 +8,7 @@ import type { LanguageRegistration } from "@shikijs/core";
   Copyright The OPA Authors. Licensed under the Apache License, Version 2.0:
   https://www.apache.org/licenses/LICENSE-2.0
 */
-const rego = {
+const rego: LanguageRegistration = {
   fileTypes: ["Rego"],
   name: "rego",
   patterns: [
@@ -295,6 +295,6 @@ const rego = {
   },
   scopeName: "source.rego",
   displayName: "Rego",
-} as unknown as LanguageRegistration;
+};
 
 export default [rego];

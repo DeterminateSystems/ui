@@ -3,7 +3,7 @@ import { expect, userEvent } from "storybook/test";
 
 import Stack from "../Stack";
 import { Text, withInertLinks } from "../stories";
-import Link, { LinkProvider, type RouterLinkProps } from "./";
+import Link, { isSiblingHost, LinkProvider, type RouterLinkProps } from "./";
 
 const meta = {
   title: "Atoms/Link",
@@ -68,6 +68,14 @@ export const NewTab: Story = {
   },
 };
 
+/** HTML reads `target` in any case, so `_BLANK` is a new tab too. */
+export const NewTabUppercase: Story = {
+  ...NewTab,
+  args: { ...NewTab.args, target: "_BLANK" },
+  tags: ["!dev", "!autodocs"],
+  parameters: { chromatic: { disableSnapshot: true } },
+};
+
 /**
  * To another Determinate site: a click carries the visitor's PostHog id, then the link is clean
  * again.
@@ -114,12 +122,34 @@ export const SiblingSite: Story = {
       "https://docs.determinate.systems/guides/flakehub-cache?phid=visitor-123",
     );
 
+    await expect(isSiblingHost("flakehub.com")).toBe(true);
+    await expect(isSiblingHost("status.determinate.systems")).toBe(false);
+    await expect(isSiblingHost("notflakehub.com")).toBe(false);
+
     const other = canvas.getByRole("link", { name: "Sit amet consectetur" });
     await userEvent.click(other);
     await expect(other).toHaveAttribute(
       "href",
       "https://github.com/DeterminateSystems/nix-installer",
     );
+  },
+};
+
+/** A link whose `href` changes between two quick clicks keeps the new one. */
+export const HrefChanged: Story = {
+  ...SiblingSite,
+  tags: ["!dev", "!autodocs"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole("link", { name: "Lorem ipsum dolor" });
+    await userEvent.click(link);
+    link.setAttribute("href", "https://flakehub.com/flakes");
+    await userEvent.click(link);
+    await expect(link).toHaveAttribute("href", "https://flakehub.com/flakes?phid=visitor-123");
+    await new Promise((done) => {
+      setTimeout(done, 600);
+    });
+    await expect(link).toHaveAttribute("href", "https://flakehub.com/flakes");
   },
 };
 

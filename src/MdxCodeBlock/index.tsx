@@ -17,6 +17,13 @@ interface CodeProps {
   "data-show-line-numbers"?: string | boolean;
 }
 
+/** A fence's lines, as `"2,5-7"`, for `CodeBlock`. */
+const lineRanges = (lines?: string) =>
+  lines?.split(",").map((range): LineRange => {
+    const [from, to = from] = range.split("-").map(Number);
+    return `${from}-${to}`;
+  });
+
 /**
  * A Markdown code fence as a `CodeBlock`: MDX's `pre`, with
  * `remarkCodeBlocks` (`@determinate-systems/ui/mdx`) for the fence's title,
@@ -50,8 +57,8 @@ const MdxCodeBlock: FC<MdxCodeBlockProps> = (props) => {
       label={label}
       frame={frame}
       showLineNumbers={showLineNumbers !== undefined && showLineNumbers !== false}
-      highlightLines={highlight?.split(",") as LineRange[] | undefined}
-      collapse={collapse?.split(",") as LineRange[] | undefined}
+      highlightLines={lineRanges(highlight)}
+      collapse={lineRanges(collapse)}
       download={download === "" ? true : download}
       copy={copy !== "false"}
       id={props.id}
