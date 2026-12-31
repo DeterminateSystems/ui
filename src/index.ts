@@ -161,6 +161,7 @@ export {
   type TableSort,
   default as Table,
 } from "./Table";
+export { type SwitchIcon, type SwitchProps, type SwitchSize, default as Switch } from "./Switch";
 export {
   type TabsLinkProps,
   type TabsListProps,

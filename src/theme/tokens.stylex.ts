@@ -293,6 +293,12 @@ export const space = stylex.defineVars({
 const sizeSteps = {
   controlSm: 8,
   iconSm: 4,
+  switchWidthSm: 7,
+  switchHeightSm: 4,
+  switchWidthMd: 9,
+  switchHeightMd: 5,
+  switchWidthLg: 11,
+  switchHeightLg: 6,
 } as const;
 
 export const sizes = stylex.defineVars({
@@ -324,6 +330,20 @@ export const sizes = stylex.defineVars({
   logoVerticalMd: step(24),
   logoVerticalLg: step(32),
   input: step(10),
+  /** A switch's track, its width then its height, and the gap around its thumb. */
+  switchWidthSm: step(sizeSteps.switchWidthSm),
+  switchHeightSm: step(sizeSteps.switchHeightSm),
+  switchWidthMd: step(sizeSteps.switchWidthMd),
+  switchHeightMd: step(sizeSteps.switchHeightMd),
+  switchWidthLg: step(sizeSteps.switchWidthLg),
+  switchHeightLg: step(sizeSteps.switchHeightLg),
+  switchInset: step(0.5),
+  /** How far a switch's thumb moves: the track's width less its height. */
+  switchTravelSm: step(sizeSteps.switchWidthSm - sizeSteps.switchHeightSm),
+  switchTravelMd: step(sizeSteps.switchWidthMd - sizeSteps.switchHeightMd),
+  switchTravelLg: step(sizeSteps.switchWidthLg - sizeSteps.switchHeightLg),
+  /** Around a thumb with an icon in it, so the icon has room. */
+  switchInsetTight: step(0.25),
   textArea: step(24),
   /** A person's or an organization's picture, from beside a line of text up to a profile's. */
   avatarXs: step(5),
