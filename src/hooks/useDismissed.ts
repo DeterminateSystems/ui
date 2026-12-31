@@ -2,10 +2,12 @@
 
 import { useCallback, useSyncExternalStore } from "react";
 
+import { DISMISSED_PREFIX } from "../dismissed";
+
 const EVENT = "determinate-ui:dismiss";
 
 function storageKey(id: string): string {
-  return `dismissed:${id}`;
+  return `${DISMISSED_PREFIX}${id}`;
 }
 
 // For when storage can't be written: dismissed until the page reloads.

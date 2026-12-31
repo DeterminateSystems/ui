@@ -89,6 +89,8 @@ export default defineConfig({
     "theme/tokens.stylex": "src/theme/tokens.stylex.ts",
     // The install target's head script, free of React too.
     "install-target": "src/install-target.ts",
+    // The dismissals' head script, free of React too.
+    dismissed: "src/dismissed.ts",
     // A site's highlighter config, and the plugins that read it at build
     // time: free of React, for a config file to import.
     config: "src/config.ts",

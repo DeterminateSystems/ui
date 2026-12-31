@@ -17,10 +17,9 @@ import {
   HiOutlineLightBulb,
   HiOutlinePencilSquare,
   HiOutlineSparkles,
-  HiXMark,
 } from "react-icons/hi2";
 
-import Button from "../Button";
+import CloseButton from "../CloseButton";
 import Group from "../Group";
 import useDismissed from "../hooks/useDismissed";
 import Stack from "../Stack";
@@ -113,7 +112,12 @@ const Callout = ({
   const Icon = icon === undefined ? tones[tone].icon : icon;
 
   return (
-    <div role="note" {...rest} {...stylex.props(styles.callout, styles[tone])}>
+    <div
+      role="note"
+      data-dismiss-id={dismissId}
+      {...rest}
+      {...stylex.props(styles.callout, styles[tone])}
+    >
       <Group gap="sm" align="start" wrap={false}>
         {Icon ? (
           <span aria-hidden="true" {...stylex.props(styles.icon)}>
@@ -130,13 +134,7 @@ const Callout = ({
         </div>
         {dismissId === undefined ? null : (
           <span {...stylex.props(styles.close)}>
-            <Button
-              variant="ghost"
-              size="sm"
-              icon={<HiXMark />}
-              aria-label="Dismiss"
-              onClick={dismiss}
-            />
+            <CloseButton aria-label="Dismiss" onClick={dismiss} />
           </span>
         )}
       </Group>

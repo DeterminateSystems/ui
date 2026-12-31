@@ -301,7 +301,7 @@ export const sizes = stylex.defineVars({
   /** A terminal window's control dots. */
   dot: step(2),
   controlSm: step(sizeSteps.controlSm),
-  /** An icon button in a tight place: a modal's close, beside its title. */
+  /** An icon button in a tight place: a modal's close, a banner's dismiss. */
   controlXs: step(6),
   /** A badge's height, beside text and beside a heading. */
   badgeSm: step(5),

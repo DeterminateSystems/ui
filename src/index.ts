@@ -19,6 +19,7 @@ export {
   initialsOf,
 } from "./Avatar";
 export { type BadgeProps, default as Badge } from "./Badge";
+export { type BannerProps, type BannerTone, default as Banner } from "./Banner";
 export { type BrandmarkProps, default as Brandmark } from "./Brandmark";
 export { type BusyIconProps, default as BusyIcon } from "./BusyIcon";
 export { type ButtonProps, default as Button } from "./Button";
@@ -39,6 +40,7 @@ export {
   type CardTitleProps,
   default as Card,
 } from "./Card";
+export { type CloseButtonProps, default as CloseButton } from "./CloseButton";
 export { type CodeBlockProps, default as CodeBlock, type LineRange } from "./CodeBlock";
 export {
   type ContactSalesField,
