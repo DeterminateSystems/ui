@@ -162,6 +162,12 @@ export {
   default as Table,
 } from "./Table";
 export {
+  type TimestampProps,
+  type TimestampZone,
+  default as Timestamp,
+  describeTime,
+} from "./Timestamp";
+export {
   type TabsLinkProps,
   type TabsListProps,
   type TabsPanelProps,

@@ -291,6 +291,7 @@ export const space = stylex.defineVars({
 
 /** The count of steps in each size that other tokens are worked out from. */
 const sizeSteps = {
+  badgeSm: 5,
   controlSm: 8,
   iconSm: 4,
 } as const;
@@ -304,7 +305,9 @@ export const sizes = stylex.defineVars({
   /** An icon button in a tight place: a modal's close, beside its title. */
   controlXs: step(6),
   /** A badge's height, beside text and beside a heading. */
-  badgeSm: step(5),
+  badgeSm: step(sizeSteps.badgeSm),
+  /** A `Timestamp`'s zone, `xxs` shorter than the badge it sits in. */
+  timestampZone: step(sizeSteps.badgeSm - spaceSteps.xxs),
   badge: step(6),
   iconXs: step(3.5),
   iconSm: step(sizeSteps.iconSm),
