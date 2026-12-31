@@ -104,7 +104,7 @@ export const colors = stylex.defineVars({
    * the control, a well or a tinted footer as much as the page: about
    * `gray100` on white, and `darkSurface3` on the dark page.
    */
-  accent: "light-dark(rgb(5 5 68 / 8%), rgb(174 174 228 / 16%))",
+  accent: "light-dark(rgb(5 5 68 / 6%), rgb(174 174 228 / 16%))",
   border: `light-dark(${palette.gray200}, ${palette.darkBorder})`,
   borderHover: `light-dark(${palette.gray300}, ${palette.darkBorderStrong})`,
   card: `light-dark(${palette.white}, ${palette.darkSurface1})`,
