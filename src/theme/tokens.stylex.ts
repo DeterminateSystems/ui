@@ -133,8 +133,8 @@ export const colors = stylex.defineVars({
   warningSolid: "#834d00",
   dangerSolid: "#b0242a",
 
-  /** The brand's mark on what's current: magenta, gold in the dark. */
-  mark: `light-dark(${brand.magenta}, ${brand.yellow})`,
+  /** The brand's mark on what's current: magenta, shaded as text, and gold in the dark. */
+  mark: `light-dark(#c31c81, ${brand.yellow})`,
 
   // Brand tones as text, darkened or lightened to 4.5:1 on the surfaces.
   red: "light-dark(#c9254d, #ee4770)",
