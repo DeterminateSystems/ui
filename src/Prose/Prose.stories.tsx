@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import Callout from "../Callout";
 import { InstallTarget } from "../install-target";
 import InstallCTA from "../InstallCTA";
 import { withInertLinks, withWidth } from "../stories";
@@ -135,6 +136,59 @@ export const WithInstallCTA: Story = {
   ),
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("tablist")).toBeVisible();
+  },
+};
+
+/**
+ * A `Callout` in the flow of a page, holding prose: it sets its own type and
+ * spacing, so the page's don't reach into it.
+ */
+export const WithCallout: Story = {
+  decorators: [withWidth("44rem")],
+  args: { size: "md" },
+  render: (args) => (
+    <Prose {...args}>
+      <Prose.H2 id="configure">Lorem ipsum</Prose.H2>
+      <Prose.P>
+        Dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
+        dolore magna aliqua.
+      </Prose.P>
+      <Prose.Block>
+        <Callout tone="neutral">
+          <Prose.P>
+            Ut enim ad minim veniam, quis nostrud <Prose.Code>exercitation</Prose.Code> ullamco
+            laboris nisi ut aliquip ex ea commodo consequat.
+          </Prose.P>
+        </Callout>
+      </Prose.Block>
+      <Prose.P>
+        Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+        pariatur.
+      </Prose.P>
+      <Prose.Block>
+        <Callout tone="warning">
+          <Callout.Title>Excepteur sint occaecat</Callout.Title>
+          <Prose.P>Cupidatat non proident, sunt in culpa qui officia deserunt:</Prose.P>
+          <Prose.List>
+            <Prose.Item>
+              Mollit anim id est <Prose.Code>laborum</Prose.Code>
+            </Prose.Item>
+            <Prose.Item>Sed ut perspiciatis unde omnis</Prose.Item>
+          </Prose.List>
+          <Prose.Pre>
+            <code>{"lorem --ipsum dolor\n"}</code>
+          </Prose.Pre>
+          <Prose.P>Nemo enim ipsam voluptatem quia voluptas sit aspernatur.</Prose.P>
+        </Callout>
+      </Prose.Block>
+      <Prose.P>
+        Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci
+        velit.
+      </Prose.P>
+    </Prose>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getAllByRole("note")).toHaveLength(2);
   },
 };
 
