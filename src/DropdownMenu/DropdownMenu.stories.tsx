@@ -163,9 +163,13 @@ export const ArrowKeys: Story = {
   tags: ["!dev", "!autodocs"],
   play: async ({ canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
-    await waitFor(async () => expect(body.getByRole("menu")).toBeVisible());
+    const first = body.getByRole("menuitem", { name: "Dolor sit amet" });
     const item = body.getByRole("menuitem", { name: "Consectetur elit" });
-    await userEvent.keyboard("{ArrowDown}{ArrowDown}");
+    // The menu takes focus a moment after it opens, and misses keys pressed before.
+    await waitFor(async () => expect(body.getByRole("menu")).toHaveFocus());
+    await userEvent.keyboard("{ArrowDown}");
+    await waitFor(async () => expect(first).toHaveFocus());
+    await userEvent.keyboard("{ArrowDown}");
     await waitFor(async () => expect(item).toHaveFocus());
     await expect(item).toHaveStyle({ outlineStyle: "solid" });
   },
