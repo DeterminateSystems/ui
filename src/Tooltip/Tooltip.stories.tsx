@@ -118,6 +118,29 @@ export const Toolbar: Story = {
   ),
 };
 
+/** `delay` on the `Tooltip.Provider`, for every tooltip in it that doesn't set its own. */
+export const ProviderDelay: Story = {
+  // Closed, it's only an icon: `Open` is what Chromatic captures.
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <Tooltip.Provider delay={1000}>
+      <Tooltip content="Star">
+        <Button variant="ghost" icon={<HiStar />} aria-label="Star" />
+      </Tooltip>
+    </Tooltip.Provider>
+  ),
+  play: async ({ canvasElement }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    await userEvent.hover(within(canvasElement).getByRole("button", { name: "Star" }));
+    // Past the default of 300, and short of the provider's.
+    await new Promise((resolve) => {
+      setTimeout(resolve, 600);
+    });
+    await expect(body.queryByText("Star")).toBeNull();
+    await expect(await body.findByText("Star", {}, { timeout: 3000 })).toBeInTheDocument();
+  },
+};
+
 /** Longer content wraps, no wider than a few words a line. */
 export const LongContent: Story = {
   // Closed, it's only an icon: `Open` is what Chromatic captures.

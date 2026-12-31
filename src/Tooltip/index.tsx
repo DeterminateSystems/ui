@@ -2,7 +2,15 @@
 
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 import * as stylex from "@stylexjs/stylex";
-import { isValidElement, useId, type FC, type ReactElement, type ReactNode } from "react";
+import {
+  createContext,
+  isValidElement,
+  useContext,
+  useId,
+  type FC,
+  type ReactElement,
+  type ReactNode,
+} from "react";
 
 import { focusRing } from "../theme/styles";
 import {
@@ -57,12 +65,17 @@ const styles = stylex.create({
   },
 });
 
+const GroupDelay = createContext(300);
+
 export interface TooltipProps {
   /** What it says: a few words. */
   content: ReactNode;
   /** `top` (the default), `bottom`, `left` or `right` of what it points at. */
   side?: "top" | "bottom" | "left" | "right";
-  /** How long the pointer rests before it shows, in milliseconds. Defaults to 300. */
+  /**
+   * How long the pointer rests before it shows, in milliseconds. Defaults to its
+   * `Tooltip.Provider`'s, or 300.
+   */
   delay?: number;
   /** Controlled: whether it shows, whatever the pointer and focus do. */
   open?: boolean;
@@ -84,13 +97,14 @@ export interface TooltipProps {
 const Tooltip = ({
   content,
   side = "top",
-  delay = 300,
+  delay,
   open,
   disabled = false,
   children,
 }: TooltipProps): ReactElement => {
   // Base UI has to be told what a controlled one points at.
   const triggerId = useId();
+  const groupDelay = useContext(GroupDelay);
 
   return (
     <BaseTooltip.Root
@@ -100,7 +114,7 @@ const Tooltip = ({
     >
       <BaseTooltip.Trigger
         id={open === undefined ? undefined : triggerId}
-        delay={delay}
+        delay={delay ?? groupDelay}
         render={
           isValidElement(children) ? (
             children
@@ -132,7 +146,9 @@ export interface TooltipProviderProps {
  * next shows at once as the pointer moves on.
  */
 const Provider: FC<TooltipProviderProps> = ({ delay = 300, children }) => (
-  <BaseTooltip.Provider delay={delay}>{children}</BaseTooltip.Provider>
+  <GroupDelay value={delay}>
+    <BaseTooltip.Provider delay={delay}>{children}</BaseTooltip.Provider>
+  </GroupDelay>
 );
 
 Tooltip.Provider = Provider;
