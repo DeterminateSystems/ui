@@ -91,6 +91,14 @@ export default defineConfig({
     "install-target": "src/install-target.ts",
     // The dismissals' head script, free of React too.
     dismissed: "src/dismissed.ts",
+    // A site's highlighter config, and the plugins that read it at build
+    // time: free of React, for a config file to import.
+    config: "src/config.ts",
+    "empty-config": "src/empty-config.ts",
+    langs: "src/langs.ts",
+    mdx: "src/mdx.ts",
+    vite: "src/vite.ts",
+    next: "src/next.ts",
   },
   // The site's bundler tree-shakes. Ours would leave StyleX calls unbound.
   treeshake: false,
@@ -106,8 +114,13 @@ export default defineConfig({
   jsx: {
     mode: "automatic",
   },
+  // The site's config, which its bundler serves, and Node's built-ins,
+  // which the plugins use.
   external: (id) =>
+    id === "virtual:determinate-ui/config" ||
+    id.startsWith("node:") ||
     [
+      "vite",
       "react",
       "react-dom",
       "react-icons",
@@ -129,6 +142,8 @@ export default defineConfig({
     ts({
       declaration: true,
       declarationDir: "lib",
+      // Declarations as `lib/index.d.ts`, not `lib/src/`, with config files at the repo's root.
+      rootDir: "src",
       exclude: ["lib/**/*", "**/*.stories.ts", "**/*.stories.tsx", "src/stories/**"],
       noEmitOnError: true,
     }),

@@ -7,6 +7,7 @@ import { HiArrowRight } from "react-icons/hi2";
 import CloseButton from "../CloseButton";
 import Container, { type ContainerProps } from "../Container";
 import useDismissed from "../hooks/useDismissed";
+import { Anchor } from "../Link";
 import { gaps } from "../theme/layout";
 import { a11y, focusRing, transition } from "../theme/styles";
 import {
@@ -247,9 +248,9 @@ const Banner: FC<BannerProps> = ({
     href === undefined ? (
       children
     ) : (
-      <a
+      <Anchor
         href={href}
-        {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+        target={external ? "_blank" : undefined}
         {...stylex.props(transition.colors, focusRing.offset, styles.link)}
       >
         {children}
@@ -257,7 +258,7 @@ const Banner: FC<BannerProps> = ({
         {external ? (
           <span {...stylex.props(a11y.visuallyHidden)}> (opens in a new tab)</span>
         ) : null}
-      </a>
+      </Anchor>
     );
 
   return (
