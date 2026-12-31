@@ -35,6 +35,8 @@ const styles = stylex.create({
 });
 
 export const labelStyle = styles.label;
+export const helpStyle = styles.help;
+export const errorStyle = styles.error;
 
 /** A text control's look: `LabeledTextInput`'s and `LabeledTextArea`'s. */
 export const textControl = stylex.create({

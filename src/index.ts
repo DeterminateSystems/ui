@@ -6,6 +6,12 @@ export { ThemeProvider, useTheme } from "./color-scheme";
 export { type ContainerProps, default as Container } from "./Container";
 export { type GridProps, default as Grid } from "./Grid";
 export { type GroupProps, default as Group } from "./Group";
+export {
+  type SelectGroupProps,
+  type SelectItemProps,
+  type SelectProps,
+  default as Select,
+} from "./Select";
 export { type StackProps, default as Stack } from "./Stack";
 export type { Breakpoint, Gap, LayoutElement, Responsive } from "./theme/layout";
 
