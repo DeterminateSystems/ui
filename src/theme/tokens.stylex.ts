@@ -298,8 +298,11 @@ const sizeSteps = {
 export const sizes = stylex.defineVars({
   control: step(9),
   cardIcon: step(12),
-  /** A terminal window's control dots. */
+  /** A terminal window's control dots, and a legend's swatches. */
   dot: step(2),
+  /** How thick a `ProgressBar` or a `SegmentedBar` is. */
+  barSm: step(1.5),
+  barMd: step(2.5),
   controlSm: step(sizeSteps.controlSm),
   /** An icon button in a tight place: a modal's close, beside its title. */
   controlXs: step(6),
@@ -354,6 +357,8 @@ export const sizes = stylex.defineVars({
 });
 
 export const radii = stylex.defineVars({
+  /** Something tiny that should still look square, such as a legend's swatch. */
+  xxs: step(0.5),
   xs: step(1),
   sm: step(1.5),
   md: step(2),

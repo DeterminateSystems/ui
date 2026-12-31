@@ -1,6 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
 import { colors, fontSizes, motion, radii, sizes, space } from "./tokens.stylex";
+import type { BarTone } from "./tones";
 
 /* Shared styles: put them first in `stylex.props(...)`, as later ones win. */
 
@@ -120,3 +121,37 @@ export const navRow = stylex.create({
     },
   },
 });
+
+/** A thin bar that fills up: `ProgressBar`'s, and `SegmentedBar`'s in parts. */
+export const bar = stylex.create({
+  track: {
+    width: "100%",
+    overflow: "hidden",
+    borderRadius: radii.full,
+    backgroundColor: colors.muted,
+  },
+  sm: { height: sizes.barSm },
+  md: { height: sizes.barMd },
+  /** In the color that a tone from `barTones` sets. */
+  fill: { backgroundColor: "currentColor" },
+});
+
+/** Brighter than text's colors, since they fill a shape. So say in words what they mean, too. */
+export const barTones = stylex.create({
+  neutral: {
+    color: `color-mix(in srgb, ${colors.mutedForeground} 38%, ${colors.background})`,
+  },
+  info: { color: colors.skyBlueSolid },
+  success: { color: colors.success },
+  highlight: { color: colors.violet },
+  warning: { color: colors.yellowSolid },
+  danger: { color: colors.redSolid },
+  red: { color: colors.redSolid },
+  yellow: { color: colors.yellowSolid },
+  orange: { color: colors.orangeSolid },
+  magenta: { color: colors.magenta },
+  violet: { color: colors.violet },
+  skyBlue: { color: colors.skyBlueSolid },
+  oceanBlue: { color: colors.oceanBlue },
+});
+barTones satisfies Record<BarTone, unknown>;

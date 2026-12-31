@@ -14,3 +14,13 @@ export const BRAND_TONES = [
 ] as const;
 
 export type BrandTone = (typeof BRAND_TONES)[number];
+
+/** A bar's: a status, as `Badge`'s, or a brand color. */
+export type BarTone =
+  | "neutral"
+  | "info"
+  | "success"
+  | "highlight"
+  | "warning"
+  | "danger"
+  | BrandTone;
