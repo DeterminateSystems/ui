@@ -4,6 +4,22 @@ import { fileURLToPath } from "node:url";
 import type { StorybookConfig } from "@storybook/react-vite";
 import type { InlineConfig } from "vite";
 
+import remarkCodeBlocks from "../src/mdx";
+
+// Storybook's highlighter config, as a site's.
+const siteConfig = fileURLToPath(new URL("./determinate-ui.config.ts", import.meta.url));
+
+// The grammars the highlighter and the config import.
+const shikiLangs = [
+  ...new Set(
+    [siteConfig, fileURLToPath(new URL("../src/Highlight/highlighter.ts", import.meta.url))]
+      .flatMap((file) => [
+        ...readFileSync(file, "utf8").matchAll(/from "(@shikijs\/langs\/[\w-]+)"/g),
+      ])
+      .map((match) => match[1]),
+  ),
+];
+
 // Pre-bundle every Base UI part, the grammars, and next-themes. Bundling one late reloads the page, which
 // fails tests and loads React twice.
 const src = fileURLToPath(new URL("../src", import.meta.url));
@@ -41,16 +57,24 @@ const config: StorybookConfig = {
   viteFinal: async (config) => {
     const { mergeConfig } = await import("vite");
     const { default: stylex } = await import("@stylexjs/unplugin");
+    const { default: determinateUI } = await import("../src/vite");
+    const { default: mdx } = await import("@mdx-js/rollup");
 
     return mergeConfig<InlineConfig, InlineConfig>(config, {
-      plugins: [stylex.vite()],
+      plugins: [
+        stylex.vite(),
+        determinateUI({ configFile: siteConfig }),
+        // `MdxCodeBlock`'s samples, compiled as a Vite site compiles MDX.
+        {
+          enforce: "pre",
+          ...mdx({
+            include: "**/MdxCodeBlock/fences/*.md",
+            remarkPlugins: [remarkCodeBlocks],
+          }),
+        },
+      ],
       optimizeDeps: {
-        include: [
-          "@shikijs/langs/shellscript",
-          "@shikijs/langs/shellsession",
-          ...baseUIParts,
-          "next-themes",
-        ],
+        include: [...shikiLangs, ...baseUIParts, "next-themes"],
       },
       server: {
         // Tokens first, or a constant like `media.sm` can be read too early.

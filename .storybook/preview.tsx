@@ -30,6 +30,11 @@ const styles = stylex.create({
   fill: {
     minHeight: "100vh",
   },
+  // In the middle of the canvas, clear of what appears at its edges.
+  centered: {
+    alignItems: "center",
+    alignContent: "center",
+  },
   // Edge to edge, like a navbar.
   bleed: {
     display: "block",
@@ -61,7 +66,8 @@ const preview: Preview = {
   },
 
   parameters: {
-    // The wrapper pads the story; `bleed: true` runs it edge to edge.
+    // The wrapper pads the story; `bleed: true` runs it edge to edge, and
+    // `centered: true` centers it down the canvas too.
     layout: "fullscreen",
 
     chromatic: {
@@ -106,11 +112,13 @@ const Wrapper: React.FC<
     scheme?: ColorScheme;
     fill: boolean;
     bleed: boolean;
+    centered: boolean;
   }>
-> = ({ children, scheme, fill, bleed }) => {
+> = ({ children, scheme, fill, bleed, centered }) => {
   const { className = "", ...props } = stylex.props(
     styles.wrapper,
     fill && styles.fill,
+    centered && styles.centered,
     bleed && styles.bleed,
   );
   return (
@@ -133,7 +141,11 @@ function withColorScheme(Story: React.FC, context: StoryContext) {
       `light-dark(${themes.light.appContentBg}, ${themes.dark.appContentBg})`,
     );
     return (
-      <Wrapper fill={context.viewMode === "story"} bleed={context.parameters.bleed === true}>
+      <Wrapper
+        fill={context.viewMode === "story"}
+        bleed={context.parameters.bleed === true}
+        centered={context.parameters.centered === true}
+      >
         <Story />
       </Wrapper>
     );
@@ -152,6 +164,7 @@ function withColorScheme(Story: React.FC, context: StoryContext) {
       scheme={scheme}
       fill={context.viewMode === "story"}
       bleed={context.parameters.bleed === true}
+      centered={context.parameters.centered === true}
     >
       <Story />
     </Wrapper>

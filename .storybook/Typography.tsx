@@ -29,11 +29,10 @@ const styles = stylex.create({
   specimen: { flex: "1 1 20rem", minWidth: 0 },
 });
 
-type Tokens = Record<string, string>;
-
 function entries(tokens: object): [string, string][] {
-  return Object.entries(tokens as Tokens).filter(
-    ([name, value]) => !name.startsWith("__") && typeof value === "string",
+  return Object.entries(tokens).filter(
+    (entry): entry is [string, string] =>
+      !entry[0].startsWith("__") && typeof entry[1] === "string",
   );
 }
 
