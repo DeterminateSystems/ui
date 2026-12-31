@@ -102,26 +102,43 @@ const PaneNav = ({ "aria-label": label, children }: PaneNavProps): ReactElement 
   const list = useRef<HTMLUListElement>(null);
 
   // Keeps the current pane in view: before the first paint, so the row
-  // doesn't jump, and whenever the row or the item changes size, as when the
-  // page's fonts load or the window narrows.
+  // doesn't jump, when another pane becomes the current one, and whenever the
+  // row or the item changes size, as when the page's fonts load or the window
+  // narrows.
   useLayoutEffect(() => {
     const row = list.current;
-    const current = row?.querySelector<HTMLElement>('[aria-current="page"]');
-    if (row === null || current === null || current === undefined) {
+    if (row === null) {
       return;
     }
+    const find = () => row.querySelector<HTMLElement>('[aria-current="page"]');
     const reveal = () => {
+      const current = find();
+      if (current === null) {
+        return;
+      }
       const start = current.offsetLeft - row.offsetLeft;
       const end = start + current.offsetWidth;
       if (start < row.scrollLeft || end > row.scrollLeft + row.clientWidth) {
         row.scrollLeft = start - (row.clientWidth - current.offsetWidth) / 2;
       }
     };
-    reveal();
-    const observer = new ResizeObserver(reveal);
-    observer.observe(row);
-    observer.observe(current);
-    return () => observer.disconnect();
+    const resized = new ResizeObserver(reveal);
+    const watch = () => {
+      resized.disconnect();
+      resized.observe(row);
+      const current = find();
+      if (current !== null) {
+        resized.observe(current);
+      }
+      reveal();
+    };
+    watch();
+    const changed = new MutationObserver(watch);
+    changed.observe(row, { subtree: true, childList: true, attributeFilter: ["aria-current"] });
+    return () => {
+      resized.disconnect();
+      changed.disconnect();
+    };
   }, []);
 
   return (

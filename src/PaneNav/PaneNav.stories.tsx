@@ -1,8 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
 import { HiBell, HiBuildingOffice2, HiKey, HiUser } from "react-icons/hi2";
-import { expect, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import { phoneModes } from "../../.storybook/modes";
+import Button from "../Button";
+import Stack from "../Stack";
 import { withWidth } from "../stories";
 import PaneNav from "./";
 
@@ -88,5 +91,42 @@ export const Narrow: Story = {
     if (list.scrollWidth > list.clientWidth) {
       await expect(list.scrollLeft).toBeGreaterThan(0);
     }
+  },
+};
+
+/** Another pane becomes the current one without a reload, as a site's router does: the row follows. */
+export const Changing: Story = {
+  // It looks as `Narrow` does.
+  parameters: { chromatic: { disableSnapshot: true } },
+  decorators: [withWidth("20rem")],
+  render: function Render(args) {
+    const [current, setCurrent] = useState("general");
+    return (
+      <Stack>
+        <PaneNav {...args}>
+          <PaneNav.Item href="#general" current={current === "general"}>
+            General
+          </PaneNav.Item>
+          <PaneNav.Item href="#members">Members</PaneNav.Item>
+          <PaneNav.Item href="#billing">Billing</PaneNav.Item>
+          <PaneNav.Item href="#networks">Networks</PaneNav.Item>
+          <PaneNav.Item href="#identifiers">Identifiers</PaneNav.Item>
+          <PaneNav.Item href="#danger" current={current === "danger"}>
+            Danger zone
+          </PaneNav.Item>
+        </PaneNav>
+        <Button onClick={() => setCurrent("danger")}>Lorem ipsum</Button>
+      </Stack>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const list = canvas.getByRole("list");
+    await expect(list.scrollWidth).toBeGreaterThan(list.clientWidth);
+    await expect(list.scrollLeft).toBe(0);
+    await userEvent.click(canvas.getByRole("button", { name: "Lorem ipsum" }));
+    await waitFor(async () => {
+      await expect(list.scrollLeft).toBeGreaterThan(0);
+    });
   },
 };
