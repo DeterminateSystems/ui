@@ -6,6 +6,14 @@ export { ThemeProvider, useTheme } from "./color-scheme";
 export { type ContainerProps, default as Container } from "./Container";
 export { type GridProps, default as Grid } from "./Grid";
 export { type GroupProps, default as Group } from "./Group";
+export {
+  type PaginationPagesProps,
+  type PaginationPerPageProps,
+  type PaginationProps,
+  type PaginationRangeProps,
+  default as Pagination,
+  pageItems,
+} from "./Pagination";
 export { type StackProps, default as Stack } from "./Stack";
 export type { Breakpoint, Gap, LayoutElement, Responsive } from "./theme/layout";
 
