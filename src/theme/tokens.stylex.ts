@@ -76,7 +76,8 @@ export const steps = stylex.defineConsts({
 
 /**
  * What sits over the page, lowest first: a sticky header, then popovers
- * and menus, then modals, then toasts, which stay above a modal. Every
+ * and menus, then modals, then tooltips, which can point at something in a
+ * modal, then toasts, which stay above them all. Every
  * `zIndex` comes from here; a new layer goes in this order, not between
  * numbers picked by hand.
  */
@@ -84,7 +85,8 @@ export const layers = stylex.defineConsts({
   sticky: "30",
   popover: "40",
   modal: "50",
-  toast: "60",
+  tooltip: "60",
+  toast: "70",
 });
 
 export const colors = stylex.defineVars({
@@ -162,6 +164,10 @@ export const colors = stylex.defineVars({
   windowClose: "#ff5f57",
   windowMinimize: "#febc2e",
   windowZoom: "#28c840",
+
+  /** A tooltip: dark in either scheme, a raised surface in dark rather than white. */
+  tooltip: `light-dark(${palette.gray900}, ${palette.darkSurface3})`,
+  tooltipBorder: `light-dark(transparent, ${palette.darkBorderStrong})`,
 
   /** The focus outline, 3:1 or better on its scheme's surfaces. */
   ring: `light-dark(${brand.oceanBlue}, ${brand.skyBlue})`,
@@ -368,7 +374,7 @@ export const motion = stylex.defineVars({
     "@media (prefers-reduced-motion: reduce)": "0s",
   },
   easing: "cubic-bezier(0.4, 0, 0.2, 1)",
-  /** Something small settling, like a toast's height. */
+  /** Something small settling, like a toast's height or a tooltip. */
   fast: {
     default: "150ms",
     "@media (prefers-reduced-motion: reduce)": "0s",

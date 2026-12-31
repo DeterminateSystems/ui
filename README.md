@@ -9,7 +9,7 @@ The package ships them uncompiled, and your site compiles them along with its ow
 ## What's in it
 
 - **Layout:** `Stack` (a column), `Group` (a row), `Grid`, and `Container`, spaced on one scale, and `PageLayout`, a page's header, content, and footer, on the page's background, in a wide or a narrow width.
-- **Components:** `Alert`, `Avatar`, `Brandmark`, `BusyIcon`, `CodeInline`, `ColorSchemeToggle`, `Combobox`, `ContactSalesModal`, `CopyButton`, `DropdownMenu`, `Kbd`, `LabeledRadioInput`, `LabeledTextArea`, `LabeledTextInput`, `Link`, `Logo`, `Navbar`, `OgImage`, `OnThisPage`, `SearchDialog`, `SideNav`, `Table`, and `Toast`.
+- **Components:** `Alert`, `Avatar`, `Brandmark`, `BusyIcon`, `CodeInline`, `ColorSchemeToggle`, `Combobox`, `ContactSalesModal`, `CopyButton`, `DropdownMenu`, `Kbd`, `LabeledRadioInput`, `LabeledTextArea`, `LabeledTextInput`, `Link`, `Logo`, `Navbar`, `OgImage`, `OnThisPage`, `SearchDialog`, `SideNav`, `Table`, `Toast`, and `Tooltip`.
 - **Links:** `LinkProvider`, set once, sends every link in the library, `Link` and `Button`'s included, through a site's router, and carries the visitor's PostHog id to Determinate's other sites.
 - **Dark mode:** `ColorSchemeToggle` and `ThemeProvider`, from next-themes, and a `<head>` script, `colorSchemeScript`.
 
@@ -171,6 +171,10 @@ try {
 `toast.promise` returns the promise, which still rejects if it fails, so catch it.
 
 `toast` has a call for each tone: `toast`, `toast.info`, `toast.success`, `toast.warning`, `toast.danger`, and `toast.loading`, which stays until it's updated or closed.
+
+### Tooltips
+
+Around a group of tooltips, like a toolbar's, put a `Tooltip.Provider`: once one has shown, the next shows at once as the pointer moves on.
 
 ### Syntax highlighting
 

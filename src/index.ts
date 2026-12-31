@@ -161,6 +161,7 @@ export {
   type TableSort,
   default as Table,
 } from "./Table";
+export { type TooltipProps, type TooltipProviderProps, default as Tooltip } from "./Tooltip";
 export {
   type TabsLinkProps,
   type TabsListProps,
