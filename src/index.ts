@@ -161,6 +161,7 @@ export {
   type TableSort,
   default as Table,
 } from "./Table";
+export { type StepProps, type StepsLevel, type StepsProps, default as Steps } from "./Steps";
 export {
   type TabsLinkProps,
   type TabsListProps,

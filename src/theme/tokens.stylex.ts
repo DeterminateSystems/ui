@@ -247,6 +247,8 @@ export const prose = stylex.defineVars({
   cellInline: "0.75em",
   /** Between a quote or figure and its caption. */
   caption: "0.5em",
+  /** Between `Steps`' steps, as above an `h3` (32px at 16px). */
+  step: "2em",
 });
 
 /** Spacing, sizes, and radii are steps of this unit. */
@@ -341,6 +343,8 @@ export const sizes = stylex.defineVars({
   modalMd: "30rem",
   modalLg: "36rem",
   cardMax: "48rem",
+  /** A step's number, in `Steps`. */
+  stepBadge: step(7),
   /** The navbar's height, as security.determinate.systems' is. */
   navbar: step(18),
   /** A `SideNav` caret button: `controlSm` less `xxs`, and the room either side of its icon. */

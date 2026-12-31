@@ -14,6 +14,7 @@
   "exports": {
     ".": "./lib/index.js",
     "./color-scheme": "./lib/color-scheme.js",
+    "./dismissed-steps": "./lib/dismissed-steps.js",
     "./install-target": "./lib/install-target.js",
     "./config": "./lib/config.js",
     "./empty-config": "./lib/empty-config.js",
