@@ -153,7 +153,7 @@ const styles = stylex.create({
     },
     backgroundColor: {
       default: "transparent",
-      ":is([data-highlighted])": colors.muted,
+      ":is([data-highlighted])": colors.accent,
     },
   },
   itemBody: {
