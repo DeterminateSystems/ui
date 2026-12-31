@@ -128,6 +128,7 @@ export {
 } from "./Navbar";
 export { type OnThisPageHeading, type OnThisPageProps, default as OnThisPage } from "./OnThisPage";
 export { type OgImageProps, default as OgImage, ogImageFonts, ogImageSize } from "./OgImage";
+export { type PaneNavItemProps, type PaneNavProps, default as PaneNav } from "./PaneNav";
 export { type PageLayoutProps, type PageLayoutWidth, default as PageLayout } from "./PageLayout";
 export {
   type ProseBlockquoteProps,
