@@ -9,21 +9,21 @@ import * as stylex from "@stylexjs/stylex";
 
 const palette = {
   white: "#ffffff",
-  // Tinted to match the dark surfaces.
+  // One hue throughout, violet, and never a strong one.
   gray25: "#fcfcfd",
   gray50: "#f8f8fa",
   gray100: "#f1f1f4",
   gray200: "#e4e4ea",
   gray300: "#d0d0da",
-  gray600: "#55556a",
+  gray600: "#565664",
   gray900: "#13131a",
   darkPage: "#0b0b10",
   darkSurface1: "#13131a",
-  darkSurface2: "#1c1c27",
-  darkSurface3: "#252532",
-  darkBorder: "#2c2c3e",
-  darkBorderStrong: "#41415a",
-  grayLight: "#b5b5c4",
+  darkSurface2: "#1c1c26",
+  darkSurface3: "#252530",
+  darkBorder: "#2d2d39",
+  darkBorderStrong: "#424251",
+  grayLight: "#b5b6c1",
 } as const;
 
 /** The Determinate brand palette, the same in both schemes. */
@@ -96,16 +96,15 @@ export const colors = stylex.defineVars({
   codeWell: `light-dark(${palette.gray25}, ${palette.darkSurface1})`,
   mutedForeground: `light-dark(${palette.gray600}, ${palette.grayLight})`,
   /** An empty field's hint: a step quieter than muted text. */
-  placeholder: "light-dark(#72728a, #80809a)",
-  /** Neutral grays for an outline's levels: its sections, then what's under them. */
-  softForeground: "light-dark(#333333, #e4e4e7)",
-  faintForeground: "light-dark(#666666, #b3b3b3)",
+  placeholder: "light-dark(#737382, #818190)",
+  /** Between `foreground` and `mutedForeground`, like an outline's sections. */
+  softForeground: `light-dark(#32323e, ${palette.gray200})`,
   /**
    * A hovered quiet control. Translucent, so it shows on whatever is behind
    * the control, a well or a tinted footer as much as the page: about
    * `gray100` on white, and `darkSurface3` on the dark page.
    */
-  accent: "light-dark(rgb(19 19 26 / 8%), rgb(255 255 255 / 10%))",
+  accent: "light-dark(rgb(5 5 68 / 6%), rgb(174 174 228 / 16%))",
   border: `light-dark(${palette.gray200}, ${palette.darkBorder})`,
   borderHover: `light-dark(${palette.gray300}, ${palette.darkBorderStrong})`,
   card: `light-dark(${palette.white}, ${palette.darkSurface1})`,
@@ -134,8 +133,8 @@ export const colors = stylex.defineVars({
   warningSolid: "#834d00",
   dangerSolid: "#b0242a",
 
-  /** The brand's mark on what's current: magenta, gold in the dark. */
-  mark: `light-dark(${brand.magenta}, ${brand.yellow})`,
+  /** The brand's mark on what's current: magenta, shaded as text, and gold in the dark. */
+  mark: `light-dark(#c31c81, ${brand.yellow})`,
 
   // Brand tones as text, darkened or lightened to 4.5:1 on the surfaces.
   red: "light-dark(#c9254d, #ee4770)",
@@ -164,8 +163,8 @@ export const colors = stylex.defineVars({
   windowMinimize: "#febc2e",
   windowZoom: "#28c840",
 
-  /** The focus outline. */
-  ring: brand.oceanBlue,
+  /** The focus outline, 3:1 or better on its scheme's surfaces. */
+  ring: `light-dark(${brand.oceanBlue}, ${brand.skyBlue})`,
 });
 
 /** Code's colors, 4.5:1 or better on the code well (`colors.codeWell`) and on a highlighted line. */
@@ -173,7 +172,7 @@ export const syntax = stylex.defineVars({
   plain: `light-dark(${palette.gray900}, ${palette.white})`,
   comment: `light-dark(${palette.gray600}, ${palette.grayLight})`,
   /** A shell command's bare arguments. */
-  argument: "light-dark(#3d3d50, #d4d4de)",
+  argument: "light-dark(#3e3e4b, #d4d4de)",
   keyword: "light-dark(#b41a78, #f06bb8)",
   function: "light-dark(#0866ac, #1e9fd9)",
   string: "light-dark(#a3490b, #f39a4d)",

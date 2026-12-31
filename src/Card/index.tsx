@@ -87,7 +87,7 @@ const styles = stylex.create({
     },
     backgroundColor: {
       default: "transparent",
-      ":has([data-card-link]:hover)": colors.muted,
+      ":has([data-card-link]:hover)": colors.accent,
     },
     outlineStyle: {
       default: "none",
