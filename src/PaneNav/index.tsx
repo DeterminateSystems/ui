@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from "react";
 
+import { Anchor } from "../Link";
 import { gaps } from "../theme/layout";
 import { focusRing, transition } from "../theme/styles";
 import { colors, fontSizes, fontWeights, radii, sizes, space } from "../theme/tokens.stylex";
@@ -149,7 +150,7 @@ export interface PaneNavItemProps extends Omit<
 
 /** A pane to go to. */
 const Item: FC<PaneNavItemProps> = ({ current = false, icon, trailing, children, ...rest }) => (
-  <a
+  <Anchor
     {...rest}
     {...(current && { "aria-current": "page" as const })}
     {...stylex.props(
@@ -168,7 +169,7 @@ const Item: FC<PaneNavItemProps> = ({ current = false, icon, trailing, children,
     )}
     {children}
     {trailing === undefined ? null : <span {...stylex.props(styles.trailing)}>{trailing}</span>}
-  </a>
+  </Anchor>
 );
 
 PaneNav.Item = Item;
