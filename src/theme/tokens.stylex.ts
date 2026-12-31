@@ -289,6 +289,9 @@ export const space = stylex.defineVars({
   "-xs": step(-spaceSteps.xs),
 });
 
+/** How much narrower padding is beside an icon than beside text, in steps. */
+const iconTrim = 0.5;
+
 /** The count of steps in each size that other tokens are worked out from. */
 const sizeSteps = {
   controlSm: 8,
@@ -305,6 +308,8 @@ export const sizes = stylex.defineVars({
   controlXs: step(6),
   /** A badge's height, beside text and beside a heading. */
   badgeSm: step(5),
+  /** A small badge's padding beside its icon: its own, less the trim. */
+  badgeIconSm: step(spaceSteps.xs - iconTrim),
   badge: step(6),
   iconXs: step(3.5),
   iconSm: step(sizeSteps.iconSm),
@@ -320,9 +325,11 @@ export const sizes = stylex.defineVars({
   logoSm: step(6),
   logoMd: step(8),
   logoLg: step(11),
+  logoXl: step(14),
   logoVerticalSm: step(16),
   logoVerticalMd: step(24),
   logoVerticalLg: step(32),
+  logoVerticalXl: step(40),
   input: step(10),
   textArea: step(24),
   /** A person's or an organization's picture, from beside a line of text up to a profile's. */
@@ -341,6 +348,13 @@ export const sizes = stylex.defineVars({
   modalMd: "30rem",
   modalLg: "36rem",
   cardMax: "48rem",
+  /** `InlineForm`, at its widest. */
+  inlineForm: "28rem",
+  /** `Footer`'s brand, its column beside the links, a line of its text, and a column of links. */
+  footerBrand: "24rem",
+  footerBrandColumn: "20rem",
+  footerText: "32rem",
+  footerColumn: "9rem",
   /** The navbar's height, as security.determinate.systems' is. */
   navbar: step(18),
   /** A `SideNav` caret button: `controlSm` less `xxs`, and the room either side of its icon. */

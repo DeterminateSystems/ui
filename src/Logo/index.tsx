@@ -3,7 +3,8 @@
 import * as stylex from "@stylexjs/stylex";
 import { useId, type FC } from "react";
 
-import { colors, motion, sizes } from "../theme/tokens.stylex";
+import type { Breakpoint, Responsive } from "../theme/layout";
+import { colors, mediaSteps, motion, sizes } from "../theme/tokens.stylex";
 import { horizontal, vertical } from "./drawings";
 
 const styles = stylex.create({
@@ -18,22 +19,49 @@ const styles = stylex.create({
     transitionTimingFunction: motion.easing,
     transitionDuration: motion.duration,
   },
+  sized: (base: string, sm: string, md: string, lg: string, xl: string) => ({
+    height: {
+      default: base,
+      [mediaSteps.sm]: sm,
+      [mediaSteps.md]: md,
+      [mediaSteps.lg]: lg,
+      [mediaSteps.xl]: xl,
+    },
+  }),
   color: { color: colors.wordmark },
   mono: { color: colors.foreground },
 });
 
-const heights = {
-  horizontal: stylex.create({
-    sm: { height: sizes.logoSm },
-    md: { height: sizes.logoMd },
-    lg: { height: sizes.logoLg },
-  }),
-  vertical: stylex.create({
-    sm: { height: sizes.logoVerticalSm },
-    md: { height: sizes.logoVerticalMd },
-    lg: { height: sizes.logoVerticalLg },
-  }),
+type Size = "sm" | "md" | "lg" | "xl";
+
+const heights: Record<"horizontal" | "vertical", Record<Size, string>> = {
+  horizontal: { sm: sizes.logoSm, md: sizes.logoMd, lg: sizes.logoLg, xl: sizes.logoXl },
+  vertical: {
+    sm: sizes.logoVerticalSm,
+    md: sizes.logoVerticalMd,
+    lg: sizes.logoVerticalLg,
+    xl: sizes.logoVerticalXl,
+  },
 };
+
+const BREAKPOINTS: readonly Breakpoint[] = ["sm", "md", "lg", "xl"];
+
+/** Each breakpoint's height, carried up from the last one set. */
+function heightsAt(
+  layout: "horizontal" | "vertical",
+  size: Responsive<Size>,
+): [string, string, string, string, string] {
+  const of = heights[layout];
+  if (typeof size === "string") {
+    return [of[size], of[size], of[size], of[size], of[size]];
+  }
+  let current = size.base;
+  const [sm, md, lg, xl] = BREAKPOINTS.map((breakpoint) => {
+    current = size[breakpoint] ?? current;
+    return of[current];
+  });
+  return [of[size.base], sm, md, lg, xl];
+}
 
 const drawings = { horizontal, vertical };
 
@@ -48,10 +76,11 @@ export interface LogoProps {
   mono?: boolean;
 
   /**
-   * Its height. Horizontal: `sm` 24px, `md` 32px, `lg` 44px. Vertical: `sm`
-   * 64px, `md` 96px, `lg` 128px.
+   * Its height. Horizontal: `sm` 24px, `md` 32px, `lg` 44px, `xl` 56px.
+   * Vertical: `sm` 64px, `md` 96px, `lg` 128px, `xl` 160px. Or one from each breakpoint up, as
+   * `{ base: "lg", lg: "md" }`.
    */
-  size?: "sm" | "md" | "lg";
+  size?: Responsive<Size>;
 
   /**
    * Its accessible name: "Determinate Systems" by default. Blank inside a
@@ -85,7 +114,7 @@ const Logo: FC<LogoProps> = ({
       {...(label.trim() ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
       {...stylex.props(
         styles.logo,
-        heights[layout][size],
+        styles.sized(...heightsAt(layout, size)),
         mono ? styles.mono : styles.color,
         hover ? styles.hover : null,
       )}

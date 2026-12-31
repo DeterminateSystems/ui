@@ -4,8 +4,20 @@ export { ThemeProvider, useTheme } from "./color-scheme";
 
 // Layout
 export { type ContainerProps, default as Container } from "./Container";
+export {
+  type FooterColumnProps,
+  type FooterColumnsProps,
+  type FooterCopyrightProps,
+  type FooterLinkProps,
+  type FooterLinksProps,
+  type FooterProps,
+  type FooterStackProps,
+  default as Footer,
+} from "./Footer";
 export { type GridProps, default as Grid } from "./Grid";
 export { type GroupProps, default as Group } from "./Group";
+export { type InlineFormProps, default as InlineForm } from "./InlineForm";
+export { type SocialLinkProps, type SocialLinksProps, default as SocialLinks } from "./SocialLinks";
 export { type StackProps, default as Stack } from "./Stack";
 export type { Breakpoint, Gap, LayoutElement, Responsive } from "./theme/layout";
 
