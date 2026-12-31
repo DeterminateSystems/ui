@@ -19,6 +19,7 @@ export {
   initialsOf,
 } from "./Avatar";
 export { type BadgeProps, default as Badge } from "./Badge";
+export { type BarChartProps, type BarDatum, default as BarChart } from "./BarChart";
 export { type BrandmarkProps, default as Brandmark } from "./Brandmark";
 export { type BusyIconProps, default as BusyIcon } from "./BusyIcon";
 export { type ButtonProps, default as Button } from "./Button";
@@ -128,6 +129,13 @@ export {
 } from "./Navbar";
 export { type OnThisPageHeading, type OnThisPageProps, default as OnThisPage } from "./OnThisPage";
 export { type OgImageProps, default as OgImage, ogImageFonts, ogImageSize } from "./OgImage";
+export {
+  type ChartDatum,
+  type PieChartProps,
+  default as PieChart,
+  formatShare,
+  SERIES,
+} from "./PieChart";
 export { type PageLayoutProps, type PageLayoutWidth, default as PageLayout } from "./PageLayout";
 export {
   type ProseBlockquoteProps,
