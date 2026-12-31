@@ -18,6 +18,7 @@ import { HiArrowTopRightOnSquare } from "react-icons/hi2";
 import Group from "../Group";
 import { Anchor } from "../Link";
 import Stack from "../Stack";
+import { gaps as layoutGaps } from "../theme/layout";
 import { a11y, surface, transition } from "../theme/styles";
 import {
   colors,
@@ -68,11 +69,19 @@ const styles = stylex.create({
   card: {
     display: "grid",
     gridTemplateColumns: "minmax(0, 1fr)",
+    gridTemplateRows: "minmax(0, 1fr)",
+    minHeight: 0,
     isolation: "isolate",
   },
   // Over a color or a picture, so it needs a background of its own.
   filled: {
     backgroundColor: colors.card,
+  },
+  // The column itself, not a Stack inside, so its end padding scrolls too.
+  scrolls: {
+    display: "flex",
+    flexDirection: "column",
+    overflowY: "auto",
   },
   // A linked card: the title's link is stretched over it (see
   // `titleLink`), and the card answers its hover and focus. Its border
@@ -85,7 +94,7 @@ const styles = stylex.create({
     },
     backgroundColor: {
       default: "transparent",
-      ":has([data-card-link]:hover)": colors.muted,
+      ":has([data-card-link]:hover)": colors.accent,
     },
     outlineStyle: {
       default: "none",
@@ -96,9 +105,11 @@ const styles = stylex.create({
     outlineColor: colors.ring,
   },
   linkedFilled: {
-    backgroundColor: {
-      default: colors.card,
-      ":has([data-card-link]:hover)": colors.muted,
+    backgroundColor: colors.card,
+    // Over the card's own color, as `accent` is translucent.
+    backgroundImage: {
+      default: "none",
+      ":has([data-card-link]:hover)": `linear-gradient(${colors.accent}, ${colors.accent})`,
     },
   },
   titleLink: {
@@ -384,9 +395,15 @@ const paddings = stylex.create({
       [mediaSteps.xl]: space["3xl"],
     },
   },
+  sm: {
+    paddingBlock: {
+      default: space.md,
+      [media.sm]: space.lg,
+    },
+  },
 });
 
-const gaps = { base: "lg", none: "none" } as const;
+const gaps = { base: "lg", sm: "md", none: "none" } as const;
 
 /** A part's side padding, in a card. */
 function usePart() {
@@ -405,12 +422,16 @@ export interface CardProps extends PartProps {
   filled?: boolean;
 
   /**
+   * `sm` is tighter above, below and between the parts, as a modal is.
    * `none` drops the card's padding and the space between its parts, for
    * contents that run to its edges: an image, a table, a list with rules.
    * The corners still clip them. The parts keep their side padding, so an
    * image can sit edge to edge above a `Card.Header`.
    */
-  padding?: "base" | "none";
+  padding?: "base" | "sm" | "none";
+
+  /** Scrolls what doesn't fit, in a card whose height is limited, rather than clipping it. */
+  scroll?: boolean;
 
   /**
    * Makes the card a link to here. The `Card.Title` is the link, so a
@@ -441,6 +462,7 @@ const Card = ({
   size = "base",
   filled = false,
   padding = "base",
+  scroll = false,
   href,
   external = false,
   children,
@@ -458,12 +480,14 @@ const Card = ({
           transition.colors,
           styles.card,
           filled && styles.filled,
-          padding === "base" && paddings[size],
+          padding === "none" ? null : paddings[padding === "base" ? size : padding],
           columns && styles.hasColumns,
+          scroll && styles.scrolls,
+          scroll && layoutGaps[gaps[padding]],
           href !== undefined && [styles.linked, filled && styles.linkedFilled],
         )}
       >
-        <Stack gap={gaps[padding]}>{children}</Stack>
+        {scroll ? children : <Stack gap={gaps[padding]}>{children}</Stack>}
       </div>
     </CardContext.Provider>
   );

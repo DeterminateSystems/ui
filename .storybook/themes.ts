@@ -28,9 +28,9 @@ export const themes = {
     appPreviewBg: "#ffffff",
     appBorderColor: "#e4e4ea", // border
     textColor: "#13131a", // foreground
-    textMutedColor: "#55556a", // mutedForeground
+    textMutedColor: "#565664", // mutedForeground
     barBg: "#ffffff",
-    barTextColor: "#55556a",
+    barTextColor: "#565664",
     barSelectedColor: "#13131a",
     inputBg: "#ffffff",
     inputBorder: "#e4e4ea",
@@ -45,14 +45,14 @@ export const themes = {
     appBg: "#13131a", // card
     appContentBg: "#0b0b10", // background
     appPreviewBg: "#0b0b10",
-    appBorderColor: "#2c2c3e", // border
+    appBorderColor: "#2d2d39", // border
     textColor: "#ffffff", // foreground
-    textMutedColor: "#b5b5c4", // mutedForeground
+    textMutedColor: "#b5b6c1", // mutedForeground
     barBg: "#13131a",
-    barTextColor: "#b5b5c4",
+    barTextColor: "#b5b6c1",
     barSelectedColor: "#1e9fd9",
-    inputBg: "#1c1c27", // muted
-    inputBorder: "#2c2c3e",
+    inputBg: "#1c1c26", // muted
+    inputBorder: "#2d2d39",
     inputTextColor: "#ffffff",
   }),
 };

@@ -1,4 +1,4 @@
-/** The brandmark's three hexagons, in its 5000 by 4330 box. */
+/** The mark's three hexagons, as polygon points in a 5000 by 4330.17 box. */
 export const hexagons = {
   orange: "5000,2165.11 5000,721.7 3749.97,0 2499.94,721.7 2499.94,2165.11 3749.97,2886.82",
   blue: "2500.06,3608.47 2500.06,2165.06 1250.03,1443.36 0,2165.06 0,3608.47 1250.03,4330.17",

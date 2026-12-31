@@ -20,7 +20,7 @@ export function startingColorScheme(): Scheme {
   }
   const match = /simulatedSystemColorScheme:(light|dark)/.exec(window.location.search);
   if (match) {
-    return match[1] as Scheme;
+    return match[1] === "dark" ? "dark" : "light";
   }
   try {
     const stored = window.localStorage.getItem(COLOR_SCHEME_STORAGE_KEY);
