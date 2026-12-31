@@ -17,7 +17,7 @@ export const Default: Story = {
 };
 
 export const Copied: Story = {
-  args: { what: "the lorem ipsum" },
+  args: { showText: true, what: "the lorem ipsum" },
   tags: ["!dev", "!autodocs"],
   parameters: { chromatic: { disableSnapshot: true } },
   // The test browser has no clipboard access.
@@ -27,11 +27,13 @@ export const Copied: Story = {
   },
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Copy the lorem ipsum" }));
+    // oxlint-disable-next-line typescript/unbound-method -- a spy, asserted on, never called
     await expect(navigator.clipboard.writeText).toHaveBeenCalledWith(args.data);
     await waitFor(async () =>
       expect(canvas.getByRole("status")).toHaveTextContent("Copied to the clipboard."),
     );
     await expect(canvas.getByRole("button", { name: "Copy the lorem ipsum" })).toBeVisible();
+    await expect(canvas.getByText("Copy")).toBeVisible();
   },
 };
 
@@ -82,6 +84,7 @@ export const CouldntCopyClicked: Story = {
     await expect(await screen.findByText("Couldn't copy")).toBeVisible();
 
     await userEvent.click(canvas.getByRole("button", { name: "Copy the dolor sit" }));
+    // oxlint-disable-next-line typescript/unbound-method -- a spy, asserted on, never called
     await expect(navigator.clipboard.writeText).toHaveBeenCalledTimes(2);
     await expect(await screen.findByText("Couldn't copy")).toBeVisible();
   },

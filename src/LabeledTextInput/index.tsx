@@ -2,42 +2,9 @@ import { Field } from "@base-ui/react/field";
 import * as stylex from "@stylexjs/stylex";
 import type { ComponentPropsWithRef, FC, ReactNode } from "react";
 
-import { FieldText, hasError, labelStyle } from "../LabeledInput";
+import { FieldText, hasError, labelStyle, textControl } from "../LabeledInput";
 import { gaps } from "../theme/layout";
 import { control, focusRing, transition } from "../theme/styles";
-import { colors, fontSizes, radii, sizes, space } from "../theme/tokens.stylex";
-
-const styles = stylex.create({
-  root: { display: "flex", flexDirection: "column" },
-  input: {
-    width: "100%",
-    minHeight: sizes.input,
-    paddingInline: space.sm,
-    borderWidth: 1,
-    borderStyle: "solid",
-    borderColor: {
-      default: colors.border,
-      ":hover": colors.borderHover,
-      ":focus-visible": colors.ring,
-    },
-    borderRadius: radii.md,
-    // A phone zooms into anything smaller than 16px.
-    fontSize: fontSizes.base,
-    color: colors.foreground,
-    "::placeholder": { color: colors.mutedForeground },
-  },
-  invalid: {
-    borderColor: {
-      default: colors.danger,
-      ":hover": colors.danger,
-      ":focus-visible": colors.danger,
-    },
-  },
-  disabled: {
-    cursor: "not-allowed",
-    opacity: 0.6,
-  },
-});
 
 export type LabeledTextInputProps = Omit<
   ComponentPropsWithRef<"input">,
@@ -48,6 +15,8 @@ export type LabeledTextInputProps = Omit<
   /** Shown, and marks the input invalid. */
   error?: ReactNode;
   help?: ReactNode;
+  /** Keeps a line for `error`, so one appearing doesn't move what's below. */
+  reserveError?: boolean;
   /** Defaults to `text`. */
   type?: "text" | "email" | "url" | "search" | "tel" | "password";
 };
@@ -57,6 +26,7 @@ const LabeledTextInput: FC<LabeledTextInputProps> = ({
   label,
   error,
   help,
+  reserveError,
   type = "text",
   disabled,
   ...props
@@ -68,7 +38,7 @@ const LabeledTextInput: FC<LabeledTextInputProps> = ({
       name={props.name}
       invalid={invalid}
       disabled={disabled}
-      {...stylex.props(styles.root, gaps.xs)}
+      {...stylex.props(textControl.root, gaps.xs)}
     >
       <Field.Label {...stylex.props(labelStyle)}>{label}</Field.Label>
       <Field.Control
@@ -78,12 +48,12 @@ const LabeledTextInput: FC<LabeledTextInputProps> = ({
           control.reset,
           transition.colors,
           focusRing.offset,
-          styles.input,
-          invalid && styles.invalid,
-          disabled && styles.disabled,
+          textControl.input,
+          invalid ? textControl.invalid : null,
+          disabled ? textControl.disabled : null,
         )}
       />
-      <FieldText help={help} error={invalid ? error : undefined} />
+      <FieldText help={help} error={invalid ? error : undefined} reserveError={reserveError} />
     </Field.Root>
   );
 };
