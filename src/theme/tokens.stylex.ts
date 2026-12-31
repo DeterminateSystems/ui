@@ -163,8 +163,8 @@ export const colors = stylex.defineVars({
   windowMinimize: "#febc2e",
   windowZoom: "#28c840",
 
-  /** The focus outline. */
-  ring: brand.oceanBlue,
+  /** The focus outline, 3:1 or better on its scheme's surfaces. */
+  ring: `light-dark(${brand.oceanBlue}, ${brand.skyBlue})`,
 });
 
 /** Code's colors, 4.5:1 or better on the code well (`colors.codeWell`) and on a highlighted line. */
