@@ -9,7 +9,8 @@ The package ships them uncompiled, and your site compiles them along with its ow
 ## What's in it
 
 - **Layout:** `Stack` (a column), `Group` (a row), `Grid`, and `Container`, spaced on one scale, and `PageLayout`, a page's header, content, and footer, on the page's background, in a wide or a narrow width.
-- **Components:** `Brandmark`, `BusyIcon`, `CodeInline`, `ColorSchemeToggle`, `CopyButton`, `LabeledRadioInput`, `LabeledTextInput`, `Logo`, and `Tooltip`.
+- **Components:** `Alert`, `Avatar`, `Brandmark`, `BusyIcon`, `CodeInline`, `ColorSchemeToggle`, `Combobox`, `ContactSalesModal`, `CopyButton`, `DropdownMenu`, `Kbd`, `LabeledRadioInput`, `LabeledTextArea`, `LabeledTextInput`, `Link`, `Logo`, `Navbar`, `OgImage`, `OnThisPage`, `SearchDialog`, `SideNav`, `Table`, `Toast`, and `Tooltip`.
+- **Links:** `LinkProvider`, set once, sends every link in the library, `Link` and `Button`'s included, through a site's router, and carries the visitor's PostHog id to Determinate's other sites.
 - **Dark mode:** `ColorSchemeToggle` and `ThemeProvider`, from next-themes, and a `<head>` script, `colorSchemeScript`.
 
 Storybook has every component with its options and examples, from atoms up to templates, and pages for the theme's colors and fonts.
@@ -79,6 +80,28 @@ Your own StyleX styles can use the theme's tokens:
 import { colors, space } from "@determinate-systems/ui/tokens.stylex";
 ```
 
+### Share images
+
+`OgImage` is a page's Open Graph card, for satori to draw, with its fonts and size beside it.
+In Next.js, a route handler returns it with `next/og`:
+
+```tsx
+import OgImage, { ogImageFonts, ogImageSize } from "@determinate-systems/ui/OgImage";
+import { ImageResponse } from "next/og";
+
+export const GET = () =>
+  new ImageResponse(
+    <OgImage
+      title="Lorem ipsum dolor"
+      description="Consectetur adipiscing elit."
+      domain="example.com"
+    />,
+    { ...ogImageSize, fonts: ogImageFonts },
+  );
+```
+
+It needs no StyleX, assets, or fonts of the site's own.
+
 ### Dark mode
 
 Components follow your operating system's setting until the reader picks one.
@@ -122,9 +145,80 @@ Put this script in your `index.html`'s `<head>`, so the page has the right schem
 
 It's exported as a string, `colorSchemeScript`, from the same place, if your build can inline it.
 
+### Toasts
+
+Toasts show only where a `Toaster` is.
+Put one near your app's root, once, then raise a toast from anywhere with `toast`:
+
+```tsx
+import Toaster, { toast } from "@determinate-systems/ui/Toast";
+
+<Toaster />;
+
+toast.success("Saved");
+
+try {
+  await toast.promise(save(), {
+    loading: "Saving…",
+    success: "Saved",
+    error: "Couldn't save",
+  });
+} catch {
+  // The toast has said so; do anything else a failure needs here.
+}
+```
+
+`toast.promise` returns the promise, which still rejects if it fails, so catch it.
+
+`toast` has a call for each tone: `toast`, `toast.info`, `toast.success`, `toast.warning`, `toast.danger`, and `toast.loading`, which stays until it's updated or closed.
+
 ### Tooltips
 
 Around a group of tooltips, like a toolbar's, put a `Tooltip.Provider`: once one has shown, the next shows at once as the pointer moves on.
+
+### Syntax highlighting
+
+`CodeBlock` and `Highlight` color code as they render, with [Shiki](https://shiki.style)'s JavaScript engine, so there's no flash of plain text.
+The languages are settled at build time: your bundle carries only the grammars your site lists, and none loads on demand.
+Shell (`shell`, `bash`, `sh`, `zsh`), `console`, `nix`, `json`, `jsonc`, `yaml`, `toml`, and `diff` are built in.
+Any other language shows as plain text until your site lists it in `determinate-ui.config.ts`, at its root:
+
+```typescript
+// determinate-ui.config.ts
+import { defineConfig } from "@determinate-systems/ui/config";
+import { rego } from "@determinate-systems/ui/langs";
+import python from "@shikijs/langs/python";
+
+export default defineConfig({ languages: [python, rego] });
+```
+
+Shiki's languages are in `@shikijs/langs`; Rego and netrc, which Shiki lacks, are in `@determinate-systems/ui/langs`.
+Your bundles carry only the languages you list.
+
+Your bundler reads the config with this package's plugin. With Vite:
+
+```javascript
+// vite.config.js
+import determinateUI from "@determinate-systems/ui/vite";
+
+export default defineConfig({
+  plugins: [determinateUI(), stylex.vite(), react()],
+});
+```
+
+With Next.js, on Turbopack or webpack:
+
+```typescript
+// next.config.ts
+import { withDeterminateUI } from "@determinate-systems/ui/next";
+
+export default withDeterminateUI({/* your Next.js config */});
+```
+
+Next looks for `determinate-ui.config.ts` where Next runs.
+If you build from another directory, as with `next build apps/site`, pass your site's own: `withDeterminateUI(config, { root: import.meta.dirname })`.
+
+The plugin is needed even without a config file, which leaves the built-in languages.
 
 ## Development
 

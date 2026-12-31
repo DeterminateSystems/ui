@@ -2,6 +2,7 @@ import { Button as BaseButton } from "@base-ui/react/button";
 import * as stylex from "@stylexjs/stylex";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, FC, ReactNode } from "react";
 
+import { Anchor } from "../Link";
 import { gaps } from "../theme/layout";
 import { control, focusRing, transition } from "../theme/styles";
 import {
@@ -72,6 +73,11 @@ const styles = stylex.create({
     color: colors.foreground,
   },
 
+  xs: {
+    minHeight: sizes.controlXs,
+    paddingInline: space.xs,
+    fontSize: fontSizes.xs,
+  },
   sm: {
     minHeight: sizes.controlSm,
     paddingInline: space.sm,
@@ -89,6 +95,7 @@ const styles = stylex.create({
     fontSize: { default: fontSizes.base, [media.sm]: fontSizes.lg },
   },
   // `rounded`: a radius that grows with the size.
+  xsRounded: { borderRadius: radii.xs },
   smRounded: { borderRadius: radii.xs },
   mdRounded: { borderRadius: radii.sm },
   lgRounded: { borderRadius: radii.md },
@@ -96,6 +103,7 @@ const styles = stylex.create({
   // With an icon, the leading padding narrows by half a step (2px), so the
   // pair looks centered: an icon's glyph has a pixel or so of space of its
   // own, which a label's edge doesn't. A whole step put it against the edge.
+  xsIcon: { paddingInlineStart: `calc(${space.xs} - ${scale.unit} / 2)` },
   smIcon: { paddingInlineStart: `calc(${space.sm} - ${scale.unit} / 2)` },
   mdIcon: { paddingInlineStart: `calc(${space.md} - ${scale.unit} / 2)` },
   lgIcon: {
@@ -105,6 +113,7 @@ const styles = stylex.create({
     },
   },
   // The same, at the end, for an icon after the label.
+  xsEndIcon: { paddingInlineEnd: `calc(${space.xs} - ${scale.unit} / 2)` },
   smEndIcon: { paddingInlineEnd: `calc(${space.sm} - ${scale.unit} / 2)` },
   mdEndIcon: { paddingInlineEnd: `calc(${space.md} - ${scale.unit} / 2)` },
   lgEndIcon: {
@@ -132,6 +141,13 @@ const styles = stylex.create({
     flexShrink: 0,
     paddingInline: 0,
     borderRadius: radii.md,
+  },
+  // The hover's tint hugs the icon: a step around it, no more.
+  xsSquare: {
+    width: sizes.controlXs,
+    height: sizes.controlXs,
+    fontSize: sizes.iconSm,
+    borderRadius: radii.sm,
   },
   smSquare: {
     width: sizes.controlSm,
@@ -275,7 +291,7 @@ const solid = stylex.create({
 });
 
 type Variant = "outline" | "primary" | "ghost";
-type Size = "sm" | "md" | "lg";
+type Size = "xs" | "sm" | "md" | "lg";
 type Shape = "pill" | "rounded";
 type StatusTone = "info" | "success" | "highlight" | "warning" | "danger";
 type Tone = "neutral" | StatusTone | BrandTone;
@@ -291,7 +307,10 @@ interface CommonProps {
    * `primary`'s own.)
    */
   tone?: Tone;
-  /** `sm`, `md` (the default) or `lg`. */
+  /**
+   * `xs`, for an icon alone in a tight place, its hover hugging the icon;
+   * `sm`, `md` (the default) or `lg`.
+   */
   size?: Size;
   /**
    * `pill` (the default), fully rounded; or `rounded`, a rectangle with
@@ -313,10 +332,11 @@ interface CommonProps {
 
 export type ButtonProps = CommonProps &
   (
-    | ({ href?: undefined } & Omit<
-        ButtonHTMLAttributes<HTMLButtonElement>,
-        "className" | "style" | "children"
-      >)
+    | ({
+        href?: undefined;
+        /** Keeps focus on a button that turns disabled while it works: a form's submit, say. */
+        focusableWhenDisabled?: boolean;
+      } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className" | "style" | "children">)
     | ({ href: string } & Omit<
         AnchorHTMLAttributes<HTMLAnchorElement>,
         "className" | "style" | "children"
@@ -331,26 +351,34 @@ const toneLooks = {
 };
 
 /** By size: the space between the icon and the label, wider at `lg`. */
-const iconGaps = { sm: "xs", md: "xs", lg: "sm" } as const;
+const iconGaps = { xs: "xxs", sm: "xs", md: "xs", lg: "sm" } as const;
 
 /** By shape and size: the corners. A pill's are the base style's. */
 const corners = {
-  pill: { sm: null, md: null, lg: null },
-  rounded: { sm: styles.smRounded, md: styles.mdRounded, lg: styles.lgRounded },
+  pill: { xs: null, sm: null, md: null, lg: null },
+  rounded: {
+    xs: styles.xsRounded,
+    sm: styles.smRounded,
+    md: styles.mdRounded,
+    lg: styles.lgRounded,
+  },
 } as const;
 
 /** By size: a little less padding next to an icon than next to a label. */
 const iconPaddings = {
+  xs: styles.xsIcon,
   sm: styles.smIcon,
   md: styles.mdIcon,
   lg: styles.lgIcon,
 } as const;
 const endIconPaddings = {
+  xs: styles.xsEndIcon,
   sm: styles.smEndIcon,
   md: styles.mdEndIcon,
   lg: styles.lgEndIcon,
 } as const;
 const squares = {
+  xs: styles.xsSquare,
   sm: styles.smSquare,
   md: styles.mdSquare,
   lg: styles.lgSquare,
@@ -411,9 +439,9 @@ const Button: FC<ButtonProps> = ({
   if (rest.href !== undefined) {
     const anchor = rest as AnchorHTMLAttributes<HTMLAnchorElement>;
     return (
-      <a {...anchor} {...look}>
+      <Anchor {...anchor} href={rest.href} {...look}>
         {content}
-      </a>
+      </Anchor>
     );
   }
 
