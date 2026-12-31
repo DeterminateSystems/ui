@@ -3,6 +3,7 @@ import type { FC, HTMLAttributes, ReactElement, ReactNode } from "react";
 import { HiArrowTrendingDown, HiArrowTrendingUp, HiArrowUpRight, HiMinus } from "react-icons/hi2";
 
 import Grid from "../Grid";
+import { Anchor } from "../Link";
 import { gaps } from "../theme/layout";
 import { a11y, focusRing, surface, transition } from "../theme/styles";
 import {
@@ -273,7 +274,7 @@ const Stat = ({
       {body}
     </div>
   ) : (
-    <a
+    <Anchor
       href={href}
       {...rest}
       {...stylex.props(
@@ -285,7 +286,7 @@ const Stat = ({
       )}
     >
       {body}
-    </a>
+    </Anchor>
   );
 };
 
