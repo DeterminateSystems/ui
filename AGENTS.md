@@ -82,7 +82,11 @@ The layout components (`Stack`, `Group`, `Grid`, `Container`) sit apart from the
 
 - **Give every component stories.** The story tests run every story with [axe](https://github.com/dequelabs/axe-core), and an accessibility violation fails the build. A story with `play` tests the behavior.
 - **Build stories from the story helpers,** in `src/stories/`: `withWidth`, `Text`, `Heading`, `Checklist`, `Placeholder` and the like, with the layout components. Don't write markup and inline styles in a story. The helpers aren't part of the library and have no stories of their own.
+- **Give Chromatic's reviewers something to see.** Chromatic captures each story as its `play` leaves it, in light, dark, and on a phone.
+  - Hide a story that's only a trigger until it's clicked, or that ends closed: `parameters: { chromatic: { disableSnapshot: true } }`. It still runs as a test.
+  - Give anything that opens, such as a toast, a menu, a tooltip, or a modal, a story with it already open, named for the one it opens: "Tones, open". Use `defaultOpen` or `open`, or a `play` that opens it and stops there.
 - **Don't duplicate stories.** Don't leave an autodocs Docs page next to a story that already shows the same thing. Gallery-only story files get `tags: ["!autodocs"]`.
+- **Link the deploy preview in every pull request.** Under "Deploy previews" in its description, list the stories to look at, the open ones included, and check that each link works: `https://deploy-preview-<PR>--determinate-ui.netlify.app/?path=/story/<story-id>`. With no story to show, say so.
 - **Run all of these before committing:**
 
   ```sh
