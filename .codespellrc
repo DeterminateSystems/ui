@@ -1,0 +1,3 @@
+[codespell]
+# The share card's fonts, as base64.
+skip = */OgImage/fonts.ts
