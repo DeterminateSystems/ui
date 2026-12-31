@@ -106,6 +106,10 @@ const Tooltip = ({
   const triggerId = useId();
   const groupDelay = useContext(GroupDelay);
 
+  if (disabled && !isValidElement(children)) {
+    return <>{children}</>;
+  }
+
   return (
     <BaseTooltip.Root
       open={open}

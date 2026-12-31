@@ -78,6 +78,27 @@ export const OverText: Story = {
   },
 };
 
+/** `disabled`, over text: plain text, with no rule under it and no stop for the keyboard. */
+export const DisabledOverText: Story = {
+  // Only a line of text.
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <Text>
+      Lorem ipsum, updated{" "}
+      <Tooltip content="2026-12-14 09:41:07 UTC" disabled>
+        3 days ago
+      </Tooltip>
+      .
+    </Text>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByText(/3 days ago/)).toHaveTextContent(
+      "Lorem ipsum, updated 3 days ago.",
+    );
+    await expect(canvasElement.querySelector("[tabindex]")).toBeNull();
+  },
+};
+
 /** Over an icon that means something on its own, like a permission's. */
 export const OnIcons: Story = {
   // Closed, it's only an icon: `Open` is what Chromatic captures.
