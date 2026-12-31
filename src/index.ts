@@ -162,6 +162,13 @@ export {
   default as Table,
 } from "./Table";
 export {
+  type StatDelta,
+  type StatGroupProps,
+  type StatProps,
+  type StatTone,
+  default as Stat,
+} from "./Stat";
+export {
   type TabsLinkProps,
   type TabsListProps,
   type TabsPanelProps,
