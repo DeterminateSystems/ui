@@ -81,14 +81,14 @@ const styles = stylex.create({
     [colors.mutedForeground]: "rgb(255 255 255 / 80%)",
     [colors.accent]: "rgb(255 255 255 / 15%)",
     [colors.ring]: brand.white,
-    backgroundImage: `linear-gradient(90deg, #13131a, #252532)`,
+    backgroundImage: `linear-gradient(90deg, #13131a, #252530)`,
   },
   gray: {
     [colors.foreground]: brand.white,
     [colors.mutedForeground]: "rgb(255 255 255 / 80%)",
     [colors.accent]: "rgb(255 255 255 / 15%)",
     [colors.ring]: brand.white,
-    backgroundImage: `linear-gradient(90deg, #55556a, #3d3d50)`,
+    backgroundImage: `linear-gradient(90deg, #565664, #3e3e4b)`,
   },
   neutral: {
     [colors.foreground]: `light-dark(${brand.white}, ${brand.veryBlack})`,
