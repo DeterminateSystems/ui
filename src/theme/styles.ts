@@ -116,7 +116,7 @@ export const navRow = stylex.create({
     },
     backgroundColor: {
       default: "transparent",
-      ":hover": colors.muted,
+      ":hover": colors.accent,
     },
   },
 });

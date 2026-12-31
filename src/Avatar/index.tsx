@@ -37,7 +37,7 @@ const styles = stylex.create({
       borderRadius: "inherit",
       borderWidth: 1,
       borderStyle: "solid",
-      borderColor: colors.accent,
+      borderColor: colors.border,
       pointerEvents: "none",
     },
   },
@@ -79,6 +79,8 @@ const styles = stylex.create({
     width: "100%",
     height: "100%",
     objectFit: "cover",
+    // Behind a transparent picture, a gray and not the initials' blue.
+    backgroundColor: colors.muted,
     opacity: {
       default: 1,
       ":is([data-loading], [data-error])": 0,

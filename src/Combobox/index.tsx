@@ -152,7 +152,7 @@ const styles = stylex.create({
     borderRadius: radii.md,
     backgroundColor: {
       default: "transparent",
-      ":is([data-highlighted])": colors.muted,
+      ":is([data-highlighted])": colors.accent,
     },
     color: colors.mutedForeground,
     fontSize: fontSizes.sm,

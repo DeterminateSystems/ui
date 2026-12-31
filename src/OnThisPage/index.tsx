@@ -15,7 +15,7 @@ const styles = stylex.create({
     fontSize: fontSizes.xs,
     lineHeight: "1rem",
     fontWeight: fontWeights.semibold,
-    color: colors.faintForeground,
+    color: colors.mutedForeground,
   },
   icon: {
     flexShrink: 0,
@@ -37,7 +37,7 @@ const styles = stylex.create({
   sub: {
     paddingInlineStart: space.sm,
     color: {
-      default: colors.faintForeground,
+      default: colors.mutedForeground,
       ":hover": colors.foreground,
     },
   },
