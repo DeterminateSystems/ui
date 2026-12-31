@@ -16,6 +16,7 @@ import {
 } from "react";
 import { HiChevronRight } from "react-icons/hi2";
 
+import { Anchor } from "../Link";
 import { gaps } from "../theme/layout";
 import { control, focusRing, transition } from "../theme/styles";
 import {
@@ -268,13 +269,13 @@ const Item: FC<BreadcrumbItemProps> = ({ href, current = false, icon, children, 
   );
 
   return link ? (
-    <a
+    <Anchor
       href={href}
       {...rest}
       {...stylex.props(transition.colors, focusRing.offset, gaps.xs, styles.link)}
     >
       {inner}
-    </a>
+    </Anchor>
   ) : (
     <span
       {...(current && { "aria-current": "page" as const })}
