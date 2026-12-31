@@ -295,6 +295,9 @@ const sizeSteps = {
   iconSm: 4,
 } as const;
 
+/** How much narrower padding is beside an icon than beside text, in steps. */
+const iconTrim = 0.5;
+
 export const sizes = stylex.defineVars({
   control: step(9),
   cardIcon: step(12),
@@ -324,6 +327,12 @@ export const sizes = stylex.defineVars({
   logoVerticalMd: step(24),
   logoVerticalLg: step(32),
   input: step(10),
+  /** A button's padding beside its icon: its own, less half a step, `xs` to `xl`. */
+  buttonIconXs: step(spaceSteps.xs - iconTrim),
+  buttonIconSm: step(spaceSteps.sm - iconTrim),
+  buttonIconMd: step(spaceSteps.md - iconTrim),
+  buttonIconLg: step(spaceSteps.lg - iconTrim),
+  buttonIconXl: step(spaceSteps.xl - iconTrim),
   textArea: step(24),
   /** A person's or an organization's picture, from beside a line of text up to a profile's. */
   avatarXs: step(5),
