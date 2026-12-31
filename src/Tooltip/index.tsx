@@ -11,6 +11,7 @@ import {
   fontSizes,
   layers,
   lineHeights,
+  motion,
   radii,
   space,
 } from "../theme/tokens.stylex";
@@ -35,7 +36,7 @@ const styles = stylex.create({
     overflowWrap: "break-word",
     transformOrigin: "var(--transform-origin)",
     transitionProperty: "opacity, transform",
-    transitionDuration: "120ms",
+    transitionDuration: motion.fast,
     opacity: {
       default: 1,
       ":is([data-starting-style], [data-ending-style])": 0,

@@ -279,6 +279,11 @@ export const motion = stylex.defineVars({
     "@media (prefers-reduced-motion: reduce)": "0s",
   },
   easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+  /** Something small settling, like a tooltip. */
+  fast: {
+    default: "150ms",
+    "@media (prefers-reduced-motion: reduce)": "0s",
+  },
   /** One round of a loop, like `BusyIcon`'s. */
   loop: {
     default: "0.5s",
