@@ -7,11 +7,12 @@ import type { LanguageRegistration } from "@shikijs/core";
   keywords are colored as keywords, the host as a name, and what's
   sign-in as strings. `macdef` (an FTP macro) is marked, not parsed.
 */
-const netrc = {
+const netrc: LanguageRegistration = {
   name: "netrc",
   displayName: "netrc",
   scopeName: "source.netrc",
   fileTypes: ["netrc", ".netrc"],
+  repository: {},
   patterns: [
     {
       name: "comment.line.number-sign.netrc",
@@ -41,6 +42,6 @@ const netrc = {
       match: "\\b(default|macdef)\\b",
     },
   ],
-} as unknown as LanguageRegistration;
+};
 
 export default [netrc];

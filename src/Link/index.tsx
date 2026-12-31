@@ -14,9 +14,11 @@ import { HiArrowUpRight } from "react-icons/hi2";
 
 import { a11y, focusRing, transition } from "../theme/styles";
 import { colors } from "../theme/tokens.stylex";
-import { attachVisitor, hasOrigin, newTabRel, SIBLING_HOSTS } from "./siblings";
+import { SIBLING_HOSTS } from "./sibling-hosts";
+import { attachVisitor, hasOrigin, newTabRel } from "./siblings";
 
-export { isSiblingHost, PHID_PARAM, SIBLING_HOSTS } from "./siblings";
+export { SIBLING_HOSTS } from "./sibling-hosts";
+export { isSiblingHost, PHID_PARAM } from "./siblings";
 
 /** The props a site's router link gets. */
 export type RouterLinkProps = ComponentPropsWithRef<"a"> & { href: string };
@@ -44,6 +46,9 @@ export const LinkProvider: FC<PropsWithChildren<LinkProviderProps>> = ({
   </LinkContext.Provider>
 );
 
+/** Whether a `target` is a new tab: HTML reads `_blank` in any case. */
+const opensNewTab = (target: string | undefined): boolean => target?.toLowerCase() === "_blank";
+
 /** An unstyled link with `LinkProvider`'s behavior. */
 export const Anchor: FC<RouterLinkProps> = ({ href, rel, onClick, onAuxClick, ...props }) => {
   const {
@@ -51,7 +56,7 @@ export const Anchor: FC<RouterLinkProps> = ({ href, rel, onClick, onAuxClick, ..
     visitorId,
     siblingHosts = SIBLING_HOSTS,
   } = useContext(LinkContext);
-  const newTab = props.target === "_blank";
+  const newTab = opensNewTab(props.target);
   const routed =
     RouterLink !== undefined && !hasOrigin(href) && !newTab && props.download === undefined;
   const Element: ElementType<RouterLinkProps> = routed ? RouterLink : "a";
@@ -102,14 +107,24 @@ const styles = stylex.create({
       ":hover": "currentColor",
     },
   },
+  // Small, faint, and raised, like a footnote's mark: there, not loud.
   arrow: {
     display: "inline-block",
-    width: "0.75em",
-    height: "0.75em",
+    width: "0.7em",
+    height: "0.7em",
     marginInlineStart: "0.125em",
-    color: colors.mutedForeground,
+    verticalAlign: "0.3em",
+    opacity: 0.55,
   },
 });
+
+/** After the text of a link in prose that opens a new tab: an arrow, and a word to screen readers. */
+export const NewTabMark: FC = () => (
+  <>
+    <HiArrowUpRight aria-hidden="true" {...stylex.props(styles.arrow)} />
+    <span {...stylex.props(a11y.visuallyHidden)}> (opens in a new tab)</span>
+  </>
+);
 
 export type LinkProps = Omit<RouterLinkProps, "className" | "style"> & {
   /** Defaults to `always`; `hover` is for lists of links. */
@@ -128,12 +143,7 @@ const Link: FC<LinkProps> = ({ underline = "always", children, ...props }) => (
     )}
   >
     {children}
-    {props.target === "_blank" ? (
-      <>
-        <HiArrowUpRight aria-hidden="true" {...stylex.props(styles.arrow)} />
-        <span {...stylex.props(a11y.visuallyHidden)}> (opens in a new tab)</span>
-      </>
-    ) : null}
+    {opensNewTab(props.target) ? <NewTabMark /> : null}
   </Anchor>
 );
 

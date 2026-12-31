@@ -9,7 +9,7 @@ The package ships them uncompiled, and your site compiles them along with its ow
 ## What's in it
 
 - **Layout:** `Stack` (a column), `Group` (a row), `Grid`, and `Container`, spaced on one scale, and `PageLayout`, a page's header, content, and footer, on the page's background, in a wide or a narrow width.
-- **Components:** `Brandmark`, `BusyIcon`, `CodeInline`, `ColorSchemeToggle`, `CopyButton`, `LabeledRadioInput`, `LabeledTextInput`, `Link`, and `Logo`.
+- **Components:** `Alert`, `Avatar`, `Brandmark`, `BusyIcon`, `CodeInline`, `ColorSchemeToggle`, `Combobox`, `ContactSalesModal`, `CopyButton`, `DropdownMenu`, `Kbd`, `LabeledRadioInput`, `LabeledTextArea`, `LabeledTextInput`, `Link`, `Logo`, `Navbar`, `OgImage`, `OnThisPage`, `SearchDialog`, `SideNav`, `Table`, and `Toast`.
 - **Links:** `LinkProvider`, set once, sends every link in the library, `Link` and `Button`'s included, through a site's router, and carries the visitor's PostHog id to Determinate's other sites.
 - **Dark mode:** `ColorSchemeToggle` and `ThemeProvider`, from next-themes, and a `<head>` script, `colorSchemeScript`.
 - **Dismissed steps:** a `<head>` script, `dismissedStepsScript`, that hides a dismissed step before the page paints.
@@ -81,6 +81,28 @@ Your own StyleX styles can use the theme's tokens:
 import { colors, space } from "@determinate-systems/ui/tokens.stylex";
 ```
 
+### Share images
+
+`OgImage` is a page's Open Graph card, for satori to draw, with its fonts and size beside it.
+In Next.js, a route handler returns it with `next/og`:
+
+```tsx
+import OgImage, { ogImageFonts, ogImageSize } from "@determinate-systems/ui/OgImage";
+import { ImageResponse } from "next/og";
+
+export const GET = () =>
+  new ImageResponse(
+    <OgImage
+      title="Lorem ipsum dolor"
+      description="Consectetur adipiscing elit."
+      domain="example.com"
+    />,
+    { ...ogImageSize, fonts: ogImageFonts },
+  );
+```
+
+It needs no StyleX, assets, or fonts of the site's own.
+
 ### Dark mode
 
 Components follow your operating system's setting until the reader picks one.
@@ -148,6 +170,33 @@ On a page rendered ahead of time, add this script to the `<head>` too, so a dism
 ```
 
 It's exported as a string, `dismissedStepsScript`, from `@determinate-systems/ui/dismissed-steps`.
+
+### Toasts
+
+Toasts show only where a `Toaster` is.
+Put one near your app's root, once, then raise a toast from anywhere with `toast`:
+
+```tsx
+import Toaster, { toast } from "@determinate-systems/ui/Toast";
+
+<Toaster />;
+
+toast.success("Saved");
+
+try {
+  await toast.promise(save(), {
+    loading: "Saving…",
+    success: "Saved",
+    error: "Couldn't save",
+  });
+} catch {
+  // The toast has said so; do anything else a failure needs here.
+}
+```
+
+`toast.promise` returns the promise, which still rejects if it fails, so catch it.
+
+`toast` has a call for each tone: `toast`, `toast.info`, `toast.success`, `toast.warning`, `toast.danger`, and `toast.loading`, which stays until it's updated or closed.
 
 ### Syntax highlighting
 

@@ -19,7 +19,10 @@ jobs:
       - run: nix develop -c npm ci
       - run: nix develop -c npm run format
         if: success() || failure()
-      - run: nix develop -c npm run lint
+      # Each annotation's title says oxlint, not just `eslint(no-control-regex)`.
+      - name: Lint (oxlint)
+        run: nix develop -c npm run --silent lint -- --format=github | sed 's/,title=/,title=oxlint%3A /'
+        shell: bash
         if: success() || failure()
       - run: nix develop -c codespell src
         if: success() || failure()
