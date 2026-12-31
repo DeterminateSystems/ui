@@ -69,7 +69,7 @@ const styles = stylex.create({
     },
     backgroundColor: {
       default: "transparent",
-      ":hover": colors.muted,
+      ":hover": colors.accent,
     },
   },
   inRow: {

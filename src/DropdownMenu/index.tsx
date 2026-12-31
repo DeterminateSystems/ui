@@ -52,6 +52,11 @@ const styles = stylex.create({
     fontSize: fontSizes.sm,
     textDecoration: "none",
     textAlign: "start",
+    // Hovering an item focuses it, which isn't a reason for the ring.
+    outlineStyle: {
+      default: "none",
+      ":focus-visible:not(:hover)": "solid",
+    },
     cursor: {
       default: "pointer",
       ":is([data-disabled])": "default",
@@ -73,7 +78,7 @@ const styles = stylex.create({
     },
     backgroundColor: {
       default: "transparent",
-      ":is([data-highlighted])": colors.muted,
+      ":is([data-highlighted])": colors.accent,
     },
   },
   icon: {
