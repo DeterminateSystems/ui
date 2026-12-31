@@ -120,7 +120,7 @@ export const Text: FC<TextProps> = ({ size = "base", muted, children }) => (
 interface HeadingProps {
   as?: "h2" | "h3" | "h4";
   /** `sub` is a heading under an `lg` one, as Prose sets an `h3` under an `h2`. */
-  size?: "sm" | "md" | "sub" | "lg";
+  size?: "sm" | "md" | "sub" | "lg" | "section";
   id?: string;
   children: ReactNode;
 }
@@ -130,6 +130,8 @@ const headingSizes = stylex.create({
   md: {},
   sub: { fontSize: fontSizes.xl },
   lg: { fontSize: fontSizes.xxl },
+  // As a landing page's sections have, such as `FeatureGrid`.
+  section: { fontSize: fontSizes.section, letterSpacing: "-0.02em" },
 });
 
 export const Heading: FC<HeadingProps> = ({ as: Element = "h2", size = "md", id, children }) => (

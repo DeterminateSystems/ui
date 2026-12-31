@@ -42,7 +42,7 @@ const config: StorybookConfig = {
   // The tokens, then the levels smallest first, as their names sort.
   storySorts: [
     {
-      order: ["Tokens", "Atoms", "Layout", "Molecules", "Organisms", "Templates"],
+      order: ["Tokens", "Atoms", "Layout", "Molecules", "Organisms", "Templates", "Pages"],
     },
   ],
   // Files served as they are: the logo, for the sidebar's brand.

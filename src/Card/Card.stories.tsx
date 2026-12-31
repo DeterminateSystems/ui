@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { FaGithub, FaMicrosoft } from "react-icons/fa6";
 import { HiCommandLine, HiCube, HiShieldCheck } from "react-icons/hi2";
 import { SiOkta } from "react-icons/si";
+import { expect } from "storybook/test";
 
 import { phoneModes } from "../../.storybook/modes";
 import Badge from "../Badge";
@@ -42,6 +43,12 @@ type Story = StoryObj<typeof meta>;
 
 /** A header, a body and a row of actions. */
 export const Default: Story = {};
+
+/** Larger, for a card that's a section of a page. */
+export const Large: Story = {
+  args: { size: "lg" },
+  parameters: { maxWidth: "52rem" },
+};
 
 /** A title alone, with its content. */
 export const Simple: Story = {
@@ -87,6 +94,23 @@ export const Link: Story = {
       </Card.Header>
     </Card>
   ),
+};
+
+/** `filled` and a link: it keeps its background. */
+export const FilledLink: Story = {
+  tags: ["!dev", "!autodocs"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <Card filled href="#" data-testid="card">
+      <Card.Header>
+        <Card.Title>Duis aute irure</Card.Title>
+      </Card.Header>
+    </Card>
+  ),
+  play: async ({ canvas }) => {
+    const { backgroundColor } = getComputedStyle(canvas.getByTestId("card"));
+    await expect(backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
+  },
 };
 
 /** A badge in the upper right corner, beside the title. */
@@ -197,6 +221,44 @@ export const Columns: Story = {
       </Card.Columns>
     </Card>
   ),
+};
+
+/** A linked card is a link all over, whichever column has the title or a backdrop. */
+export const LinkedColumns: Story = {
+  tags: ["!dev", "!autodocs"],
+  parameters: { maxWidth: "52rem", chromatic: { disableSnapshot: true } },
+  render: () => (
+    <Stack>
+      <Card href="#" data-testid="title-over-backdrop">
+        <Card.Columns>
+          <Card.Column backdrop={<span />}>
+            <Card.Title>Duis aute irure</Card.Title>
+          </Card.Column>
+          <Card.Column>Totam rem</Card.Column>
+        </Card.Columns>
+      </Card>
+      <Card href="#" data-testid="title-beside-backdrop">
+        <Card.Columns>
+          <Card.Column>
+            <Card.Title>Aperiam eaque</Card.Title>
+          </Card.Column>
+          <Card.Column backdrop={<span />}>Ipsa quae</Card.Column>
+        </Card.Columns>
+      </Card>
+    </Stack>
+  ),
+  play: async ({ canvas }) => {
+    for (const id of ["title-over-backdrop", "title-beside-backdrop"]) {
+      const { left, top, width, height } = canvas.getByTestId(id).getBoundingClientRect();
+      for (const x of [0.04, 0.96]) {
+        const hit = document.elementFromPoint(
+          left + width * x,
+          top + height * (x < 0.5 ? 0.1 : 0.9),
+        );
+        await expect(hit?.closest("a")).not.toBeNull();
+      }
+    }
+  },
 };
 
 const providers = [
