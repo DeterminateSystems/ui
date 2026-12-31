@@ -8,10 +8,10 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
-import { HiArrowUpRight, HiArrowUturnLeft } from "react-icons/hi2";
+import { HiArrowUturnLeft } from "react-icons/hi2";
 
 import Kbd from "../Kbd";
-import { Anchor } from "../Link";
+import { Anchor, NewTabMark } from "../Link";
 import type { Breakpoint, Responsive } from "../theme/layout";
 import { a11y, focusRing, transition } from "../theme/styles";
 import {
@@ -195,13 +195,6 @@ const styles = stylex.create({
     height: "0.875em",
     verticalAlign: "-0.125em",
   },
-  external: {
-    display: "inline-block",
-    width: "0.75em",
-    height: "0.75em",
-    marginInlineStart: "0.125em",
-    color: colors.mutedForeground,
-  },
   // Lower than `super`, which sets a footnote's number too high.
   sup: {
     fontSize: "0.75em",
@@ -275,10 +268,10 @@ const styles = stylex.create({
   read, muted. A list inside another sets its own.
 */
 const bulletMarkers = stylex.createTheme(prose, {
-  marker: "light-dark(#d0d0da, #41415a)",
+  marker: colors.borderHover,
 });
 const numberMarkers = stylex.createTheme(prose, {
-  marker: "light-dark(#55556a, #b5b5c4)",
+  marker: colors.mutedForeground,
 });
 
 /** Each size's font size and line height. */
@@ -356,7 +349,7 @@ export interface ProsePartProps extends AriaAttributes {
   [data: `data-${string}`]: unknown;
 }
 
-const own = ({ id, className, children: _, ...rest }: ProsePartProps) => {
+const own = ({ id, className, ...rest }: ProsePartProps) => {
   const attributes: Record<string, unknown> = { id };
   for (const [key, value] of Object.entries(rest)) {
     if (key.startsWith("data-") || key.startsWith("aria-")) {
@@ -427,7 +420,7 @@ export type ProseLinkProps = Omit<ComponentProps<"a">, "style">;
  * when pointed at, and a link back is an arrow, named by its `aria-label`.
  * Code as a link's text drops its box, so the underline runs under it.
  */
-const Link: FC<ProseLinkProps> = ({ className: _, children, href = "", ...props }) => {
+const Link: FC<ProseLinkProps> = ({ children, href = "", ...props }) => {
   const external = props.target === "_blank";
   const data = props as Record<string, unknown>;
   const reference = data["data-footnote-ref"] !== undefined;
@@ -446,7 +439,7 @@ const Link: FC<ProseLinkProps> = ({ className: _, children, href = "", ...props 
       {back ? (
         <HiArrowUturnLeft aria-hidden="true" {...stylex.props(styles.back)} />
       ) : (
-        Children.map(children, (child) =>
+        Children.map(children, (child): ReactNode =>
           isValidElement<ProsePartProps>(child) && child.type === Code ? (
             <code {...own(child.props)[0]} {...stylex.props(styles.code, styles.linkedCode)}>
               {child.props.children}
@@ -456,12 +449,7 @@ const Link: FC<ProseLinkProps> = ({ className: _, children, href = "", ...props 
           ),
         )
       )}
-      {external ? (
-        <>
-          <HiArrowUpRight aria-hidden="true" {...stylex.props(styles.external)} />
-          <span {...stylex.props(a11y.visuallyHidden)}> (opens in a new tab)</span>
-        </>
-      ) : null}
+      {external ? <NewTabMark /> : null}
     </Anchor>
   );
 };
@@ -624,6 +612,8 @@ const aligns = stylex.create({
 
 type Align = keyof typeof aligns;
 
+const isAlign = (value: string): value is Align => value in aligns;
+
 export interface ProseCellProps extends ProsePartProps {
   /** A column's alignment. MDX gives it as `style.textAlign`, also read. */
   align?: Align;
@@ -634,7 +624,7 @@ export interface ProseCellProps extends ProsePartProps {
 
 const alignOf = ({ align, style }: ProseCellProps) => {
   const value = align ?? style?.textAlign;
-  return value !== undefined && value in aligns ? aligns[value as Align] : null;
+  return value !== undefined && isAlign(value) ? aligns[value] : null;
 };
 
 const Th: FC<ProseCellProps> = ({ align, style, colSpan, rowSpan, ...props }) => {
