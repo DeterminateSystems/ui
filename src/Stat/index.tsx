@@ -41,7 +41,7 @@ const styles = stylex.create({
     },
     backgroundColor: {
       default: "transparent",
-      ":hover": colors.muted,
+      ":hover": colors.accent,
     },
   },
   // A plain one's link: no frame to firm up, so its label does.
