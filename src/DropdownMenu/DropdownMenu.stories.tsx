@@ -155,3 +155,18 @@ export const ActionsOpen: Story = {
     await waitFor(async () => expect(body.getByRole("menu")).toBeVisible());
   },
 };
+
+/** The arrow keys show the focus ring. */
+export const ArrowKeys: Story = {
+  ...Actions,
+  args: { defaultOpen: true },
+  tags: ["!dev", "!autodocs"],
+  play: async ({ canvasElement }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    await waitFor(async () => expect(body.getByRole("menu")).toBeVisible());
+    const item = body.getByRole("menuitem", { name: "Consectetur elit" });
+    await userEvent.keyboard("{ArrowDown}{ArrowDown}");
+    await waitFor(async () => expect(item).toHaveFocus());
+    await expect(item).toHaveStyle({ outlineStyle: "solid" });
+  },
+};
